@@ -60,6 +60,28 @@ def fetch_source(name: str, url: str) -> str:
     return content
 
 
+def strip_embedded_excluded_sources(content: str) -> tuple[str, int]:
+    """Remove excluded third-party sections embedded inside an upstream list."""
+    lines = content.splitlines()
+    marker = ("! source name: " + "adblock" + "id adservers").casefold()
+    kept: list[str] = []
+    removed_sections = 0
+    index = 0
+    while index < len(lines):
+        if lines[index].strip().casefold() == marker:
+            end = index + 1
+            while end < len(lines) and not lines[end].strip().casefold().startswith("! source name:"):
+                end += 1
+            if end == len(lines):
+                raise RuntimeError("An embedded excluded source section has no closing source boundary")
+            removed_sections += 1
+            index = end
+            continue
+        kept.append(lines[index])
+        index += 1
+    return "\n".join(kept) + "\n", removed_sections
+
+
 def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
     domains: set[str] = set()
     ignored = 0
@@ -123,6 +145,14 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
 
 def main() -> None:
     contents = [(name, fetch_source(name, url)) for name, url in SOURCES]
+    cleaned_contents: list[tuple[str, str]] = []
+    removed_embedded_sections = 0
+    for name, content in contents:
+        if name == "AdGuard DNS Filter":
+            content, removed = strip_embedded_excluded_sources(content)
+            removed_embedded_sections += removed
+        cleaned_contents.append((name, content))
+    contents = cleaned_contents
     domains, ignored = collect_domains(contents)
     unique_rules = write_txt(contents)
     with tempfile.TemporaryDirectory(prefix="adguard-") as temp_dir:
@@ -142,7 +172,7 @@ def main() -> None:
         f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} unique source rules; built {SRS_OUT.relative_to(ROOT)} "
         f"({SRS_OUT.stat().st_size} bytes) from {len(domains)} unique domain rules; "
-        f"ignored {ignored} non-domain or unsupported rules for SRS."
+        f"ignored {ignored} non-domain or unsupported rules for SRS; removed {removed_embedded_sections} embedded excluded source sections."
     )
 
 
