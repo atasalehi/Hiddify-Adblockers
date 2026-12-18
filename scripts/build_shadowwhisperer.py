@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build a merged sing-box SRS from ShadowWhisperer RAW domain lists."""
+from __future__ import annotations
+
+import datetime as dt
+import ipaddress
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+BASE_URL = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW"
+SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
+CATEGORIES = ["AI","Ads","Apple","Chat","Cryptocurrency","DNS","Dating","Dynamic","Fonts","Free","Junk","Malware","Marketing","Microsoft","Remote","Risk","Scam","Shock","Top_Level","Tracking","Tunnels","Typo","UrlShortener","Wild_Ads","Wild_Apple","Wild_Chat","Wild_Fonts","Wild_Microsoft","Wild_Tracking","Wild_Tunnel"]
+DOMAIN_RE = re.compile(
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    re.IGNORECASE,
+)
+
+
+def fetch_category(category: str) -> str:
+    url = f"{BASE_URL}/{category}"
+    request_url = f"{url}?_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
+    request = urllib.request.Request(
+        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
+    )
+    with urllib.request.urlopen(request, timeout=180) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} for {url}")
+        data = response.read()
+    if not data or len(data) < 10:
+        raise RuntimeError(f"{category}: upstream response is empty or suspiciously small")
+    try:
+        content = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError(f"{category}: response is not UTF-8 text") from exc
+    sample = content[:1000].lower()
+    if "<html" in sample or "<!doctype" in sample:
+        raise RuntimeError(f"{category}: upstream returned HTML instead of a domain list")
+    return content
+
+
+def parse_category(category: str, content: str) -> tuple[set[str], int]:
+    domains: set[str] = set()
+    ignored = 0
+    for raw_line in content.splitlines():
+        line = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
+        if not line:
+            continue
+        # RAW files are domain-per-line; reject hosts-file/IP and URL syntax.
+        if any(ch.isspace() for ch in line) or "://" in line or "/" in line:
+            ignored += 1
+            continue
+        try:
+            ipaddress.ip_address(line)
+            ignored += 1
+            continue
+        except ValueError:
+            pass
+        if not DOMAIN_RE.fullmatch(line):
+            ignored += 1
+            continue
+        domains.add(line)
+    if not domains:
+        raise RuntimeError(f"{category}: parsed no valid domains; refusing to continue")
+    return domains, ignored
+
+
+def main() -> None:
+    all_domains: set[str] = set()
+    ignored = 0
+    per_category = {}
+    for category in CATEGORIES:
+        parsed, skipped = parse_category(category, fetch_category(category))
+        all_domains.update(parsed)
+        ignored += skipped
+        per_category[category] = len(parsed)
+
+    domains = sorted(all_domains)
+    if len(domains) < 1000:
+        raise RuntimeError(
+            f"Parsed only {len(domains)} unique domains across {len(CATEGORIES)} categories; refusing to publish"
+        )
+
+    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="shadowwhisperer-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "shadowwhisperer.json"
+        source_file.write_text(
+            json.dumps(
+                {"version": 1, "rules": [{"domain_suffix": domains}]},
+                separators=(",", ":"),
+            ),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            check=True,
+            cwd=ROOT,
+        )
+
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+        raise RuntimeError("ShadowWhisperer SRS output is missing or suspiciously small")
+
+    print(
+        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
+        f"ignored {ignored} invalid entries. Excluded categories: Adult, Gambling."
+    )
+    for category, count in per_category.items():
+        print(f"  {category}: {count}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, urllib.error.URLError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)
