@@ -55,4 +55,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "build: update EasyList SRS"
-          git push
+          # Other source workflows may commit to main at the same time.
+          # Rebase and retry to avoid losing a generated update to a non-fast-forward push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after rebasing on latest main."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to push generated output after 5 attempts."
+          exit 1
