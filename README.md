@@ -46,7 +46,7 @@ The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/Blo
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
 - `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 
-The integration includes exactly two RAW categories: `Ads` and `Tracking`. The `Adult` and `Gambling` categories are excluded and are not downloaded or processed. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+The integration includes exactly two RAW categories: `Ads` and `Tracking`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
 ## Validation
 
