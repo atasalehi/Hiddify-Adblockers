@@ -20,6 +20,39 @@ BASE_URL = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/
 SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
 TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
 CATEGORIES = ["Ads", "Tracking"]
+
+# Keep native mobile push transports out of this blocklist. These are narrow
+# service hostnames, not broad vendor domains, to avoid disabling unrelated
+# ad/tracker filtering across Google, Apple, Microsoft, and device vendors.
+PUSH_SERVICE_SUFFIXES = {
+    # Google Firebase Cloud Messaging (Android)
+    "fcm.googleapis.com",
+    "fcmregistrations.googleapis.com",
+    "firebaseinstallations.googleapis.com",
+    "mtalk.google.com",
+    "android.googleapis.com",
+    # Apple Push Notification service (iOS/iPadOS)
+    "push.apple.com",
+    # Windows Push Notification Services
+    "wns.windows.com",
+    "notify.windows.com",
+    # Huawei, Xiaomi, Samsung, OPPO/realme, and vivo push services
+    "push.hicloud.com",
+    "push-api.cloud.huawei.com",
+    "push.samsungosp.com",
+    "api.xmpush.xiaomi.com",
+    "push.heytapmobi.com",
+    "push.vivo.com.cn",
+    # OneSignal mobile push delivery
+    "onesignal.com",
+}
+
+
+def is_push_service_domain(domain: str) -> bool:
+    return any(
+        domain == suffix or domain.endswith("." + suffix)
+        for suffix in PUSH_SERVICE_SUFFIXES
+    )
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -107,6 +140,11 @@ def main() -> None:
         ignored += skipped
         per_category[category] = len(parsed)
 
+    # Exclude only known push-delivery hostnames and their subdomains.
+    # Do not exempt broad vendor roots (for example google.com or apple.com).
+    push_excluded = {domain for domain in all_domains if is_push_service_domain(domain)}
+    all_domains.difference_update(push_excluded)
+
     domains = sorted(all_domains)
     if len(domains) < 1000:
         raise RuntimeError(
@@ -139,7 +177,7 @@ def main() -> None:
         f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) and "
         f"{TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
-        f"ignored {ignored} invalid entries. Excluded categories: Adult, Gambling."
+        f"ignored {ignored} invalid entries; excluded {len(push_excluded)} mobile push service domains. Excluded categories: Adult, Gambling."
     )
     for category, count in per_category.items():
         print(f"  {category}: {count}")
