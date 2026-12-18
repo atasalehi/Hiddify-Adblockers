@@ -1,6 +1,7 @@
 name: ShadowWhisperer BlockLists
 output:
   srs: rules/shadowwhisperer.srs
+  txt: rules/shadowwhisperer.txt
 upstream:
   repository: https://github.com/ShadowWhisperer/BlockLists
   branch: master
