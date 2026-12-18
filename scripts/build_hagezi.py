@@ -86,7 +86,7 @@ def main() -> None:
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(
         f"! Generated automatically. Do not edit manually.\n"
-        f"! Upstream sources: 9\n"
+        f"! Upstream sources: {len(read_sources())}\n"
         f"! Non-comment source entries before conversion: {total_lines}\n"
         f"! Generated at: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
         f"{merged}",
