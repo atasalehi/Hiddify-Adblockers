@@ -1,0 +1,41 @@
+name: ShadowWhisperer BlockLists
+output:
+  srs: rules/shadowwhisperer.srs
+upstream:
+  repository: https://github.com/ShadowWhisperer/BlockLists
+  branch: master
+  directory: RAW
+  excluded:
+    - Adult
+    - Gambling
+  categories:
+    - AI
+    - Ads
+    - Apple
+    - Chat
+    - Cryptocurrency
+    - DNS
+    - Dating
+    - Dynamic
+    - Fonts
+    - Free
+    - Junk
+    - Malware
+    - Marketing
+    - Microsoft
+    - Remote
+    - Risk
+    - Scam
+    - Shock
+    - Top_Level
+    - Tracking
+    - Tunnels
+    - Typo
+    - UrlShortener
+    - Wild_Ads
+    - Wild_Apple
+    - Wild_Chat
+    - Wild_Fonts
+    - Wild_Microsoft
+    - Wild_Tracking
+    - Wild_Tunnel
