@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE_URL = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW"
 SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
 TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
-CATEGORIES = ["AI","Ads","Apple","Chat","Cryptocurrency","DNS","Dating","Dynamic","Fonts","Free","Junk","Malware","Marketing","Microsoft","Remote","Risk","Scam","Shock","Top_Level","Tracking","Tunnels","Typo","UrlShortener","Wild_Ads","Wild_Apple","Wild_Chat","Wild_Fonts","Wild_Microsoft","Wild_Tracking","Wild_Tunnel"]
+CATEGORIES = ["Ads", "Tracking"]
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
