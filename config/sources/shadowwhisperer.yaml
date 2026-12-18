@@ -6,9 +6,6 @@ upstream:
   repository: https://github.com/ShadowWhisperer/BlockLists
   branch: master
   directory: RAW
-  excluded:
-    - Adult
-    - Gambling
   categories:
     - Ads
     - Tracking
