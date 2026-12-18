@@ -89,7 +89,7 @@ def main() -> None:
         )
 
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\\n".join(domains) + "\\n", encoding="utf-8")
+    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="shadowwhisperer-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "shadowwhisperer.json"
         source_file.write_text(
