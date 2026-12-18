@@ -21,7 +21,7 @@ The upstream GoodbyeAds hosts list is normalized into sing-box source-format JSO
 
 No generated TXT file is published for GoodbyeAds. The source URL is defined in `config/sources/goodbyeads.yaml`; the parser filters hosts-file blocking mappings, removes local/reserved entries, validates and deduplicates domains, then compiles them with the official sing-box CLI.
 
-GitHub Actions checks the upstream every six hours and rebuilds the SRS when the source or build pipeline changes. A manual run is available through **Actions → Sync GoodbyeAds → Run workflow**.
+GitHub Actions checks the upstream every two hours and rebuilds the SRS when the source or build pipeline changes. A manual run is available through **Actions → Sync GoodbyeAds → Run workflow**.
 
 ## OISD Big
 
@@ -29,7 +29,7 @@ The official OISD Big AdGuard list is parsed for domain-level blocking rules and
 
 - `rules/oisd-big.srs` — binary sing-box rule-set.
 
-No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the parser keeps supported domain rules, validates and deduplicates domains, then compiles them with the official sing-box CLI. GitHub Actions checks the upstream every six hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
+No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the parser keeps supported domain rules, validates and deduplicates domains, then compiles them with the official sing-box CLI. GitHub Actions checks the upstream every two hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
 
 ## EasyList
 
@@ -37,7 +37,7 @@ The official EasyList Adblock Plus subscription is reduced to plain host-wide ne
 
 - `rules/easylist.srs` — binary sing-box rule-set.
 
-Only the SRS output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+Only the SRS output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
@@ -46,7 +46,7 @@ The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/Blo
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
 - `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 
-The integration includes exactly two RAW categories: `Ads` and `Tracking`. The `Adult` and `Gambling` categories are excluded and are not downloaded or processed. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every six hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+The integration includes exactly two RAW categories: `Ads` and `Tracking`. The `Adult` and `Gambling` categories are excluded and are not downloaded or processed. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
 ## Validation
 
