@@ -98,18 +98,6 @@ def parse_category(category: str, content: str) -> tuple[set[str], int]:
         line = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
         if not line:
             continue
-        # Top_Level is an Adblock Plus list (||*.tld^), not a hosts/domain-per-line file.
-        if category == "Top_Level":
-            match = re.fullmatch(r"\|\|\*\.([a-z0-9.-]+)\^", line, re.IGNORECASE)
-            if match:
-                candidate = match.group(1).rstrip(".")
-                if DOMAIN_RE.fullmatch(candidate):
-                    domains.add(candidate)
-                else:
-                    ignored += 1
-                continue
-            ignored += 1
-            continue
         # RAW files are domain-per-line; reject hosts-file/IP and URL syntax.
         if any(ch.isspace() for ch in line) or "://" in line or "/" in line:
             ignored += 1
