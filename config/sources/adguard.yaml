@@ -4,6 +4,7 @@ output:
   srs: rules/adguard.srs
 format: adguard
 sources:
+  # Active upstream sources only.
   - id: adguard-dns-filter
     url: https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
   - id: adguard-firstparty-tracking
