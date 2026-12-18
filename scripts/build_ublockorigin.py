@@ -23,7 +23,9 @@ DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
 )
-DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$(third-party|all))?$", re.IGNORECASE)
+# Only plain domain rules and $all rules can be represented safely as DNS suffixes.
+# $third-party requires request context, which DNS rule-sets cannot preserve.
+DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$all)?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
