@@ -17,12 +17,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://easylist.to/easylist/easylist.txt"
 SRS_OUT = ROOT / "rules/easylist.srs"
 DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
 )
 # Only plain, host-wide ABP network blocking rules are safe to map to
 # sing-box domain_suffix rules without changing resource/party semantics.
-ABP_DOMAIN_RULE = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^$", re.IGNORECASE)
+ABP_DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
