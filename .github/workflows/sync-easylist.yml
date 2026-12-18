@@ -8,7 +8,7 @@ on:
       - "scripts/build_easylist.py"
       - ".github/workflows/sync-easylist.yml"
   schedule:
-    - cron: "15 */6 * * *"
+    - cron: "15 */2 * * *"
 
 permissions:
   contents: write
