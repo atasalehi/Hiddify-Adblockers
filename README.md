@@ -37,7 +37,7 @@ The official EasyList Adblock Plus subscription is reduced to plain host-wide ne
 
 - `rules/easylist.srs` — binary sing-box rule-set.
 
-The TXT and SRS files are generated from the same validated, deduplicated domain set. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+Only the SRS output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
@@ -46,11 +46,11 @@ The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/Blo
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
 - `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 
-The integration includes all 30 RAW categories except `Adult` and `Gambling`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. No TXT output is published. GitHub Actions checks the upstream every six hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+The integration includes exactly two RAW categories: `Ads` and `Tracking`. The `Adult` and `Gambling` categories are excluded and are not downloaded or processed. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every six hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds and ShadowWhisperer are converted into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
+The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds, OISD Big, EasyList, and ShadowWhisperer are converted into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi is compiled with the official AdGuard converter.
 
 ## Upstream attribution
 
