@@ -28,8 +28,11 @@ def read_sources() -> list[tuple[str, str]]:
                 raise ValueError("Source URL found without an id")
             sources.append((current_id, stripped.split(":", 1)[1].strip()))
             current_id = None
-    if len(sources) != 9:
-        raise ValueError(f"Expected exactly 9 HaGeZi sources, found {len(sources)}")
+    if not sources:
+        raise ValueError("No HaGeZi sources are configured")
+    source_ids = [source_id for source_id, _ in sources]
+    if len(source_ids) != len(set(source_ids)):
+        raise ValueError("Duplicate HaGeZi source IDs are configured")
     return sources
 
 
