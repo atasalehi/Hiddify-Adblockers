@@ -23,6 +23,14 @@ No generated TXT file is published for GoodbyeAds. The source URL is defined in 
 
 GitHub Actions checks the upstream every six hours and rebuilds the SRS when the source or build pipeline changes. A manual run is available through **Actions → Sync GoodbyeAds → Run workflow**.
 
+## OISD Big
+
+The official OISD Big AdGuard list is parsed for domain-level blocking rules and compiled directly into one binary output:
+
+- `rules/oisd-big.srs` — binary sing-box rule-set.
+
+No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the parser keeps supported domain rules, validates and deduplicates domains, then compiles them with the official sing-box CLI. GitHub Actions checks the upstream every six hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
+
 ## Validation
 
 The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds is converted from hosts syntax into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
