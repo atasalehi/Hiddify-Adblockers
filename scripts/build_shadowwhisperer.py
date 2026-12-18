@@ -16,6 +16,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE_URL = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW"
 SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
+TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
 CATEGORIES = ["AI","Ads","Apple","Chat","Cryptocurrency","DNS","Dating","Dynamic","Fonts","Free","Junk","Malware","Marketing","Microsoft","Remote","Risk","Scam","Shock","Top_Level","Tracking","Tunnels","Typo","UrlShortener","Wild_Ads","Wild_Apple","Wild_Chat","Wild_Fonts","Wild_Microsoft","Wild_Tracking","Wild_Tunnel"]
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
@@ -88,6 +89,7 @@ def main() -> None:
         )
 
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TXT_OUT.write_text("\\n".join(domains) + "\\n", encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="shadowwhisperer-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "shadowwhisperer.json"
         source_file.write_text(
@@ -105,9 +107,12 @@ def main() -> None:
 
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("ShadowWhisperer SRS output is missing or suspiciously small")
+    if not TXT_OUT.is_file() or TXT_OUT.stat().st_size < 100:
+        raise RuntimeError("ShadowWhisperer TXT output is missing or suspiciously small")
 
     print(
-        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) and "
+        f"{TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
         f"ignored {ignored} invalid entries. Excluded categories: Adult, Gambling."
     )
