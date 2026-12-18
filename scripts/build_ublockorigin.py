@@ -16,7 +16,6 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/ublockorigin.txt"
 SRS_OUT = ROOT / "rules/ublockorigin.srs"
-UPSTREAM = "https://raw.githubusercontent.com/uBlockOrigin/uAssets/7092fe0531a5e6d1d1bdf0284be52ddf7923aa87/filters"
 UPSTREAM_COMMIT = "7092fe0531a5e6d1d1bdf0284be52ddf7923aa87"
 UPSTREAM = f"https://raw.githubusercontent.com/uBlockOrigin/uAssets/{UPSTREAM_COMMIT}/filters"
 TREE_API = f"https://api.github.com/repos/uBlockOrigin/uAssets/git/trees/{UPSTREAM_COMMIT}?recursive=1"
@@ -108,7 +107,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
     seen_rules: set[str] = set()
     output = [
         "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
-        "! Upstream pinned to commit {UPSTREAM_COMMIT}.",
+        f"! Upstream pinned to commit {UPSTREAM_COMMIT}.",
         "! All files in upstream filters/ are included; duplicate active rules are deduplicated.",
         "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.",
         "",
