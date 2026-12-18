@@ -164,7 +164,7 @@ def main() -> None:
         f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) and "
         f"{TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
-        f"ignored {ignored} invalid entries; excluded {len(push_excluded)} mobile push service domains. Excluded categories: Adult, Gambling."
+        f"ignored {ignored} invalid entries; excluded {len(push_excluded)} mobile push service domains."
     )
     for category, count in per_category.items():
         print(f"  {category}: {count}")
