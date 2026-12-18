@@ -88,7 +88,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="oisd-big-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "oisd-big.json"
         source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain": domains}]}, separators=(",", ":")),
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
             encoding="utf-8",
         )
         subprocess.run(
