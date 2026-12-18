@@ -13,13 +13,25 @@ The source URLs and their order are defined in `config/sources/hagezi.yaml`. Gen
 
 GitHub Actions checks upstream sources every two hours. When upstream content changes, it rebuilds and validates both outputs, then commits the new artifacts to `main`. A manual run is also available through **Actions → Sync HaGeZi → Run workflow**.
 
+## GoodbyeAds
+
+The upstream GoodbyeAds hosts list is normalized into sing-box source-format JSON and compiled directly to one binary output:
+
+- `rules/goodbyeads.srs` — binary sing-box rule-set containing the blocking domains.
+
+No generated TXT file is published for GoodbyeAds. The source URL is defined in `config/sources/goodbyeads.yaml`; the parser filters hosts-file blocking mappings, removes local/reserved entries, validates and deduplicates domains, then compiles them with the official sing-box CLI.
+
+GitHub Actions checks the upstream every six hours and rebuilds the SRS when the source or build pipeline changes. A manual run is available through **Actions → Sync GoodbyeAds → Run workflow**.
+
 ## Validation
 
-The workflow rejects failed downloads, HTML/error responses, empty sources, and suspiciously small combined input. It uses the official `sing-box rule-set convert --type adguard` command and decompiles the resulting SRS as a structural smoke test.
+The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds is converted from hosts syntax into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
 
 ## Upstream attribution
 
-All source lists remain attributed to HaGeZi. See the upstream project and license:
+All source lists remain attributed to their respective upstream projects and licenses:
 
-- https://github.com/hagezi/dns-blocklists
-- https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
+- HaGeZi: https://github.com/hagezi/dns-blocklists
+- HaGeZi license: https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
+- GoodbyeAds: https://github.com/jerryn70/GoodbyeAds
+- GoodbyeAds license: https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE
