@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Fetch the current default branch, not the event SHA: initial
+          # file commits created through the GitHub Contents API may be
+          # unreachable from the branch ref used by the runner.
+          ref: main
+          fetch-depth: 1
 
       - name: Set up Go
         uses: actions/setup-go@v5
