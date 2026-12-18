@@ -37,13 +37,14 @@ The official EasyList Adblock Plus subscription is reduced to plain host-wide ne
 
 - `rules/easylist.srs` — binary sing-box rule-set.
 
-No TXT output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+The TXT and SRS files are generated from the same validated, deduplicated domain set. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
 The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) RAW domain lists are merged into one binary output:
 
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
+- `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 
 The integration includes all 30 RAW categories except `Adult` and `Gambling`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. No TXT output is published. GitHub Actions checks the upstream every six hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
