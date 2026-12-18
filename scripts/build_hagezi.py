@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Fetch the configured HaGeZi upstream lists and build merged TXT + sing-box SRS."""
+from __future__ import annotations
+
+import datetime as dt
+import pathlib
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config/sources/hagezi.yaml"
+TXT_OUT = ROOT / "rules/hagezi.txt"
+SRS_OUT = ROOT / "rules/hagezi.srs"
+
+# Keep the source configuration deliberately simple and dependency-free.
+def read_sources() -> list[tuple[str, str]]:
+    lines = CONFIG.read_text(encoding="utf-8").splitlines()
+    sources: list[tuple[str, str]] = []
+    current_id: str | None = None
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("- id:"):
+            current_id = stripped.split(":", 1)[1].strip()
+        elif stripped.startswith("url:"):
+            if not current_id:
+                raise ValueError("Source URL found without an id")
+            sources.append((current_id, stripped.split(":", 1)[1].strip()))
+            current_id = None
+    if len(sources) != 9:
+        raise ValueError(f"Expected exactly 9 HaGeZi sources, found {len(sources)}")
+    return sources
+
+
+def fetch(url: str) -> str:
+    # Cache-busting query prevents stale CDN edge responses while retaining the
+    # exact upstream URL in the checked-in source configuration.
+    separator = "&" if "?" in url else "?"
+    request_url = f"{url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
+    request = urllib.request.Request(
+        request_url,
+        headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=90) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} for {url}")
+        data = response.read()
+    if not data or len(data) < 20:
+        raise RuntimeError(f"Upstream response is empty or suspiciously small: {url}")
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError(f"Upstream is not UTF-8 text: {url}") from exc
+    if "<html" in text[:500].lower() or "<!doctype" in text[:500].lower():
+        raise RuntimeError(f"Upstream returned HTML instead of a filter: {url}")
+    return text.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+
+
+def main() -> None:
+    sections: list[str] = []
+    total_lines = 0
+    for source_id, url in read_sources():
+        content = fetch(url)
+        entries = [
+            line for line in content.splitlines()
+            if line.strip() and not line.lstrip().startswith(("!", "#"))
+        ]
+        if not entries:
+            raise RuntimeError(f"No filter entries found in source: {source_id}")
+        total_lines += len(entries)
+        sections.append(
+            f"! ===== HaGeZi upstream: {source_id} =====\n"
+            f"! Source: {url}\n"
+            f"{content}"
+        )
+        print(f"Fetched {source_id}: {len(entries)} filter entries")
+
+    merged = "\n".join(sections)
+    if total_lines < 1000:
+        raise RuntimeError(f"Combined source count unexpectedly low: {total_lines}")
+
+    TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TXT_OUT.write_text(
+        f"! Generated automatically. Do not edit manually.\n"
+        f"! Upstream sources: 9\n"
+        f"! Non-comment source entries before conversion: {total_lines}\n"
+        f"! Generated at: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
+        f"{merged}",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Use the official sing-box AdGuard converter; do not fake SRS by renaming TXT.
+    subprocess.run(
+        ["sing-box", "rule-set", "convert", "--type", "adguard",
+         "--output", str(SRS_OUT), str(TXT_OUT)],
+        check=True,
+        cwd=ROOT,
+    )
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+        raise RuntimeError("SRS output is missing or suspiciously small")
+
+    # Decompile as a structural smoke test; a valid SRS must round-trip to JSON.
+    check_json = ROOT / "rules/.hagezi-validation.json"
+    try:
+        subprocess.run(
+            ["sing-box", "rule-set", "decompile", str(SRS_OUT), "--output", str(check_json)],
+            check=True,
+            cwd=ROOT,
+        )
+        if not check_json.is_file() or check_json.stat().st_size < 20:
+            raise RuntimeError("SRS decompile validation produced no usable JSON")
+    finally:
+        check_json.unlink(missing_ok=True)
+
+    print(
+        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
+        f"{SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes); "
+        f"{total_lines} source entries fetched."
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, urllib.error.URLError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)
