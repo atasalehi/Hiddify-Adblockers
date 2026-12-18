@@ -1,0 +1,7 @@
+name: EasyList
+output:
+  srs: rules/easylist.srs
+format: adblock-plus
+sources:
+  - id: easylist
+    url: https://easylist.to/easylist/easylist.txt
