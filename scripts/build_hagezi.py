@@ -101,18 +101,12 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
-    # Decompile as a structural smoke test; a valid SRS must round-trip to JSON.
-    check_json = ROOT / "rules/.hagezi-validation.json"
-    try:
-        subprocess.run(
-            ["sing-box", "rule-set", "decompile", str(SRS_OUT), "--output", str(check_json)],
-            check=True,
-            cwd=ROOT,
-        )
-        if not check_json.is_file() or check_json.stat().st_size < 20:
-            raise RuntimeError("SRS decompile validation produced no usable JSON")
-    finally:
-        check_json.unlink(missing_ok=True)
+    # sing-box intentionally cannot decompile AdGuard-backed SRS files:
+    # its decompiler rejects rule sets containing AdGuardDomain entries.
+    # A successful official conversion plus non-empty output is the valid
+    # structural check for this source format. Do not use decompile here.
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+        raise RuntimeError("SRS output is missing or suspiciously small")
 
     print(
         f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
