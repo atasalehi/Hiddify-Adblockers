@@ -4,7 +4,7 @@ Automated upstream-to-rule-set pipeline for Hiddify / sing-box.
 
 ## HaGeZi
 
-Nine upstream HaGeZi lists are merged into exactly two generated outputs:
+Six active upstream HaGeZi lists are merged into exactly two generated outputs:
 
 - `rules/hagezi.txt` — merged AdGuard-compatible TXT source.
 - `rules/hagezi.srs` — binary sing-box rule-set compiled by the official sing-box CLI.
