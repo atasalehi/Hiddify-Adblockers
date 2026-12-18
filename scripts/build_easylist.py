@@ -25,6 +25,33 @@ DOMAIN_RE = re.compile(
 ABP_DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
+# Preserve mobile push delivery endpoints, matching the ShadowWhisperer safeguard.
+# Keep these narrowly scoped; do not exempt entire vendor domains.
+PUSH_SERVICE_SUFFIXES = {
+    "fcm.googleapis.com",
+    "fcmregistrations.googleapis.com",
+    "firebaseinstallations.googleapis.com",
+    "mtalk.google.com",
+    "android.googleapis.com",
+    "push.apple.com",
+    "wns.windows.com",
+    "notify.windows.com",
+    "push.hicloud.com",
+    "push-api.cloud.huawei.com",
+    "push.samsungosp.com",
+    "api.xmpush.xiaomi.com",
+    "push.heytapmobi.com",
+    "push.vivo.com.cn",
+    "onesignal.com",
+}
+
+
+def is_push_service_domain(domain: str) -> bool:
+    return any(
+        domain == suffix or domain.endswith("." + suffix)
+        for suffix in PUSH_SERVICE_SUFFIXES
+    )
+
 
 def fetch() -> str:
     separator = "&" if "?" in SOURCE_URL else "?"
@@ -86,6 +113,8 @@ def parse_domains(content: str) -> tuple[list[str], int]:
 def main() -> None:
     content = fetch()
     domains, ignored = parse_domains(content)
+    push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
+    domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "easylist.json"
@@ -103,7 +132,7 @@ def main() -> None:
     print(
         f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique plain domain rules; ignored {ignored} "
-        "other ABP filters (including exceptions, options, URL patterns and cosmetic rules)."
+        f"other ABP filters; excluded {len(push_excluded)} mobile push service domains."
     )
 
 
