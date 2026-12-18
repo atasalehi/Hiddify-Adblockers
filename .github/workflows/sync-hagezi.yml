@@ -50,12 +50,14 @@ jobs:
 
       - name: Commit generated outputs
         run: |
-          if git diff --quiet -- rules/hagezi.txt rules/hagezi.srs; then
+          # Stage first: freshly generated files are untracked, so plain
+          # git diff would miss them and incorrectly report no changes.
+          git add rules/hagezi.txt rules/hagezi.srs
+          if git diff --cached --quiet; then
             echo "No upstream changes; generated outputs are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rules/hagezi.txt rules/hagezi.srs
           git commit -m "build: update HaGeZi SRS and TXT"
           git push
