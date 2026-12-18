@@ -1,0 +1,58 @@
+name: Sync GoodbyeAds
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/sources/goodbyeads.yaml"
+      - "scripts/build_goodbyeads.py"
+      - ".github/workflows/sync-goodbyeads.yml"
+  schedule:
+    - cron: "30 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-goodbyeads
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install official sing-box CLI
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@latest
+
+      - name: Add Go binary to PATH
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Build GoodbyeAds SRS
+        run: python3 scripts/build_goodbyeads.py
+
+      - name: Commit generated SRS
+        run: |
+          git add rules/goodbyeads.srs
+          if git diff --cached --quiet; then
+            echo "No upstream changes; generated SRS is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: update GoodbyeAds SRS"
+          git push
