@@ -53674,7 +53674,6 @@ fckjf.ruffwear.com
 fckzx.com
 fclog.baidu.com
 fcm-xmpp.googleapis.com
-fcm.googleapis.com
 fcmatch.google.com
 fcmatch.youtube.com
 fcmrn.com
@@ -97309,7 +97308,6 @@ onerprincesstationra.life
 onesecondbefore.com
 oneservice.premiumfruitbd.com
 onesignal.biz
-onesignal.com
 onesignal.email
 onesignal.info
 onesignal.mobi
@@ -108049,7 +108047,6 @@ push.8171.com.pk
 push.ainvest.com
 push.akhbarak24.com
 push.anews.one
-push.apple.com
 push.asahiinteractive.com
 push.aws.kambicdn.com
 push.cnnindonesia.com
@@ -108089,7 +108086,6 @@ push.org
 push.partners
 push.postlix.com
 push.rollout.io
-push.samsungosp.com
 push.services.mozilla.com
 push.silversiri.com
 push.sportskeeda.com
@@ -164236,7 +164232,6 @@ wn4wztsx.xyz
 wn6x136h.xyz
 wnbpr.perfectlens.ca
 wndln.randoreizen.nl
-wns.windows.com
 wo0f-woof.com
 wobbly-habit.pro
 woco.app
