@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -30,10 +31,21 @@ def fetch_category(category: str) -> str:
     request = urllib.request.Request(
         request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=180) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} for {url}")
-        data = response.read()
+    last_error = None
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status} for {url}")
+                data = response.read()
+            break
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            last_error = exc
+            if attempt == 4:
+                raise RuntimeError(f"{category}: failed to download after {attempt} attempts: {exc}") from exc
+            delay = 5 * attempt
+            print(f"{category}: download attempt {attempt} failed ({exc}); retrying in {delay}s", flush=True)
+            time.sleep(delay)
     if not data or len(data) < 10:
         raise RuntimeError(f"{category}: upstream response is empty or suspiciously small")
     try:
