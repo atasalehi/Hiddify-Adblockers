@@ -24,13 +24,13 @@ SOURCES = [
     ("AdGuard Adservers", "https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers.txt"),
 ]
 DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
 )
-# Only rules whose modifiers do not encode URL, party-exception, or allowlist
+# Only rules whose modifiers do not encode URL, exception, or allowlist
 # semantics are safe to represent as DNS domain_suffix rules.
 DOMAIN_RULE = re.compile(
-    r"^\\|\\|([a-z0-9.-]+)\\^(?:\\$(third-party|all))?$",
+    r"^\|\|([a-z0-9.-]+)\^(?:\$(third-party|all))?$",
     re.IGNORECASE,
 )
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
@@ -115,7 +115,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
             output.append(line)
         output.append("")
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\\n".join(output).rstrip() + "\\n", encoding="utf-8")
+    TXT_OUT.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
     if TXT_OUT.stat().st_size < 1000:
         raise RuntimeError("AdGuard TXT output is missing or suspiciously small")
     return unique_rules
