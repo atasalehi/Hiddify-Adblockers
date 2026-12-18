@@ -1,0 +1,52 @@
+name: Sync HaGeZi
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/sources/hagezi.yaml"
+      - "scripts/build_hagezi.py"
+      - ".github/workflows/sync-hagezi.yml"
+  schedule:
+    - cron: "0 */2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-hagezi
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install official sing-box CLI
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@latest
+
+      - name: Add Go binary to PATH
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Build HaGeZi outputs
+        run: python3 scripts/build_hagezi.py
+
+      - name: Commit generated outputs
+        run: |
+          if git diff --quiet -- rules/hagezi.txt rules/hagezi.srs; then
+            echo "No upstream changes; generated outputs are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules/hagezi.txt rules/hagezi.srs
+          git commit -m "build: update HaGeZi SRS and TXT"
+          git push
