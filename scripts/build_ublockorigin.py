@@ -17,39 +17,36 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/ublockorigin.txt"
 SRS_OUT = ROOT / "rules/ublockorigin.srs"
 UPSTREAM = "https://raw.githubusercontent.com/uBlockOrigin/uAssets/7092fe0531a5e6d1d1bdf0284be52ddf7923aa87/filters"
-SOURCE_FILES = [
-    "annoyances-cookies.txt",
-    "annoyances-others.txt",
-    "annoyances.txt",
-    "badlists.txt",
-    "badware.txt",
-    "experimental.txt",
-    "filters-2020.txt",
-    "filters-2021.txt",
-    "filters-2022.txt",
-    "filters-2023.txt",
-    "filters-2024.txt",
-    "filters-2025.txt",
-    "filters-2026.txt",
-    "filters-general.txt",
-    "filters-mobile.txt",
-    "filters.txt",
-    "lan-block.txt",
-    "legacy.txt",
-    "privacy-removeparam.txt",
-    "privacy.txt",
-    "quick-fixes.txt",
-    "resource-abuse.txt",
-    "ubo-link-shorteners.txt",
-    "ubol-filters.txt",
-    "unbreak.txt"
-]
+UPSTREAM_COMMIT = "7092fe0531a5e6d1d1bdf0284be52ddf7923aa87"
+UPSTREAM = f"https://raw.githubusercontent.com/uBlockOrigin/uAssets/{UPSTREAM_COMMIT}/filters"
+TREE_API = f"https://api.github.com/repos/uBlockOrigin/uAssets/git/trees/{UPSTREAM_COMMIT}?recursive=1"
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
 )
 DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$(third-party|all))?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
+
+
+def discover_source_files() -> list[str]:
+    request = urllib.request.Request(
+        TREE_API, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0",
+                           "Accept": "application/vnd.github+json"}
+    )
+    with urllib.request.urlopen(request, timeout=180) as response:
+        tree_data = json.loads(response.read().decode("utf-8"))
+    if tree_data.get("truncated"):
+        raise RuntimeError("GitHub returned a truncated upstream tree; refusing an incomplete build")
+    files = sorted(
+        item["path"][len("filters/"):]
+        for item in tree_data.get("tree", [])
+        if item.get("type") == "blob"
+        and item.get("path", "").startswith("filters/")
+        and item["path"].lower().endswith(".txt")
+    )
+    if len(files) < 25:
+        raise RuntimeError(f"Discovered only {len(files)} filter TXT files; refusing an incomplete build")
+    return files
 
 
 def fetch_source(filename: str) -> str:
@@ -111,7 +108,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
     seen_rules: set[str] = set()
     output = [
         "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
-        "! Upstream pinned to commit 7092fe0531a5e6d1d1bdf0284be52ddf7923aa87.",
+        "! Upstream pinned to commit {UPSTREAM_COMMIT}.",
         "! All files in upstream filters/ are included; duplicate active rules are deduplicated.",
         "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.",
         "",
@@ -137,7 +134,8 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
 
 
 def main() -> None:
-    contents = [(filename, fetch_source(filename)) for filename in SOURCE_FILES]
+    source_files = discover_source_files()
+    contents = [(filename, fetch_source(filename)) for filename in source_files]
     domains, ignored = collect_domains(contents)
     unique_rules = write_txt(contents)
     with tempfile.TemporaryDirectory(prefix="ublockorigin-") as temp_dir:
@@ -154,7 +152,7 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
-        f"Included {len(contents)} upstream files; built {TXT_OUT.relative_to(ROOT)} "
+        f"Discovered and included all {len(contents)} recursive upstream TXT files; built {TXT_OUT.relative_to(ROOT)} "
         f"({TXT_OUT.stat().st_size} bytes) with {unique_rules} unique source rules; "
         f"built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique DNS domain rules; ignored {ignored} "
