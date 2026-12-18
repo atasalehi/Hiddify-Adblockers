@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://cdn.jsdelivr.net/gh/jerryn70/GoodbyeAds@master/Hosts/GoodbyeAds.txt"
 SRS_OUT = ROOT / "rules/goodbyeads.srs"
 DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\\Z",
     re.IGNORECASE,
 )
 LOCAL_NAMES = {"localhost", "localhost.localdomain", "local", "broadcasthost"}
