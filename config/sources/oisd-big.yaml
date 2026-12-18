@@ -1,0 +1,7 @@
+name: OISD Big
+output:
+  srs: rules/oisd-big.srs
+format: adguard
+sources:
+  - id: oisd-big
+    url: https://big.oisd.nl
