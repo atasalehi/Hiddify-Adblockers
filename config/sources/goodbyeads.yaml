@@ -1,0 +1,7 @@
+name: GoodbyeAds
+output:
+  srs: rules/goodbyeads.srs
+format: hosts
+sources:
+  - id: goodbyeads
+    url: https://cdn.jsdelivr.net/gh/jerryn70/GoodbyeAds@master/Hosts/GoodbyeAds.txt
