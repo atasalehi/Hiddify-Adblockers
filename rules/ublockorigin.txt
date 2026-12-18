@@ -1,5 +1,5 @@
 ! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory
-! Upstream pinned to commit {UPSTREAM_COMMIT}.
+! Upstream pinned to commit 7092fe0531a5e6d1d1bdf0284be52ddf7923aa87.
 ! All files in upstream filters/ are included; duplicate active rules are deduplicated.
 ! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.
 
