@@ -31,6 +31,14 @@ The official OISD Big AdGuard list is parsed for domain-level blocking rules and
 
 No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the parser keeps supported domain rules, validates and deduplicates domains, then compiles them with the official sing-box CLI. GitHub Actions checks the upstream every six hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
 
+## EasyList
+
+The official EasyList Adblock Plus subscription is reduced to plain host-wide network blocking rules and compiled directly into one binary output:
+
+- `rules/easylist.srs` — binary sing-box rule-set.
+
+No TXT output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+
 ## Validation
 
 The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds is converted from hosts syntax into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
