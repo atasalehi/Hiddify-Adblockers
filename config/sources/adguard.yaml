@@ -8,8 +8,6 @@ sources:
     url: https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
   - id: adguard-firstparty-tracking
     url: https://adguardteam.github.io/AdguardFilters/SpywareFilter/sections/tracking_servers_firstparty.txt
-  - id: adblockid
-    url: https://cdn.jsdelivr.net/gh/realodix/AdBlockID@master/dist/adblockid.adfl.txt
   - id: adguard-firstparty-adservers
     url: https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers_firstparty.txt
   - id: adguard-adservers
