@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Build a domain-only sing-box SRS from the EasyList ABP filter list."""
+from __future__ import annotations
+
+import datetime as dt
+import ipaddress
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SOURCE_URL = "https://easylist.to/easylist/easylist.txt"
+SRS_OUT = ROOT / "rules/easylist.srs"
+DOMAIN_RE = re.compile(
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    re.IGNORECASE,
+)
+# Only plain, host-wide ABP network blocking rules are safe to map to
+# sing-box domain_suffix rules without changing resource/party semantics.
+ABP_DOMAIN_RULE = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^$", re.IGNORECASE)
+LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
+
+
+def fetch() -> str:
+    separator = "&" if "?" in SOURCE_URL else "?"
+    request_url = f"{SOURCE_URL}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
+    request = urllib.request.Request(
+        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
+    )
+    with urllib.request.urlopen(request, timeout=180) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
+        data = response.read()
+    if not data or len(data) < 100_000:
+        raise RuntimeError("EasyList response is empty or suspiciously small")
+    try:
+        content = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError("EasyList response is not UTF-8 text") from exc
+    sample = content[:4000].lower()
+    if "<html" in sample or "<!doctype" in sample:
+        raise RuntimeError("EasyList returned HTML instead of an ABP filter list")
+    if "[adblock" not in sample and "! title:" not in sample:
+        raise RuntimeError("Response does not look like an Adblock Plus filter list")
+    return content
+
+
+def parse_domains(content: str) -> tuple[list[str], int]:
+    domains: set[str] = set()
+    ignored = 0
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("!", "[", "#", "@@")):
+            continue
+        match = ABP_DOMAIN_RULE.fullmatch(line)
+        if not match:
+            ignored += 1
+            continue
+        domain = match.group(1).rstrip(".").lower()
+        if domain.endswith(LOCAL_SUFFIXES):
+            ignored += 1
+            continue
+        try:
+            ipaddress.ip_address(domain)
+            ignored += 1
+            continue
+        except ValueError:
+            pass
+        if not DOMAIN_RE.fullmatch(domain):
+            ignored += 1
+            continue
+        domains.add(domain)
+    result = sorted(domains)
+    if len(result) < 100:
+        raise RuntimeError(
+            f"Parsed only {len(result)} plain domain rules; refusing to publish a suspiciously small list"
+        )
+    return result, ignored
+
+
+def main() -> None:
+    content = fetch()
+    domains, ignored = parse_domains(content)
+    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "easylist.json"
+        source_file.write_text(
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            check=True,
+            cwd=ROOT,
+        )
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+        raise RuntimeError("EasyList SRS output is missing or suspiciously small")
+    print(
+        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        f"from {len(domains)} unique plain domain rules; ignored {ignored} "
+        "other ABP filters (including exceptions, options, URL patterns and cosmetic rules)."
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, urllib.error.URLError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)
