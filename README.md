@@ -39,9 +39,17 @@ The official EasyList Adblock Plus subscription is reduced to plain host-wide ne
 
 No TXT output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every six hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
+## ShadowWhisperer BlockLists
+
+The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) RAW domain lists are merged into one binary output:
+
+- `rules/shadowwhisperer.srs` — binary sing-box rule-set.
+
+The integration includes all 30 RAW categories except `Adult` and `Gambling`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. No TXT output is published. GitHub Actions checks the upstream every six hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds is converted from hosts syntax into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
+The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds and ShadowWhisperer are converted into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`.
 
 ## Upstream attribution
 
@@ -51,3 +59,4 @@ All source lists remain attributed to their respective upstream projects and lic
 - HaGeZi license: https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
 - GoodbyeAds: https://github.com/jerryn70/GoodbyeAds
 - GoodbyeAds license: https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE
+- ShadowWhisperer BlockLists: https://github.com/ShadowWhisperer/BlockLists
