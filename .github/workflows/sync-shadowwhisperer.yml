@@ -8,7 +8,7 @@ on:
       - "scripts/build_shadowwhisperer.py"
       - ".github/workflows/sync-shadowwhisperer.yml"
   schedule:
-    - cron: "45 */6 * * *"
+    - cron: "55 */2 * * *"
 
 permissions:
   contents: write
