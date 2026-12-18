@@ -8,7 +8,7 @@ on:
       - "scripts/build_oisd_big.py"
       - ".github/workflows/sync-oisd-big.yml"
   schedule:
-    - cron: "45 */6 * * *"
+    - cron: "45 */2 * * *"
 
 permissions:
   contents: write
