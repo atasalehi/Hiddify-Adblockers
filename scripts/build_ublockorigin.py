@@ -14,7 +14,11 @@ import urllib.error
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/ublockorigin.txt"
 SRS_OUT = ROOT / "rules/ublockorigin.srs"
-UPSTREAM_COMMIT = "7092fe0531a5e6d1d1bdf0284be52ddf7923aa87"
+CONFIG = ROOT / "config/sources/ublockorigin.yaml"
+from source_config import read_scalar
+UPSTREAM_REPOSITORY = read_scalar(CONFIG, "repository", "upstream")
+UPSTREAM_REF = read_scalar(CONFIG, "ref", "upstream")
+UPSTREAM_DIRECTORY = read_scalar(CONFIG, "directory", "upstream").strip("/")
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -26,7 +30,7 @@ LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", "
 
 
 def discover_source_files(upstream_dir: pathlib.Path) -> list[str]:
-    filters_dir = upstream_dir / "filters"
+    filters_dir = upstream_dir / UPSTREAM_DIRECTORY
     if not filters_dir.is_dir():
         raise RuntimeError("Pinned uBlock Origin checkout does not contain filters/")
     files = sorted(
@@ -40,7 +44,7 @@ def discover_source_files(upstream_dir: pathlib.Path) -> list[str]:
 
 
 def fetch_source(upstream_dir: pathlib.Path, filename: str) -> str:
-    path = upstream_dir / "filters" / pathlib.PurePosixPath(filename)
+    path = upstream_dir / UPSTREAM_DIRECTORY / pathlib.PurePosixPath(filename)
     data = path.read_bytes()
     if len(data) < 100:
         raise RuntimeError(f"{filename} is empty or suspiciously small ({len(data)} bytes)")
@@ -92,7 +96,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
     seen_rules: set[str] = set()
     output = [
         "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
-        f"! Upstream pinned to commit {UPSTREAM_COMMIT}.",
+        f"! Upstream ref: {UPSTREAM_REF}.",
         "! All files in upstream filters/ are included; duplicate active rules are deduplicated.",
         "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.",
         "",
@@ -127,15 +131,15 @@ def main() -> None:
             stdout=subprocess.DEVNULL,
         )
         subprocess.run(
-            ["git", "-C", str(upstream_dir), "remote", "add", "origin", "https://github.com/uBlockOrigin/uAssets.git"],
+            ["git", "-C", str(upstream_dir), "remote", "add", "origin", f"https://github.com/{UPSTREAM_REPOSITORY}.git"],
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(upstream_dir), "fetch", "--depth=100", "origin", "master"],
+            ["git", "-C", str(upstream_dir), "fetch", "--depth=100", "origin", UPSTREAM_REF],
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(upstream_dir), "checkout", "--detach", UPSTREAM_COMMIT],
+            ["git", "-C", str(upstream_dir), "checkout", "--detach", "FETCH_HEAD"],
             check=True,
             stdout=subprocess.DEVNULL,
         )
