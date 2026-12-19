@@ -25,7 +25,7 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # Fetch the current default branch, not the event SHA: initial
           # file commits created through the GitHub Contents API may be
@@ -34,7 +34,7 @@ jobs:
           fetch-depth: 1
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version: stable
           cache: false
