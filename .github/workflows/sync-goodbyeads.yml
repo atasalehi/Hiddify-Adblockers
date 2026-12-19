@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/goodbyeads.yaml"
       - "scripts/build_goodbyeads.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-goodbyeads.yml"
   schedule:
     - cron: "30 */2 * * *"
