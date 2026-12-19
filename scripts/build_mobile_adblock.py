@@ -32,10 +32,10 @@ SOURCES = [
     ("Spotify captainhook", "https://gist.githubusercontent.com/captainhook/9eb4132d6e58888e37c6bc6c73dd4e60/raw"),
 ]
 DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\Z",
+    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
 )
-ABP_RE = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^((?:\\$important)?)$", re.IGNORECASE)
+ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 PUSH_SERVICE_SUFFIXES = {
     "fcm.googleapis.com", "fcmregistrations.googleapis.com",
@@ -158,7 +158,7 @@ def main() -> None:
         raise RuntimeError(f"Only {len(domains)} unique domains parsed; refusing to publish")
 
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\\n".join(domains) + "\\n", encoding="utf-8")
+    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
         source_file.write_text(
