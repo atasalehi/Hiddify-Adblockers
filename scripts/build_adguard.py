@@ -16,12 +16,9 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/adguard.txt"
 SRS_OUT = ROOT / "rules/adguard.srs"
-SOURCES = [
-    ("AdGuard DNS Filter", "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt"),
-    ("AdGuard First-party Tracking", "https://adguardteam.github.io/AdguardFilters/SpywareFilter/sections/tracking_servers_firstparty.txt"),
-    ("AdGuard First-party Adservers", "https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers_firstparty.txt"),
-    ("AdGuard Adservers", "https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers.txt"),
-]
+CONFIG = ROOT / "config/sources/adguard.yaml"
+from source_config import read_sources
+SOURCES = read_sources(CONFIG)
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -148,7 +145,7 @@ def main() -> None:
     cleaned_contents: list[tuple[str, str]] = []
     removed_embedded_sections = 0
     for name, content in contents:
-        if name == "AdGuard DNS Filter":
+        if name == "adguard-dns-filter":
             content, removed = strip_embedded_excluded_sources(content)
             removed_embedded_sections += removed
         cleaned_contents.append((name, content))
