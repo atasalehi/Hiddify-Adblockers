@@ -7,6 +7,7 @@ on:
       - "config/sources/goodbyeads.yaml"
       - "scripts/build_goodbyeads.py"
       - "scripts/source_config.py"
+      - "scripts/output_publish.py"
       - ".github/workflows/sync-goodbyeads.yml"
   schedule:
     - cron: "30 */2 * * *"
