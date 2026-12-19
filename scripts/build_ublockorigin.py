@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import os
 import json
 import pathlib
 import re
@@ -92,7 +93,7 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
     return result, ignored
 
 
-def write_txt(contents: list[tuple[str, str]]) -> int:
+def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int:
     seen_rules: set[str] = set()
     output = [
         "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
@@ -114,9 +115,9 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
                 unique_rules += 1
             output.append(line)
         output.append("")
-    TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
-    if TXT_OUT.stat().st_size < 1000:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
+    if output_path.stat().st_size < 1000:
         raise RuntimeError("uBlock Origin TXT output is missing or suspiciously small")
     return unique_rules
 
@@ -146,17 +147,26 @@ def main() -> None:
         source_files = discover_source_files(upstream_dir)
         contents = [(filename, fetch_source(upstream_dir, filename)) for filename in source_files]
         domains, ignored = collect_domains(contents)
-        unique_rules = write_txt(contents)
+        temp_txt = temp_path / "ublockorigin.txt"
+        temp_srs = temp_path / "ublockorigin.srs"
+        unique_rules = write_txt(contents, temp_txt)
         source_file = temp_path / "ublockorigin.json"
         source_file.write_text(
             json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
             encoding="utf-8",
         )
         subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            ["sing-box", "rule-set", "compile", "--output", str(temp_srs), str(source_file)],
             check=True,
             cwd=ROOT,
         )
+        if not temp_srs.is_file() or temp_srs.stat().st_size < 1000:
+            raise RuntimeError("Temporary uBlock Origin SRS output is missing or suspiciously small")
+        if temp_txt.stat().st_size < 1000:
+            raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
+        TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(temp_txt, TXT_OUT)
+        os.replace(temp_srs, SRS_OUT)
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
