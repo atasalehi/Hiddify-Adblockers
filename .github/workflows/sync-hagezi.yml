@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/hagezi.yaml"
       - "scripts/build_hagezi.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-hagezi.yml"
   schedule:
     - cron: "0 */2 * * *"
