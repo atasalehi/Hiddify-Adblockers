@@ -49,9 +49,27 @@ The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/Blo
 
 The integration includes exactly two RAW categories: `Ads` and `Tracking`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
+## AdGuard
+
+Four configured AdGuard upstream lists are merged into two generated outputs:
+
+- `rules/adguard.txt` — combined AdGuard-compatible source rules.
+- `rules/adguard.srs` — binary sing-box rule-set compiled from supported domain rules.
+
+The configured sources are AdGuard DNS Filter, first-party tracking servers, first-party ad servers, and ad servers. The standalone AdBlockID source and its embedded section are excluded. The TXT preserves supported upstream filter content; the SRS includes only validated domain rules that can be represented safely as DNS suffix matches. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync AdGuard → Run workflow**.
+
+## uBlock Origin uAssets
+
+The builder checks out the configured uBlock Origin uAssets repository and recursively includes every `.txt` file under `filters/`:
+
+- `rules/ublockorigin.txt` — merged filter content from all discovered recursive TXT files, with duplicate active rules removed.
+- `rules/ublockorigin.srs` — binary sing-box rule-set containing only supported DNS domain rules.
+
+Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
+
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. GoodbyeAds, OISD Big, EasyList, and ShadowWhisperer are converted into the official sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi is compiled with the official AdGuard converter.
+The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, EasyList, GoodbyeAds, OISD Big, Mobile Adblock, ShadowWhisperer, and uBlock Origin are converted into sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi uses the official sing-box AdGuard conversion path.
 
 ## Upstream attribution
 
@@ -70,7 +88,7 @@ Twelve mobile-focused upstream sources are merged into two generated outputs:
 - `rules/mobile-adblock.txt` — sorted, deduplicated plain-text domain list.
 - `rules/mobile-adblock.srs` — binary sing-box rule-set compiled with the official sing-box CLI.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, and Perflyst Android Tracking. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, five Spotify-focused lists, and Perflyst Android Tracking. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
 
 The builder accepts hosts-file mappings, plain domain-per-line lists, and exact host-wide Adblock Plus rules. It deliberately skips URL/path, regex, wildcard, cosmetic, and option-dependent rules (including third-party-only rules) because their semantics cannot be represented faithfully by DNS domain rules. Invalid IP/local entries are discarded, duplicates are removed, and known mobile push-delivery endpoints are excluded to reduce notification breakage. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
