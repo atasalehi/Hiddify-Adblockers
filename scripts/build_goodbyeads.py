@@ -116,8 +116,7 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
-    print(
-        publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique blocking domains; ignored {ignored} non-domain/local entries."
