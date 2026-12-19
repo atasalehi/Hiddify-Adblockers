@@ -131,11 +131,11 @@ def main() -> None:
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(upstream_dir), "fetch", "--depth=1", "origin", UPSTREAM_COMMIT],
+            ["git", "-C", str(upstream_dir), "fetch", "--depth=100", "origin", "master"],
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(upstream_dir), "checkout", "--detach", "FETCH_HEAD"],
+            ["git", "-C", str(upstream_dir), "checkout", "--detach", UPSTREAM_COMMIT],
             check=True,
             stdout=subprocess.DEVNULL,
         )
