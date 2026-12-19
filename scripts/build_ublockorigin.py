@@ -11,7 +11,6 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
-import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/ublockorigin.txt"
@@ -29,36 +28,23 @@ DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$all)?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
-def discover_source_files() -> list[str]:
-    request = urllib.request.Request(
-        TREE_API, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0",
-                           "Accept": "application/vnd.github+json"}
-    )
-    with urllib.request.urlopen(request, timeout=180) as response:
-        tree_data = json.loads(response.read().decode("utf-8"))
-    if tree_data.get("truncated"):
-        raise RuntimeError("GitHub returned a truncated upstream tree; refusing an incomplete build")
+def discover_source_files(upstream_dir: pathlib.Path) -> list[str]:
+    filters_dir = upstream_dir / "filters"
+    if not filters_dir.is_dir():
+        raise RuntimeError("Pinned uBlock Origin checkout does not contain filters/")
     files = sorted(
-        item["path"][len("filters/"):]
-        for item in tree_data.get("tree", [])
-        if item.get("type") == "blob"
-        and item.get("path", "").startswith("filters/")
-        and item["path"].lower().endswith(".txt")
+        path.relative_to(filters_dir).as_posix()
+        for path in filters_dir.rglob("*.txt")
+        if path.is_file()
     )
     if len(files) < 25:
         raise RuntimeError(f"Discovered only {len(files)} filter TXT files; refusing an incomplete build")
     return files
 
 
-def fetch_source(filename: str) -> str:
-    url = f"{UPSTREAM}/{filename}"
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
-    )
-    with urllib.request.urlopen(request, timeout=180) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} for {filename}")
-        data = response.read()
+def fetch_source(upstream_dir: pathlib.Path, filename: str) -> str:
+    path = upstream_dir / "filters" / pathlib.PurePosixPath(filename)
+    data = path.read_bytes()
     if len(data) < 100:
         raise RuntimeError(f"{filename} is empty or suspiciously small ({len(data)} bytes)")
     try:
@@ -67,7 +53,7 @@ def fetch_source(filename: str) -> str:
         raise RuntimeError(f"{filename} is not UTF-8 text") from exc
     sample = content[:5000].lower()
     if "<html" in sample or "<!doctype" in sample:
-        raise RuntimeError(f"{filename} returned HTML instead of a filter list")
+        raise RuntimeError(f"{filename} contains HTML instead of a filter list")
     return content
 
 
@@ -135,12 +121,32 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
 
 
 def main() -> None:
-    source_files = discover_source_files()
-    contents = [(filename, fetch_source(filename)) for filename in source_files]
-    domains, ignored = collect_domains(contents)
-    unique_rules = write_txt(contents)
     with tempfile.TemporaryDirectory(prefix="ublockorigin-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "ublockorigin.json"
+        temp_path = pathlib.Path(temp_dir)
+        upstream_dir = temp_path / "uAssets"
+        subprocess.run(
+            ["git", "init", str(upstream_dir)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            ["git", "-C", str(upstream_dir), "remote", "add", "origin", "https://github.com/uBlockOrigin/uAssets.git"],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(upstream_dir), "fetch", "--depth=1", "origin", UPSTREAM_COMMIT],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(upstream_dir), "checkout", "--detach", "FETCH_HEAD"],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        source_files = discover_source_files(upstream_dir)
+        contents = [(filename, fetch_source(upstream_dir, filename)) for filename in source_files]
+        domains, ignored = collect_domains(contents)
+        unique_rules = write_txt(contents)
+        source_file = temp_path / "ublockorigin.json"
         source_file.write_text(
             json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
             encoding="utf-8",
