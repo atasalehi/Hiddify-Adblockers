@@ -2,7 +2,6 @@
 """Build combined uBlock Origin uAssets TXT and domain-only sing-box SRS."""
 from __future__ import annotations
 
-import datetime as dt
 import ipaddress
 import json
 import pathlib
@@ -16,8 +15,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT_OUT = ROOT / "rules/ublockorigin.txt"
 SRS_OUT = ROOT / "rules/ublockorigin.srs"
 UPSTREAM_COMMIT = "7092fe0531a5e6d1d1bdf0284be52ddf7923aa87"
-UPSTREAM = f"https://raw.githubusercontent.com/uBlockOrigin/uAssets/{UPSTREAM_COMMIT}/filters"
-TREE_API = f"https://api.github.com/repos/uBlockOrigin/uAssets/git/trees/{UPSTREAM_COMMIT}?recursive=1"
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
