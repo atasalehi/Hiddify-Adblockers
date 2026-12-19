@@ -11,8 +11,14 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/sources/hagezi.yaml"
-TXT_OUT = ROOT / "rules/hagezi.txt"
-SRS_OUT = ROOT / "rules/hagezi.srs"
+FINAL_TXT_OUT = ROOT / "rules/hagezi.txt"
+FINAL_SRS_OUT = ROOT / "rules/hagezi.srs"
+import tempfile
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".hagezi-stage-", dir=ROOT / "rules")
+STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
+TXT_OUT = STAGE_DIR / "hagezi.txt"
+SRS_OUT = STAGE_DIR / "hagezi.srs"
+from output_publish import publish_outputs
 
 # Keep the source configuration deliberately simple and dependency-free.
 def read_sources() -> list[tuple[str, str]]:
@@ -112,8 +118,10 @@ def main() -> None:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
     print(
-        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
-        f"{SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes); "
+        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    print(
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
+        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes); "
         f"{total_lines} source entries fetched."
     )
 
