@@ -122,7 +122,7 @@ def main() -> None:
         temp_path = pathlib.Path(temp_dir)
         upstream_dir = temp_path / "uAssets"
         subprocess.run(
-            ["git", "init", str(upstream_dir)],
+            ["git", "-c", "init.defaultObjectFormat=sha1", "init", str(upstream_dir)],
             check=True,
             stdout=subprocess.DEVNULL,
         )
