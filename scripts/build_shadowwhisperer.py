@@ -21,8 +21,13 @@ REPOSITORY = read_scalar(CONFIG, "repository", "upstream").rstrip("/")
 BRANCH = read_scalar(CONFIG, "branch", "upstream")
 DIRECTORY = read_scalar(CONFIG, "directory", "upstream").strip("/")
 BASE_URL = f"{REPOSITORY.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/{BRANCH}/{DIRECTORY}"
-SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
-TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
+FINAL_SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
+FINAL_TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".shadowwhisperer-stage-", dir=ROOT / "rules")
+STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
+SRS_OUT = STAGE_DIR / "shadowwhisperer.srs"
+TXT_OUT = STAGE_DIR / "shadowwhisperer.txt"
+from output_publish import publish_outputs
 CATEGORIES = read_list(CONFIG, "categories", "upstream")
 
 # Keep native mobile push transports out of this blocklist. These are narrow
@@ -166,8 +171,10 @@ def main() -> None:
         raise RuntimeError("ShadowWhisperer TXT output is missing or suspiciously small")
 
     print(
-        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) and "
-        f"{TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) "
+        publish_outputs({SRS_OUT: FINAL_SRS_OUT, TXT_OUT: FINAL_TXT_OUT}, minimum_size=100)
+    print(
+        f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) and "
+        f"{FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
         f"ignored {ignored} invalid entries; excluded {len(push_excluded)} mobile push service domains."
     )
