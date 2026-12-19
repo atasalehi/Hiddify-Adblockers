@@ -170,8 +170,7 @@ def main() -> None:
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size < 100:
         raise RuntimeError("ShadowWhisperer TXT output is missing or suspiciously small")
 
-    print(
-        publish_outputs({SRS_OUT: FINAL_SRS_OUT, TXT_OUT: FINAL_TXT_OUT}, minimum_size=100)
+    publish_outputs({SRS_OUT: FINAL_SRS_OUT, TXT_OUT: FINAL_TXT_OUT}, minimum_size=100)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) and "
         f"{FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
