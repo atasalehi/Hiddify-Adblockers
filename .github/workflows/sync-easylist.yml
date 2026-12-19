@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/easylist.yaml"
       - "scripts/build_easylist.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-easylist.yml"
   schedule:
     - cron: "15 */2 * * *"
