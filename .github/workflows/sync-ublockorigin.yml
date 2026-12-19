@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/ublockorigin.yaml"
       - "scripts/build_ublockorigin.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-ublockorigin.yml"
   schedule:
     - cron: "25 */2 * * *"
