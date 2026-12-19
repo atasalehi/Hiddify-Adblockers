@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/oisd-big.yaml"
       - "scripts/build_oisd_big.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-oisd-big.yml"
   schedule:
     - cron: "45 */2 * * *"
