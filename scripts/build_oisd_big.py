@@ -14,7 +14,9 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_URL = "https://big.oisd.nl"
+CONFIG = ROOT / "config/sources/oisd-big.yaml"
+from source_config import read_sources
+SOURCE_URL = read_sources(CONFIG)[0][1]
 SRS_OUT = ROOT / "rules/oisd-big.srs"
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
