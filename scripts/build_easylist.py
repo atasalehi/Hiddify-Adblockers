@@ -17,8 +17,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/sources/easylist.yaml"
 from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
-SRS_OUT = ROOT / "rules/easylist.srs"
-TXT_OUT = ROOT / "rules/easylist.txt"
+FINAL_SRS_OUT = ROOT / "rules/easylist.srs"
+FINAL_TXT_OUT = ROOT / "rules/easylist.txt"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".easylist-stage-", dir=ROOT / "rules")
+STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
+SRS_OUT = STAGE_DIR / "easylist.srs"
+TXT_OUT = STAGE_DIR / "easylist.txt"
+from output_publish import publish_outputs
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -139,8 +144,10 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     print(
-        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
-        f"{SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    print(
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
+        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique plain domain rules; ignored {ignored} "
         f"other ABP filters; excluded {len(push_excluded)} mobile push service domains."
     )
