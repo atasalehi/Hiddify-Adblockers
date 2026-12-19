@@ -14,8 +14,13 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TXT_OUT = ROOT / "rules/adguard.txt"
-SRS_OUT = ROOT / "rules/adguard.srs"
+FINAL_TXT_OUT = ROOT / "rules/adguard.txt"
+FINAL_SRS_OUT = ROOT / "rules/adguard.srs"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".adguard-stage-", dir=ROOT / "rules")
+STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
+TXT_OUT = STAGE_DIR / "adguard.txt"
+SRS_OUT = STAGE_DIR / "adguard.srs"
+from output_publish import publish_outputs
 CONFIG = ROOT / "config/sources/adguard.yaml"
 from source_config import read_sources
 SOURCES = read_sources(CONFIG)
@@ -166,9 +171,11 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
     print(
-        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) with "
-        f"{unique_rules} unique source rules; built {SRS_OUT.relative_to(ROOT)} "
-        f"({SRS_OUT.stat().st_size} bytes) from {len(domains)} unique domain rules; "
+        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1000)
+    print(
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
+        f"{unique_rules} unique source rules; built {FINAL_SRS_OUT.relative_to(ROOT)} "
+        f"({FINAL_SRS_OUT.stat().st_size} bytes) from {len(domains)} unique domain rules; "
         f"ignored {ignored} non-domain or unsupported rules for SRS; removed {removed_embedded_sections} embedded excluded source sections."
     )
 
