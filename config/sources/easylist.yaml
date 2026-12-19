@@ -1,6 +1,7 @@
 name: EasyList
 output:
   srs: rules/easylist.srs
+  txt: rules/easylist.txt
 format: adblock-plus
 sources:
   - id: easylist
