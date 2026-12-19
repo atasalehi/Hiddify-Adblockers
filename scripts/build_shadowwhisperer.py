@@ -15,10 +15,15 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE_URL = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW"
+CONFIG = ROOT / "config/sources/shadowwhisperer.yaml"
+from source_config import read_scalar, read_list
+REPOSITORY = read_scalar(CONFIG, "repository", "upstream").rstrip("/")
+BRANCH = read_scalar(CONFIG, "branch", "upstream")
+DIRECTORY = read_scalar(CONFIG, "directory", "upstream").strip("/")
+BASE_URL = f"{REPOSITORY.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/{BRANCH}/{DIRECTORY}"
 SRS_OUT = ROOT / "rules/shadowwhisperer.srs"
 TXT_OUT = ROOT / "rules/shadowwhisperer.txt"
-CATEGORIES = ["Ads", "Tracking"]
+CATEGORIES = read_list(CONFIG, "categories", "upstream")
 
 # Keep native mobile push transports out of this blocklist. These are narrow
 # service hostnames, not broad vendor domains, to avoid disabling unrelated
