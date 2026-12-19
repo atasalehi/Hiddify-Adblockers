@@ -170,8 +170,7 @@ def main() -> None:
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
-    print(
-        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1000)
+    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1000)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} unique source rules; built {FINAL_SRS_OUT.relative_to(ROOT)} "
