@@ -62,3 +62,15 @@ All source lists remain attributed to their respective upstream projects and lic
 - GoodbyeAds: https://github.com/jerryn70/GoodbyeAds
 - GoodbyeAds license: https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE
 - ShadowWhisperer BlockLists: https://github.com/ShadowWhisperer/BlockLists
+
+## Mobile Adblock
+
+Twelve mobile-focused upstream sources are merged into two generated outputs:
+
+- `rules/mobile-adblock.txt` — sorted, deduplicated plain-text domain list.
+- `rules/mobile-adblock.srs` — binary sing-box rule-set compiled with the official sing-box CLI.
+
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, and Perflyst Android Tracking. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
+
+The builder accepts hosts-file mappings, plain domain-per-line lists, and exact host-wide Adblock Plus rules. It deliberately skips URL/path, regex, wildcard, cosmetic, and option-dependent rules (including third-party-only rules) because their semantics cannot be represented faithfully by DNS domain rules. Invalid IP/local entries are discarded, duplicates are removed, and known mobile push-delivery endpoints are excluded to reduce notification breakage. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
+
