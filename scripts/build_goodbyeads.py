@@ -17,7 +17,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/sources/goodbyeads.yaml"
 from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
-SRS_OUT = ROOT / "rules/goodbyeads.srs"
+FINAL_SRS_OUT = ROOT / "rules/goodbyeads.srs"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".goodbyeads-stage-", dir=ROOT / "rules")
+SRS_OUT = pathlib.Path(STAGE_CONTEXT.name) / "goodbyeads.srs"
+from output_publish import publish_outputs
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -114,7 +117,9 @@ def main() -> None:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
     print(
-        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    print(
+        f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique blocking domains; ignored {ignored} non-domain/local entries."
     )
 
