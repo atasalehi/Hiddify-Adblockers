@@ -14,7 +14,9 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_URL = "https://easylist.to/easylist/easylist.txt"
+CONFIG = ROOT / "config/sources/easylist.yaml"
+from source_config import read_sources
+SOURCE_URL = read_sources(CONFIG)[0][1]
 SRS_OUT = ROOT / "rules/easylist.srs"
 TXT_OUT = ROOT / "rules/easylist.txt"
 DOMAIN_RE = re.compile(
