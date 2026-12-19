@@ -1,7 +1,7 @@
 ! Hiddify-Adblockers: combined AdGuard source collection
 ! Generated automatically; source rules are preserved where possible.
 
-! ===== AdGuard DNS Filter =====
+! ===== adguard-dns-filter =====
 
 !
 ! Title: AdGuard DNS filter
@@ -209362,7 +209362,7 @@ analytics-*.aasaam.com
 ! Fixing Walmart
 @@||omniture.walmart.com^|
 
-! ===== AdGuard First-party Tracking =====
+! ===== adguard-firstparty-tracking =====
 
 !
 ! This section contains the list of tracking networks domains, which are hosted on non advertising sites as subdomains.
@@ -209562,7 +209562,7 @@ analytics-*.aasaam.com
 ! start: unimania
 ! end:
 
-! ===== AdGuard First-party Adservers =====
+! ===== adguard-firstparty-adservers =====
 
 !
 ! This section contains the list of advertising networks domains, which are hosted on non advertising sites as subdomains.
@@ -209602,7 +209602,7 @@ analytics-*.aasaam.com
 ||cdn.welcome.pussysaga.com^$third-party
 ||beap1.cb.g01.yahoodns.net^$third-party
 
-! ===== AdGuard Adservers =====
+! ===== adguard-adservers =====
 
 !
 ! This section contains the list of third-party advertising networks domains.
