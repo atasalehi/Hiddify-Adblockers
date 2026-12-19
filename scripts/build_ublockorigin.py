@@ -17,6 +17,7 @@ TXT_OUT = ROOT / "rules/ublockorigin.txt"
 SRS_OUT = ROOT / "rules/ublockorigin.srs"
 CONFIG = ROOT / "config/sources/ublockorigin.yaml"
 from source_config import read_scalar
+from output_publish import publish_outputs
 UPSTREAM_REPOSITORY = read_scalar(CONFIG, "repository", "upstream")
 UPSTREAM_REF = read_scalar(CONFIG, "ref", "upstream")
 UPSTREAM_DIRECTORY = read_scalar(CONFIG, "directory", "upstream").strip("/")
@@ -165,8 +166,7 @@ def main() -> None:
         if temp_txt.stat().st_size < 1000:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(temp_txt, TXT_OUT)
-        os.replace(temp_srs, SRS_OUT)
+        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1000
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
