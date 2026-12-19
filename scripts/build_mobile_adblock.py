@@ -15,8 +15,13 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRS_OUT = ROOT / "rules/mobile-adblock.srs"
-TXT_OUT = ROOT / "rules/mobile-adblock.txt"
+FINAL_SRS_OUT = ROOT / "rules/mobile-adblock.srs"
+FINAL_TXT_OUT = ROOT / "rules/mobile-adblock.txt"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".mobile-adblock-stage-", dir=ROOT / "rules")
+STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
+SRS_OUT = STAGE_DIR / "mobile-adblock.srs"
+TXT_OUT = STAGE_DIR / "mobile-adblock.txt"
+from output_publish import publish_outputs
 CONFIG = ROOT / "config/sources/mobile-adblock.yaml"
 from source_config import read_sources
 SOURCES = read_sources(CONFIG)
@@ -165,8 +170,10 @@ def main() -> None:
     if TXT_OUT.stat().st_size < 100 or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("TXT or SRS output is missing or suspiciously small")
     print(
-        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
-        f"{SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) from "
+        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    print(
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
+        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) from "
         f"{len(domains)} unique domains; ignored {ignored_total} unsupported/invalid entries; "
         f"excluded {len(push_excluded)} mobile push service domains."
     )
