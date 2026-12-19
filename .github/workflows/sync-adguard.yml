@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/adguard.yaml"
       - "scripts/build_adguard.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-adguard.yml"
   schedule:
     - cron: "55 */2 * * *"
