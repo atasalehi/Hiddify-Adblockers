@@ -16,6 +16,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://easylist.to/easylist/easylist.txt"
 SRS_OUT = ROOT / "rules/easylist.srs"
+TXT_OUT = ROOT / "rules/easylist.txt"
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -116,6 +117,7 @@ def main() -> None:
     push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TXT_OUT.write_text("\\n".join(domains) + "\\n", encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "easylist.json"
         source_file.write_text(
@@ -127,10 +129,16 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
+    if not TXT_OUT.is_file() or TXT_OUT.stat().st_size < 100:
+        raise RuntimeError("EasyList TXT output is missing or suspiciously small")
+    txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
+    if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
+        raise RuntimeError("EasyList TXT output failed sorted/unique domain validation")
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     print(
-        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        f"Built {TXT_OUT.relative_to(ROOT)} ({TXT_OUT.stat().st_size} bytes) and "
+        f"{SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique plain domain rules; ignored {ignored} "
         f"other ABP filters; excluded {len(push_excluded)} mobile push service domains."
     )
