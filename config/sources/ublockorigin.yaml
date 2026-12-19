@@ -5,6 +5,6 @@ output:
 format: adguard
 upstream:
   repository: uBlockOrigin/uAssets
-  ref: 7092fe0531a5e6d1d1bdf0284be52ddf7923aa87
+  ref: master
   directory: filters/
   include: all recursive .txt files under filters/
