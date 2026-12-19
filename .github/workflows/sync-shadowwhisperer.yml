@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/shadowwhisperer.yaml"
       - "scripts/build_shadowwhisperer.py"
+      - "scripts/source_config.py"
       - ".github/workflows/sync-shadowwhisperer.yml"
   schedule:
     - cron: "55 */2 * * *"
