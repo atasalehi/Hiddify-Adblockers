@@ -166,7 +166,7 @@ def main() -> None:
         if temp_txt.stat().st_size < 1000:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1000
+        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1000)
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
