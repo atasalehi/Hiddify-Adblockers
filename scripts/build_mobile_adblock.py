@@ -169,8 +169,7 @@ def main() -> None:
         raise RuntimeError("TXT output failed sorted/unique validation")
     if TXT_OUT.stat().st_size < 100 or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("TXT or SRS output is missing or suspiciously small")
-    print(
-        publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
         f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) from "
