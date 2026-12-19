@@ -117,7 +117,7 @@ def main() -> None:
     push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\\n".join(domains) + "\\n", encoding="utf-8")
+    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "easylist.json"
         source_file.write_text(
