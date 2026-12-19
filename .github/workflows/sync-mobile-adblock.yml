@@ -1,0 +1,68 @@
+name: Sync Mobile Adblock
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/sources/mobile-adblock.yaml"
+      - "scripts/build_mobile_adblock.py"
+      - ".github/workflows/sync-mobile-adblock.yml"
+  schedule:
+    - cron: "35 */2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mobile-adblock
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install official sing-box CLI
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@latest
+
+      - name: Add Go binary to PATH
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Build Mobile Adblock TXT and SRS
+        run: python3 scripts/build_mobile_adblock.py
+
+      - name: Commit generated outputs
+        run: |
+          git add rules/mobile-adblock.srs rules/mobile-adblock.txt
+          if git diff --cached --quiet; then
+            echo "No upstream changes; generated outputs are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: update Mobile Adblock outputs"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after rebasing on latest main."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to push generated outputs after 5 attempts."
+          exit 1
