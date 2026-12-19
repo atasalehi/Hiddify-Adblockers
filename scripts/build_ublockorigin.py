@@ -124,7 +124,7 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
 
 
 def main() -> None:
-    with tempfile.TemporaryDirectory(prefix="ublockorigin-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="ublockorigin-", dir=ROOT / "rules") as temp_dir:
         temp_path = pathlib.Path(temp_dir)
         upstream_dir = temp_path / "uAssets"
         subprocess.run(
