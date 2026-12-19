@@ -17,7 +17,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/sources/oisd-big.yaml"
 from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
-SRS_OUT = ROOT / "rules/oisd-big.srs"
+FINAL_SRS_OUT = ROOT / "rules/oisd-big.srs"
+STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".oisd-big-stage-", dir=ROOT / "rules")
+SRS_OUT = pathlib.Path(STAGE_CONTEXT.name) / "oisd-big.srs"
+from output_publish import publish_outputs
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
@@ -101,7 +104,9 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100_000:
         raise RuntimeError("OISD SRS output is missing or suspiciously small")
     print(
-        f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
+        publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=100_000)
+    print(
+        f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domain rules; ignored {ignored} non-domain filters."
     )
 
