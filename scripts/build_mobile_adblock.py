@@ -17,20 +17,9 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRS_OUT = ROOT / "rules/mobile-adblock.srs"
 TXT_OUT = ROOT / "rules/mobile-adblock.txt"
-SOURCES = [
-    ("AdAway", "https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt"),
-    ("SanderGit", "https://raw.githubusercontent.com/SanderGit/adblock/331e821d05ff2d119ae9f69fcc2c2ede8fc1c7fc/adblock.txt"),
-    ("iOS Regular Hosts", "https://raw.githubusercontent.com/BlackJack8/iOSAdblockList/master/Regular%20Hosts.txt"),
-    ("iOS Hosts", "https://raw.githubusercontent.com/BlackJack8/iOSAdblockList/master/Hosts.txt"),
-    ("AdGuard Mobile Ads", "https://filters.adtidy.org/extension/ublock/filters/11.txt"),
-    ("YouTube Ads Pi-hole", "https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/refs/heads/master/youtubelist.txt"),
-    ("Spotify w13d", "https://raw.githubusercontent.com/w13d/adblockListABP-PiHole/master/Spotify.txt"),
-    ("Spotify Sophos", "https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/spotifyads.txt"),
-    ("Spotify opus-x", "https://gist.githubusercontent.com/opus-x/3e673a9d5db2a214df05929a4eee6a57/raw"),
-    ("Android Tracking", "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt"),
-    ("Spotify x0uid", "https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt"),
-    ("Spotify captainhook", "https://gist.githubusercontent.com/captainhook/9eb4132d6e58888e37c6bc6c73dd4e60/raw"),
-]
+CONFIG = ROOT / "config/sources/mobile-adblock.yaml"
+from source_config import read_sources
+SOURCES = read_sources(CONFIG)
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
     re.IGNORECASE,
