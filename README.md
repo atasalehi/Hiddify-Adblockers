@@ -35,9 +35,10 @@ No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; 
 
 The official EasyList Adblock Plus subscription is reduced to plain host-wide network blocking rules and compiled directly into one binary output:
 
+- `rules/easylist.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 - `rules/easylist.srs` — binary sing-box rule-set.
 
-Only the SRS output is published. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+Both TXT and SRS outputs are published. The TXT contains the sorted, deduplicated host-wide domains retained by the parser. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
