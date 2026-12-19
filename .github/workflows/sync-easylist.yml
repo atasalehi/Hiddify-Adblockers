@@ -47,7 +47,7 @@ jobs:
 
       - name: Commit generated SRS
         run: |
-          git add rules/easylist.srs
+          git add rules/easylist.srs rules/easylist.txt
           if git diff --cached --quiet; then
             echo "No upstream changes; generated SRS is already current."
             exit 0
