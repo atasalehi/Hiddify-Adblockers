@@ -14,7 +14,9 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_URL = "https://cdn.jsdelivr.net/gh/jerryn70/GoodbyeAds@master/Hosts/GoodbyeAds.txt"
+CONFIG = ROOT / "config/sources/goodbyeads.yaml"
+from source_config import read_sources
+SOURCE_URL = read_sources(CONFIG)[0][1]
 SRS_OUT = ROOT / "rules/goodbyeads.srs"
 DOMAIN_RE = re.compile(
     r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
