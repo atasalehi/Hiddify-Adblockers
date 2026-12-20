@@ -1,5 +1,7 @@
 name: Test output publication
 
+# Covers source snapshot integrity, output publication, and push-protection rules.
+
 on:
   workflow_dispatch:
   push:
