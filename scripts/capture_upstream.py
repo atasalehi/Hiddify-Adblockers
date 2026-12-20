@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run a source builder while archiving the exact HTTP response bodies it consumed."""
+# This wrapper also verifies source-to-TXT and decompiled-SRS parity.
 from __future__ import annotations
 import datetime as dt
 import hashlib
