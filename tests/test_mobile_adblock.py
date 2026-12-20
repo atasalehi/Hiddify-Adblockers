@@ -77,12 +77,14 @@ class MobileAdblockTests(unittest.TestCase):
             "||fcm-xmpp.googleapis.com^\n"
             "||googleapis.com^\n"
             "||push.apple.com^$important\n"
+            "||courier-push-apple.com.akadns.net^\n"
+            "||courier-sandbox-push-apple.com.akadns.net^\n"
             "@@||allowed.example.com^\n"
             "example.com##.sponsor\n"
             "|https://example.com/banner|\n"
         )
         output, removed = easylist.preserve_source_for_txt(source)
-        self.assertEqual(removed, 5)
+        self.assertEqual(removed, 7)
         self.assertIn("||ads.example.com^", output)
         self.assertIn("@@||allowed.example.com^", output)
         self.assertIn("example.com##.sponsor", output)
@@ -92,6 +94,8 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("||fcm-xmpp.googleapis.com^", output)
         self.assertNotIn("||googleapis.com^", output)
         self.assertNotIn("||push.apple.com^", output)
+        self.assertNotIn("||courier-push-apple.com.akadns.net^", output)
+        self.assertNotIn("||courier-sandbox-push-apple.com.akadns.net^", output)
 
     def test_easylist_srs_candidates_exclude_push_and_parent_domains(self):
         source = (
@@ -101,20 +105,24 @@ class MobileAdblockTests(unittest.TestCase):
             "||fcm-xmpp.googleapis.com^\n"
             "||googleapis.com^\n"
             "||push.apple.com^\n"
+            "||courier-push-apple.com.akadns.net^\n"
+            "||courier-sandbox-push-apple.com.akadns.net^\n"
         )
         domains, _ = easylist.parse_domains(source)
         eligible = [domain for domain in domains if not easylist.blocks_push_service_domain(domain)]
         self.assertEqual(eligible, ["ads.example.com"])
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
-        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\n"
+        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
         preserved, removed = shadow.preserve_category_for_txt("Ads", source)
         self.assertIn("ads.example.com", preserved)
         self.assertNotIn("googleapis.com", preserved)
         self.assertNotIn("fcm.googleapis.com", preserved)
         self.assertNotIn("fcmtoken.googleapis.com", preserved)
         self.assertNotIn("fcm-xmpp.googleapis.com", preserved)
-        self.assertEqual(removed, 4)
+        self.assertNotIn("courier-push-apple.com.akadns.net", preserved)
+        self.assertNotIn("courier-sandbox-push-apple.com.akadns.net", preserved)
+        self.assertEqual(removed, 6)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
