@@ -133,55 +133,140 @@ def parse(content: str) -> tuple[set[str], int]:
     return domains, ignored
 
 
+def line_contains_push_domain(line: str) -> bool:
+    # Match complete hostname tokens only; do not remove broad vendor roots.
+    candidates = re.findall(
+        r"(?<![a-z0-9.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(?![a-z0-9.-])",
+        line.lower(),
+    )
+    return any(is_push_service_domain(candidate.rstrip(".")) for candidate in candidates)
+
+
+def preserve_source_without_push_endpoints(name: str, content: str) -> tuple[str, int]:
+    """Retain the source's native rules in TXT, excluding only known push endpoints."""
+    kept: list[str] = []
+    removed = 0
+    for raw in content.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("!", "#", "[", ";")):
+            kept.append(line)
+            continue
+
+        fields = stripped.split()
+        if len(fields) >= 2:
+            try:
+                ipaddress.ip_address(fields[0])
+                comment_index = next(
+                    (i for i, value in enumerate(fields[1:], 1) if value.startswith("#")),
+                    len(fields),
+                )
+                hosts = fields[1:comment_index]
+                comment = " ".join(fields[comment_index:])
+                retained_hosts = [
+                    host for host in hosts
+                    if not is_push_service_domain(host.strip().lower().rstrip("."))
+                ]
+                removed += len(hosts) - len(retained_hosts)
+                if retained_hosts:
+                    rebuilt = " ".join([fields[0], *retained_hosts])
+                    if comment:
+                        rebuilt += " " + comment
+                    kept.append(rebuilt)
+                elif hosts:
+                    removed += 0
+                else:
+                    kept.append(line)
+                continue
+            except ValueError:
+                pass
+
+        if line_contains_push_domain(stripped):
+            removed += 1
+            continue
+        kept.append(line)
+
+    return "\\n".join(kept).rstrip() + "\\n", removed
+
+
 def main() -> None:
     all_domains: set[str] = set()
     ignored_total = 0
     per_source: dict[str, int] = {}
+    preserved_sections: list[str] = []
+    removed_push_total = 0
     for name, url in SOURCES:
-        parsed, ignored = parse(fetch(name, url))
-        # A source may legitimately use a supported non-domain filter format or
-        # contain no DNS-convertible entries. Do not reject it based on its
-        # individual parse count; report the count and validate the merged result.
+        content = fetch(name, url)
+        parsed, ignored = parse(content)
+        preserved, removed_push = preserve_source_without_push_endpoints(name, content)
+        # Do not reject or discard a source because its DNS parser recognizes
+        # no domains. Its original supported/unsupported filter syntax remains
+        # in the TXT output unless it targets a deliberately excluded push host.
         if not parsed:
-            print(f"WARNING: {name}: no DNS-convertible domains found; source was fetched and parsed.")
+            print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
         ignored_total += ignored
+        removed_push_total += removed_push
         per_source[name] = len(parsed)
+        preserved_sections.append(
+            f"! ===== Mobile Adblock upstream: {name} =====\\n"
+            f"! Source: {url}\\n"
+            f"{preserved}"
+        )
 
-    if not all_domains:
-        raise RuntimeError("No DNS-convertible domains were found across the configured Mobile Adblock sources")
-
-    push_excluded = {d for d in all_domains if is_push_service_domain(d)}
+    push_excluded = {domain for domain in all_domains if is_push_service_domain(domain)}
     all_domains.difference_update(push_excluded)
     domains = sorted(all_domains)
 
-    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
-    with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
-            check=True, cwd=ROOT,
+    TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TXT_OUT.write_text(
+        "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
+        "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\\n"
+        + "\\n".join(preserved_sections),
+        encoding="utf-8",
+        newline="\\n",
+    )
+    outputs = {TXT_OUT: FINAL_TXT_OUT}
+
+    if domains:
+        with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
+            source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
+            source_file.write_text(
+                json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            subprocess.run(
+                ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+                check=True, cwd=ROOT,
+            )
+        if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
+            raise RuntimeError("Mobile Adblock SRS output is missing or empty")
+        outputs[SRS_OUT] = FINAL_SRS_OUT
+    else:
+        print(
+            "WARNING: no DNS-convertible Mobile Adblock rules remain; "
+            "publishing the complete TXT while preserving the previous SRS."
         )
 
-    txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
-    if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
-        raise RuntimeError("TXT output failed sorted/unique validation")
-    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("TXT or SRS output is missing or empty")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
+    if TXT_OUT.stat().st_size == 0:
+        raise RuntimeError("Mobile Adblock TXT output is empty")
+    publish_outputs(outputs, minimum_size=1)
+
     print(
-        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
-        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) from "
-        f"{len(domains)} unique domains; ignored {ignored_total} unsupported/invalid entries; "
-        f"excluded {len(push_excluded)} mobile push service domains."
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
+        f"from {len(SOURCES)} upstream sources; retained native rules; "
+        f"ignored {ignored_total} non-DNS/invalid entries for SRS; "
+        f"excluded {removed_push_total} push-related source entries."
     )
+    if FINAL_SRS_OUT.is_file() and SRS_OUT.is_file():
+        print(
+            f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
+            f"from {len(domains)} unique DNS domains."
+        )
     for name, count in per_source.items():
         print(f"  {name}: {count}")
+
+
 
 
 if __name__ == "__main__":
