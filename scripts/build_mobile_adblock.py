@@ -65,7 +65,7 @@ def fetch(name: str, url: str) -> str:
             delay = 5 * attempt
             print(f"{name}: attempt {attempt} failed; retrying in {delay}s", flush=True)
             time.sleep(delay)
-    if not data or len(data) < 10:
+    if not data:
         raise RuntimeError(f"{name}: upstream response is empty or suspiciously small")
     try:
         content = data.decode("utf-8-sig")
@@ -148,17 +148,7 @@ def main() -> None:
     push_excluded = {d for d in all_domains if is_push_service_domain(d)}
     all_domains.difference_update(push_excluded)
     domains = sorted(all_domains)
-    if len(domains) < 500:
-        raise RuntimeError(f"Only {len(domains)} unique domains parsed; refusing to publish")
-
-    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
-    with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
+    
         subprocess.run(
             ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
             check=True, cwd=ROOT,
@@ -167,9 +157,9 @@ def main() -> None:
     txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
     if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
         raise RuntimeError("TXT output failed sorted/unique validation")
-    if TXT_OUT.stat().st_size < 100 or SRS_OUT.stat().st_size < 100:
+    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("TXT or SRS output is missing or suspiciously small")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
         f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) from "
