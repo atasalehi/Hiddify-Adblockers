@@ -135,7 +135,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
     if TXT_OUT.stat().st_size == 0:
-        raise RuntimeError("AdGuard TXT output is missing or suspiciously small")
+        raise RuntimeError("AdGuard TXT output is missing or empty")
     return unique_rules
 
 
@@ -151,17 +151,15 @@ def main() -> None:
     contents = cleaned_contents
     domains, ignored = collect_domains(contents)
     unique_rules = write_txt(contents)
-    with tempfile.TemporaryDirectory(prefix="adguard-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "adguard.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
-            check=True,
-            cwd=ROOT,
-        )
+    # Use sing-box's official AdGuard converter instead of extracting only
+    # exact ||domain^ rules. This preserves additional AdGuard rule types that
+    # the converter can represent in its native binary Rule Set format.
+    subprocess.run(
+        ["sing-box", "rule-set", "convert", "--type", "adguard",
+         "--output", str(SRS_OUT), str(TXT_OUT)],
+        check=True,
+        cwd=ROOT,
+    )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
