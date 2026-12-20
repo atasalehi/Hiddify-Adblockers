@@ -47,6 +47,7 @@ jobs:
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Build AdGuard TXT and SRS
+        run: python3 scripts/capture_upstream.py scripts/build_adguard.py
 
       - name: Archive exact upstream inputs and generated outputs
         uses: actions/upload-artifact@v4
@@ -59,7 +60,6 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-        run: python3 scripts/capture_upstream.py scripts/build_adguard.py
 
       - name: Commit generated outputs
         run: |
