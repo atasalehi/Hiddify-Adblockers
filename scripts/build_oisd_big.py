@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
-import json
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -21,14 +18,6 @@ FINAL_SRS_OUT = ROOT / "rules/oisd-big.srs"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".oisd-big-stage-", dir=ROOT / "rules")
 SRS_OUT = pathlib.Path(STAGE_CONTEXT.name) / "oisd-big.srs"
 from output_publish import publish_outputs
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
-ABP_DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
-LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
-
-
 def fetch() -> str:
     separator = "&" if "?" in SOURCE_URL else "?"
     request_url = f"{SOURCE_URL}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
@@ -49,35 +38,6 @@ def fetch() -> str:
     if "<html" in sample or "<!doctype" in sample:
         raise RuntimeError("OISD returned HTML instead of an AdGuard list")
     return content
-
-
-def parse_domains(content: str) -> tuple[list[str], int]:
-    domains: set[str] = set()
-    ignored = 0
-    for raw_line in content.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith(("!", "[", "#")):
-            continue
-        match = ABP_DOMAIN_RULE.fullmatch(line)
-        if not match:
-            ignored += 1
-            continue
-        domain = match.group(1).rstrip(".").lower()
-        if domain.startswith("*.") or domain.endswith(LOCAL_SUFFIXES):
-            ignored += 1
-            continue
-        try:
-            ipaddress.ip_address(domain)
-            ignored += 1
-            continue
-        except ValueError:
-            pass
-        if not DOMAIN_RE.fullmatch(domain):
-            ignored += 1
-            continue
-        domains.add(domain)
-    result = sorted(domains)
-    return result, ignored
 
 
 def main() -> None:
