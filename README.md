@@ -47,7 +47,7 @@ The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/Blo
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
 - `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
 
-The integration includes exactly two RAW categories: `Ads` and `Tracking`. The upstream RAW format is one domain per line; the builder validates and deduplicates domains, then compiles them as `domain_suffix` rules with the official sing-box CLI. Both the sorted, deduplicated TXT list and the compiled SRS rule-set are published. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+The integration includes exactly two RAW categories: `Ads` and `Tracking`. The builder keeps upstream source entries in TXT (including entries that are not valid DNS domains), excluding only explicitly configured mobile push endpoints. The SRS contains the validated, deduplicated DNS-domain subset compiled as `domain_suffix` rules with the official sing-box CLI. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
 ## AdGuard
 
@@ -56,20 +56,20 @@ Four configured AdGuard upstream lists are merged into two generated outputs:
 - `rules/adguard.txt` — combined AdGuard-compatible source rules.
 - `rules/adguard.srs` — binary sing-box Rule Set produced by the official AdGuard converter.
 
-The configured sources are AdGuard DNS Filter, first-party tracking servers, first-party ad servers, and ad servers. The standalone AdBlockID source and its embedded section are excluded. The TXT preserves upstream filter content, apart from the explicitly excluded embedded AdBlockID section. The SRS uses sing-box's official AdGuard converter and can therefore represent more than the builder's former exact-domain extraction. It still does not implement every browser filtering feature. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync AdGuard → Run workflow**.
+The configured sources are AdGuard DNS Filter, first-party tracking servers, first-party ad servers, and ad servers. The standalone AdBlockID source and its embedded section are excluded. The TXT preserves upstream filter content and duplicate rule lines, apart from the explicitly excluded embedded AdBlockID section. The SRS uses sing-box's official AdGuard converter and can therefore represent more than the builder's former exact-domain extraction. It still does not implement every browser filtering feature. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync AdGuard → Run workflow**.
 
 ## uBlock Origin uAssets
 
 The builder checks out the configured uBlock Origin uAssets repository and recursively includes every `.txt` file under `filters/`:
 
-- `rules/ublockorigin.txt` — merged filter content from all discovered recursive TXT files, with duplicate active rules removed.
+- `rules/ublockorigin.txt` — merged filter content from all discovered recursive TXT files, preserving source lines and duplicates.
 - `rules/ublockorigin.srs` — binary sing-box rule-set containing only supported DNS domain rules.
 
 Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. If a future upstream revision contains no DNS-convertible rules, TXT is still published and the previous SRS is preserved. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
 
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, HaGeZi and OISD Big use the official `sing-box rule-set convert --type adguard` path. EasyList, GoodbyeAds, Mobile Adblock, ShadowWhisperer and uBlock Origin are normalized to sing-box rule-set JSON and compiled with `sing-box rule-set compile`. The official AdGuard converter supports a documented subset of AdGuard DNS Filter syntax; it is not a complete browser filtering engine.
+The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. TXT builders retain unsupported/non-DNS source entries for inspection; only explicitly documented exclusions (such as selected mobile push endpoints and the removed embedded AdBlockID section) are omitted. Duplicate active rules are retained in AdGuard and uBlock Origin TXT outputs rather than silently discarded. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, HaGeZi and OISD Big use the official `sing-box rule-set convert --type adguard` path. EasyList, GoodbyeAds, Mobile Adblock, ShadowWhisperer and uBlock Origin are normalized to sing-box rule-set JSON and compiled with `sing-box rule-set compile`. The official AdGuard converter supports a documented subset of AdGuard DNS Filter syntax; it is not a complete browser filtering engine.
 
 ## Upstream attribution
 
