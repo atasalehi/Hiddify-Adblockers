@@ -26,5 +26,3 @@ sources:
     url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt
   - id: spotify-x0uid
     url: https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt
-  - id: spotify-captainhook
-    url: https://gist.githubusercontent.com/captainhook/9eb4132d6e58888e37c6bc6c73dd4e60/raw
