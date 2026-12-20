@@ -5,7 +5,9 @@ on:
   push:
     paths:
       - "scripts/output_publish.py"
+      - "scripts/capture_upstream.py"
       - "tests/test_output_publish.py"
+      - "tests/test_capture_upstream.py"
       - "tests/test_mobile_adblock.py"
       - "tests/test_adguard_convert.py"
       - "scripts/adguard_convert.py"
