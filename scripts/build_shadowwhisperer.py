@@ -90,7 +90,7 @@ def fetch_category(category: str) -> str:
             print(f"{category}: download attempt {attempt} failed ({exc}); retrying in {delay}s", flush=True)
             time.sleep(delay)
     if not data:
-        raise RuntimeError(f"{category}: upstream response is empty or suspiciously small")
+        raise RuntimeError(f"{category}: upstream response is empty")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
