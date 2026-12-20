@@ -109,7 +109,6 @@ def parse_domains(content: str) -> tuple[list[str], int]:
             continue
         domains.add(domain)
     result = sorted(domains)
-    
     return result, ignored
 
 
@@ -119,8 +118,7 @@ def main() -> None:
     push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    # Keep the complete upstream ABP list in TXT, including cosmetic and
-    # procedural rules that cannot be represented by a DNS-only SRS.
+    # Preserve the full ABP source in TXT, including non-DNS rules.
     preserved_lines = []
     for raw_line in content.splitlines():
         match = ABP_DOMAIN_RULE.fullmatch(raw_line.strip())
@@ -146,7 +144,7 @@ def main() -> None:
         )
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or suspiciously small")
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
