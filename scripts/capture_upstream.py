@@ -266,7 +266,13 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
         expected = set(module.parse_domains(contents[0])[0])
     elif builder_name == "build_easylist.py":
         domains, _ignored = module.parse_domains(contents[0])
-        expected = set(domains)
+        # Match the builder's intentional mobile-push exclusions in both TXT
+        # and SRS parity checks; otherwise a future upstream push rule would
+        # make a correct SRS fail validation.
+        expected = {
+            domain for domain in domains
+            if not module.blocks_push_service_domain(domain)
+        }
     elif builder_name == "build_mobile_adblock.py":
         for content in contents:
             domains, _ignored = module.parse(content)
