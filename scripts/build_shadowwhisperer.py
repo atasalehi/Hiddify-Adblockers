@@ -127,6 +127,24 @@ def parse_category(category: str, content: str) -> tuple[set[str], int]:
     return domains, ignored
 
 
+def preserve_category_for_txt(category: str, content: str) -> tuple[str, int]:
+    """Preserve every upstream line except explicitly excluded push domains."""
+    kept_lines: list[str] = []
+    removed = 0
+    for raw_line in content.splitlines():
+        candidate = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
+        if candidate and DOMAIN_RE.fullmatch(candidate) and is_push_service_domain(candidate):
+            removed += 1
+            continue
+        kept_lines.append(raw_line.rstrip())
+    section = (
+        f"! ===== ShadowWhisperer upstream: {category} =====\n"
+        f"! Source: {BASE_URL}/{category}\n"
+        + "\n".join(kept_lines).rstrip() + "\n"
+    )
+    return section, removed
+
+
 def main() -> None:
     all_domains: set[str] = set()
     ignored = 0
@@ -140,18 +158,9 @@ def main() -> None:
         ignored += skipped
         per_category[category] = len(parsed)
         # TXT preserves upstream entries even when the DNS parser rejects them.
-        kept_lines = []
-        for raw_line in content.splitlines():
-            candidate = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
-            if candidate and DOMAIN_RE.fullmatch(candidate) and is_push_service_domain(candidate):
-                removed_push_lines += 1
-                continue
-            kept_lines.append(raw_line.rstrip())
-        preserved_sections.append(
-            f"! ===== ShadowWhisperer upstream: {category} =====\n"
-            f"! Source: {BASE_URL}/{category}\n"
-            + "\n".join(kept_lines).rstrip() + "\n"
-        )
+        preserved, removed = preserve_category_for_txt(category, content)
+        preserved_sections.append(preserved)
+        removed_push_lines += removed
 
     if not all_domains:
         raise RuntimeError("No DNS-convertible domains were found across the configured ShadowWhisperer categories")
