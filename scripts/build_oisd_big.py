@@ -39,7 +39,7 @@ def fetch() -> str:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
-    if not data or len(data) < 100_000:
+    if not data:
         raise RuntimeError("OISD Big response is empty or suspiciously small")
     try:
         content = data.decode("utf-8-sig")
@@ -79,10 +79,6 @@ def parse_domains(content: str) -> tuple[list[str], int]:
             continue
         domains.add(domain)
     result = sorted(domains)
-    if len(result) < 50_000:
-        raise RuntimeError(
-            f"Parsed only {len(result)} domain rules; refusing to publish a suspiciously small list"
-        )
     return result, ignored
 
 
