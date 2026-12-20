@@ -161,7 +161,6 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         if len(pairs) != len(contents):
             raise RuntimeError("HaGeZi snapshot count differs from configured source count")
         sections = []
-        removed_total = 0
         for (source_id, url), content in zip(pairs, contents):
             normalized = content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
             sections.append(
