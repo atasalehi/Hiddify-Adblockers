@@ -1,6 +1,6 @@
 ! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory
 ! Upstream ref: master.
-! All files in upstream filters/ are included; duplicate active rules are deduplicated.
+! All files in upstream filters/ are included; source lines and duplicates are retained.
 ! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.
 
 ! ===== uAssets/filters/annoyances-cookies.txt =====
@@ -133,7 +133,7 @@ attakus.art##+js(set-cookie, cmplz_banner-status, dismissed)
 www.google.*##+js(trusted-click-element, button#W0wltc, , 500)
 ! https://github.com/uBlockOrigin/uAssets/issues/31715#issuecomment-4555169088
 gemini.google.com##+js(trusted-click-element, button[data-test-id="reject-button"], , 500)
-! When moving from Google search to other Google services or opening them directly. E.G. https://translate.google.com/
+! When moving from Google search to other Google services or opening them directly. E.G. https://translate.google.com/ 
 consent.google.*##+js(trusted-click-element, form[action] button[jsname="tWT92d"])
 ! https://github.com/DandelionSprout/adfilt/discussions/932#discussioncomment-8260397
 consent.google.*##[data-p*="/consent.google."]:has(button[jsname="tWT92d"])
@@ -524,6 +524,7 @@ veikkaus.fi##+js(trusted-set-local-storage-item, cookie-data, '{"version":"20210
 ! https://github.com/uBlockOrigin/uAssets/issues/26647
 aimigo.coach,gymglish.com##+js(trusted-set-cookie, a9_cookie_control_prefs_v2, %255B%2522essential%2522%255D)
 ! https://www.planningportal.co.uk/
+planningportal.co.uk##+js(trusted-set-cookie, cookie_preferences, {%22performance%22:false%2C%22marketing%22:false%2C%22necessary%22:true})
 ! https://www.skandia.se/
 skandia.se##+js(trusted-set-cookie, SK_CONSENT, {%22hasAccepted%22:true%2C%22functional%22:false%2C%22necessary%22:true%2C%22statistics%22:false}, , , domain, skandia.se)
 ! https://www.welcomestores.gr/el/
@@ -554,6 +555,7 @@ ilgiornale.it##+js(trusted-click-element, #qc-cmp2-container button#disagree-btn
 ! https://github.com/uBlockOrigin/uAssets/issues/28263
 deltaforce.garena.com##+js(trusted-set-local-storage-item, Cookies, '{"googleAnalytics":false,"facebookPixel":false,"tikTokPixel":false,"googleConversionTag":false}')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/205429
+monkeytype.com##+js(trusted-set-local-storage-item, acceptedCookies, '{"security":true,"analytics":false,"sentry":false}')
 ! Few samples: imusic.co, imusic.fi
 imusic.*##+js(trusted-set-local-storage-item, cc_cookie, '{"categories":["necessary"],"revision":0,"data":null,"consentTimestamp":"$currentISODate$","consentId":"00000000-0000-0000-000-000000000000","services":{"necessary":[],"analytics":[],"marketing":[]},"lastConsentTimestamp":"$currentISODate$","expirationTime":1779124118406}')
 ! https://github.com/uBlockOrigin/uAssets/issues/28414
@@ -671,7 +673,7 @@ urlando.de##+js(trusted-set-cookie, urlando_consent, '{"analytics":false,"market
 admind-ai.com##+js(trusted-set-local-storage-item, admind_cookie_consent_v1, '{"necessary":true,"analytics":false,"preferences":false,"timestamp":"$currentISODate$","version":1}')
 ! https://github.com/uBlockOrigin/uAssets/issues/33078
 tirerack.com##+js(trusted-click-element, #meru-cm button.meru-cc__bn[aria-label="Reject All"], , 2000)
-! reject
+! reject 
 marykay.com##+js(trusted-click-element, button[aria-label="Reject All"], , 1000)
 ! https://github.com/uBlockOrigin/uAssets/issues/33101
 handyhuellen.de,smartphonehoesjes.nl,ploonk.fr##+js(trusted-set-local-storage-item, mage_consent, '{"timestamp":$now$,"data":{"functional":true,"marketing":false}}')
@@ -846,7 +848,7 @@ lippu.fi##+js(trusted-set-cookie, __cmpcpc, __1_2__)
 lippu.fi##+js(trusted-set-cookie, __cmpcvc, __c24599_s94_c24102_s40_s1052_s65_c24103_s23_c9953_c24290_c24098_s26_s2612_s135_s1104_s1409_s905_s24_c24202_c22143_c21373_s77_s30_U__)
 lippu.fi##+js(trusted-set-cookie, __cmpconsentx40263, BPuKNGaPuKNGaAfEHBFIABAAAAA_mABAfyA)
 
-! https://www.radiox.co.uk/festivals/parklife-2023-headliners-line-up-tickets-stage-times/
+! https://www.radiox.co.uk/festivals/parklife-2023-headliners-line-up-tickets-stage-times/ 
 ! Audio player - Remixd cookie
 ||privacy-mgmt.com^$domain=radiox.co.uk
 radiox.co.uk##+js(trusted-set, dataLayer, '{"value":[{"signals":["remixd"]},{"event":"remixd_gtm_fire"}]}')
@@ -1235,7 +1237,7 @@ chron.com,greenwichtime.com,houstonchronicle.com,mysanantonio.com,seattlepi.com,
 ! button[title="Accepter"]
 consent.capital.fr,consent.programme.tv,consent.voici.fr,programme-tv.net##+js(trusted-click-element, button[title="Accepter"])
 
-! hide banner, allow embeeded social
+! hide banner, allow embeeded social 
 24ur.com##.cookies
 24ur.com##+js(trusted-set-cookie, cookies_accept, 'local,third')
 
@@ -1417,7 +1419,7 @@ stilord.com,stilord.pl,stilord.de,stilord.fr##+js(trusted-set-cookie, plenty-sho
 ! https://github.com/uBlockOrigin/uAssets/issues/22660
 imore.com>>##+js(trusted-click-element, button[aria-label="Agree"])
 
-! esprit.co.uk,esprit.nl,esprit.fr,esprit.de,esprit.at
+! esprit.co.uk,esprit.nl,esprit.fr,esprit.de,esprit.at 
 ! disabled selections
 esprit.*##+js(trusted-set-cookie, CONSENTMGR, 'c1:0|c2:0|c3:0|c4:0|c5:0|c6:0|c7:0|c8:0|c9:0|c10:0|c11:0|c12:0|c13:0|c14:0|c15:0|ts:1709021997479|consent:false|id:018de9a4f59200821a700cf146e80406f001906700ef8')
 
@@ -1504,7 +1506,7 @@ salomon.com##+js(trusted-click-element, button.cookie-decline-all, , 1800)
 ! Allow consent, fixes embedded videos
 blackpoolgazette.co.uk,lep.co.uk,northamptonchron.co.uk,scotsman.com,shieldsgazette.com,thestar.co.uk,portsmouth.co.uk,sunderlandecho.com,northernirelandworld.com,3addedminutes.com,anguscountyworld.co.uk,banburyguardian.co.uk,bedfordtoday.co.uk,biggleswadetoday.co.uk,bucksherald.co.uk,burnleyexpress.net,buxtonadvertiser.co.uk,chad.co.uk,daventryexpress.co.uk,derbyshiretimes.co.uk,derbyworld.co.uk,derryjournal.com,dewsburyreporter.co.uk,doncasterfreepress.co.uk,falkirkherald.co.uk,fifetoday.co.uk,glasgowworld.com,halifaxcourier.co.uk,harboroughmail.co.uk,harrogateadvertiser.co.uk,hartlepoolmail.co.uk,hemeltoday.co.uk,hucknalldispatch.co.uk,lancasterguardian.co.uk,leightonbuzzardonline.co.uk,lincolnshireworld.com,liverpoolworld.uk,londonworld.com,lutontoday.co.uk,manchesterworld.uk,meltontimes.co.uk,miltonkeynes.co.uk,newcastleworld.com,newryreporter.com,newsletter.co.uk,northantstelegraph.co.uk,northumberlandgazette.co.uk,nottinghamworld.com,peterboroughtoday.co.uk,rotherhamadvertiser.co.uk,stornowaygazette.co.uk,surreyworld.co.uk,thescarboroughnews.co.uk,thesouthernreporter.co.uk,totallysnookered.com,wakefieldexpress.co.uk,walesworld.com,warwickshireworld.com,wigantoday.net,worksopguardian.co.uk,yorkshireeveningpost.co.uk,yorkshirepost.co.uk##+js(trusted-click-element, button[aria-label="I Accept"], , 1000)
 
-! necessary=true, set timestamp=1
+! necessary=true, set timestamp=1 
 svepomoci.cz##+js(trusted-set-cookie, sve_cc_options, '{"values":[{"key":"necessary","checked":true},{"key":"ad_storage","checked":false},{"key":"analytics_storage","checked":false},{"key":"functionality_storage","checked":false}],"version":"2023-1","timestamp":1}')
 
 ! necessary/preference=true
@@ -1525,11 +1527,11 @@ tlkhorgaszaruhaz.hu##+js(trusted-set-cookie, UN_cookie_consent_v2, %7B%22marketi
 ! required only, optional/analytics = false
 white.market##+js(trusted-set-cookie, cookie-consent, '{"required":true,"optional":false,"analytics":false}')
 
-! Just nessacry
+! Just nessacry 
 milwaukeetool.eu##+js(trusted-set-cookie, OptanonAlertBoxClosed, $currentDate$)
 milwaukeetool.eu##+js(trusted-set-cookie, OptanonConsent, groups=C1%3A1%2CC2%3A0%2CC3%3A0%2CC4%3A0%2CC5%3A0%2CC8%3A0%2CC9%3A0&hosts=H184%3A1%2CH108%3A1%2CH109%3A1%2CH36%3A1%2CH58%3A1%2CH159%3A1%2CH37%3A1%2CH112%3A1%2CH331%3A1%2CH39%3A1%2CH348%3A1%2CH67%3A1%2CH115%3A1%2CH306%3A1%2CH63%3A1%2CH117%3A1%2CH118%3A1%2CH119%3A1%2CH120%3A1%2CH121%3A1%2CH122%3A1%2CH66%3A1%2CH304%3A0%2CH338%3A0%2CH40%3A0%2CH43%3A0%2CH183%3A0%2CH60%3A0%2CH274%3A0%2CH97%3A0%2CH142%3A0%2CH48%3A0%2CH49%3A0%2CH149%3A0%2CH83%3A0%2CH38%3A0%2CH176%3A0%2CH150%3A0%2CH330%3A0%2CH85%3A0%2CH151%3A0%2CH324%3A0%2CH402%3A0%2CH272%3A0%2CH14%3A0%2CH275%3A0%2CH23%3A0%2CH41%3A0%2CH101%3A0%2CH153%3A0%2CH6%3A0%2CH283%3A0%2CH42%3A0%2CH32%3A0%2CH145%3A0%2CH15%3A0%2CH322%3A0%2CH148%3A0%2CH333%3A0%2CH104%3A0%2CH55%3A0%2CH143%3A0%2CH17%3A0%2CH18%3A0%2CH57%3A0%2CH359%3A0%2CH129%3A0, 1year, , reload, 1)
 
-! only necessary, 4000 delay needed
+! only necessary, 4000 delay needed 
 saseurobonusmastercard.se##+js(trusted-click-element, .button--necessary-approve, , 4000)
 
 ! barrons.com cookie banner
@@ -1544,7 +1546,7 @@ linkedin.com##+js(trusted-click-element, button.cookie-consent__accept-button, ,
 ! required only
 webuyanycar.com##+js(trusted-set-cookie, OptanonAlertBoxClosed, $currentDate$, 1year)
 
-! nessacery
+! nessacery 
 mytheresa.com##+js(trusted-set-cookie, TC_PRIVACY, 1%40032%7C1%7C4525%40%402%401713310882911%2C1713310882911%2C1747006882911%40)
 
 ! reject all
@@ -1741,7 +1743,7 @@ elpais.com##+js(trusted-click-element, #pmConsentWall .pmConsentWall-button:not(
 ! https://de.euronews.com/next/2024/07/04/kohlenstoffarme-forderung-aserbaidschan-mochte-diversifizierung-des-traditionellen-energie video broken, decline tracking
 euronews.com###poool-fullscreen-widget
 
-! just nessary
+! just nessary 
 vroomly.com##+js(trusted-set-cookie, cookie_consent_202401, '{"sentry":false,"braze":false,"userpilot":false,"googleAnalytics":false,"amplitude":false,"hotjar":false,"facebookPixel":false,"googleAds":false,"kwanko":false}')
 
 ! reject
@@ -1769,7 +1771,7 @@ sportiva.shueisha.co.jp,wpb.shueisha.co.jp##+js(trusted-set-cookie, OptanonAlert
 tvn24.pl##+js(set, __tcfapi_user_acctepted, true)
 tvn24.pl###onetrust-consent-sdk
 
-! Decline
+! Decline 
 americanexpress.com##+js(trusted-click-element, button[data-testid="granular-banner-button-decline-all"], , 1000)
 
 ! Decline
@@ -1957,7 +1959,7 @@ linternaute.com##+js(rpnt, script, typeof jQuery !==, '(()=>{window.addEventList
 linternaute.com##+js(set, _gtm.consent.cm.strategy.options.cmpay.enabled, false)
 linternaute.com##.ccminsert > .jEmbedTagPlaceholder.pending > .jEmbedTagPlaceholder__content
 
-! essential only
+! essential only 
 visionapartments.com##+js(trusted-set-cookie, ota_ga_consent, eyJkYXRlIjoiMjAyNC0wOS0yOFQxODoyNToxMy40MjlaIiwibmVzY2Vzc2FyeSI6dHJ1ZSwicGVyZm9ybWFuY2UiOmZhbHNlLCJtYXJrZXRpbmciOmZhbHNlfQ==)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/25544
@@ -2050,7 +2052,7 @@ wavecon.de##+js(trusted-set-cookie, _pm_datenschutz_cookie, 80ce7170aa:false;4b0
 glamino.com##+js(trusted-set-cookie, accept, 20240307)
 glamino.com##+js(trusted-set-cookie, preference, '"necessary,preferences"')
 
-! just necessary
+! just necessary 
 schindelhauerbikes.com##+js(trusted-set-cookie, consent, '{"ad_storage":"denied","analytics_storage":"denied","functionality_storage":"granted","personalization_storage":"granted","security_storage":"granted"}')
 ! necessary
 fletcherhotelscheveningen.nl,fletcherlandgoedhotelrenesse.nl##+js(trusted-set-cookie, acceptCookies, '{"necessary":true,"preferences":false,"statistics":false,"marketing":false}')
@@ -2202,7 +2204,7 @@ dedoorbraak.be##+js(trusted-set-cookie, consent-policy, '{"ess":1,"func":0,"anl"
 
 ! Agree (cookie-wall consent)
 cmp.heise.de,cmp.am-online.com,cmp.motorcyclenews.com,consent.newsnow.co.uk,cmp.todays-golfer.com##+js(trusted-click-element, button[title="Agree"], , 1500)
-! https://www.heise.de/bestenlisten/testbericht/ugreen-nexode-pro-65w-im-test-usb-c-ladegeraet-noch-kleiner-als-der-vorgaenger/2mxgq5n
+! https://www.heise.de/bestenlisten/testbericht/ugreen-nexode-pro-65w-im-test-usb-c-ladegeraet-noch-kleiner-als-der-vorgaenger/2mxgq5n 
 ! Accept
 cmp.heise.de##+js(trusted-click-element, button[title="Zustimmen"], , 1000)
 heise.de##+js(trusted-click-element, button.sp_choice_type_11)
@@ -2218,6 +2220,7 @@ automobiles.honda.com##+js(trusted-set-cookie, OptanonAlertBoxClosed, $currentDa
 automobiles.honda.com##+js(trusted-set-cookie, OptanonConsent, 'groups=C0001:1,C0002:1,C0003:1,C0004:1', 1year, , , domain, automobiles.honda.com)
 
 ! basic
+cencenelec.eu##+js(trusted-set-cookie, cookieconsent, saved=1&functional=0&analytics=0&marketing=0, , , reload, 1)
 
 ! reject (date, Dec 31 2028 expiry)
 ivass.it##+js(trusted-set-cookie, cookiepolicy, 1-1861875183477)
@@ -2278,7 +2281,7 @@ pons.com##+js(trusted-set-cookie, pons-pure, consent-given, , , domain, .pons.co
 cnn.com##+js(trusted-set-local-storage-item, wbdLTP, 687f8fa8)
 ncaa.com##+js(trusted-set-local-storage-item, wbdLTP, 6934f2b8)
 
-! reject
+! reject 
 adidas.*##+js(trusted-click-element, div.button-wrapper > button.reject-all, '', 1500)
 
 ! non-essential
@@ -2293,7 +2296,7 @@ ilmatieteenlaitos.fi##+js(trusted-set-cookie, FMI_COOKIE_CONSENT, %7B%22ts%22%3A
 ! Necessary
 vu.lt##+js(trusted-click-element, a.cc-btn.cc-allow, , 1000)
 
-! Necessary
+! Necessary 
 krungsriasset.com##+js(trusted-set-cookie, CookieConsentResult, $currentDate$)
 krungsriasset.com##+js(set-cookie, CMSCookieLevel, 0)
 krungsriasset.com##+js(set-cookie, CookieConsentPerformance, 0)
@@ -2310,7 +2313,7 @@ taxscouts.com##+js(trusted-click-element, button[data-js="cookieConsentReject"],
 ! agree, constent wall. https://www.heute.at/
 heute.at>>##+js(trusted-click-element, button[title*="Jetzt zustimmen"], , 1600)
 
-! decline
+! decline 
 online.no,telenor.no##+js(trusted-click-element, a[id="consent_prompt_decline"], , 1000)
 
 ! Necessary
@@ -2340,7 +2343,7 @@ boursier.com##+js(trusted-click-element, a#cookie-accept, , 1000)
 ! decline
 reussir.fr##+js(trusted-click-element, button.decline-button, , 1000)
 
-! agree
+! agree 
 lesechos.fr##+js(trusted-click-element, button.inv-cmp-button.inv-font-btn, , 1800)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26727 - functional
@@ -2350,7 +2353,7 @@ lieferando.de##+js(trusted-set-cookie, customerCookieConsent, '[{"consentTypeId"
 ! Functional, expire 6 months. Search function broken
 multitronic.fi##+js(trusted-set-cookie, consentCookieV2, '{"consentAnalytics":false,"consentAds":false,"functionality_storage":true,"security_storage":true,"personalization_storage":true,"ad_storage":false,"ad_user_data":false,"ad_personalization":false,"analytics_storage":false}', 15778476)
 
-! Necessary
+! Necessary 
 krungsrifinnovate.com##+js(trusted-set-cookie, CookieConsentResult, $currentISODate$)
 krungsrifinnovate.com##+js(set-cookie, CMSCookieLevel, 0)
 krungsrifinnovate.com##+js(set-cookie, CookieConsentPerformance, 0)
@@ -2389,8 +2392,8 @@ e-pribory.cz##+js(trusted-set-cookie, cookiesRules, '{"analytics":false,"persona
 ! allow necessary
 elisa.ee##+js(trusted-click-element, cds-button[id="cookie-allow-necessary-et"], , 1000)
 
-! accept (consent wall)
-! cdn.privacy-mgmt.com / rockhard.de
+! accept (consent wall) 
+! cdn.privacy-mgmt.com / rockhard.de 
 baseendpoint.brigitte.de,baseendpoint.gala.de,baseendpoint.haeuser.de,baseendpoint.stern.de,baseendpoint.urbia.de,cmp.tag24.de,cmp-sp.handelsblatt.com,cmpv2.berliner-zeitung.de,golem.de,gamestar.de,consent.t-online.de,cmp-sp.handelsblatt.com,consent2.express.de##+js(trusted-click-element, button[title*="Zustimmen" i], ,  1000)
 rockhard.de>>##+js(trusted-click-element, button[title*="Zustimmen" i], ,  1000)
 
@@ -2445,7 +2448,7 @@ bencebutor.hu##+js(trusted-set-cookie, cookie_consent_status, '["necessary"]', ,
 ! reject
 wallester.com##+js(trusted-click-element, button.js-alert-cookie-reject, , 1000)
 
-! necessary
+! necessary 
 centrum24.pl##+js(trusted-click-element, button.button-reject, , 1000)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26787
@@ -2505,7 +2508,7 @@ fass.se##+js(trusted-set-cookie, cookie_agreement_version, cookie-agreement-V1, 
 ! reject
 metzeler.com##+js(trusted-set-cookie, cpc_en_gb, eyJhIjowLCJtIjowLCJ2IjoxLjl9)
 
-! reject
+! reject 
 outlet-pc.*##+js(trusted-set-cookie, privacy, '{"marketing":false,"analytics":false}')
 
 ! functional
@@ -2675,6 +2678,7 @@ intiqore.de##+js(trusted-set-local-storage-item, analytics_consent, '{"value":"d
 swiatleku.pl##+js(trusted-set-cookie, __CA__, ODY4ODQxMA==)
 
 ! essential only
+steuerbot.com##+js(trusted-set-local-storage-item, cookies, '{"essential":true,"performance":false,"marketing":false}')
 
 ! refuse
 bienmanger.com##+js(trusted-click-element, button[data-type="nothing"], , 1000)
@@ -2709,7 +2713,7 @@ elavon.*##+js(trusted-set-cookie, cookiesPolicy, '{"analytics":false,"marketing"
 ! decline
 wideroe.no##+js(trusted-click-element, button[data-testid="button-core-component-Avslå"], , 1000)
 
-! necessary
+! necessary 
 alhurra.com,era.be,omnipedia.app##+js(set-cookie, cookie-agreed, 2)
 alhurra.com,era.be,omnipedia.app##+js(trusted-set-cookie, cookie-agreed-version, 1.0.0)
 
@@ -3074,6 +3078,7 @@ komerso.pl,socialpress.pl##+js(trusted-set-cookie, rodoCookieSettings, '[{"purpo
 otterbox.com##+js(trusted-click-element, div#consent_prompt_decline_submit, , 1000)
 
 ! essential
+norwegian.com##+js(trusted-set-cookie, _nasStorageConsent, 'all=False&analysis=False&marketing=False&v=1')
 
 ! essential
 stoertebeker-brauquartier.com,stoertebeker.com,stoertebeker-eph.com##+js(trusted-click-element, button.js-acceptNecessaryCookies, , 1000)
@@ -3644,11 +3649,11 @@ espares.com##+js(trusted-set-cookie, cds_cs, '{"cookies":{"cookies_performance_a
 ! accept
 centralthe1card.com##+js(trusted-click-element, button#btnAcceptPDPA, , 1000)
 
-! accept, no stats set
+! accept, no stats set 
 centralthe1card.com##+js(set-cookie, CMSCookieLevel, 1000)
 centralthe1card.com##+js(trusted-set-cookie, CookieConsentResult, $now$)
 
-! reject
+! reject 
 londonpicturearchive.org.uk##+js(trusted-set-local-storage-item, collage_public/web/CookieSettings, '{"lastModified":1,"functional":false,"analytics":false,"targeting":null}')
 
 ! reject
@@ -3768,7 +3773,7 @@ merkur.dk##+js(trusted-click-element, .is-open .o-cookie__overlay .o-cookie__con
 ! functional
 apk-vk.at##+js(trusted-set-cookie, cb_permissions, '["Notwendige"]')
 
-! (mandatory only) deichmann.com/TR/tr/shop/welcome.html
+! (mandatory only) deichmann.com/TR/tr/shop/welcome.html 
 deichmann.com##+js(trusted-click-element, a[onclick="consentLayer.buttonAcceptMandatory();"], , 1000)
 
 ! basic
@@ -3851,13 +3856,14 @@ rodekruis.be##+js(trusted-set-cookie, consents, '{"marketing":false,"marketing.m
 ! intersport.gr
 intersport.gr,intersport.bg,intersport.com.cy,intersport.ro##+js(trusted-click-element, div[data-vtest="reject-all"], , 1000)
 
-! necessary
+! necessary 
 mega.io##+js(trusted-set-cookie, cookieConsent, '{"preferences":false,"analytics":false,"marketing":false}')
 
 ! necessary
 ticsante.com,techopital.com##+js(trusted-click-element, button#consentRefuseAllCookies, , 1000)
 
 ! basic
+mbhbank.hu##+js(trusted-set-cookie, cookieBasic, $now$)
 
 ! decline
 millenniumprize.org##+js(trusted-click-element, button.cookie-consent__button--decline, , 1000)
@@ -3871,7 +3877,7 @@ pointomega.de##+js(trusted-set-local-storage-item, cookieMonster, 'war schon da'
 ! necessary + pref
 ellisphere.com##+js(trusted-set-cookie, CookieConsent, {necessary:true%2Cpreferences:false%2Cstatistics:false%2Cmarketing:false}, 1year)
 
-! necessary
+! necessary 
 peterstaler.de,blackforest-still.de##+js(trusted-click-element, button.p-button.p-privacy-settings__accept-selected-button, , 2500)
 
 ! reject
@@ -4055,6 +4061,7 @@ medimax.de##+js(trusted-click-element, button.cookies-overlay-dialog__save-btn, 
 
 ! elavon.*
 elavon.*##.cookiePolicyAccepted
+elavon.*##+js(trusted-set-cookie, cookiesPolicy, '{"analytics":false,"marketing":false,"functional":false,"essential":true}')
 elavon.co.uk,elavon.ie##+js(trusted-set-cookie, gdpr_preferences, '{"consent":false,"pref":{"analytics":0,"targeting":0,"thirdparty":0},"ts":1}')
 
 ! reject
@@ -4109,7 +4116,7 @@ jobsireland.ie##+js(trusted-set-cookie, cconsent, '{"version":1,"categories":{"n
 ! https://www.moviepass.com/ - essential only
 moviepass.com##+js(trusted-set-cookie, consent-policy, '{"ess":1,"func":0,"anl":0,"adv":0,"dt3":0}')
 
-! https://hitchcoq.order.app.hd.digital/menus
+! https://hitchcoq.order.app.hd.digital/menus 
 hitchcoq.de##+js(trusted-set-cookie, gox_cookie_consent, websiteTranslator)
 hitchcoq.order.app.hd.digital##+js(trusted-set-cookie, complianceCookie, '{"necessary":true,"statistics":false,"marketing":false}')
 
@@ -4704,6 +4711,7 @@ chronext.com,chronext.co.uk##+js(trusted-click-element, button[aria-label="Only 
 chronext.fr##+js(trusted-click-element, button[aria-label="Seulement nécessaire"], , 1000)
 chronext.nl##+js(trusted-click-element, button[aria-label="Alleen noodzakelijk"], , 1000)
 chronext.it##+js(trusted-click-element, button[aria-label="Solo necessario"], , 1000)
+chronext.nl##+js(trusted-click-element, button[aria-label="Alleen noodzakelijk"], , 1000)
 
 ! continue without accepting
 galerieslafayette.com##+js(trusted-click-element, a#optout_link, , 1000)
@@ -4838,7 +4846,7 @@ cocote.com##+js(trusted-set-cookie, cookieChoices, '{"search":"disable","weight"
 ! selction
 berlinale.de##+js(trusted-click-element, button.it-cc__button-decline, , 1000)
 
-! Necessary
+! Necessary 
 engaro.sk,engaro.hu##+js(trusted-set-cookie, cookiesRules, '{"analytics":false,"personalized":false,"ads":false}')
 
 ! accept
@@ -5173,7 +5181,7 @@ amazon.jobs##+js(trusted-set-cookie, cookie_preferences, '{"advertising":false,"
 onfy.de##+js(trusted-set-cookie, onfy_consents, necessary=unbedingt_erforderliche_cookies&targeting=&functional=&performance=)
 onfy.de##+js(set-cookie, onfy_consents_version, 2, , reload, 1)
 
-! reject
+! reject 
 volkswagen-newsroom.com##+js(trusted-click-element, button.btn-secondary, , 1800)
 
 ! reject
@@ -5229,6 +5237,7 @@ pevgrow.com##+js(trusted-click-element, a#alcaCookieKo, , 1000)
 antwerpdiamonds.direct##+js(trusted-set-cookie, cookieConsentPrefs, '{"cg_essential":1,"cg_analytical":0,"cg_marketing":0,"expire":182,"secure":1}')
 
 ! accept, needed for video embeds
+ioplus.nl##+js(set-local-storage-item, consentInteraction, true)
 ioplus.nl##+js(trusted-set-local-storage-item, consentSettings, '{"essential":true,"embeds":true}')
 
 ! https://github.com/uBlockOrigin/uAssets/issues/27522
@@ -5415,6 +5424,7 @@ southparkstudios.com##+js(trusted-click-element, button[id="ketch-banner-button-
 southparkstudios.nu##+js(trusted-set-cookie, _swb, ce58de8a-3d03-4cf7-a8ac-cc8f5573e48f, 1year)
 
 ! functional
+app.trakt.tv##+js(trusted-click-element, button[aria-label="Accept functional cookies only"], , 1000)
 
 ! Just allow video and maps, no tracking
 sport-kessler.com##+js(trusted-set-cookie, cst_consent_aspects, 'Vimeo,Youtube,GoogleMaps')
@@ -5867,7 +5877,7 @@ eshentai.tv##.aviso
 ! https://www.reddit.com/r/uBlockOrigin/comments/sla82r/how_to_fix_blurring_on_this_website/
 meteoblue.com##+js(set, mb.advertisingShouldBeEnabled, false)
 
-! cristelageorgescu. ro anti right click, select, copy, f-key
+! cristelageorgescu. ro anti right click, select, copy, f-key 
 cristelageorgescu.ro##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
 cristelageorgescu.ro##+js(acs, document.oncontextmenu)
 cristelageorgescu.ro##+js(aopr, disableSelection)
@@ -5962,7 +5972,7 @@ adpres.ro##+js(aopw, stopPrntScr)
 ! erinsakura. com anti copy
 erinsakura.com##+js(aeld, copy)
 
-! baixedetudo.net. br anti right click / copy / ctrl U / F12
+! baixedetudo.net. br anti right click / copy / ctrl U / F12 
 baixedetudo.net.br##+js(aopw, document.oncontextmenu)
 baixedetudo.net.br##+js(aeld, /copy|keydown/)
 
@@ -6907,7 +6917,7 @@ phimlongtieng.net##+js(acs, setInterval, stateObject)
 phimlongtieng.net##+js(acs, setTimeout, debugger)
 phimlongtieng.net##+js(aopr, devtoolsDetector)
 
-! blog.verselemzes. hu anti: right click, select, f-keys
+! blog.verselemzes. hu anti: right click, select, f-keys 
 verselemzes.hu##+js(acs, jQuery, contextmenu)
 verselemzes.hu##+js(acs, jQuery, keyCode)
 verselemzes.hu##+js(aopr, document.onselectstart)
@@ -6948,7 +6958,7 @@ entra.news,microsoftsecurityinsights.com,substack.com##+js(trusted-set-cookie, i
 wallpaperaccess.com##+js(aeld, mousedown, dispatch)
 
 ! anti devtools
-! https://fc.freestreams-live1.tv/espn-sur/
+! https://fc.freestreams-live1.tv/espn-sur/ 
 ! https://fc.freestreams-live1.tv/bein-sports-en/
 ! https://daddylivehd.sx/embed/stream-345.php
 ! https://thread.pfg.pw/#reddit/r/uBlockOrigin/comments/1gkmdcp/usatvgolive_adblocker_detected_overlay/
@@ -7103,6 +7113,7 @@ cespun.eu##+js(rmnt, script, contextmenu)
 cespun.eu##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
 
 ! copy manipulation
+libertatea.ro##+js(aeld, copy)
 
 ! streamvid. net anti right click, copy, dev tools
 streamvid.net##+js(aeld, contextmenu)
@@ -7307,7 +7318,7 @@ bembed.net,embedv.net,listeamed.net,v6embed.xyz,vembed.*,vid-guard.com##+js(nost
 ! anti web proxy (google translator) which force redirect users back to the original page
 www-liverpoolecho-co-uk.translate.goog,www-themirror-com.translate.goog,www-football-london.translate.goog,www-devonlive-com.translate.goog,www-cornwalllive-com.translate.goog,www-glasgowlive-co-uk.translate.goog,www-kentlive-news.translate.goog,www-essexlive-news.translate.goog,www-lincolnshirelive-co-uk.translate.goog,www-leeds--live-co-uk.translate.goog,www-insider-co-uk.translate.goog##+js(rmnt, script, loc.hostname)
 techcrunch-com.translate.goog##.loading-text:remove-class(loading-text)
-economictimes-indiatimes-com.translate.goog##+js(rmnt, script, var lh = location.host;)
+economictimes-indiatimes-com.translate.goog##+js(rmnt, script, var lh = location.host;) 
 
 ! ipphone-warehouse.com anti contextmenu, f-keys, select, copy
 ipphone-warehouse.com##body:remove-attr(contextmenu)
@@ -7488,6 +7499,7 @@ phimfit.com##+js(nosiif, debugger)
 phimfit.com##+js(nostif, _detectLoop)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/24842 - anti right click
+repack-games.com##+js(acs, jQuery, contextmenu)
 
 ! https://mangareader.to/read/mizudako-chan-kara-wa-nigerarenai-68439/en/chapter-0 anti right click
 mangareader.to##+js(aeld, contextmenu, _0x)
@@ -8017,7 +8029,7 @@ tools.jabrek.net##+js(no-fetch-if, www3.doubleclick.net)
 ! https://forums.lanik.us/viewtopic.php?f=91&t=40459
 impots.gouv.fr##+js(set, PASSER_videoPAS_apres, 0)
 
-! flickr.com "Upgrade to Flickr Pro to hide these ads"
+! flickr.com "Upgrade to Flickr Pro to hide these ads" 
 flickr.com##.moola-search-view:has-text(hide these ads)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/28015
@@ -11566,9 +11578,9 @@ invado.pl##*:style(-webkit-touch-callout: default !important; -webkit-user-selec
 ! https://github.com/uBlockOrigin/uAssets/pull/9989
 !#if env_mobile
 blog.csdn.net##.btn_open_app_prompt_div
-blog.csdn.net##.btn_mod
+blog.csdn.net##.btn_mod  
 blog.csdn.net##.readall_box
-blog.csdn.net##.feed-Sign-span
+blog.csdn.net##.feed-Sign-span  
 blog.csdn.net##.weixin-shadowbox
 blog.csdn.net##.article_content:style(overflow:auto !important;height:auto !important)
 jianshu.com##.call-app-btn
@@ -11716,7 +11728,7 @@ wenku.baidu.com##+js(aeld, /contextmenu|dragstart|keydown/, event.dispatch.apply
 ||hm.baidu.com/hm.js
 
 ! https://github.com/uBlockOrigin/uAssets/issues/10976
-dhd24.com#@#.adunit
+dhd24.com#@#.adunit  
 
 ! https://github.com/uBlockOrigin/uAssets/issues/10982
 ||jianbiaoku.com/content/js/copyFun.js$script,1p
@@ -11797,7 +11809,7 @@ farm-ro.desigusxpro.com##+js(aopr, document.oncopy)
 ! linkmate. xyz f-keys
 linkmate.xyz##+js(aeld, , key)
 
-! yhocdata. com f-keys copy select
+! yhocdata. com f-keys copy select 
 yhocdata.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
 yhocdata.com##+js(aopr, contentprotector)
 
@@ -12490,7 +12502,7 @@ raindropteamfan.com##*:style(-webkit-touch-callout: default !important; -webkit-
 bluemediafile.*##+js(set, Time_Start, 0)
 bluemediafile.*##+js(nano-sib, i--, , 0.02)
 
-! https://github.com/uBlockOrigin/uAssets/issues/17935
+! https://github.com/uBlockOrigin/uAssets/issues/17935 
 ilife97.com##+js(aopw, document.oncontextmenu)
 ilife97.com##+js(aopw, document.ondragstart)
 ilife97.com##:root:style(user-select: unset !important;)
@@ -13459,6 +13471,7 @@ nebula.tv##+js(trusted-replace-argument, Storage.prototype.setItem, 0, json:"fre
 @@||u.gg^$ghide
 
 ! https://www.pokeos.com/ - anti-adb banners
+pokeos.com##+js(no-fetch-if, doubleclick)
 ||pokeos.com/pokeos-uploads/ads/adblock/$image
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/156165
@@ -13796,7 +13809,7 @@ elektroda.pl##+js(nostif, typeof loadElement)
 ! https://github.com/uBlockOrigin/uAssets/issues/33018
 enternity.gr##+js(trusted-replace-argument, document.getElementById, 0, json:"header", condition, /^[A-Za-z]{12}$/)
 
-! https://github.com/uBlockOrigin/uAssets/issues/33009
+! https://github.com/uBlockOrigin/uAssets/issues/33009 
 cografyahocasi.com##+js(acs, document.addEventListener, preventDefault, /^data:text\/javascript/)
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/232187
@@ -14952,7 +14965,7 @@ cracksmid.com##div[style=""] > center > center
 ! https://github.com/uBlockOrigin/uAssets/pull/14985
 ||skymods.net^$all
 
-! torrdroidforpc. com
+! torrdroidforpc. com 
 ||tinyurl.com/setup-full-version$doc
 
 ! https://youtu.be/RfE_MreLSIM?t=183
@@ -16261,6 +16274,7 @@ cracksmid.com##div[style=""] > center > center
 ||candycandypop.com^$doc
 ||showa-klub.com^$doc
 ||colorfulromance.com^$doc
+||gmatch.jp^$doc
 ||blue-uranai.com^$doc
 ||bm-bluemoon.com^$doc
 ||kinun-777.com^$doc
@@ -18378,6 +18392,7 @@ www.cambe.pr.gov.br##+js(noeval-if, tigervip2)
 ! https://www.virustotal.com/gui/url/83f4006efa9dddfb7b6df6dda5a39e9e591906623eab4e0818b145fde7748bee
 ||cere.network/*-dhlshipmailchecker.shtml^$doc
 ! https://www.virustotal.com/gui/url/78a9667c1b6380afdc50c5a0f20f2bd228ee2f6e354c8ea6e8acb0325236f6c2
+||myjobdhl.earcu.com^$all
 
 ! whatsapp
 ! https://www.virustotal.com/gui/url/a4c7013f5435188514d6f397a43489fa24f2fb6d1c2ed224b7974b847f8a8a00
@@ -19886,6 +19901,7 @@ rapidkil.com.au##+js(aost, XMLHttpRequest, /wp-content)
 /^https:\/\/help-\d{8}\.[a-z0-9]{6}-\d{2}\.click\//$doc,to=click|~facebook.com
 
 ! https://www.reddit.com/r/Scams/comments/1itaq6g/not_sure_if_this_text_from_the_irs_is_a_scam_or/
+||irs.gov.*.com^$doc
 
 ! https://www.reddit.com/r/Scams/comments/1it0wrf/parking_fine_scam_spoofing_as_the_uk_government/
 ||govuk.*.top^$doc
@@ -20068,8 +20084,10 @@ rapidkil.com.au##+js(aost, XMLHttpRequest, /wp-content)
 ||zlibrary.st^$doc
 ||z-lib.wiki^$doc
 ! windows activator
+||ativadorkmspico.com^$doc
 ||dazactivator.com^$doc
 ||get-kmspico.com^$doc
+||getkmspico.com^$doc
 ||getkmspico.medium.com^$doc
 ||kms-pc.com^$doc
 ||kmspico-mafia.com^$doc
@@ -20080,12 +20098,15 @@ rapidkil.com.au##+js(aost, XMLHttpRequest, /wp-content)
 ||kmspico.co^$doc
 ||kmspico.dev^$doc
 ||kmspico.download^$doc
+||kmspico.io^$doc
+||kmspico10.com^$doc
 ||kmspicoativador.org^$doc
 ||kmspicodownloads.com^$doc
 ||kmspicofficial.pages.dev^$doc
 ||massgrav.zapto.org^$doc
 ||massgrave.hopto.org^$doc
 ||official-kmspico.com^$doc
+||officialkmspico.com^$doc
 
 ! https://x.com/masaomi346/status/1957964751956504855
 .com/assets/index_1.html?theme=$frame,1p
@@ -26061,7 +26082,7 @@ xproxxx.org###custom_html-5
 ! nyaa.unblocked.id + unblocked.id ad
 unblocked.id##+js(rmnt, script, push)
 unblocked.id,uproxy2.*,unblock2.*##[href^="https://vpnk.net/"]
-unblocked.id,uproxy2.*,unblock2.*##[onclick*="vpnk.net/?vpn"]
+unblocked.id,uproxy2.*,unblock2.*##[onclick*="vpnk.net/?vpn"] 
 ||searchtv.net/vpn-$doc
 ||vpnk.net/?vpn$doc
 
@@ -29556,7 +29577,7 @@ erome.com##.ads
 ! https://github.com/uBlockOrigin/uAssets/issues/13314
 @@||g.doubleclick.net/tag/js/gpt.js$script,redirect-rule,domain=pomponik.pl
 
-! https://github.com/AdguardTeam/AdguardFilters/issues/118844
+! https://github.com/AdguardTeam/AdguardFilters/issues/118844 
 trytutorial.com##+js(aopr, ai_run_scripts)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/13317
@@ -29778,7 +29799,7 @@ moviegan.*##+js(no-xhr-if, ads)
 moviegan.*##+js(acs, document.createElement, l.parentNode.insertBefore(s)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/13639
-! bc.vc / bcvc. xyz (ex .live)
+! bc.vc / bcvc. xyz (ex .live) 
 bcvc.*##+js(aopr, open)
 bc.vc##+js(nowoif)
 *$frame,3p,domain=bc.vc
@@ -30003,7 +30024,7 @@ filemooon.top##+js(noeval-if, popunder)
 embedmoon.*,filemoon.*,kerapoxy.*##+js(acs, document.querySelectorAll, popMagic)
 embedmoon.*,filemoon.*,kerapoxy.*##+js(acs, Math, /window\['(?:\\x[0-9a-f]{2}){2}/)
 filemoon-59t9ep5j.xyz,filemoon-nv2xl8an.xyz##+js(acs, Math.floor, urls.length)
-*$script,3p,denyallow=gstatic.com,domain=filemoon-59t9ep5j.xyz|filemoon-nv2xl8an.xyz
+*$script,3p,denyallow=gstatic.com,domain=filemoon-59t9ep5j.xyz|filemoon-nv2xl8an.xyz 
 ||filemoon.nl/ad/imp?$xhr,redirect-rule=nooptext
 ||filemoon.in/dl
 ||filemoon.in/js/custom_pop.js
@@ -31124,7 +31145,7 @@ fembed9hd.com##+js(aopr, __Y)
 woiden.id##+js(no-fetch-if, googlesyndication)
 @@||woiden.id^$ghide
 
-! npttech antiadblock script https://github.com/uBlockOrigin/uAssets/issues/8528#issuecomment-1294606224
+! npttech antiadblock script https://github.com/uBlockOrigin/uAssets/issues/8528#issuecomment-1294606224 
 ! https://github.com/uBlockOrigin/uAssets/issues/25571
 ||npttech.com/advertising.js^$script,3p,redirect=noop.js
 
@@ -31493,7 +31514,7 @@ tvtv.ca,tvtv.us##.css-1352p5e:style(height: 2400px !important;)
 tvtv.ca,tvtv.us##.css-1s6rfoz:style(height: 2400px !important;)
 tvtv.ca,tvtv.us##.css-1wm768n:style(height: 1560px !important;)
 tvtv.ca,tvtv.us##.MuiDialog-paperScrollPaper > .MuiDialogContent-root + .MuiBox-root
-tvtv.ca,tvtv.us##.css-1umi0ps:style(margin-top:0 !important;)
+tvtv.ca,tvtv.us##.css-1umi0ps:style(margin-top:0 !important;) 
 
 !#if env_mobile
 tvtv.ca,tvtv.us##.css-1wrjilj:style(margin-top: 0 !important; height: 2400px !important;)
@@ -33470,7 +33491,7 @@ streamvid.net##+js(rmnt, script, adblock)
 !#endif
 streamvid.net##^script:has-text(adblock)
 *$script,3p,denyallow=cloudflare.com,domain=streamvid.net
-
+ 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/149877
 thichcode.net##+js(set, detectAdBlock, noopFunc)
 
@@ -36243,7 +36264,7 @@ metrolagu.cam,poop.*##+js(nowoif)
 metrolagu.cam##+js(no-fetch-if, googlesyndication)
 /adus.js|$script,domain=metrolagu.cam|poop.*
 ||doood.cam^$popup,3p
-! videos broken
+! videos broken 
 ||metrolagu.cam^$badfilter
 ||berlagu.com^$badfilter
 
@@ -38702,7 +38723,7 @@ eloshapes.com##div[id^="promo-slider-"]
 ! filmyhub.one, anime4u.xyz, hublinks.xyz antiadb
 ||pagead2.googlesyndication.com/pagead/js/google_top_exp.js$script,redirect=noopjs
 
-! https://github.com/uBlockOrigin/uAssets/issues/24110
+! https://github.com/uBlockOrigin/uAssets/issues/24110 
 @@||fundingchoicesmessages.google.com/f^$script,domain=teve2.com.tr
 
 ! https://en.filerox.com/mac/utilities-tools, popup and scroll lock
@@ -40808,8 +40829,9 @@ wired.com##[class^="adv"]
 wired.com##.failsafe-desktop
 ! https://github.com/NanoMeow/QuickReports/issues/1751#issuecomment-591741616
 wired.com##.consumer-marketing-unit
-! https://www.reddit.com/r/uBlockOrigin/comments/1ivtgbs/wiredcom_detection_or_paywall/
+! https://www.reddit.com/r/uBlockOrigin/comments/1ivtgbs/wiredcom_detection_or_paywall/ 
 ! Fake paywall, users with ads can read articles once, need to clear all cookies and data to reproduce
+@@||wired.com^$ghide
 wired.com##+js(set, cns.library, true)
 wired.com##+js(trusted-replace-argument, document.querySelectorAll, 0, json:"#app-root", condition, google_ads_iframe)
 wired.com##.full-bleed-ad
@@ -41806,7 +41828,7 @@ filespayouts.com##+js(rmnt, script, window.open)
 /public/js/dublocker.js^$script,1p
 
 ! https://pandamovies.org/watch-oil-for-days-6-movie-online-free
-! An EL rule is not applied to player.
+! An EL rule is not applied to player. 
 ||bigwarp.io^$csp=script-src 'self' data: 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' www.gstatic.com cdn.jsdelivr.net maxcdn.bootstrapcdn.com
 
 ! bookshared. org detection
@@ -42399,6 +42421,7 @@ vidsonic.net##+js(aeld, error, /adblock/i)
 animenexus.in##+js(nowoif, _blank)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/27954
+html5.gamedistribution.com###gd__adblocker__overlay
 
 ! https://github.com/uBlockOrigin/uAssets/issues/27980
 !#if cap_html_filtering
@@ -42758,7 +42781,7 @@ y2meta.mobi##+js(nowoif, !y2meta)
 ! https://github.com/uBlockOrigin/uAssets/issues/28737
 ! === Filtros para redecanais.* ===
 ||cdn.jsdelivr.net/npm/disable-devtool@$script,domain=redecanais.*
-redecanais.*##+js(aopr, ConsoleBan)
+redecanais.*##+js(aopr, ConsoleBan) 
 redecanais.*##+js(aopr, disableDevtool)
 redecanais.*##+js(aopr, ondevtoolopen)
 redecanais.*##+js(aopr, onkeydown)
@@ -43258,7 +43281,7 @@ artificialnudes.com,asianal.xyz,asianmassage.xyz,bdsmkingdom.xyz,brunettedeepthr
 ! https://github.com/uBlockOrigin/uAssets/issues/29370
 freegames.com##+js(nostif, moneyDetect)
 
-! nsfw aagmaal. com
+! nsfw aagmaal. com 
 cdn1.site##+js(nowoif)
 cdn1.site##+js(rmnt, script, justDetectAdblock)
 cdn1.site##+js(acs, EventTarget.prototype.addEventListener, delete window)
@@ -45076,7 +45099,7 @@ splay.id##+js(nowoif, maddenwiped)
 
 ! https://github.com/AdguardTeam/AdguardFilters/commit/de963031c979154ea1aa3c5a745f6599c78f4c6e
 chichi-pui.com##:not(:matches-path(/fanza/)) section:has(> div.c-section-title-button > a[href^="/fanza/"])
-chichi-pui.com##:not(:matches-path(/fanza/))
+chichi-pui.com##:not(:matches-path(/fanza/)) 
 chichi-pui.com##:not(:matches-path(/fanza/)) .p-image-cards__item:has(> a.gtm-event-click)
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/227874
@@ -45655,6 +45678,7 @@ sports-arena.space##+js(nostif, adblock)
 ##.flex a[href^="http://adpostup.com/"]
 
 ! User deleted issue: Filter ensures no need for default mode to be complete in uBOL
+streamvid.dev##.ad_mobile
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33295
 @@||hytale-servers.net^$ghide
@@ -46356,6 +46380,7 @@ xfeed.com##.hill-top-slot
 xfeed.com##.bottom-outstream
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1wwi2ar/need_help_website_is_recognizing_ublock_origin/
+xboxdynasty.de##+js(rmnt, script, /adblock/i)
 ||xboxdynasty.de/wp-content/plugins/xd-performance/assets/ads.js
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34699
@@ -49279,6 +49304,7 @@ athlonsports.com,autoblog.com,bikemag.com,dengarden.com,mensfitness.com,mensjour
 ||html-load.com/loader.min.js$domain=badmouth1.com|freemcserver.net
 ||content-loader.com/loader.min.js$redirect=noopjs,domain=mlbpark.donga.com
 dogdrip.net##+js(no-fetch-if, /ad\.doubleclick\.net|static\.dable\.io/)
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js|$script,xhr,domain=dogdrip.net
 @@||static.criteo.net/js/ld/publishertag.prebid.js|$xhr,domain=dogdrip.net
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js|$script,domain=dogdrip.net
 @@*$ghide,domain=dogdrip.net
@@ -51549,6 +51575,7 @@ thedailybeast.com##^html > head > meta[name="template"]:not([content="cheat"]):u
 
 ! interstitial if views >= interstitial.counter
 pornhub.com##+js(set-cookie, views, 1)
+pornhub.*##.watchpageAd
 
 ! Ignore generic cosmetic filters mitigation
 apnews.com##.SovrnAd
@@ -51643,7 +51670,9 @@ dailymotion.com##+js(json-prune-xhr-response, advertising, , propsToMatch, .json
 ! https://github.com/uBlockOrigin/uAssets/issues/31350
 !#if !env_chromium
 geo.dailymotion.com##+js(xml-prune, [breakId], , _VMAP_)
+geo.dailymotion.com##+js(set, DMP_ENABLE_ADS, false)
 !#else
+www.dailymotion.com>>,~google.com##+js(xml-prune, [breakId], , _VMAP_)
 !#endif
 
 ! https://github.com/uBlockOrigin/uAssets/pull/30275
@@ -53289,6 +53318,7 @@ $image,3p,denyallow=cdn77.org|fpbns.net|globalcdn.co|others-cdn.com|rncdn7.com|s
 !#endif
 @@||www.pussyspace.com/ajax/contact/exo-logo.png|
 @@||www.pussyspace.com/upload/no_img.jpg|
+@@||www.pussyspace.com/favicon.ico|
 @@||www.pussyspace.com/class/captcha/captcha.php|
 @@||www.pussyspace.com/class/captcha/arrow.png|
 @@||www.pussyspace.com/player/loading.gif|
@@ -53296,6 +53326,7 @@ $image,3p,denyallow=cdn77.org|fpbns.net|globalcdn.co|others-cdn.com|rncdn7.com|s
 @@||www.pussyspace.com/style/img/navbg.hover.png|
 @@||www.pussyspace.net/ajax/contact/exo-logo.png|
 @@||www.pussyspace.net/upload/no_img.jpg|
+@@||www.pussyspace.net/favicon.ico|
 @@||www.pussyspace.net/class/captcha/captcha.php|
 @@||www.pussyspace.net/class/captcha/arrow.png|
 @@||www.pussyspace.net/player/loading.gif|
@@ -62398,11 +62429,14 @@ techdracula.com##ins.adsbygoogle
 @@||svonm.com/hd-main.js$script,domain=kicker.de|kino.de|videos.giga.de|video.spieletipps.de,badfilter
 !#endif
 !#if env_firefox
+@@||svonm.com/hd-main.js$script,domain=kicker.de|kino.de|videos.giga.de|video.spieletipps.de,badfilter
 !#endif
 !#if env_mobile
+@@||svonm.com/hd-main.js$script,domain=kicker.de|kino.de|videos.giga.de|video.spieletipps.de,badfilter
 !#endif
 
 ! https://github.com/uBlockOrigin/uAssets/issues/5186
+||fwmrm.net/ad/*$script,redirect=noopjs,domain=nationalgeographic.com
 @@||fwmrm.net/*/fox_live/AdManager.js$script,domain=nationalgeographic.com
 
 ! https://github.com/easylist/easylist/issues/3261#issuecomment-483481215
@@ -62511,7 +62545,7 @@ vg.no###global-navigation:style(z-index: 9999 !important;)
 ! https://github.com/easylist/easylist/issues/9743#issuecomment-971891354
 insider.co.uk##[id^="div-gpt-ad"]:style(width:1px!important;height:1px!important;min-height:1px!important)
 
-! https://github.com/easylist/easylist/issues/10035#issuecomment-994852233
+! https://github.com/easylist/easylist/issues/10035#issuecomment-994852233 
 danica.no,danicapension.dk,danskebank.co.uk,danskebank.com,danskebank.dk,danskebank.fi,danskebank.no,danskebank.se,danskeci.com#@#.cookie-consent-banner
 danica.no,danicapension.dk,danskebank.co.uk,danskebank.com,danskebank.dk,danskebank.fi,danskebank.no,danskebank.se,danskeci.com#@#.cookie-consent-banner:not(body)
 danica.no,danicapension.dk,danskebank.co.uk,danskebank.com,danskebank.dk,danskebank.fi,danskebank.no,danskebank.se,danskeci.com#@#.cookie-consent-banner-modal
@@ -62851,6 +62885,7 @@ $removeparam=yclid
 ! https://github.com/AdguardTeam/AdguardFilters/issues/120318 if ads on PC is clicked
 $removeparam=aiad_clid
 ! https://segmentify.github.io/segmentify-dev-doc/integration_web/
+$removeparam=_sgm_campaign
 $removeparam=_sgm_source
 $removeparam=_sgm_action
 ! drip.com https://help.drip.com/hc/en-us/articles/4424695632269-Suppress-s-From-Rendered-Links
@@ -63254,6 +63289,9 @@ $removeparam=ri,to=khb-tv.co.jp|kab.co.jp|kfb.co.jp|maidonanews.jp|ncctv.co.jp|y
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240089
 ||vivareal.com.br^$removeparam=source
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240278
+||bookbang.jp^$removeparam=ui_campaign
+||bookbang.jp^$removeparam=ui_medium
+||bookbang.jp^$removeparam=ui_source
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240006
 ||video.unext.jp^$removeparam=abm
 ||video.unext.jp^$removeparam=adid
@@ -65198,6 +65236,7 @@ $removeparam=ici,to=shein.co.uk|shein.com
 ! TikTok will show a "502 Bad Gateway" message. So we need to remove "referrer" in request header as well.
 ||tiktok.com/view/product/$removeheader=request:referer
 ! https://github.com/AdguardTeam/AdguardFilters/issues/225183
+||tiktok.com^$removeparam=_t
 ! https://github.com/AdguardTeam/AdguardFilters/issues/192966
 ||tiktok.com$removeparam=referer_video_id
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-4978150
@@ -65215,6 +65254,7 @@ $removeparam=ici,to=shein.co.uk|shein.com
 ||tiktok.com^$removeparam=_d
 ||tiktok.com^$removeparam=share_link_id
 ||tiktok.com^$removeparam=u_code
+||tiktok.com^$removeparam=_r
 ! email/copy link function
 ||tiktok.com/@*/video/*$removeparam=is_from_webapp
 ||tiktok.com/@*/video/*$removeparam=sender_device
@@ -65937,6 +65977,7 @@ $removeparam=a_aid,domain=expressvpn.com|vpnarea.com|wook.pt|affiliate.privatevp
 ||instagram.com^$removeparam=igsh
 $removeparam=igshid,to=instagram.com|threads.com|threads.net
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-18457419
+||instagram.com^$removeparam=click_source
 !
 ! https://github.com/AdguardTeam/AdguardFilters/issues/89768
 ||mediamarkt.com.tr^$removeparam=rbtc
@@ -66583,6 +66624,7 @@ adguard.info,adguard.com,adguard.app##.hello_from_adguard_tracking_params
 @@||businessinsider.com.pl/*&srcc=ucs$removeparam=utm_source
 ! https://github.com/AdguardTeam/AdguardFilters/issues/34644
 ! https://github.com/AdguardTeam/AdguardFilters/issues/63522
+@@||onet.pl/?utm_source=$removeparam
 ! https://github.com/ClearURLs/Rules/issues/30
 @@||tix.axs.com^$removeparam
 ! https://github.com/AdguardTeam/AdguardFilters/issues/100285
@@ -66946,6 +66988,7 @@ tacobell.com##+js(set, bmak.js_post, false)
 ||wannads.com/api/track/fingerprint^
 
 ! https://github.com/uBlockOrigin/uAssets/issues/10690
+||wuzhuiso.com^$removeparam=src
 
 ! https://github.com/uBlockOrigin/uAssets/pull/10610
 ||va.huya.com^
@@ -67206,16 +67249,16 @@ bikesales.com.au##^html > head > :is([name="canonical"], [rel="canonical"]):not(
 *$permissions=idle-detection=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 *$permissions=keyboard-map=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ! Privacy sandbox - https://developers.google.com/privacy-sandbox/private-advertising/setup/web/permissions-policy
-! Private State Tokens
+! Private State Tokens 
 *$permissions=private-state-token-issuance=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 *$permissions=private-state-token-redemption=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 !#if !ext_ubol
-! Attribution Reporting
+! Attribution Reporting 
 *$permissions=attribution-reporting=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
-! Federated Credential Management
-! Private Aggregation
+! Federated Credential Management 
+! Private Aggregation 
 *$permissions=private-aggregation=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
-! Protected Audience
+! Protected Audience 
 *$permissions=join-ad-interest-group=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 *$permissions=run-ad-auction=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ! Shared Storage, Storage Access, requestStorageAccessFor = Related to third-party cookies
@@ -68033,7 +68076,7 @@ bostonscally.com##+js(remove-cookie, /__ta_|_shopify_y/, when, scroll keydown)
 ||api.intelligems.io/v*/track|
 ! https://www.4gamers.com.tw/
 4gamers.com.tw##+js(remove-cookie, _pkc, when, scroll keydown)
-! https://eu.4game.com/
+! https://eu.4game.com/ 
 4game.com##+js(trusted-set-cookie, trk, , 0, , domain, .4game.com)
 4game.ru##+js(trusted-set-cookie, trk, , 0, , domain, .4game.ru)
 4game.com,4game.ru##+js(set-local-storage-item, /fingerprint|trackingEvents/, $remove$)
@@ -68088,41 +68131,89 @@ gala.com##+js(set-local-storage-item, _gal1, $remove$)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/249209
 $removeparam=googsrc
 ! Google ads/analytics
+$removeparam=gbraid
+$removeparam=wbraid
+$removeparam=gclsrc
+$removeparam=gclid
 ! https://support.google.com/google-ads/answer/13327296
+$removeparam=gad_source
 ! https://support.google.com/analytics/answer/16479993
+$removeparam=gad_campaignid
 ! https://support.google.com/analytics/answer/10071811
+$removeparam=_gl
 ! https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters
+$removeparam=dclid
 ! https://support.google.com/analytics/answer/11479699
 ! https://github.com/AdguardTeam/AdguardFilters/issues/162080
 ! https://github.com/DandelionSprout/adfilt/issues/715
+$removeparam=srsltid
 ! Facebook analytics
+$removeparam=fbclid
+$removeparam=fb_action_ids
+$removeparam=fb_action_types
+$removeparam=fb_comment_id
+$removeparam=fb_ref
+$removeparam=fb_source
 ! https://github.com/AdguardTeam/AdguardFilters/issues/216021
 ! https://theatlass.com/resources/docs/set-up-facebook-ads/
+$removeparam=fbadid
 ! https://www.facebook.com/share/v/1Be1TsrZBw/?mibextid=wwXIfr
+||facebook.com^$removeparam=mibextid
+||facebook.com^$removeparam=rdid
 ! https://www.facebook.com/share/p/19oiH7iTxz/
 ||facebook.com^$removeparam=share_url
 ! Yandex Metrika
 $removeparam=clckid
 ! https://github.com/brave/brave-browser/issues/33216
 $removeparam=ymclid
+$removeparam=ysclid
+$removeparam=yclid
 $removeparam=ym_tracking_id
 ! https://help.ads.microsoft.com/apex/index/3/en/60000
+$removeparam=msclkid
 ! Wicked Reports click tracking
+$removeparam=wickedid
 ! https://tsunen.team-lab.com/?twclid=2-3bhrj1ny7p11v5r9pap3anqge
+$removeparam=twclid
 ! Hubspot tracking https://knowledge.hubspot.com/ads/ad-tracking-in-hubspot
+$removeparam=__hsfp
+$removeparam=__hssc
+$removeparam=__hstc
+$removeparam=_hsenc
+$removeparam=hsa_acc
+$removeparam=hsa_ad
+$removeparam=hsa_cam
+$removeparam=hsa_grp
+$removeparam=hsa_kw
+$removeparam=hsa_la
+$removeparam=hsa_mt
+$removeparam=hsa_net
+$removeparam=hsa_ol
+$removeparam=hsa_src
+$removeparam=hsa_tgt
+$removeparam=hsa_ver
+$removeparam=hsCtaTracking
 ! https://community.hubspot.com/t/what-does-hss-channel-in-the-utm-refer-to/86913
 $removeparam=hss_channel
 ! MailChimp click tracking
+$removeparam=mc_eid
 ! Adobe SiteCatalyst Campaign Tracking ID parameter
 ! https://github.com/uBlockOrigin/uAssets/issues/27448
 $doc,removeparam=s_cid
 ! vero
+$removeparam=vero_conv
+$removeparam=vero_id
 ! Olytics
 ! https://github.com/brave/brave-browser/issues/17451
 ! https://github.com/brave/brave-browser/issues/13644
 ! https://www.reddit.com/r/uBlockOrigin/comments/16c6rq0/why_does_ublockorigin_break_this_websites_login/
+$removeparam=rb_clickid
+$removeparam=oly_anon_id
 ! https://github.com/brave/brave-browser/issues/11579
+$removeparam=_openstat
 ! https://github.com/brave/brave-browser/issues/17507
+$removeparam=ml_subscriber
+$removeparam=ml_subscriber_hash
 ! https://github.com/brave/brave-browser/issues/22082
 $removeparam=oft_id
 $removeparam=oft_k
@@ -68134,8 +68225,27 @@ $removeparam=oft_ids
 $removeparam=oft_sk
 ! https://github.com/AdguardTeam/AdguardFilters/issues/89869
 ! email subscriptions tracking
+$removeparam=bsft_clkid
+$removeparam=bsft_eid
+$removeparam=bsft_mid
+$removeparam=bsft_uid
+$removeparam=bsft_aaid
+$removeparam=bsft_ek
 ! https://github.com/brave/brave-browser/issues/25691
+$removeparam=guce_referrer
+$removeparam=guce_referrer_sig
 ! Matomo/Piwik
+$removeparam=mtm_campaign
+$removeparam=mtm_cid
+$removeparam=mtm_content
+$removeparam=mtm_group
+$removeparam=mtm_keyword
+$removeparam=mtm_medium
+$removeparam=mtm_placement
+$removeparam=mtm_source
+$removeparam=pk_campaign
+$removeparam=pk_medium
+$removeparam=pk_source
 ! https://github.com/brave/brave-browser/issues/31084
 ! https://piwik.pro/url-builder-tool/
 $removeparam=pk_cid
@@ -68143,11 +68253,37 @@ $removeparam=pk_cid
 ! https://github.com/brave/brave-browser/issues/26295
 $removeparam=vgo_ee
 ! Cxense clickthrough tracking
+$removeparam=cx_click
+$removeparam=cx_recsOrder
+$removeparam=cx_recsWidget
 ! adjust.com tracking
+$removeparam=gps_adid
+$removeparam=unicorn_click_id
+$removeparam=adjust_creative
+$removeparam=adjust_tracker_limit
+$removeparam=adjust_tracker
+$removeparam=adjust_adgroup
+$removeparam=adjust_campaign
 ! impact.com
 ! https://github.com/uBlockOrigin/uAssets/issues/27751
+$removeparam=ir_campaignid
+$removeparam=ir_adid
+$removeparam=ir_partnerid
 ! AT Internet
 ! https://github.com/brave/brave-browser/issues/32488
+$removeparam=at_campaign
+$removeparam=at_campaign_type
+$removeparam=at_creation
+$removeparam=at_emailtype
+$removeparam=at_link
+$removeparam=at_link_id
+$removeparam=at_link_origin
+$removeparam=at_link_type
+$removeparam=at_medium
+$removeparam=at_ptr_name
+$removeparam=at_recipient_id
+$removeparam=at_recipient_list
+$removeparam=at_send_date
 ! Salesforce
 ! https://help.salesforce.com/s/articleView?id=mktg.mc_gai_utm_parameters.htm&type=5
 $removeparam=sfmc_id
@@ -68160,9 +68296,16 @@ $removeparam=et_rid
 $removeparam=bbeml
 ! https://github.com/brave/brave-browser/issues/39575
 ! https://stackoverflow.com/questions/37882810/what-is-meaning-of-branch-match-id
+$removeparam=_branch_match_id
+$removeparam=_branch_referrer
 ! https://github.com/brave/brave-browser/issues/40716
+$removeparam=_bhlid
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-8036123
 ! https://ads.tiktok.com/help/article/tiktok-click-id
+$removeparam=sms_click
+$removeparam=sms_source
+$removeparam=sms_uph
+$removeparam=ttclid
 ! https://help.emarsys.com/hc/en-us/articles/5860708183441-Changing-the-contact-identification-method-in-Web-Extend
 ! https://github.com/brave/brave-browser/issues/43077
 $removeparam=sc_customer
@@ -68178,6 +68321,8 @@ $removeparam=asc_refurl,to=amazon.ae|amazon.ca|amazon.cn|amazon.co.jp|amazon.co.
 $removeparam=asc_source,to=amazon.ae|amazon.ca|amazon.cn|amazon.co.jp|amazon.co.uk|amazon.com|amazon.com.au|amazon.de|amazon.es|amazon.fr|amazon.in|amazon.nl|amazon.sg
 !#endif
 ! https://github.com/AdguardTeam/AdguardFilters/commit/786921d55ee49a25424b79126860ce92685dae3a
+$removeparam=adsterra_clid
+$removeparam=adsterra_placement_id
 ! https://www.reddit.com/r/uBlockOrigin/comments/1md3391/amazon_urls_ublock_origin_clear_urls_extension/
 ||amazon.*/dp/$doc,removeparam=ref_,to=amazon.*|amazon.ae|amazon.ca|amazon.cn|amazon.co.jp|amazon.co.uk|amazon.com|amazon.com.au|amazon.de|amazon.es|amazon.fr|amazon.in|amazon.nl|amazon.sg
 ! https://www.reddit.com/r/uBlockOrigin/comments/1q7ij6p/fullscreen_advertisement_video_on_amazon_sellers/
@@ -68185,8 +68330,11 @@ $removeparam=asc_source,to=amazon.ae|amazon.ca|amazon.cn|amazon.co.jp|amazon.co.
 ||www.amazon.*/page/$doc,removeparam=ingress
 ||www.amazon.*/page/$doc,removeparam=ref_
 ! youtube.com - Copy video URL at its search result via mouse right click.
+||youtube.com^$removeparam=pp
 ! https://github.com/AdguardTeam/AdguardFilters/issues/173471
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-13326533
+||youtu.be^$removeparam=si
+||youtu.be^$removeparam=is
 ||youtube.com/shorts/$doc,removeparam=si
 ://youtube.com/@*?si=$doc,removeparam=si
 ||youtube.com/post/$doc,removeparam=si
@@ -68207,11 +68355,21 @@ $removeparam=s,to=twitter.com|x.com
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-8955444
 ! https://github.com/brave/adblock-lists/pull/1455
 ! eBay tracking parameters
+||www.ebay.$removeparam=ssspo
+||www.ebay.$removeparam=sssrc
+||www.ebay.$removeparam=ssuid
+||www.ebay.$removeparam=mkevt
+||www.ebay.$removeparam=mkcid
+||www.ebay.$removeparam=_trkparms
 ! https://github.com/uBlockOrigin/uAssets/issues/25247
 ! ||www.ebay.$removeparam=_trksid
+||www.ebay.$removeparam=amdata
+||www.ebay.$removeparam=mkrid
+||www.ebay.$removeparam=campid
 ! https://github.com/brave/brave-browser/issues/35094
 ! https://github.com/uBlockOrigin/uAssets/issues/29969
 ! instagram.com - share tracking
+||instagram.com^$removeparam=ig_rid
 $removeparam=igsh
 $removeparam=igshid,domain=instagram.com|threads.net
 ! msn.com url tracking
@@ -68221,6 +68379,8 @@ $removeparam=igshid,domain=instagram.com|threads.net
 ||msn.com^$doc,removeparam=ei
 ||msn.com^$doc,removeparam=vid
 ! spotify.com tracking
+||open.spotify.com^$removeparam=referral
+||open.spotify.com^$removeparam=si
 ||spotify.com/gabo-receiver-service/public/v3/events
 ||spotify.com/gabo-receiver-service/v3/events
 ! https://github.com/uBlockOrigin/uAssets/issues/18938#issuecomment-1693238481
@@ -68259,6 +68419,7 @@ $removeparam=igshid,domain=instagram.com|threads.net
 @@||wayback.archive-it.org/*/http$removeparam
 @@||megalodon.jp/*/http$removeparam
 ! https://github.com/uBlockOrigin/uAssets/issues/25350
+@@||urldefense.com^$removeparam
 ! https://github.com/uBlockOrigin/uAssets/issues/30090
 @@||shop.pilotinstitute.com/*^cls=*&cls=$doc,removeparam
 
@@ -68315,7 +68476,7 @@ www.lenovo.com##+js(trusted-replace-argument, history.replaceState, 2, "''", con
 ||offerdaily.ir/external^$doc,urlskip=/\/external\/(.*)/ -base64
 
 ! https://www.makeuseof.com/best-vs-code-chatgpt-extensions/ - Tracking cookies
-androidpolice.com,makeuseof.com,movieweb.com,xda-developers.com##+js(cookie-remover, /articlesRead|previousPage/)
+androidpolice.com,makeuseof.com,movieweb.com,xda-developers.com##+js(cookie-remover, /articlesRead|previousPage/) 
 
 ! https://github.com/uBlockOrigin/uAssets/issues/20440
 ! https://github.com/uBlockOrigin/uAssets/issues/26578
@@ -68327,7 +68488,7 @@ airtel.in##+js(no-xhr-if, analytics/bulk-pixel)
 ! https://elevenlabs.io/dubbing - Stores the last dubbing result
 elevenlabs.io##+js(set-local-storage-item, IIElevenLabsDubbingResult, $remove$)
 
-! Pepper redirection: only in old sales (new ones lost their title) - pepper.pl/promocje/post-750379
+! Pepper redirection: only in old sales (new ones lost their title) - pepper.pl/promocje/post-750379 
 chollometro.com##+js(href-sanitizer, a[href*="https://www.chollometro.com/visit/"][title^="https://"], [title])
 dealabs.com##+js(href-sanitizer, a[href*="https://www.dealabs.com/visit/"][title^="https://"], [title])
 hotukdeals.com##+js(href-sanitizer, a[href*="https://www.hotukdeals.com/visit/"][title^="https://"], [title])
@@ -68759,7 +68920,7 @@ r.mail.wowvegas.com%2Ftr%2Fop%2F*$image
 ! clyp.it
 /sendy.clyp.it/t/*$image
 *%2Fsendy.clyp.it%2Ft%2F$image
-! buyandship.com.sg
+! buyandship.com.sg 
 .buyandship.com.sg/opn/$image
 .buyandship.com.sg%2Fopn%2F$image
 ! convertkit
@@ -70021,10 +70182,23 @@ m.youtube.com,www.youtube.com,www.youtube-nocookie.com##+js(json-prune-fetch-res
 ! https://github.com/uBlockOrigin/uAssets/issues/20586#issuecomment-2308486423
 ! https://github.com/AdguardTeam/AdguardFilters/commit/61d89cebe154ca17932bedf61df5e2c7bd75bd7d
 www.youtube.com##+js(json-prune-xhr-response, adPlacements adSlots playerResponse.adPlacements playerResponse.adSlots [].playerResponse.adPlacements [].playerResponse.adSlots, , propsToMatch, /\/player(?:\?.+)?$/)
+tv.youtube.com##+js(trusted-replace-xhr-response, '"adPlacements"', '"no_ads"', /playlist\?list=|\/player(?:\?.+)?$|watch\?[tv]=/)
 !#if !cap_html_filtering
+www.youtube.com##+js(trusted-replace-xhr-response, /"adPlacements.*?([A-Z]"\}|"\}{2\,4})\}\]\,/, , /playlist\?list=|\/player(?:\?.+)?$|watch\?[tv]=/)
+www.youtube.com##+js(trusted-replace-xhr-response, /"adPlacements.*?("adSlots"|"adBreakHeartbeatParams")/gms, $1, /\/player(?:\?.+)?$/)
+www.youtube.com##+js(trusted-rpfr, '"adPlacements"', '"no_ads"', player?)
+www.youtube.com##+js(trusted-rpfr, '"adSlots"', '"no_ads"', player?)
 www.youtube.com##+js(trusted-rpfr, '"adSlots"', '"no_ads"', /^\W+$/)
 www.youtube.com##+js(rmnt, script, 'window,"fetch"')
 !#else
+||www.youtube.com/playlist?list=$xhr,1p,replace=/"adPlacements"/"no_ads"/
+||www.youtube.com/playlist?list=$xhr,1p,replace=/"adSlots"/"no_ads"/
+||www.youtube.com/watch?$xhr,1p,replace=/"adPlacements"/"no_ads"/
+||www.youtube.com/watch?$xhr,1p,replace=/"adSlots"/"no_ads"/
+||www.youtube.com/youtubei/v1/player?$xhr,1p,replace=/"adPlacements"/"no_ads"/
+||www.youtube.com/youtubei/v1/player?$xhr,1p,replace=/"adSlots"/"no_ads"/
+||youtube.com/youtubei/v1/get_watch?$xhr,1p,replace=/"adPlacements"/"no_ads"/
+||youtube.com/youtubei/v1/get_watch?$xhr,1p,replace=/"adSlots"/"no_ads"/
 www.youtube.com##^script[id]:has-text(window,"fetch")
 !#endif
 www.youtube.com##+js(trusted-prevent-dom-bypass, Node.prototype.appendChild, fetch)
@@ -70464,8 +70638,20 @@ twitch.tv##.chat-shell > div[class^="Layout-sc-"]  > div[style^="transition:"]:h
 fo76db.com##+js(trusted-rpnt, script, / ads\.map[\S\s\n]+?join\(''\)/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34009
+pdftoshokan.com##+js(aeld, /click|load/, /document\.location|pop\.|exo|cookie|\.php/)
+pdftoshokan.com##+js(nowoif, /ok_|pemsrv\.com|window\.location\.href/)
+pdftoshokan.com##+js(trusted-replace-argument, parseInt, 0, json:"1800000000000", condition, /^(179\d{10}|null)$/)
+pdftoshokan.com##+js(trusted-replace-argument, parseFloat, 0, json:"1800000000000", condition, /^(179\d{10}|null)$/)
+pdftoshokan.com##+js(trusted-replace-argument, Number, 0, json:"1800000000000", condition, /^179\d{10}$/)
+pdftoshokan.com##+js(trusted-replace-outbound-text, atob, /^https:\/\/s\.pemsrv\.com.+/, 'window.location.href')
+pdftoshokan.com##+js(set, doAdRedirect, noopFunc)
 !#if cap_html_filtering
+pdftoshokan.com##^script:has-text(/ad.?Config|prepare.?Pop|\/popunder|ads_host/)
+||pdftoshokan.com^$script,replace=/if\s*\(\s*[-\$0-9A-Z_a-z]+\s*-\s*[-\$0-9A-Z_a-z]+\s*>\s*[-\$0-9A-Z_a-z]+\s*\*\s*\d+(e\d)?\s*\)/if(0)/
+||pdftoshokan.com^$script,replace=/if\s*\(\s*\(\s*[-\$0-9A-Z_a-z]+\s*-\s*[-\$0-9A-Z_a-z]+\s*\)\s*\/\s*\d+(e\d)?\s*>\s*[-\$0-9A-Z_a-z]+\s*\)//
 !#endif
+||pdftoshokan.com/window.location.href$doc,uritransform=/window\.location\.href//
+||pdftoshokan.com/manga/window.location.href$doc,uritransform=/manga\/window\.location\.href//
 
 ! https://github.com/uBlockOrigin/uAssets/issues/13966
 ! https://github.com/uBlockOrigin/uAssets/issues/1545
@@ -70677,7 +70863,7 @@ pinterest.com##+js(json-edit, '$..data.*[?@./^[a-z0-9]{8}$/=/^http.+&epik=/]')
 ! Title: uBlock filters – Resource abuse
 ! Last modified: %timestamp%
 ! Expires: 7 days
-! Description: To foil sites potentially abusing CPU/bandwidth resources without informed consent.
+! Description: To foil sites potentially abusing CPU/bandwidth resources without informed consent. 
 ! Any such resource-abuse scripts MUST be opt-in, with complete informed consent from the visitor.
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -71820,6 +72006,7 @@ quest.to-travel.net,yjiur.xyz,journey.to-travel.net,whatgame.xyz,forexrw7.com##.
 quest.to-travel.net,yjiur.xyz,journey.to-travel.net,whatgame.xyz,forexrw7.com##+js(trusted-click-element, '1000, #next-timer-btn > .btn-success, 600, #mid-progress-wrapper > .btn-success, 1300, #final-nextbutton', 3500)
 quest.to-travel.net,yjiur.xyz,journey.to-travel.net,whatgame.xyz,forexrw7.com##+js(trusted-click-element, #next-link-wrapper > .btn-success, , 1600)
 ||primepropertynow.com^$domain=linkjust.com
+linkjust.com##+js(set, blurred, false)
 
 ! https://vnshortener.com/ZLXx/?sid=147295
 ! https://github.com/uBlockOrigin/uAssets/discussions/17361#discussioncomment-9934577
@@ -71856,6 +72043,7 @@ rekogap.xyz###exclusive-content
 
 ! https://smoner.com/iS83vY
 smoner.com##+js(rmnt, script, checkAdsBlocked)
+smoner.com##+js(aopr, app_vars.force_disable_adblock)
 smoner.com##+js(nano-stb, getElementById, *)
 smoner.com##+js(rpnt, script, 5000, 10)
 smoner.com##+js(trusted-click-element, '1000, #continue-btn', 2000)
@@ -72931,18 +73119,21 @@ ebay.*##+js(href-sanitizer, li.nav--list > a[href^="http://"], +https)
 ! clickfix
 ##body > .main-wrapper > .main-content > .intro > #checkbox-window
 ! https://github.com/uBlockOrigin/uAssets/issues/33913
+casabasics.es##+js(rmnt, script, String.fromCharCode)
 ##.wp-singular > div[data-sm][style*="2147483647"] > iframe[style*="100%"][allow*="clipboard-write"]
 ! https://github.com/uBlockOrigin/uAssets/issues/34120
 ##body.user-clicked[style="cursor: auto;"] > #root > .app-container
 ! https://github.com/uBlockOrigin/uAssets/issues/34132
 ##body > .wrapper > .card-box > #step-1
 ! https://x.com/MarceloRivero/status/2092276724675281337
+||cleandev.cc^$all
 ! https://www.gendigital.com/blog/insights/research/wordlistloader-delivering-amatera-via-clearfake-campaigns
 abogadosrosarinos.com,aptisweb.com,avene-hebergement.com,caesarjaco.co.id,https-xhamster.com,skybap.shop##+js(acs, fetch, _0x, /^data:/)
 abogadosrosarinos.com,aptisweb.com,avene-hebergement.com,caesarjaco.co.id,https-xhamster.com,skybap.shop##+js(aopw, ai_front)
 ##.cjs-container > #checkbox-window
 ##.cjs-container > #verify-window
 ! https://www.reddit.com/r/cybersecurity_help/comments/1vw33bp/i_encountered_a_clickfix_on_a_seemingly_normal/
+strand-co.com##+js(acs, document.createElement, .onerror)
 ##body > .cf-root
 ! https://x.com/vagifbn/status/2092722201526927548
 ##body > div.mw[role="main"] > .mc
@@ -72950,19 +73141,27 @@ abogadosrosarinos.com,aptisweb.com,avene-hebergement.com,caesarjaco.co.id,https-
 ! https://x.com/urlyzeio/status/2092696064121802992
 basednewsarticle.com,faceit-account.com,google-meet-call.com,kook.bar##body
 ! https://www.netskope.com/blog/etherhiding-in-the-browser-clickfix-chain-ends-in-amatera
+igualdad.iaa.csic.es##+js(acs, String.prototype.toLowerCase, Contract)
 ##html > #nochain-demo-frame:not(body)
 ##html > #nc-cover:not(body)
 ! https://x.com/j_o_h_d_s/status/2094403513828684228
+cizitensports.com##+js(rmnt, script, randomUUID)
 ###cf-challenge-root
 ! https://www.reddit.com/r/IndiaTea/comments/1w364ze/poweshell_captcha_attack_on_glendale_tea_estate/
 ##html > #__cf_challenge_host__
 ! https://x.com/sicehice/status/2094946837140549785
+||sites.google.com/view/brewapp$doc
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240231
+webrick.com##+js(acs, atob, Uint8Array)
 ##html > #bw-rc-host
 ! https://www.reddit.com/r/computerviruses/comments/1wgxdf1/smart_virus_installation_or_something_malicious/
+aspireatlas.com##+js(rmnt, script, String.fromCharCode)
 ! https://www.reddit.com/r/antivirus/comments/1uj80ur/gem_national_consortium_website_compromised/
+gemfellowship.org##+js(rmnt, script, TextDecoder)
 ##html > #bw-cf-root
 ! https://x.com/ypsehlig/status/2098515877784154334
+pentest.blog##+js(rmnt, script, (self);)
+pentest.blog##+js(acs, atob, new )
 ! https://x.com/ex_raritas/status/2100689750462005752
 soundcloudapp.com##body
 ##body[data-clipboard-code] > .main-wrapper
@@ -72970,6 +73169,7 @@ soundcloudapp.com##body
 get-verification.to##body
 ##html > .cfmd-shadow-host
 ! https://x.com/masaomi346/status/2101331170030215192
+darumasushiantofagasta.cl##+js(aost, Function, /bxslider|wow/)
 ! https://x.com/fr0gger_/status/2101505589964874104
 /\/t\.js\?site=[a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9][a-f0-9]/$script,3p,match-case
 ##body.wp-singular > div[id$="-overlay"] > div[id$="-container"] > div[class*="-container"] > div[id$="-checkbox-window"]
@@ -72984,8 +73184,11 @@ way-to-ai.com##body
 third-party.com##body
 ##body > .main-wrapper > .main-content > .intro > .checkbox-window
 ! https://github.com/uBlockOrigin/uAssets/issues/34909
+||filedragonspire.com^$all
+/apph5/?enHash=$doc
 ##html[data-page="macos-download"] > body[data-platform="macos"] > .app_wrap
 ! https://github.com/uBlockOrigin/uAssets/issues/34992
+r2.dev##body > .main-wrapper > .main-content:has(> #checkbox-window.checkbox-window)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246015
 birelopater.top,desorantpola.top,koostergop.top,montopera.top,nezercert.top,olvantrise.top,prostevision.top,repolander.top,uirolader.top,yolopander.top,pentomorinexolentokarodarimexotavo.digital##body
 ##body[data-m][style] > footer ~ #plcontent > #plgate
@@ -73006,7 +73209,7 @@ openlive.chat##body
 
 ! https://github.com/uBlockOrigin/uBOL-home/issues/734
 ! All "fixes" related to above issue should be added below
-!
+! 
 ! https://github.com/uBlockOrigin/uAssets/issues/33927
 ||bc0a.com/autopilot/$domain=njtransit.com,important
 ! https://github.com/uBlockOrigin/uAssets/issues/33941
@@ -73036,12 +73239,31 @@ spankbang.com,spankbang.mov##+js(nowoif)
 ! problems by $redirect-rule
 ! CHP
 ! /ads-api. in EL
+||ads-api.twitter.com/|$xhr,3p,redirect=nooptext
+||media.fastclick.net/|$xhr,3p,redirect=noop.txt
+||ads.facebook.com/|$xhr,3p,redirect=noop.txt
+||advice-ads.s3.amazonaws.com/|$xhr,3p,redirect=noop.txt
+||ads.youtube.com/|$xhr,3p,redirect=noop.txt
+||ads.reddit.com/|$xhr,3p,redirect=noop.txt
+||ads.pinterest.com/|$xhr,3p,redirect=noop.txt
+||adversal.com/|$xhr,3p,redirect=noop.txt
+||sovrn.com/|$xhr,3p,redirect=noop.txt
+||ads.tiktok.com/|$xhr,3p,redirect=noop.txt
+||propellerads.com/|$xhr,3p,redirect=noop.txt
+||infolinks.com/|$xhr,3p,redirect=noop.txt
+||realsrv.com/popunder1000.js$xhr,3p,redirect=noop.txt
+||exdynsrv.com/video-slider.js$xhr,3p,redirect=noop.txt
 ! BAB
 ! https://github.com/orgs/uBlockOrigin/teams/ublock-filters-volunteers/discussions/377
 ||adclixx.net^$script,3p,redirect=nobab2.js
 ||adnetasia.com^$script,3p,redirect=nobab2.js
 ||adtrackers.net^$script,3p,redirect=nobab2.js
 ||bannertrack.net^$script,3p,redirect=nobab2.js
+||ads.twitter.com/favicon.ico$image,3p,redirect=32x32.png
+||advertising.yahoo.com/favicon.ico$image,3p,redirect=32x32.png
+||doubleclickbygoogle.com/favicon.ico$image,3p,redirect=32x32.png
+||google.com/adsense/start/images/favicon.ico$image,3p,redirect=32x32.png
+||gstatic.com/adx/doubleclick.ico$image,3p,redirect=32x32.png
 ! setNptTechAdblockerCookie
 ! https://github.com/uBlockOrigin/uAssets/discussions/25653
 post-gazette.com##+js(aopr, setNptTechAdblockerCookie)
@@ -73159,7 +73381,10 @@ turboplayers.xyz###pop.div_pop:remove()
 
 ! https://github.com/uBlockOrigin/uAssets/issues/31350
 !#if !env_chromium
+||dmxleo.dailymotion.com^
+geo.dailymotion.com##+js(set, DMP_ENABLE_ADS, false)
 !#else
+www.dailymotion.com>>,~google.com##+js(xml-prune, [breakId], , _VMAP_)
 !#endif
 
 ! https://github.com/uBlockOrigin/uAssets/issues/30071#issuecomment-4004073940
@@ -73172,7 +73397,9 @@ turboplayers.xyz###pop.div_pop:remove()
 ##div.card > div#cbRow.checkbox-row[onclick="startVerify()"]
 ||update-check.com^$all
 ! https://www.reddit.com/r/antivirus/comments/1siyee3/what_the_hell_is_this_i_dont_even_go_on_adult/
+||cleanguard.tech^$all
 ! https://www.youtube.com/watch?v=fwJKKrg1OJM
+||studio-obs.net^$all
 ||loseyourip.com^$all
 !#endif
 
@@ -74168,6 +74395,7 @@ calgaryherald.com#@#.local-branding
 ! https://github.com/uBlockOrigin/uAssets/issues/6924
 ||px.moatads.com/pixel.gif$image,domain=abcya.com,redirect=1x1.gif
 ! https://github.com/uBlockOrigin/uAssets/issues/18410
+*$script,domain=abcya.com,redirect-rule=noopjs
 ! https://github.com/uBlockOrigin/uAssets/issues/25863
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js:5,domain=abcya.com
 abcya.com##+js(nano-stb, t++, 500)
@@ -75998,7 +76226,7 @@ coolmathgames.com##+js(set, network_user_id, '')
 ! https://github.com/uBlockOrigin/uAssets/issues/9983
 @@||googletagmanager.com/gtm.js$script,domain=giftcards.com
 
-! https://github.com/uBlockOrigin/uAssets/pull/10005 CNAME breakage by Peter Lowe's
+! https://github.com/uBlockOrigin/uAssets/pull/10005 CNAME breakage by Peter Lowe's 
 ||smart-traffik.com^$badfilter
 
 ! https://github.com/tofukko/filter/issues/46
@@ -76966,7 +77194,7 @@ gloucestershirelive.co.uk##+js(set, chameleonVideo.adDisabledRequested, true)
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=eitb.eus
 eitb.eus##.body--onPlayer--ads:remove-class(body--onPlayer--ads)
 
-! bad filter from CZE, SVK: EasyList Czech and Slovak breaking
+! bad filter from CZE, SVK: EasyList Czech and Slovak breaking 
 ! topserialy. si, sledujfilmy. io etc
 #@#[id^="etarget"]
 
@@ -77154,6 +77382,7 @@ decider.com,nypost.com,pagesix.com#@#.cnx-player-wrapper
 @@||cd.connatix.com/connatix.playspace.js^$script,3p,domain=adweek.com
 @@||cds.connatix.com/p/*/connatix.playspace.dc.js^$script,3p,domain=adweek.com
 @@||connatix.com/core/story^$xhr,method=post,3p,domain=adweek.com
+||adweek.com^$removeparam=traffic_source
 ! https://github.com/uBlockOrigin/uAssets/issues/20200
 @@||connatix.com^$script,domain=accuweather.com
 ! https://github.com/uBlockOrigin/uAssets/issues/21432#issuecomment-1971403010
@@ -78051,6 +78280,7 @@ iceland.co.uk##+js(set, fp.s, noopFunc)
 socket.pearsoned.com##+js(set, initializeNewRelic, noopFunc)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/22373
+@@||fwmrm.net^*/admanager.js$script,3p,domain=southpark.*|southparkstudios.*
 ! https://github.com/uBlockOrigin/uAssets/issues/22687#issuecomment-1969035876
 ||tiqcdn.com^$badfilter
 
@@ -78697,7 +78927,7 @@ visible.com##+js(set, adobe, {})
 hagerty.com##+js(set, MT, {})
 hagerty.com##+js(set, MT.track, noopFunc)
 
-! https://www.wionews.com/videos/political-turmoil-deepens-in-south-korea - no video
+! https://www.wionews.com/videos/political-turmoil-deepens-in-south-korea - no video 
 @@||ads.pubmatic.com/AdServer/js/pwt/$script,domain=cdn.thepublive.com
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26693
