@@ -63,7 +63,7 @@ def blocks_push_service_domain(domain: str) -> bool:
     """True when a domain-suffix blocking rule would match a mobile push host."""
     domain = domain.lower().rstrip(".")
     return any(
-        domain == suffix or suffix.endswith("." + domain)
+        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
         for suffix in PUSH_SERVICE_SUFFIXES
     )
 
