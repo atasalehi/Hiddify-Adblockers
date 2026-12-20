@@ -32,7 +32,8 @@ DOMAIN_RE = re.compile(
 ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com", "fcmregistrations.googleapis.com",
+    "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
+    "fcmregistrations.googleapis.com",
     "firebaseinstallations.googleapis.com", "mtalk.google.com",
     "android.googleapis.com", "push.apple.com", "wns.windows.com",
     "notify.windows.com", "push.hicloud.com", "push-api.cloud.huawei.com",
@@ -42,8 +43,14 @@ PUSH_SERVICE_SUFFIXES = {
 
 
 def is_push_service_domain(domain: str) -> bool:
-    return any(domain == suffix or domain.endswith("." + suffix)
-               for suffix in PUSH_SERVICE_SUFFIXES)
+    """True when a rule matches a push host or a parent domain of that host."""
+    domain = domain.lower().rstrip(".")
+    return any(
+        domain == suffix
+        or domain.endswith("." + suffix)
+        or suffix.endswith("." + domain)
+        for suffix in PUSH_SERVICE_SUFFIXES
+    )
 
 
 def fetch(name: str, url: str) -> str:
