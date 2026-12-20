@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612201207
+! Version: 202612201217
 ! Title: EasyList
-! Last modified: 20 Dec 2026 12:07 UTC
+! Last modified: 20 Dec 2026 12:17 UTC
 ! Expires: 4 days (update frequency)
-! Commit: c886c569ece2f00685d87404655b18793a9e34bd
+! Commit: 11fede212a927aab717ed405e10c0c87d67c29da
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -21088,6 +21088,7 @@ browsershots.org#@#.advert_area
 ||boninsvipzgoc.site^
 ||bonjoursizers.cyou^
 ||bonkingrefrain.qpon^
+||bonksjuba.com^
 ||bonnettaking.com^
 ||bonnilyfurnish.qpon^
 ||bonnneranli.qpon^
@@ -25323,6 +25324,7 @@ browsershots.org#@#.advert_area
 ||deputizeeverydayexorcist.com^
 ||deputizepacifistwipe.com^
 ||deputydelicacyopt.com^
+||deputyiulus.com^
 ||depwwdntgavyc.website^
 ||dequeenabiders.qpon^
 ||dequeens.com^
@@ -35416,6 +35418,7 @@ browsershots.org#@#.advert_area
 ||jadwidal.com^
 ||jaegersrefence.cyou^
 ||jafgtpuvxajoj.site^
+||jaggarymuhlies.com^
 ||jagisjbavpwdj.space^
 ||jaglessscoliid.cyou^
 ||jahwgcaskcxdl.space^
@@ -39014,6 +39017,7 @@ browsershots.org#@#.advert_area
 ||lostinfuture.com^
 ||lothdecor.com^
 ||lotongmamonadowses.qpon^
+||lotoschorion.com^
 ||lotreal.com^
 ||lotritereavows.cfd^
 ||lotsparasol.com^
@@ -49098,6 +49102,7 @@ browsershots.org#@#.advert_area
 ||riylcrnuvdzyo.space^
 ||riymolmuythwx.online^
 ||rizlcumc.de^
+||rizruflxzgcqe.space^
 ||rjacftfazbyjq.online^
 ||rjajotovkkkir.site^
 ||rjawuengkzqki.space^
@@ -56907,6 +56912,7 @@ browsershots.org#@#.advert_area
 ||vfjoawcligjcs.online^
 ||vfkwbnwrglemo.online^
 ||vfojvcbvfbekp.online^
+||vfovidlmyf.in^
 ||vfsappedbiqsf.site^
 ||vfsjkejgsjhhp.website^
 ||vfsohhefiebqh.site^
