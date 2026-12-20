@@ -1,8 +1,7 @@
 ! Generated automatically. Do not edit manually.
 ! Upstream sources: 6
-! Non-comment source entries before conversion: 644229
-! Mobile push endpoint rules excluded: 10
-! Generated at: 2026-12-20T12:28:23.015453+00:00
+! Non-comment source entries before conversion: 644239
+! Generated at: 2026-12-20T13:43:03.730728+00:00
 ! ===== HaGeZi upstream: pro-plus =====
 ! Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 [Adblock Plus]
@@ -54067,6 +54066,10 @@
 ||album-sg01a.ocloud.heytapmobi.com^
 ||i-cn01a.ocloud.heytapmobi.com^
 ||i-sg01a.ocloud.heytapmobi.com^
+||dcintl.push.heytapmobi.com^
+||device-ups.push.heytapmobi.com^
+||id.push.heytapmobi.com^
+||userprofile.push.heytapmobi.com^
 ||api-id.theme.heytapmobi.com^
 ||report.uc.heytapmobi.com^
 ||adm-smc-cn.heytapmobi.com^
@@ -78668,6 +78671,7 @@
 ||tag.web.onesdata.com^
 ||analytics.onesearch.id^
 ||fsxj.oneshothotels.com^
+||vlcnn.onesignal.com^
 ||analytics.onestate.space^
 ||telemetry.onestate.space^
 ||matomo.onestein.eu^
@@ -114130,6 +114134,11 @@
 ||a.union.xiaomi.com^
 ||p.www.xiaomi.com^
 ||stat.www.xiaomi.com^
+||api.xmpush.xiaomi.com^
+||callback.xmpush.xiaomi.com^
+||emq.xmpush.xiaomi.com^
+||sandbox.xmpush.xiaomi.com^
+||vip-api.xmpush.xiaomi.com^
 ||ad.xiaomi.com^
 ||app.xiaomi.com^
 ||bugreport.xiaomi.net^
