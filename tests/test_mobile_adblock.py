@@ -46,10 +46,10 @@ class MobileAdblockTests(unittest.TestCase):
 
     def test_easylist_excludes_push_endpoints_and_parent_domain_rules(self):
         source = (
-            "||ads.example.com^\\n"
-            "||fcm.googleapis.com^\\n"
-            "||googleapis.com^\\n"
-            "||push.apple.com^$important\\n"
+            "||ads.example.com^\n"
+            "||fcm.googleapis.com^\n"
+            "||googleapis.com^\n"
+            "||push.apple.com^$important\n"
         )
         prefix = easylist.ABP_NETWORK_RULE_PREFIX
         kept = []
@@ -63,7 +63,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(domains, ["ads.example.com"])
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
-        source = "ads.example.com\\ngoogleapis.com\\ncom\\nfcm.googleapis.com\\n"
+        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\n"
         preserved, removed = shadow.preserve_category_for_txt("Ads", source)
         self.assertIn("ads.example.com", preserved)
         self.assertNotIn("googleapis.com", preserved)
