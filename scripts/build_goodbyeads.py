@@ -27,30 +27,6 @@ DOMAIN_RE = re.compile(
 )
 LOCAL_NAMES = {"localhost", "localhost.localdomain", "local", "broadcasthost"}
 
-# Avoid blocking native mobile push transports when the upstream hosts file
-# includes their endpoints or a parent domain that would cover them.
-PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com", "firebaseinstallations.googleapis.com",
-    "mtalk.google.com", "android.googleapis.com",
-    "push.apple.com", "courier-push-apple.com.akadns.net",
-    "courier-sandbox-push-apple.com.akadns.net", "push-apple.com.akadns.net",
-    "wns.windows.com", "notify.windows.com",
-    "push.hicloud.com", "push-api.cloud.huawei.com", "push.samsungosp.com",
-    "api.xmpush.xiaomi.com", "vip-api.xmpush.xiaomi.com", "xmpush.xiaomi.com",
-    "push.heytapmobi.com", "push.vivo.com.cn", "onesignal.com",
-}
-
-
-def blocks_push_service_domain(domain: str) -> bool:
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
-
-
-
 def fetch() -> str:
     separator = "&" if "?" in SOURCE_URL else "?"
     request_url = f"{SOURCE_URL}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
@@ -107,9 +83,6 @@ def parse_domains(content: str) -> tuple[list[str], int]:
             if not DOMAIN_RE.fullmatch(domain):
                 ignored += 1
                 continue
-            if blocks_push_service_domain(domain):
-                ignored += 1
-                continue
             domains.add(domain)
     result = sorted(domains)
     return result, ignored
@@ -145,7 +118,7 @@ def main() -> None:
     publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
-        f"from {len(domains)} unique blocking domains; ignored {ignored} non-domain/local/push entries."
+        f"from {len(domains)} unique blocking domains; ignored {ignored} non-domain/local entries."
     )
 
 
