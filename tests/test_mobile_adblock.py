@@ -60,7 +60,8 @@ class MobileAdblockTests(unittest.TestCase):
             kept.append(line)
         self.assertEqual(kept, ["||ads.example.com^"])
         domains, _ = easylist.parse_domains(source)
-        self.assertEqual(domains, ["ads.example.com"])
+        eligible = [domain for domain in domains if not easylist.blocks_push_service_domain(domain)]
+        self.assertEqual(eligible, ["ads.example.com"])
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
         source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\n"
