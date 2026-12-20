@@ -16,6 +16,7 @@ on:
       - "scripts/build_mobile_adblock.py"
       - "scripts/build_easylist.py"
       - "scripts/build_hagezi.py"
+      - "scripts/build_goodbyeads.py"
       - "scripts/build_shadowwhisperer.py"
       - "scripts/build_adguard.py"
       - "scripts/build_ublockorigin.py"
