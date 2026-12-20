@@ -1,0 +1,65 @@
+name: Validate SRS compatibility
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rules/*.srs"
+      - ".github/workflows/validate-srs-compatibility.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    name: sing-box ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["v1.10.0", "v1.11.0", "v1.12.0", "v1.13.0", "v1.14.10"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install sing-box
+        run: |
+          go install github.com/sagernet/sing-box/cmd/sing-box@${{ matrix.version }}
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Read every domain-rule SRS
+        shell: bash
+        run: |
+          set -euo pipefail
+          sing-box version
+          files=(
+            rules/easylist.srs
+            rules/goodbyeads.srs
+            rules/hagezi.srs
+            rules/mobile-adblock.srs
+            rules/oisd-big.srs
+            rules/shadowwhisperer.srs
+            rules/ublockorigin.srs
+          )
+          for file in "${files[@]}"; do
+            test -s "$file"
+            output="$(mktemp --suffix=.json)"
+            sing-box rule-set decompile --output "$output" "$file"
+            python3 - "$output" "$file" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          data = json.loads(path.read_text(encoding="utf-8"))
+          if not isinstance(data.get("rules"), list) or not data["rules"]:
+              raise SystemExit(f"{sys.argv[2]}: no readable rules in decompiled SRS")
+          print(f"{sys.argv[2]}: readable ({len(data['rules'])} top-level rules)")
+          PY
+            rm -f "$output"
+          done
