@@ -148,6 +148,9 @@ def main() -> None:
         ignored_total += ignored
         per_source[name] = len(parsed)
 
+    if not all_domains:
+        raise RuntimeError("No DNS-convertible domains were found across the configured Mobile Adblock sources")
+
     push_excluded = {d for d in all_domains if is_push_service_domain(d)}
     all_domains.difference_update(push_excluded)
     domains = sorted(all_domains)
