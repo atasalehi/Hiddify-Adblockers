@@ -54,9 +54,11 @@ PUSH_SERVICE_SUFFIXES = {
 }
 
 
-def is_push_service_domain(domain: str) -> bool:
+def blocks_push_service_domain(domain: str) -> bool:
+    """True when a domain-suffix blocking rule would match a mobile push host."""
+    domain = domain.lower().rstrip(".")
     return any(
-        domain == suffix or domain.endswith("." + suffix)
+        domain == suffix or suffix.endswith("." + domain)
         for suffix in PUSH_SERVICE_SUFFIXES
     )
 
@@ -115,16 +117,18 @@ def parse_domains(content: str) -> tuple[list[str], int]:
 def main() -> None:
     content = fetch()
     domains, ignored = parse_domains(content)
-    push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
+    push_excluded = {domain for domain in domains if blocks_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     # Preserve the full ABP source in TXT, including non-DNS rules.
     preserved_lines = []
     for raw_line in content.splitlines():
-        match = ABP_DOMAIN_RULE.fullmatch(raw_line.strip())
-        if match and match.group(1).rstrip(".").lower() in push_excluded:
+        match = ABP_NETWORK_RULE_PREFIX.match(raw_line.strip())
+        if match and blocks_push_service_domain(match.group(1)):
             continue
-        preserved_lines.append(raw_line.rstrip())
+        # Preserve source whitespace and blank lines; only explicitly unsafe
+        # mobile-push network rules are omitted from the published TXT.
+        preserved_lines.append(raw_line)
     TXT_OUT.write_text(
         "! Hiddify-Adblockers: combined EasyList source\n"
         "! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.\n"
