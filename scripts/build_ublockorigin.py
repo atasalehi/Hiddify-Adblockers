@@ -2,6 +2,7 @@
 """Build combined uBlock Origin uAssets TXT and domain-only sing-box SRS."""
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import os
 import json
@@ -138,6 +139,42 @@ def main() -> None:
             stdout=subprocess.DEVNULL,
         )
         source_files = discover_source_files(upstream_dir)
+
+        # Git transports bypass urllib, so archive the exact checked-out filter
+        # files and immutable upstream commit alongside the normal HTTP snapshots.
+        workflow = os.environ.get("GITHUB_WORKFLOW", "manual")
+        safe_workflow = re.sub(r"[^A-Za-z0-9_.-]+", "-", workflow).strip("-") or "manual"
+        run_id = os.environ.get("GITHUB_RUN_ID", "local")
+        snapshot_root = ROOT / ".upstream-snapshots" / f"{safe_workflow}-{run_id}"
+        git_snapshot_dir = snapshot_root / "uassets-filters"
+        git_snapshot_dir.mkdir(parents=True, exist_ok=True)
+        upstream_commit = subprocess.run(
+            ["git", "-C", str(upstream_dir), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        git_files = []
+        for filename in source_files:
+            source_path = upstream_dir / UPSTREAM_DIRECTORY / pathlib.PurePosixPath(filename)
+            data = source_path.read_bytes()
+            target_path = git_snapshot_dir / pathlib.PurePosixPath(filename)
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            target_path.write_bytes(data)
+            git_files.append({
+                "path": filename,
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            })
+        (snapshot_root / "git-source-manifest.json").write_text(
+            json.dumps({
+                "repository": UPSTREAM_REPOSITORY,
+                "configured_ref": UPSTREAM_REF,
+                "resolved_commit": upstream_commit,
+                "directory": UPSTREAM_DIRECTORY,
+                "file_count": len(git_files),
+                "files": git_files,
+            }, indent=2) + "\\n",
+            encoding="utf-8",
+        )
         contents = [(filename, fetch_source(upstream_dir, filename)) for filename in source_files]
         domains, ignored = collect_domains(contents)
         temp_txt = temp_path / "ublockorigin.txt"
