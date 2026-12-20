@@ -172,7 +172,7 @@ def main() -> None:
                 "directory": UPSTREAM_DIRECTORY,
                 "file_count": len(git_files),
                 "files": git_files,
-            }, indent=2) + "\\n",
+            }, indent=2) + "\n",
             encoding="utf-8",
         )
         contents = [(filename, fetch_source(upstream_dir, filename)) for filename in source_files]
