@@ -1,0 +1,25 @@
+name: Test output publication
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/output_publish.py"
+      - "tests/test_output_publish.py"
+      - ".github/workflows/test-output-publish.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run publication transaction tests
+        run: python3 -m unittest discover -s tests -v
