@@ -151,12 +151,13 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(removed, 10)
         self.assertIn("||ads.example.com^", output)
         self.assertIn("@@||push.apple.com^", output)
+        self.assertFalse(any(line.startswith("||push.apple.com^") for line in output.splitlines()))
         for endpoint in (
             "api.xmpush.xiaomi.com", "vip-api.xmpush.xiaomi.com",
             "xmpush.xiaomi.com", "register.xmpush.xiaomi.com",
             "dcintl.push.heytapmobi.com", "vlcnn.onesignal.com",
             "onesignal.com", "googleapis.com",
-            "courier-push-apple.com.akadns.net", "push.apple.com",
+            "courier-push-apple.com.akadns.net",
         ):
             self.assertNotIn(f"||{endpoint}^", output.splitlines())
 
@@ -169,10 +170,12 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("fcmtoken.googleapis.com", preserved)
         self.assertNotIn("fcm-xmpp.googleapis.com", preserved)
         self.assertNotIn("dcintl.push.heytapmobi.com", preserved)
+        self.assertNotIn("register.xmpush.xiaomi.com", preserved)
+        self.assertNotIn("vlcnn.onesignal.com", preserved)
         self.assertNotIn("vip-api.xmpush.xiaomi.com", preserved)
         self.assertNotIn("courier-push-apple.com.akadns.net", preserved)
         self.assertNotIn("courier-sandbox-push-apple.com.akadns.net", preserved)
-        self.assertEqual(removed, 10)
+        self.assertEqual(removed, 9)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
