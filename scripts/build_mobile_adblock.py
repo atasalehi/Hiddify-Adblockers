@@ -136,7 +136,7 @@ def parse(content: str) -> tuple[set[str], int]:
 def line_contains_push_domain(line: str) -> bool:
     # Match complete hostname tokens only; do not remove broad vendor roots.
     candidates = re.findall(
-        r"(?<![a-z0-9.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(?![a-z0-9.-])",
+        r"(?<![a-z0-9.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?![a-z0-9.-])",
         line.lower(),
     )
     return any(is_push_service_domain(candidate.rstrip(".")) for candidate in candidates)
@@ -186,7 +186,7 @@ def preserve_source_without_push_endpoints(name: str, content: str) -> tuple[str
             continue
         kept.append(line)
 
-    return "\\n".join(kept).rstrip() + "\\n", removed
+    return "\n".join(kept).rstrip() + "\n", removed
 
 
 def main() -> None:
@@ -209,8 +209,8 @@ def main() -> None:
         removed_push_total += removed_push
         per_source[name] = len(parsed)
         preserved_sections.append(
-            f"! ===== Mobile Adblock upstream: {name} =====\\n"
-            f"! Source: {url}\\n"
+            f"! ===== Mobile Adblock upstream: {name} =====\n"
+            f"! Source: {url}\n"
             f"{preserved}"
         )
 
@@ -220,11 +220,11 @@ def main() -> None:
 
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(
-        "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
-        "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\\n"
-        + "\\n".join(preserved_sections),
+        "! Hiddify-Adblockers: Mobile Adblock source collection\n"
+        "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+        + "\n".join(preserved_sections),
         encoding="utf-8",
-        newline="\\n",
+        newline="\n",
     )
     outputs = {TXT_OUT: FINAL_TXT_OUT}
 
