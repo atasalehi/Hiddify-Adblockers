@@ -57,9 +57,11 @@ PUSH_SERVICE_SUFFIXES = {
 }
 
 
-def is_push_service_domain(domain: str) -> bool:
+def blocks_push_service_domain(domain: str) -> bool:
+    """True when this domain entry could block a mobile push service host."""
+    domain = domain.lower().rstrip(".")
     return any(
-        domain == suffix or domain.endswith("." + suffix)
+        domain == suffix or suffix.endswith("." + domain)
         for suffix in PUSH_SERVICE_SUFFIXES
     )
 DOMAIN_RE = re.compile(
@@ -133,7 +135,7 @@ def preserve_category_for_txt(category: str, content: str) -> tuple[str, int]:
     removed = 0
     for raw_line in content.splitlines():
         candidate = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
-        if candidate and DOMAIN_RE.fullmatch(candidate) and is_push_service_domain(candidate):
+        if candidate and DOMAIN_RE.fullmatch(candidate) and blocks_push_service_domain(candidate):
             removed += 1
             continue
         kept_lines.append(raw_line.rstrip())
@@ -167,7 +169,7 @@ def main() -> None:
 
     # Exclude only known push-delivery hostnames and their subdomains.
     # Do not exempt broad vendor roots (for example google.com or apple.com).
-    push_excluded = {domain for domain in all_domains if is_push_service_domain(domain)}
+    push_excluded = {domain for domain in all_domains if blocks_push_service_domain(domain)}
     all_domains.difference_update(push_excluded)
 
     domains = sorted(all_domains)
@@ -175,7 +177,7 @@ def main() -> None:
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(
         "! Hiddify-Adblockers: ShadowWhisperer Ads + Tracking source collection\n"
-        "! Original upstream entries are retained; only configured mobile push endpoints are excluded.\n"
+        "! Original upstream entries are retained; mobile push endpoints and parent-domain rules that could block them are excluded.\n"
         + "\n".join(preserved_sections),
         encoding="utf-8",
     )
