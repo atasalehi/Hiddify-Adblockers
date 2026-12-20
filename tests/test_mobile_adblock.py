@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_mobile_adblock as mobile
 import build_shadowwhisperer as shadow
+import build_easylist as easylist
 
 
 class MobileAdblockTests(unittest.TestCase):
@@ -42,6 +43,32 @@ class MobileAdblockTests(unittest.TestCase):
         domains, _ = mobile.parse(source)
         self.assertEqual(domains, {"one.example.org"})
 
+
+    def test_easylist_excludes_push_endpoints_and_parent_domain_rules(self):
+        source = (
+            "||ads.example.com^\\n"
+            "||fcm.googleapis.com^\\n"
+            "||googleapis.com^\\n"
+            "||push.apple.com^$important\\n"
+        )
+        prefix = easylist.ABP_NETWORK_RULE_PREFIX
+        kept = []
+        for line in source.splitlines():
+            match = prefix.match(line.strip())
+            if match and easylist.blocks_push_service_domain(match.group(1)):
+                continue
+            kept.append(line)
+        self.assertEqual(kept, ["||ads.example.com^"])
+        domains, _ = easylist.parse_domains(source)
+        self.assertEqual(domains, ["ads.example.com"])
+
+    def test_shadow_excludes_parent_domain_that_could_block_push(self):
+        source = "ads.example.com\\ngoogleapis.com\\ncom\\nfcm.googleapis.com\\n"
+        preserved, removed = shadow.preserve_category_for_txt("Ads", source)
+        self.assertIn("ads.example.com", preserved)
+        self.assertNotIn("googleapis.com", preserved)
+        self.assertNotIn("fcm.googleapis.com", preserved)
+        self.assertEqual(removed, 2)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
