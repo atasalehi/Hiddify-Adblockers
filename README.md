@@ -83,12 +83,12 @@ All source lists remain attributed to their respective upstream projects and lic
 
 ## Mobile Adblock
 
-Twelve mobile-focused upstream sources are merged into two generated outputs:
+Eleven mobile-focused upstream sources are merged into two generated outputs:
 
 - `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
 - `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, five Spotify-focused lists, and Perflyst Android Tracking. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, and Perflyst Android Tracking. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
 
 The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Known mobile push-delivery endpoints are excluded from both outputs to reduce notification breakage. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
