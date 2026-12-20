@@ -149,7 +149,7 @@ def main() -> None:
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("EasyList SRS output is missing or suspiciously small")
+        raise RuntimeError("EasyList SRS output is missing or empty")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
