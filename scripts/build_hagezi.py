@@ -19,6 +19,7 @@ STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 TXT_OUT = STAGE_DIR / "hagezi.txt"
 SRS_OUT = STAGE_DIR / "hagezi.srs"
 from output_publish import publish_outputs
+from adguard_convert import convert_adguard
 
 # Keep the source configuration deliberately simple and dependency-free.
 def read_sources() -> list[tuple[str, str]]:
@@ -104,25 +105,22 @@ def main() -> None:
         newline="\n",
     )
 
-    # Use the official sing-box AdGuard converter; do not fake SRS by renaming TXT.
-    subprocess.run(
-        ["sing-box", "rule-set", "convert", "--type", "adguard",
-         "--output", str(SRS_OUT), str(TXT_OUT)],
-        check=True,
-        cwd=ROOT,
-    )
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("SRS output is missing or empty")
+    # Use the official converter; preserve the previous SRS if it recognizes
+    # no rules in a future upstream revision, while still publishing source TXT.
+    parsed_count = convert_adguard(TXT_OUT, SRS_OUT)
+    outputs = {TXT_OUT: FINAL_TXT_OUT}
+    if parsed_count == 0:
+        print("WARNING: the HaGeZi converter found no supported rules; preserving the previous SRS.")
+    else:
+        outputs[SRS_OUT] = FINAL_SRS_OUT
 
-    # sing-box cannot decompile AdGuardDomain entries; the compatibility
-    # workflow validates these by loading the binary through sing-box itself.
-
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
+    publish_outputs(outputs, minimum_size=1)
     print(
-        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
-        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes); "
-        f"{total_lines} source entries fetched."
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
+        f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched."
     )
+    if parsed_count != 0:
+        print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
 
 
 if __name__ == "__main__":
