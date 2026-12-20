@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612201344
+! Version: 202612201401
 ! Title: EasyList
-! Last modified: 20 Dec 2026 13:44 UTC
+! Last modified: 20 Dec 2026 14:01 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 1d5154a3cf350b379695324329cf960db57b4042
+! Commit: 426f4b60317fbee8adcbdb11e327f58c9af7c39e
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -35004,6 +35004,7 @@ browsershots.org#@#.advert_area
 ||irksdieri.cfd^
 ||irksomegrateindustrious.com^
 ||irksomereplica.com^
+||irkzsehwfjkbo.site^
 ||irlmgdkzdxpeb.site^
 ||irmegmmxxbvll.site^
 ||irognpinedsgo.website^
@@ -36085,6 +36086,7 @@ browsershots.org#@#.advert_area
 ||joshedlieder.com^
 ||jotanngycjvxw.online^
 ||jothupdftjxhv.site^
+||jottingfayence.rest^
 ||jottyashkoko.qpon^
 ||joualsfelafelheroine.cyou^
 ||jouqfossffvwy.space^
@@ -42024,6 +42026,7 @@ browsershots.org#@#.advert_area
 ||niobefrogeye.com^
 ||niobepaeans.cyou^
 ||nioodcdlnifka.site^
+||niotameng.rest^
 ||nip6mgvw1otkz6.rest^
 ||nipechala.com^
 ||nipnvemvvjleg.online^
@@ -50873,6 +50876,7 @@ browsershots.org#@#.advert_area
 ||shenouth.com^
 ||sheolswrntburrock.cyou^
 ||sheriatomalgia.com^
+||sherpamtd.rest^
 ||shetfiowkmzap.website^
 ||shfsdvc.com^
 ||shfseppelta.cyou^
@@ -59155,6 +59159,7 @@ browsershots.org#@#.advert_area
 ||wurvulned.cyou^
 ||wuscedrktaxsh.online^
 ||wusvbivefsvez.site^
+||wutejelazijefy.com^
 ||wuudbopbvctce.online^
 ||wuujae.com^
 ||wuuslqecygzmf.site^
@@ -59609,6 +59614,7 @@ browsershots.org#@#.advert_area
 ||xhnouqnhyhohr.online^
 ||xhnqhtqrnhurx.site^
 ||xhocykctaigpg.site^
+||xhounownxror.com^
 ||xhowfogabl.com^
 ||xhoxataf.in^
 ||xhpjileqbhzwy.website^
@@ -59848,6 +59854,7 @@ browsershots.org#@#.advert_area
 ||xoalt.com^
 ||xoanonpacking.com^
 ||xoaveubcbdpld.com^
+||xobdfruxxwaoi.space^
 ||xodsxvirtuanw.space^
 ||xoeekttjkifhz.online^
 ||xofnqfle.com^
@@ -60774,6 +60781,7 @@ browsershots.org#@#.advert_area
 ||ylzblwispwrsi.online^
 ||ylzgktpchfoot.online^
 ||ym7reenipl9xngnyp.cfd^
+||ymaegxshlehno.site^
 ||ymbitawqzrqcf.online^
 ||ymbrbjxzfdljd.online^
 ||ymdqjgiecsdds.website^
@@ -60914,6 +60922,7 @@ browsershots.org#@#.advert_area
 ||youservit.com^
 ||youstarsbuilding.com^
 ||youthesbulbar.com^
+||yowesemanant.click^
 ||yowiespopian.com^
 ||yowlingmiscues.com^
 ||yowsyejcaudph.site^
@@ -64349,6 +64358,7 @@ browsershots.org#@#.advert_area
 ||fairpatch.com^
 ||fairpiano.com^
 ||falconcave.com^
+||famousazalea.com^
 ||famousrabbit.com^
 ||fancyaster.mobi^
 ||fancyotter.info^
@@ -64786,6 +64796,7 @@ browsershots.org#@#.advert_area
 ||upbeatspring.com^
 ||upwardlywell.com^
 ||usefulblock.com^
+||usefulorchid.com^
 ||usefulotter.com^
 ||usefulscarf.com^
 ||vaguemad.com^
