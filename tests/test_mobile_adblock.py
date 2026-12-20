@@ -38,6 +38,10 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertIn("||ads.example.com^", preserved)
         self.assertEqual(removed, 1)
 
+    def test_spotify_allowlist_is_not_configured_as_a_blocklist(self):
+        source_ids = {name for name, _ in mobile.SOURCES}
+        self.assertNotIn("spotify-captainhook", source_ids)
+
     def test_small_valid_source_is_not_rejected_by_size(self):
         source = "127.0.0.1 one.example.org\n"
         domains, _ = mobile.parse(source)
