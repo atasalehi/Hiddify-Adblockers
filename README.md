@@ -33,7 +33,7 @@ No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; 
 
 ## EasyList
 
-The official EasyList Adblock Plus subscription is reduced to plain host-wide network blocking rules and compiled directly into one binary output:
+The official EasyList Adblock Plus subscription is preserved in TXT, while its safe host-wide blocking subset is compiled into one binary output:
 
 - `rules/easylist.txt` — original EasyList filter content, with known mobile push-delivery endpoints excluded.
 - `rules/easylist.srs` — binary sing-box Rule Set containing exact host-wide blocking rules.
@@ -65,7 +65,7 @@ The builder checks out the configured uBlock Origin uAssets repository and recur
 - `rules/ublockorigin.txt` — merged filter content from all discovered recursive TXT files, with duplicate active rules removed.
 - `rules/ublockorigin.srs` — binary sing-box rule-set containing only supported DNS domain rules.
 
-Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
+Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. If a future upstream revision contains no DNS-convertible rules, TXT is still published and the previous SRS is preserved. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
 
 ## Validation
 
