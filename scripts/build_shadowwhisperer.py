@@ -36,6 +36,8 @@ CATEGORIES = read_list(CONFIG, "categories", "upstream")
 PUSH_SERVICE_SUFFIXES = {
     # Google Firebase Cloud Messaging (Android)
     "fcm.googleapis.com",
+    "fcmtoken.googleapis.com",
+    "fcm-xmpp.googleapis.com",
     "fcmregistrations.googleapis.com",
     "firebaseinstallations.googleapis.com",
     "mtalk.google.com",
