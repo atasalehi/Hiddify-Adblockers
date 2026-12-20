@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a domain-only sing-box SRS from the EasyList ABP filter list."""
+"""Preserve EasyList ABP TXT and compile its safe host-wide subset to SRS."""
 from __future__ import annotations
 
 import datetime as dt
@@ -131,14 +131,21 @@ def main() -> None:
         + "\n".join(preserved_lines).rstrip() + "\n",
         encoding="utf-8",
     )
-    # Let the official AdGuard converter handle the supported ABP/AdGuard
-    # syntax rather than restricting SRS to exact host-wide ||domain^ rules.
-    subprocess.run(
-        ["sing-box", "rule-set", "convert", "--type", "adguard",
-         "--output", str(SRS_OUT), str(TXT_OUT)],
-        check=True,
-        cwd=ROOT,
-    )
+    # EasyList is a general browser ABP subscription, not an AdGuard DNS
+    # Filter. Keep SRS conservative: only exact host-wide blocking rules can
+    # be represented without request/resource context. The full source remains
+    # preserved in TXT for a compatible browser filtering engine.
+    with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "easylist.json"
+        source_file.write_text(
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            check=True,
+            cwd=ROOT,
+        )
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
