@@ -38,7 +38,6 @@ class MobileAdblockTests(unittest.TestCase):
             "||fcm.googleapis.com^\n"
             "||fcmtoken.googleapis.com^\n"
             "||fcm-xmpp.googleapis.com^\n"
-            "||vip-api.xmpush.xiaomi.com^\n"
             "||dcintl.push.heytapmobi.com^\n"
             "||vlcnn.onesignal.com^\n"
             "||googleapis.com^\n"
