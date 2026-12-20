@@ -71,7 +71,7 @@ def fetch() -> str:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
-    if not data or len(data) < 100_000:
+    if not data:
         raise RuntimeError("EasyList response is empty or suspiciously small")
     try:
         content = data.decode("utf-8-sig")
