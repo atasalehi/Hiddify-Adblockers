@@ -7,6 +7,8 @@ on:
       - "scripts/output_publish.py"
       - "tests/test_output_publish.py"
       - "tests/test_mobile_adblock.py"
+      - "tests/test_adguard_convert.py"
+      - "scripts/adguard_convert.py"
       - "scripts/build_mobile_adblock.py"
       - ".github/workflows/test-output-publish.yml"
 
