@@ -48,8 +48,6 @@ def fetch() -> str:
     sample = content[:2000].lower()
     if "<html" in sample or "<!doctype" in sample:
         raise RuntimeError("OISD returned HTML instead of an AdGuard list")
-    if "adblock" not in sample and "||" not in sample:
-        raise RuntimeError("OISD response does not look like an AdGuard filter list")
     return content
 
 
