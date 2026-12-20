@@ -7,6 +7,10 @@ on:
   push:
     paths:
       - "rules/*.srs"
+      - "scripts/build_*.py"
+      - "scripts/adguard_convert.py"
+      - "scripts/source_config.py"
+      - "config/sources/*.yaml"
       - ".github/workflows/validate-srs-compatibility.yml"
 
 permissions:
@@ -45,6 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           sing-box version
+          echo "Validating SRS artifacts from commit: $(git rev-parse HEAD)"
           files=(
             rules/adguard.srs
             rules/easylist.srs
@@ -55,6 +60,7 @@ jobs:
             rules/shadowwhisperer.srs
             rules/ublockorigin.srs
           )
+          test "${#files[@]}" -eq 8
           for file in "${files[@]}"; do
             test -s "$file"
             config="$(mktemp --suffix=.json)"
@@ -82,7 +88,7 @@ jobs:
             # sing-box decompiler intentionally cannot export as JSON.
             sing-box check -c "$config"
             case "$file" in
-              rules/adguard.srs|rules/easylist.srs|rules/hagezi.srs|rules/oisd-big.srs)
+              rules/adguard.srs|rules/hagezi.srs|rules/oisd-big.srs)
                 echo "$file: loaded successfully (AdGuard-converted binary format)"
                 ;;
               *)
