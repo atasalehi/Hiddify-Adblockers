@@ -92,3 +92,11 @@ Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGua
 
 The builder accepts hosts-file mappings, plain domain-per-line lists, and exact host-wide Adblock Plus rules. It deliberately skips URL/path, regex, wildcard, cosmetic, and option-dependent rules (including third-party-only rules) because their semantics cannot be represented faithfully by DNS domain rules. Invalid IP/local entries are discarded, duplicates are removed, and known mobile push-delivery endpoints are excluded to reduce notification breakage. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
+
+
+## انتشار امن و آزمون سازگاری SRS
+
+- انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.
+- Workflow جداگانهٔ `Validate SRS compatibility` فایل‌های SRS دامنه‌ای را با sing-box نسخه‌های 1.10.0 تا 1.14.10 بازخوانی و decompile می‌کند. این آزمون، خوانایی ساختار باینری را در نسخه‌های مشخص‌شده بررسی می‌کند.
+- فایل `adguard.srs` از قالب باینری اختصاصی AdGuard استفاده می‌کند و در آزمون decompile دامنه‌ای قرار نمی‌گیرد.
+- قبولی Build یا آزمون decompile، اثبات‌کنندهٔ رفتار مسدودسازی در تمام نسخه‌ها و سیستم‌عامل‌های Hiddify نیست. برای تأیید رفتاری کامل، باید نسخهٔ دقیق Hiddify/Core روی دستگاه واقعی اجرا و درخواست‌های DNS و نتیجهٔ مسدودسازی آزموده شوند.
