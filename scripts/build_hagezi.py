@@ -41,6 +41,7 @@ PUSH_SERVICE_SUFFIXES = {
     "push-api.cloud.huawei.com",
     "push.samsungosp.com",
     "api.xmpush.xiaomi.com",
+    "vip-api.xmpush.xiaomi.com",
     "push.heytapmobi.com",
     "push.vivo.com.cn",
     "onesignal.com",
