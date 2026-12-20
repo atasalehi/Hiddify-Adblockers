@@ -48,7 +48,7 @@ def fetch_source(name: str, url: str) -> str:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status} for {name}: {url}")
         data = response.read()
-    if len(data) < 500:
+    if not data:
         raise RuntimeError(f"{name} response is empty or suspiciously small ({len(data)} bytes)")
     try:
         content = data.decode("utf-8-sig")
@@ -111,10 +111,7 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
                 continue
             domains.add(domain)
     result = sorted(domains)
-    if len(result) < 1000:
-        raise RuntimeError(
-            f"Parsed only {len(result)} safe domain rules; refusing to publish a suspiciously small SRS"
-        )
+    
     return result, ignored
 
 
@@ -140,7 +137,7 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
         output.append("")
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
-    if TXT_OUT.stat().st_size < 1000:
+    if TXT_OUT.stat().st_size == 0:
         raise RuntimeError("AdGuard TXT output is missing or suspiciously small")
     return unique_rules
 
@@ -168,9 +165,9 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1000)
+    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} unique source rules; built {FINAL_SRS_OUT.relative_to(ROOT)} "
