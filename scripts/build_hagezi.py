@@ -22,54 +22,6 @@ SRS_OUT = STAGE_DIR / "hagezi.srs"
 from output_publish import publish_outputs
 from adguard_convert import convert_adguard
 
-# Preserve native mobile push transports across Android vendors and Apple.
-# Parent-domain rules are excluded only when they would cover a known push host.
-PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com",
-    "fcmtoken.googleapis.com",
-    "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com",
-    "firebaseinstallations.googleapis.com",
-    "mtalk.google.com",
-    "android.googleapis.com",
-    "push.apple.com",
-    "courier-push-apple.com.akadns.net",
-    "courier-sandbox-push-apple.com.akadns.net",
-    "wns.windows.com",
-    "notify.windows.com",
-    "push.hicloud.com",
-    "push-api.cloud.huawei.com",
-    "push.samsungosp.com",
-    "api.xmpush.xiaomi.com",
-    "vip-api.xmpush.xiaomi.com",
-    "xmpush.xiaomi.com",
-    "push.heytapmobi.com",
-    "push.vivo.com.cn",
-    "onesignal.com",
-}
-DOMAIN_RULE_PREFIX = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
-
-
-def blocks_push_service_domain(domain: str) -> bool:
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
-
-
-def preserve_source_without_push_endpoints(content: str) -> tuple[str, int]:
-    kept = []
-    removed = 0
-    for raw_line in content.splitlines():
-        match = DOMAIN_RULE_PREFIX.match(raw_line.strip())
-        if match and blocks_push_service_domain(match.group(1)):
-            removed += 1
-            continue
-        kept.append(raw_line)
-    return "\n".join(kept).strip() + "\n", removed
-
-
 # Keep the source configuration deliberately simple and dependency-free.
 def read_sources() -> list[tuple[str, str]]:
     lines = CONFIG.read_text(encoding="utf-8").splitlines()
@@ -119,11 +71,8 @@ def fetch(url: str) -> str:
 def main() -> None:
     sections: list[str] = []
     total_lines = 0
-    removed_push_total = 0
     for source_id, url in read_sources():
         content = fetch(url)
-        content, removed_push = preserve_source_without_push_endpoints(content)
-        removed_push_total += removed_push
         entries = [
             line for line in content.splitlines()
             if line.strip() and not line.lstrip().startswith(("!", "#"))
@@ -151,7 +100,6 @@ def main() -> None:
         f"! Generated automatically. Do not edit manually.\n"
         f"! Upstream sources: {len(read_sources())}\n"
         f"! Non-comment source entries before conversion: {total_lines}\n"
-        f"! Mobile push endpoint rules excluded: {removed_push_total}\n"
         f"! Generated at: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
         f"{merged}",
         encoding="utf-8",
@@ -171,7 +119,7 @@ def main() -> None:
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
         f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched; "
-        f"excluded {removed_push_total} mobile push endpoint rules."
+        f"{total_lines} source entries fetched."
     )
     if parsed_count != 0:
         print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
