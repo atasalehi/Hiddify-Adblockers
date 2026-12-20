@@ -131,11 +131,27 @@ def main() -> None:
     all_domains: set[str] = set()
     ignored = 0
     per_category = {}
+    preserved_sections: list[str] = []
+    removed_push_lines = 0
     for category in CATEGORIES:
-        parsed, skipped = parse_category(category, fetch_category(category))
+        content = fetch_category(category)
+        parsed, skipped = parse_category(category, content)
         all_domains.update(parsed)
         ignored += skipped
         per_category[category] = len(parsed)
+        # TXT preserves upstream entries even when the DNS parser rejects them.
+        kept_lines = []
+        for raw_line in content.splitlines():
+            candidate = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
+            if candidate and DOMAIN_RE.fullmatch(candidate) and is_push_service_domain(candidate):
+                removed_push_lines += 1
+                continue
+            kept_lines.append(raw_line.rstrip())
+        preserved_sections.append(
+            f"! ===== ShadowWhisperer upstream: {category} =====\n"
+            f"! Source: {BASE_URL}/{category}\n"
+            + "\n".join(kept_lines).rstrip() + "\n"
+        )
 
     if not all_domains:
         raise RuntimeError("No DNS-convertible domains were found across the configured ShadowWhisperer categories")
@@ -148,7 +164,12 @@ def main() -> None:
     domains = sorted(all_domains)
 
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
+    TXT_OUT.write_text(
+        "! Hiddify-Adblockers: ShadowWhisperer Ads + Tracking source collection\n"
+        "! Original upstream entries are retained; only configured mobile push endpoints are excluded.\n"
+        + "\n".join(preserved_sections),
+        encoding="utf-8",
+    )
     with tempfile.TemporaryDirectory(prefix="shadowwhisperer-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "shadowwhisperer.json"
         source_file.write_text(
@@ -174,7 +195,7 @@ def main() -> None:
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) and "
         f"{FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique domains in {len(CATEGORIES)} categories; "
-        f"ignored {ignored} invalid entries; excluded {len(push_excluded)} mobile push service domains."
+        f"ignored {ignored} non-DNS/invalid entries for SRS; excluded {removed_push_lines} push-related source lines from TXT and {len(push_excluded)} unique push domains from SRS."
     )
     for category, count in per_category.items():
         print(f"  {category}: {count}")
