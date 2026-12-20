@@ -46,3 +46,5 @@ def read_list(path: pathlib.Path, key: str, section: str | None = None) -> list[
             if raw.strip() and not raw.lstrip().startswith("#"): break
     if not values: raise ValueError(f"Missing list {key} in {path}")
     return values
+
+# Trigger a synchronized rebuild of all source outputs.
