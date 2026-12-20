@@ -161,7 +161,7 @@ class MobileAdblockTests(unittest.TestCase):
             self.assertNotIn(endpoint, output)
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
-        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
+        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\nregister.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
         preserved, removed = shadow.preserve_category_for_txt("Ads", source)
         self.assertIn("ads.example.com", preserved)
         self.assertNotIn("googleapis.com", preserved)
