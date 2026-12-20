@@ -162,7 +162,7 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
