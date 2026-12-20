@@ -116,11 +116,16 @@ def parse(content: str) -> tuple[set[str], int]:
                 continue
         # Plain domain lists (one domain per line).
         if len(fields) == 1:
-            candidate = fields[0].split("#", 1)[0].strip()
-            domain = valid_domain(candidate)
-            if domain:
-                domains.add(domain)
-                continue
+            # A trailing hash starts a comment in plain host lists, but ## and
+            # #@# are ABP cosmetic operators and must never be mistaken for
+            # a plain-domain comment delimiter.
+            candidate = fields[0]
+            if "##" not in candidate and "#@#" not in candidate:
+                candidate = candidate.split("#", 1)[0].strip()
+                domain = valid_domain(candidate)
+                if domain:
+                    domains.add(domain)
+                    continue
         # Only exact host-wide ABP rules are DNS-convertible. Options such as
         # $third-party, $domain=, URL/path, regex and wildcard rules are skipped.
         match = ABP_RE.fullmatch(line)
