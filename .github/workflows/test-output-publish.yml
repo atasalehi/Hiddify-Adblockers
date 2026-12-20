@@ -10,6 +10,7 @@ on:
       - "tests/test_adguard_convert.py"
       - "scripts/adguard_convert.py"
       - "scripts/build_mobile_adblock.py"
+      - "scripts/build_easylist.py"
       - "scripts/build_shadowwhisperer.py"
       - "scripts/build_adguard.py"
       - "scripts/build_ublockorigin.py"
