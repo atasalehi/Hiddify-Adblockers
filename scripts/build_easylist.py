@@ -135,28 +135,35 @@ def main() -> None:
     # Filter. Keep SRS conservative: only exact host-wide blocking rules can
     # be represented without request/resource context. The full source remains
     # preserved in TXT for a compatible browser filtering engine.
-    with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "easylist.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
-            check=True,
-            cwd=ROOT,
-        )
+    outputs = {TXT_OUT: FINAL_TXT_OUT}
+    if domains:
+        with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
+            source_file = pathlib.Path(temp_dir) / "easylist.json"
+            source_file.write_text(
+                json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            subprocess.run(
+                ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+                check=True,
+                cwd=ROOT,
+            )
+        if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
+            raise RuntimeError("EasyList SRS output is missing or empty")
+        outputs[SRS_OUT] = FINAL_SRS_OUT
+    else:
+        print("WARNING: no DNS-convertible EasyList rules; publishing TXT and preserving the previous SRS.")
+
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("EasyList SRS output is missing or empty")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
+    publish_outputs(outputs, minimum_size=1)
     print(
-        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
-        f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
-        f"from {len(domains)} unique plain domain rules; ignored {ignored} "
+        f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
+        f"{len(domains)} unique plain domain rules are eligible for SRS; ignored {ignored} "
         f"other ABP filters; excluded {len(push_excluded)} mobile push service domains."
     )
+    if domains:
+        print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
 
 
 if __name__ == "__main__":
