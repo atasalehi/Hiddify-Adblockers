@@ -31,7 +31,7 @@ DOMAIN_RE = re.compile(
 # Only plain, host-wide ABP network blocking rules are safe to map to
 # sing-box domain_suffix rules without changing resource/party semantics.
 ABP_DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
-ABP_NETWORK_RULE_PREFIX = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^", re.IGNORECASE)
+ABP_NETWORK_RULE_PREFIX = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 # Preserve mobile push delivery endpoints, matching the ShadowWhisperer safeguard.
