@@ -36,9 +36,9 @@ No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; 
 The official EasyList Adblock Plus subscription is reduced to plain host-wide network blocking rules and compiled directly into one binary output:
 
 - `rules/easylist.txt` — original EasyList filter content, with known mobile push-delivery endpoints excluded.
-- `rules/easylist.srs` — binary sing-box Rule Set produced by the official AdGuard converter.
+- `rules/easylist.srs` — binary sing-box Rule Set containing exact host-wide blocking rules.
 
-The TXT retains the source's native filter syntax, including rules that cannot be represented by sing-box. The official converter is used for SRS rather than extracting only exact `||domain^` rules. Converter support is not equivalent to the full browser Adblock Plus engine; unsupported syntax must remain available in TXT. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+The TXT retains the source's native filter syntax, including rules that cannot be represented by DNS. Because EasyList is a general browser ABP subscription rather than an AdGuard DNS Filter, SRS conversion is deliberately conservative: only exact host-wide `||domain^` blocking rules are converted. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters remain in TXT. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
@@ -69,7 +69,7 @@ Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS
 
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, EasyList, GoodbyeAds, OISD Big, Mobile Adblock, ShadowWhisperer, and uBlock Origin are converted into sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi uses the official sing-box AdGuard conversion path.
+The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, HaGeZi and OISD Big use the official `sing-box rule-set convert --type adguard` path. EasyList, GoodbyeAds, Mobile Adblock, ShadowWhisperer and uBlock Origin are normalized to sing-box rule-set JSON and compiled with `sing-box rule-set compile`. The official AdGuard converter supports a documented subset of AdGuard DNS Filter syntax; it is not a complete browser filtering engine.
 
 ## Upstream attribution
 
