@@ -44,6 +44,8 @@ PUSH_SERVICE_SUFFIXES = {
     "android.googleapis.com",
     # Apple Push Notification service (iOS/iPadOS)
     "push.apple.com",
+    "courier-push-apple.com.akadns.net",
+    "courier-sandbox-push-apple.com.akadns.net",
     # Windows Push Notification Services
     "wns.windows.com",
     "notify.windows.com",
