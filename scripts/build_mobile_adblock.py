@@ -66,7 +66,7 @@ def fetch(name: str, url: str) -> str:
             print(f"{name}: attempt {attempt} failed; retrying in {delay}s", flush=True)
             time.sleep(delay)
     if not data:
-        raise RuntimeError(f"{name}: upstream response is empty or suspiciously small")
+        raise RuntimeError(f"{name}: upstream response is empty")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
