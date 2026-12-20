@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import importlib.util
 import tempfile
+import subprocess
 import io
 import json
 import os
@@ -219,6 +220,97 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
     raise RuntimeError(f"No TXT parity auditor for {builder_name}")
 
 
+
+def _flatten_strings(value) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [item for child in value for item in _flatten_strings(child)]
+    if isinstance(value, dict):
+        return [item for child in value.values() for item in _flatten_strings(child)]
+    return []
+
+
+def _decompiled_domain_values(value) -> set[str]:
+    found = set()
+    if isinstance(value, dict):
+        for key in ("domain", "domain_suffix"):
+            if key in value:
+                found.update(_flatten_strings(value[key]))
+        for child in value.values():
+            found.update(_decompiled_domain_values(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.update(_decompiled_domain_values(child))
+    return found
+
+
+def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
+                            records: list[dict], git_file_count: int) -> dict:
+    root = pathlib.Path(__file__).resolve().parents[1]
+    srs_paths = {
+        "build_goodbyeads.py": "rules/goodbyeads.srs",
+        "build_easylist.py": "rules/easylist.srs",
+        "build_mobile_adblock.py": "rules/mobile-adblock.srs",
+        "build_shadowwhisperer.py": "rules/shadowwhisperer.srs",
+        "build_ublockorigin.py": "rules/ublockorigin.srs",
+    }
+    if builder_name not in srs_paths:
+        return {"status": "not_decompilable", "reason": "AdGuard-converted SRS format"}
+
+    module = _load_builder_module(builder_name)
+    contents = [
+        (snapshot_dir / record["file"]).read_bytes().decode("utf-8-sig")
+        for record in records
+    ]
+    expected = set()
+
+    if builder_name == "build_goodbyeads.py":
+        expected = set(module.parse_domains(contents[0])[0])
+    elif builder_name == "build_easylist.py":
+        domains, _ignored = module.parse_domains(contents[0])
+        expected = {domain for domain in domains if not module.blocks_push_service_domain(domain)}
+    elif builder_name == "build_mobile_adblock.py":
+        for content in contents:
+            domains, _ignored = module.parse(content)
+            expected.update(domains)
+        expected = {domain for domain in expected if not module.is_push_service_domain(domain)}
+    elif builder_name == "build_shadowwhisperer.py":
+        for category, content in zip(module.CATEGORIES, contents):
+            domains, _ignored = module.parse_category(category, content)
+            expected.update(domains)
+        expected = {domain for domain in expected if not module.blocks_push_service_domain(domain)}
+    elif builder_name == "build_ublockorigin.py":
+        manifest = json.loads((snapshot_dir / "git-source-manifest.json").read_text(encoding="utf-8"))
+        base = snapshot_dir / "uassets-filters"
+        file_contents = [
+            (record["path"], (base / pathlib.PurePosixPath(record["path"])).read_bytes().decode("utf-8-sig"))
+            for record in manifest["files"]
+        ]
+        expected = set(module.collect_domains(file_contents)[0])
+
+    if not expected:
+        return {"status": "not_applicable", "reason": "builder had no DNS-compatible domains"}
+
+    srs_path = root / srs_paths[builder_name]
+    with tempfile.TemporaryDirectory(prefix="srs-audit-", dir=snapshot_dir) as temp:
+        decoded_path = pathlib.Path(temp) / "decoded.json"
+        subprocess.run(
+            ["sing-box", "rule-set", "decompile", "--output", str(decoded_path), str(srs_path)],
+            check=True, cwd=root, stdout=subprocess.DEVNULL,
+        )
+        decoded = json.loads(decoded_path.read_text(encoding="utf-8"))
+    actual = _decompiled_domain_values(decoded)
+    missing = sorted(expected - actual)
+    extra = sorted(actual - expected)
+    if missing or extra:
+        raise RuntimeError(
+            f"{builder_name}: SRS domain parity mismatch; "
+            f"missing={len(missing)} {missing[:5]}, extra={len(extra)} {extra[:5]}"
+        )
+    return {"status": "exact", "expected_domains": len(expected), "actual_domains": len(actual)}
+
+
 def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[dict]) -> None:
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
     from source_config import read_list, read_sources
@@ -246,6 +338,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         raise RuntimeError(f"Unsupported source builder: {builder_name}")
 
     txt_audit = audit_txt_parity(builder_name, snapshot_dir, records)
+    srs_audit = audit_srs_domain_parity(builder_name, snapshot_dir, records, git_files)
 
     outputs = {
         "build_adguard.py": ["rules/adguard.txt", "rules/adguard.srs"],
@@ -266,7 +359,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         data = path.read_bytes()
         output_records.append({"path": relative, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
     report = {"builder": builder_name, "verified_http_responses": len(records),
-              "verified_git_files": git_files, "txt_parity": txt_audit, "outputs": output_records}
+              "verified_git_files": git_files, "txt_parity": txt_audit, "srs_domain_parity": srs_audit, "outputs": output_records}
     (snapshot_dir / "validation-report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
     )
