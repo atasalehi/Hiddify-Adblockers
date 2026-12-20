@@ -45,9 +45,9 @@ The TXT retains the source's native filter syntax, including rules that cannot b
 The upstream [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) RAW domain lists are merged into one binary output:
 
 - `rules/shadowwhisperer.srs` — binary sing-box rule-set.
-- `rules/shadowwhisperer.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
+- `rules/shadowwhisperer.txt` — source-attributed TXT collection containing the upstream entries from both configured categories.
 
-The integration includes exactly two RAW categories: `Ads` and `Tracking`. The builder keeps upstream source entries in TXT (including entries that are not valid DNS domains), excluding only explicitly configured mobile push endpoints. The SRS contains the validated, deduplicated DNS-domain subset compiled as `domain_suffix` rules with the official sing-box CLI. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
+The integration includes exactly two RAW categories: `Ads` and `Tracking`. The TXT keeps upstream source entries (including invalid/non-DNS entries and duplicates) with category/source headers, excluding mobile push endpoints and parent-domain rules that could block those endpoints. The SRS contains the validated, deduplicated DNS-domain subset compiled as `domain_suffix` rules with the official sing-box CLI. GitHub Actions checks the upstream every two hours and supports manual runs through **Actions → Sync ShadowWhisperer → Run workflow**.
 
 ## AdGuard
 
@@ -97,7 +97,7 @@ The TXT preserves each fetched source's native rules, including URL/path, regex,
 ## انتشار امن و آزمون سازگاری SRS
 
 - انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.
-- Workflow جداگانهٔ `Validate SRS compatibility` همهٔ فایل‌های SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.10 آزمایش می‌کند.
+- Workflow جداگانهٔ `Validate SRS compatibility` هر هشت فایل SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.10 آزمایش می‌کند. این Workflow با تغییر خروجی‌های SRS، اسکریپت‌های سازنده یا تنظیمات منابع نیز اجرا می‌شود.
 - فایل‌های ساخته‌شده با مبدل AdGuard با `sing-box check` بارگذاری می‌شوند؛ برای این فایل‌ها decompile اجباری نیست، چون sing-box نمی‌تواند AdGuardDomain را به JSON برگرداند.
 - فایل‌های Rule Set معمولی علاوه بر بارگذاری، decompile و از نظر وجود قواعد بررسی می‌شوند.
 - قبولی Build یا آزمون decompile، اثبات‌کنندهٔ رفتار مسدودسازی در تمام نسخه‌ها و سیستم‌عامل‌های Hiddify نیست. برای تأیید رفتاری کامل، باید نسخهٔ دقیق Hiddify/Core روی دستگاه واقعی اجرا و درخواست‌های DNS و نتیجهٔ مسدودسازی آزموده شوند.
