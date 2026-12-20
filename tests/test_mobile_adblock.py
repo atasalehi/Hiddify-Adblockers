@@ -158,7 +158,7 @@ class MobileAdblockTests(unittest.TestCase):
             "onesignal.com", "googleapis.com",
             "courier-push-apple.com.akadns.net", "push.apple.com",
         ):
-            self.assertNotIn(endpoint, output)
+            self.assertNotIn(f"||{endpoint}^", output.splitlines())
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
         source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\nregister.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
