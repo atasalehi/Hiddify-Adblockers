@@ -21,6 +21,7 @@ jobs:
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
+
       - name: Checkout
         uses: actions/checkout@v5
         with:
@@ -37,12 +38,13 @@ jobs:
           go install github.com/sagernet/sing-box/cmd/sing-box@${{ matrix.version }}
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Read every domain-rule SRS
+      - name: Load every SRS and inspect supported formats
         shell: bash
         run: |
           set -euo pipefail
           sing-box version
           files=(
+            rules/adguard.srs
             rules/easylist.srs
             rules/goodbyeads.srs
             rules/hagezi.srs
@@ -53,15 +55,44 @@ jobs:
           )
           for file in "${files[@]}"; do
             test -s "$file"
-            output="$(mktemp --suffix=.json)"
-            sing-box rule-set decompile --output "$output" "$file"
-            python3 - "$output" "$file" <<'PY'
+            config="$(mktemp --suffix=.json)"
+            decoded="$(mktemp --suffix=.json)"
+            python3 - "$file" "$config" <<'PY'
           import json, pathlib, sys
-          path = pathlib.Path(sys.argv[1])
-          data = json.loads(path.read_text(encoding="utf-8"))
+          rule_path = str(pathlib.Path(sys.argv[1]).resolve())
+          config_path = pathlib.Path(sys.argv[2])
+          config = {
+              "log": {"level": "error"},
+              "outbounds": [{"type": "direct", "tag": "direct"}],
+              "route": {
+                  "rule_set": [{
+                      "tag": "validation",
+                      "type": "local",
+                      "format": "binary",
+                      "path": rule_path,
+                  }]
+              },
+          }
+          config_path.write_text(json.dumps(config), encoding="utf-8")
+          PY
+            # Loading the SRS through the actual core is the authoritative
+            # structural check. It also supports AdGuardDomain SRS, which the
+            # sing-box decompiler intentionally cannot export as JSON.
+            sing-box check -c "$config"
+            case "$file" in
+              rules/adguard.srs|rules/easylist.srs|rules/hagezi.srs|rules/oisd-big.srs)
+                echo "$file: loaded successfully (AdGuard-converted binary format)"
+                ;;
+              *)
+                sing-box rule-set decompile --output "$decoded" "$file"
+                python3 - "$decoded" "$file" <<'PY'
+          import json, pathlib, sys
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           if not isinstance(data.get("rules"), list) or not data["rules"]:
               raise SystemExit(f"{sys.argv[2]}: no readable rules in decompiled SRS")
-          print(f"{sys.argv[2]}: readable ({len(data['rules'])} top-level rules)")
+          print(f"{sys.argv[2]}: loaded and decompiled ({len(data['rules'])} top-level rules)")
           PY
-            rm -f "$output"
+                ;;
+            esac
+            rm -f "$config" "$decoded"
           done
