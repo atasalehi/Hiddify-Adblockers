@@ -362,7 +362,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
     report = {"builder": builder_name, "verified_http_responses": len(records),
               "verified_git_files": git_files, "txt_parity": txt_audit, "srs_domain_parity": srs_audit, "outputs": output_records}
     (snapshot_dir / "validation-report.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print("Snapshot validation passed: " + json.dumps(report, ensure_ascii=False))
 
