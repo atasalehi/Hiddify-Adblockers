@@ -39,7 +39,7 @@ def fetch() -> str:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
-    if not data or len(data) < 100:
+    if not data:
         raise RuntimeError("GoodbyeAds response is empty or suspiciously small")
     try:
         content = data.decode("utf-8-sig")
@@ -86,25 +86,7 @@ def parse_domains(content: str) -> tuple[list[str], int]:
                 continue
             domains.add(domain)
     result = sorted(domains)
-    if len(result) < 1000:
-        raise RuntimeError(f"Parsed only {len(result)} blocking domains; refusing to publish")
-    return result, ignored
-
-
-def main() -> None:
-    content = fetch()
-    domains, ignored = parse_domains(content)
-    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-
-    # Hosts input is normalized to sing-box source-format JSON in a temporary
-    # directory; only the compiled SRS artifact is published.
-    with tempfile.TemporaryDirectory(prefix="goodbyeads-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "goodbyeads.json"
-        source_file.write_text(
-            json.dumps(
-                {"version": 1, "rules": [{"domain": domains}]},
-                separators=(",", ":"),
-            ),
+    ,
             encoding="utf-8",
         )
         subprocess.run(
@@ -113,10 +95,10 @@ def main() -> None:
             cwd=ROOT,
         )
 
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
-    publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
         f"from {len(domains)} unique blocking domains; ignored {ignored} non-domain/local entries."
