@@ -38,6 +38,8 @@ LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", "
 # Keep these narrowly scoped; do not exempt entire vendor domains.
 PUSH_SERVICE_SUFFIXES = {
     "fcm.googleapis.com",
+    "fcmtoken.googleapis.com",
+    "fcm-xmpp.googleapis.com",
     "fcmregistrations.googleapis.com",
     "firebaseinstallations.googleapis.com",
     "mtalk.google.com",
