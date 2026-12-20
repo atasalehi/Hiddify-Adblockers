@@ -8,6 +8,7 @@ on:
       - "scripts/build_oisd_big.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
+      - "scripts/adguard_convert.py"
       - ".github/workflows/sync-oisd-big.yml"
   schedule:
     - cron: "45 */2 * * *"
