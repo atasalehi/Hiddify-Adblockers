@@ -44,7 +44,7 @@ PUSH_SERVICE_SUFFIXES = {
     "push.vivo.com.cn",
     "onesignal.com",
 }
-DOMAIN_RULE_PREFIX = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^", re.IGNORECASE)
+DOMAIN_RULE_PREFIX = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
 
 
 def blocks_push_service_domain(domain: str) -> bool:
@@ -64,7 +64,7 @@ def preserve_source_without_push_endpoints(content: str) -> tuple[str, int]:
             removed += 1
             continue
         kept.append(raw_line)
-    return "\\n".join(kept).strip() + "\\n", removed
+    return "\n".join(kept).strip() + "\n", removed
 
 
 # Keep the source configuration deliberately simple and dependency-free.
