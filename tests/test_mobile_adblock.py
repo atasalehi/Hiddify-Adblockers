@@ -37,9 +37,9 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(removed, 1)
 
     def test_small_valid_source_is_not_rejected_by_size(self):
-        source = "127.0.0.1 one.example\n"
+        source = "127.0.0.1 one.example.org\n"
         domains, _ = mobile.parse(source)
-        self.assertEqual(domains, {"one.example"})
+        self.assertEqual(domains, {"one.example.org"})
 
 
 if __name__ == "__main__":
