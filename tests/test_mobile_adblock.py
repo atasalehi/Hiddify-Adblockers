@@ -24,7 +24,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(ignored, 1)
         self.assertIn("example.com##.sponsor", source)
 
-    def test_hosts_entry_keeps_non_push_hosts(self):
+    def test_hosts_entry_retains_push_and_non_push_hosts(self):
         source = "0.0.0.0 ads.example.com fcm.googleapis.com\n"
         self.assertIn("0.0.0.0 ads.example.com fcm.googleapis.com", source)
         domains, _ = mobile.parse(source)
@@ -51,11 +51,12 @@ class MobileAdblockTests(unittest.TestCase):
                          "fcm-xmpp.googleapis.com", "dcintl.push.heytapmobi.com",
                          "vlcnn.onesignal.com", "googleapis.com"}.issubset(domains))
 
-    def test_exact_push_abp_rule_is_retained(self):
-        source = "||push.apple.com^\n||ads.example.com^\n"
-        preserved = source
-        self.assertIn("||push.apple.com^", preserved)
-        self.assertIn("||ads.example.com^", preserved)
+    def test_mobile_txt_writer_retains_push_and_non_push_abp_rules(self):
+        source = "||push.apple.com^\n||fcm.googleapis.com^\n||ads.example.com^\n"
+        preserved = mobile.preserve_source_for_txt(source)
+        self.assertIn("||push.apple.com^", preserved.splitlines())
+        self.assertIn("||fcm.googleapis.com^", preserved.splitlines())
+        self.assertIn("||ads.example.com^", preserved.splitlines())
 
     def test_spotify_allowlist_is_not_configured_as_a_blocklist(self):
         source_ids = {name for name, _ in mobile.SOURCES}
