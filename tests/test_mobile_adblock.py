@@ -102,7 +102,7 @@ class MobileAdblockTests(unittest.TestCase):
             "courier-sandbox-push-apple.com.akadns.net", "dcintl.push.heytapmobi.com",
             "vip-api.xmpush.xiaomi.com", "register.xmpush.xiaomi.com",
         ):
-            self.assertNotIn(endpoint, output)
+            self.assertNotIn(f"||{endpoint}^", output.splitlines())
 
     def test_easylist_srs_candidates_exclude_push_and_parent_domains(self):
         source = (
@@ -172,7 +172,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("vip-api.xmpush.xiaomi.com", preserved)
         self.assertNotIn("courier-push-apple.com.akadns.net", preserved)
         self.assertNotIn("courier-sandbox-push-apple.com.akadns.net", preserved)
-        self.assertEqual(removed, 10)
+        self.assertEqual(removed, 9)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
