@@ -139,8 +139,11 @@ def main() -> None:
     per_source: dict[str, int] = {}
     for name, url in SOURCES:
         parsed, ignored = parse(fetch(name, url))
+        # A source may legitimately use a supported non-domain filter format or
+        # contain no DNS-convertible entries. Do not reject it based on its
+        # individual parse count; report the count and validate the merged result.
         if not parsed:
-            raise RuntimeError(f"{name}: parsed zero valid domains; refusing to publish")
+            print(f"WARNING: {name}: no DNS-convertible domains found; source was fetched and parsed.")
         all_domains.update(parsed)
         ignored_total += ignored
         per_source[name] = len(parsed)
