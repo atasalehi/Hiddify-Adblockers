@@ -172,7 +172,7 @@ def main() -> None:
     if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
         raise RuntimeError("TXT output failed sorted/unique validation")
     if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("TXT or SRS output is missing or suspiciously small")
+        raise RuntimeError("TXT or SRS output is missing or empty")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
