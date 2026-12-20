@@ -137,6 +137,9 @@ def main() -> None:
         ignored += skipped
         per_category[category] = len(parsed)
 
+    if not all_domains:
+        raise RuntimeError("No DNS-convertible domains were found across the configured ShadowWhisperer categories")
+
     # Exclude only known push-delivery hostnames and their subdomains.
     # Do not exempt broad vendor roots (for example google.com or apple.com).
     push_excluded = {domain for domain in all_domains if is_push_service_domain(domain)}
