@@ -38,6 +38,9 @@ class MobileAdblockTests(unittest.TestCase):
             "||fcm.googleapis.com^\n"
             "||fcmtoken.googleapis.com^\n"
             "||fcm-xmpp.googleapis.com^\n"
+            "||vip-api.xmpush.xiaomi.com^\n"
+            "||dcintl.push.heytapmobi.com^\n"
+            "||vlcnn.onesignal.com^\n"
             "||googleapis.com^\n"
         )
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
@@ -85,7 +88,7 @@ class MobileAdblockTests(unittest.TestCase):
             "|https://example.com/banner|\n"
         )
         output, removed = easylist.preserve_source_for_txt(source)
-        self.assertEqual(removed, 7)
+        self.assertEqual(removed, 10)
         self.assertIn("||ads.example.com^", output)
         self.assertIn("@@||allowed.example.com^", output)
         self.assertIn("example.com##.sponsor", output)
@@ -141,7 +144,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("||akadns.net^", output)
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
-        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
+        source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
         preserved, removed = shadow.preserve_category_for_txt("Ads", source)
         self.assertIn("ads.example.com", preserved)
         self.assertNotIn("googleapis.com", preserved)
@@ -150,7 +153,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("fcm-xmpp.googleapis.com", preserved)
         self.assertNotIn("courier-push-apple.com.akadns.net", preserved)
         self.assertNotIn("courier-sandbox-push-apple.com.akadns.net", preserved)
-        self.assertEqual(removed, 6)
+        self.assertEqual(removed, 9)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
