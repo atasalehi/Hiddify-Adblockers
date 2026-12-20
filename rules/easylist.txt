@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612201130
+! Version: 202612201150
 ! Title: EasyList
-! Last modified: 20 Dec 2026 11:30 UTC
+! Last modified: 20 Dec 2026 11:50 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 74eb3efe95a1106b187768559c739451544a1e74
+! Commit: c06c9dbd1de5e8d0f851bd8fdd0c98565b407836
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -19133,7 +19133,6 @@ browsershots.org#@#.advert_area
 ||athlg.com^
 ||athodydspakedankle.cfd^
 ||athrongabalone.click^
-||athwartwhoafat.com^
 ||athymybebleed.cyou^
 ||athyridlidgate.cyou^
 ||atifhylrgtiwx.online^
@@ -35241,6 +35240,7 @@ browsershots.org#@#.advert_area
 ||iwidhitjlsknb.site^
 ||iwisalgoman.com^
 ||iwiszmmqwbyus.site^
+||iwjorloolsmhw.online^
 ||iwkmyftxsvqyf.online^
 ||iwmdhhasckdnl.online^
 ||iwnjfdbnejbah.site^
@@ -35643,6 +35643,7 @@ browsershots.org#@#.advert_area
 ||jeneirlidqrms.website^
 ||jenftqykrcjtp.online^
 ||jenonaw.com^
+||jenpziftjktan.website^
 ||jenueepfgzsss.site^
 ||jeopardizeangrydetrimental.com^
 ||jeptzjijckiey.site^
@@ -39783,7 +39784,6 @@ browsershots.org#@#.advert_area
 ||mattressskilfulwalnut.com^
 ||mattressthere.com^
 ||maturechair.pro^
-||maturequart.com^
 ||maturitynotebookmotion.com^
 ||matzotipid.click^
 ||maudleclubmansurras.cyou^
@@ -51642,7 +51642,6 @@ browsershots.org#@#.advert_area
 ||softestablishmentfill.com^
 ||softforestmeadow.com^
 ||softiehano.com^
-||softlypacesock.com^
 ||softonicads.com^
 ||softpopads.com^
 ||softsign.pro^
@@ -52107,6 +52106,7 @@ browsershots.org#@#.advert_area
 ||srpueftvbnjhr.site^
 ||srrierbhjvmjw.online^
 ||srrncifitkfez.website^
+||srtmnztnssq.com^
 ||srtojuhusplto.space^
 ||srtrak.com^
 ||srtrupwxwmqax.space^
@@ -59655,6 +59655,7 @@ browsershots.org#@#.advert_area
 ||xiumsczf.com^
 ||xivkubru.in^
 ||xivtiwrjgqrpo.website^
+||xiwqumqqyxget.website^
 ||xiwussophvzio.site^
 ||xixvvegwkskns.site^
 ||xiypojikmfgup.website^
@@ -64096,6 +64097,7 @@ browsershots.org#@#.advert_area
 ||asterdrizzle.org^
 ||astermountain.com^
 ||asterspace.biz^
+||athwartwhoafat.com^
 ||attiregarden.com^
 ||auroraviolet.biz^
 ||autothrills.com^
@@ -64469,6 +64471,7 @@ browsershots.org#@#.advert_area
 ||lovingmetal.com^
 ||lovingplant.biz^
 ||lovingwave.biz^
+||luckycactus.pro^
 ||magicalanswer.com^
 ||magicalcarrot.com^
 ||magicalcocoa.com^
@@ -64483,6 +64486,7 @@ browsershots.org#@#.advert_area
 ||marmotwillow.me^
 ||marmotwillow.org^
 ||marmotwind.com^
+||maturequart.com^
 ||meanwhilelest.com^
 ||mechanicallydrug.com^
 ||mercurymouth.com^
@@ -64633,6 +64637,7 @@ browsershots.org#@#.advert_area
 ||shinyalto.me^
 ||shinyalto.mobi^
 ||shinybanjo.pro^
+||shinybead.info^
 ||shinybloom.me^
 ||shinybook.mobi^
 ||shinysail.com^
@@ -64657,6 +64662,7 @@ browsershots.org#@#.advert_area
 ||sobersport.com^
 ||socksince.com^
 ||softbrass.com^
+||softlypacesock.com^
 ||soillilac.com^
 ||solidbead.biz^
 ||solidbead.info^
