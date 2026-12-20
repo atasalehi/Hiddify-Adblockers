@@ -50,6 +50,8 @@ class MobileAdblockTests(unittest.TestCase):
             "[Adblock Plus 2.0]\n"
             "||ads.example.com^\n"
             "||fcm.googleapis.com^\n"
+            "||fcmtoken.googleapis.com^\n"
+            "||fcm-xmpp.googleapis.com^\n"
             "||googleapis.com^\n"
             "||push.apple.com^$important\n"
             "@@||allowed.example.com^\n"
@@ -72,6 +74,8 @@ class MobileAdblockTests(unittest.TestCase):
         source = (
             "||ads.example.com^\n"
             "||fcm.googleapis.com^\n"
+            "||fcmtoken.googleapis.com^\n"
+            "||fcm-xmpp.googleapis.com^\n"
             "||googleapis.com^\n"
             "||push.apple.com^\n"
         )
