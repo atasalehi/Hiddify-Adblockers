@@ -14,7 +14,7 @@ class AdguardConvertTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = pathlib.Path(self.temp.name)
         self.source = self.root / "source.txt"
-        self.source.write_text("||ads.example.com^\\n", encoding="utf-8")
+        self.source.write_text("||ads.example.com^\n", encoding="utf-8")
         self.output = self.root / "output.srs"
 
     def tearDown(self):
@@ -29,17 +29,17 @@ class AdguardConvertTests(unittest.TestCase):
         return run
 
     def test_returns_parsed_rule_count(self):
-        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="INFO parsed rules: 2/3\\n")):
+        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="INFO parsed rules: 2/3\n")):
             self.assertEqual(convert_adguard(self.source, self.output), 2)
         self.assertTrue(self.output.is_file())
 
     def test_zero_supported_rules_removes_staged_srs(self):
-        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="INFO parsed rules: 0/3\\n")):
+        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="INFO parsed rules: 0/3\n")):
             self.assertEqual(convert_adguard(self.source, self.output), 0)
         self.assertFalse(self.output.exists())
 
     def test_nonempty_output_without_count_is_not_assumed_empty(self):
-        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="conversion complete\\n")):
+        with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="conversion complete\n")):
             self.assertIsNone(convert_adguard(self.source, self.output))
         self.assertTrue(self.output.is_file())
 
