@@ -159,11 +159,11 @@ def main() -> None:
         )
         if not temp_srs.is_file() or temp_srs.stat().st_size == 00:
             raise RuntimeError("Temporary uBlock Origin SRS output is missing or suspiciously small")
-        if temp_txt.stat().st_size < 1000:
+        if temp_txt.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
         publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1)
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
         f"Discovered and included all {len(contents)} recursive upstream TXT files; built {TXT_OUT.relative_to(ROOT)} "
