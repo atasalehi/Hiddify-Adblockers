@@ -122,8 +122,8 @@ def parse_category(category: str, content: str) -> tuple[set[str], int]:
             ignored += 1
             continue
         domains.add(line)
-    if not domains:
-        raise RuntimeError(f"{category}: parsed no valid domains; refusing to continue")
+    # Validate the merged output, not each category independently: a category
+    # can be temporarily empty or use entries outside this DNS-only format.
     return domains, ignored
 
 
