@@ -118,8 +118,7 @@ def main() -> None:
     publish_outputs(outputs, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
-        f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched; "
-        f"{total_lines} source entries fetched."
+        f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched."
     )
     if parsed_count != 0:
         print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
