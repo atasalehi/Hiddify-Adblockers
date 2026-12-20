@@ -1,6 +1,7 @@
 name: Validate SRS compatibility
 
 # Re-run after SRS generator or compatibility-policy updates.
+# Also run after publishing new binaries from scheduled workflows (which use GITHUB_TOKEN).
 
 on:
   workflow_dispatch:
