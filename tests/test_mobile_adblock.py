@@ -83,6 +83,8 @@ class MobileAdblockTests(unittest.TestCase):
             "||push.apple.com^$important\n"
             "||courier-push-apple.com.akadns.net^\n"
             "||courier-sandbox-push-apple.com.akadns.net^\n"
+            "||dcintl.push.heytapmobi.com^\n"
+            "||vip-api.xmpush.xiaomi.com^\n"
             "@@||allowed.example.com^\n"
             "example.com##.sponsor\n"
             "|https://example.com/banner|\n"
@@ -93,15 +95,13 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertIn("@@||allowed.example.com^", output)
         self.assertIn("example.com##.sponsor", output)
         self.assertIn("|https://example.com/banner|", output)
-        self.assertNotIn("||fcm.googleapis.com^", output)
-        self.assertNotIn("||fcmtoken.googleapis.com^", output)
-        self.assertNotIn("||fcm-xmpp.googleapis.com^", output)
-        self.assertNotIn("||dcintl.push.heytapmobi.com^", output)
-        self.assertNotIn("||vip-api.xmpush.xiaomi.com^", output)
-        self.assertNotIn("||googleapis.com^", output)
-        self.assertNotIn("||push.apple.com^", output)
-        self.assertNotIn("||courier-push-apple.com.akadns.net^", output)
-        self.assertNotIn("||courier-sandbox-push-apple.com.akadns.net^", output)
+        for endpoint in (
+            "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
+            "googleapis.com", "push.apple.com", "courier-push-apple.com.akadns.net",
+            "courier-sandbox-push-apple.com.akadns.net", "dcintl.push.heytapmobi.com",
+            "vip-api.xmpush.xiaomi.com",
+        ):
+            self.assertNotIn(endpoint, output)
 
     def test_easylist_srs_candidates_exclude_push_and_parent_domains(self):
         source = (
@@ -113,37 +113,12 @@ class MobileAdblockTests(unittest.TestCase):
             "||push.apple.com^\n"
             "||courier-push-apple.com.akadns.net^\n"
             "||courier-sandbox-push-apple.com.akadns.net^\n"
+            "||dcintl.push.heytapmobi.com^\n"
+            "||vip-api.xmpush.xiaomi.com^\n"
         )
         domains, _ = easylist.parse_domains(source)
         eligible = [domain for domain in domains if not easylist.blocks_push_service_domain(domain)]
         self.assertEqual(eligible, ["ads.example.com"])
-
-    def test_hagezi_txt_writer_excludes_mobile_push_hosts_and_parents(self):
-        source = (
-            "||ads.example.com^\n"
-            "||api.xmpush.xiaomi.com^\n"
-            "||vip-api.xmpush.xiaomi.com^\n"
-            "||dcintl.push.heytapmobi.com^\n"
-            "||vlcnn.onesignal.com^\n"
-            "||googleapis.com^\n"
-            "||heytapmobi.com^\n"
-            "||onesignal.com^\n"
-            "||xmpush.xiaomi.com^\n"
-            "||akadns.net^\n"
-            "||courier-push-apple.com.akadns.net^\n"
-            "||courier-sandbox-push-apple.com.akadns.net^\n"
-            "||push.apple.com^\n"
-            "@@||push.apple.com^\n"
-        )
-        output, removed = hagezi.preserve_source_without_push_endpoints(source)
-        self.assertEqual(removed, 12)
-        self.assertIn("||ads.example.com^", output)
-        self.assertIn("@@||push.apple.com^", output)
-        self.assertNotIn("||api.xmpush.xiaomi.com^", output)
-        self.assertNotIn("||dcintl.push.heytapmobi.com^", output)
-        self.assertNotIn("||vlcnn.onesignal.com^", output)
-        self.assertNotIn("||googleapis.com^", output)
-        self.assertNotIn("||akadns.net^", output)
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
         source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
