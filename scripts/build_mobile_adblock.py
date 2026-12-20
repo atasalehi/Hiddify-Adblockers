@@ -123,68 +123,11 @@ def parse(content: str) -> tuple[set[str], int]:
     return domains, ignored
 
 
-def line_contains_push_domain(line: str) -> bool:
-    # Match complete hostname tokens only; do not remove broad vendor roots.
-    candidates = re.findall(
-        r"(?<![a-z0-9.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?![a-z0-9.-])",
-        line.lower(),
-    )
-    return any(is_push_service_domain(candidate.rstrip(".")) for candidate in candidates)
-
-
-def preserve_source_without_push_endpoints(name: str, content: str) -> tuple[str, int]:
-    """Retain the source's native rules in TXT, excluding only known push endpoints."""
-    kept: list[str] = []
-    removed = 0
-    for raw in content.splitlines():
-        line = raw.rstrip()
-        stripped = line.strip()
-        if not stripped or stripped.startswith(("!", "#", "[", ";")):
-            kept.append(line)
-            continue
-
-        fields = stripped.split()
-        if len(fields) >= 2:
-            try:
-                ipaddress.ip_address(fields[0])
-                comment_index = next(
-                    (i for i, value in enumerate(fields[1:], 1) if value.startswith("#")),
-                    len(fields),
-                )
-                hosts = fields[1:comment_index]
-                comment = " ".join(fields[comment_index:])
-                retained_hosts = [
-                    host for host in hosts
-                    if not is_push_service_domain(host.strip().lower().rstrip("."))
-                ]
-                removed += len(hosts) - len(retained_hosts)
-                if retained_hosts:
-                    rebuilt = " ".join([fields[0], *retained_hosts])
-                    if comment:
-                        rebuilt += " " + comment
-                    kept.append(rebuilt)
-                elif hosts:
-                    removed += 0
-                else:
-                    kept.append(line)
-                continue
-            except ValueError:
-                pass
-
-        if line_contains_push_domain(stripped):
-            removed += 1
-            continue
-        kept.append(line)
-
-    return "\n".join(kept).rstrip() + "\n", removed
-
-
 def main() -> None:
     all_domains: set[str] = set()
     ignored_total = 0
     per_source: dict[str, int] = {}
     preserved_sections: list[str] = []
-    removed_push_total = 0
     for name, url in SOURCES:
         content = fetch(name, url)
         parsed, ignored = parse(content)
