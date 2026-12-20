@@ -88,6 +88,9 @@ def main() -> None:
         )
         print(f"Fetched {source_id}: {len(entries)} filter entries")
 
+    if total_lines == 0:
+        raise RuntimeError("No non-comment filter entries were found across the configured HaGeZi sources")
+
     merged = "\n".join(sections)
 
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
