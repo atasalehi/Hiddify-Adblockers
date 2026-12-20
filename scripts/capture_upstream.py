@@ -3,6 +3,8 @@
 from __future__ import annotations
 import datetime as dt
 import hashlib
+import importlib.util
+import tempfile
 import io
 import json
 import os
@@ -82,6 +84,141 @@ def verify_ublock_snapshot(snapshot_dir: pathlib.Path) -> int:
     return len(files)
 
 
+
+def _require_exact_text(actual: str, expected: str, label: str) -> None:
+    if actual != expected:
+        raise RuntimeError(f"{label}: TXT output differs from the deterministic source reconstruction")
+
+
+def _require_suffix(actual: str, expected_suffix: str, label: str) -> None:
+    if not actual.endswith(expected_suffix):
+        raise RuntimeError(f"{label}: one or more source sections are missing or altered in TXT output")
+
+
+def _load_builder_module(builder_name: str):
+    scripts_dir = pathlib.Path(__file__).resolve().parents[1] / "scripts"
+    sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location("_audit_" + builder_name[:-3], scripts_dir / builder_name)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load builder for source audit: {builder_name}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: list[dict]) -> dict:
+    root = pathlib.Path(__file__).resolve().parents[1]
+    txt_paths = {
+        "build_adguard.py": "rules/adguard.txt",
+        "build_easylist.py": "rules/easylist.txt",
+        "build_hagezi.py": "rules/hagezi.txt",
+        "build_mobile_adblock.py": "rules/mobile-adblock.txt",
+        "build_shadowwhisperer.py": "rules/shadowwhisperer.txt",
+        "build_ublockorigin.py": "rules/ublockorigin.txt",
+    }
+    if builder_name not in txt_paths:
+        return {"status": "not_applicable", "reason": "source is published as SRS only"}
+
+    module = _load_builder_module(builder_name)
+    actual = (root / txt_paths[builder_name]).read_text(encoding="utf-8")
+    contents = [
+        (snapshot_dir / record["file"]).read_bytes().decode("utf-8-sig")
+        for record in records
+    ]
+
+    if builder_name == "build_adguard.py":
+        source_pairs = module.SOURCES
+        if len(source_pairs) != len(contents):
+            raise RuntimeError("AdGuard snapshot count differs from configured source count")
+        sections = []
+        for (name, _url), content in zip(source_pairs, contents):
+            if name == "adguard-dns-filter":
+                content, _removed = module.strip_embedded_excluded_sources(content)
+            sections.append((name, content))
+        output = [
+            "! Hiddify-Adblockers: combined AdGuard source collection",
+            "! Generated automatically; source rules are preserved where possible.",
+            "",
+        ]
+        for name, content in sections:
+            output.extend([f"! ===== {name} =====", ""])
+            output.extend(content.splitlines())
+            output.append("")
+        expected = "\n".join(output).rstrip() + "\n"
+        _require_exact_text(actual, expected, "AdGuard")
+        return {"status": "exact", "source_count": len(contents),
+                "nonempty_source_lines": sum(len(x.splitlines()) for _, x in sections)}
+
+    if builder_name == "build_easylist.py":
+        expected, removed = module.preserve_source_for_txt(contents[0])
+        _require_exact_text(actual, expected, "EasyList")
+        return {"status": "exact", "source_count": 1, "excluded_push_lines": removed}
+
+    if builder_name == "build_hagezi.py":
+        pairs = module.read_sources()
+        if len(pairs) != len(contents):
+            raise RuntimeError("HaGeZi snapshot count differs from configured source count")
+        sections = []
+        removed_total = 0
+        for (source_id, url), content in zip(pairs, contents):
+            normalized = content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+            preserved, removed = module.preserve_source_without_push_endpoints(normalized)
+            removed_total += removed
+            sections.append(
+                f"! ===== HaGeZi upstream: {source_id} =====\n"
+                f"! Source: {url}\n{preserved}"
+            )
+        _require_suffix(actual, "\n".join(sections), "HaGeZi")
+        return {"status": "all_source_sections_exact", "source_count": len(contents),
+                "excluded_push_lines": removed_total}
+
+    if builder_name == "build_mobile_adblock.py":
+        pairs = module.SOURCES
+        if len(pairs) != len(contents):
+            raise RuntimeError("Mobile Adblock snapshot count differs from configured source count")
+        sections = []
+        removed_total = 0
+        for (source_id, url), content in zip(pairs, contents):
+            preserved, removed = module.preserve_source_without_push_endpoints(source_id, content)
+            removed_total += removed
+            sections.append(
+                f"! ===== Mobile Adblock upstream: {source_id} =====\n"
+                f"! Source: {url}\n{preserved}"
+            )
+        _require_suffix(actual, "\n".join(sections), "Mobile Adblock")
+        return {"status": "all_source_sections_exact", "source_count": len(contents),
+                "excluded_push_entries": removed_total}
+
+    if builder_name == "build_shadowwhisperer.py":
+        categories = module.CATEGORIES
+        if len(categories) != len(contents):
+            raise RuntimeError("ShadowWhisperer snapshot count differs from configured category count")
+        sections = []
+        removed_total = 0
+        for category, content in zip(categories, contents):
+            section, removed = module.preserve_category_for_txt(category, content)
+            sections.append(section)
+            removed_total += removed
+        _require_suffix(actual, "\n".join(sections), "ShadowWhisperer")
+        return {"status": "all_source_sections_exact", "source_count": len(contents),
+                "excluded_push_lines": removed_total}
+
+    if builder_name == "build_ublockorigin.py":
+        manifest = json.loads((snapshot_dir / "git-source-manifest.json").read_text(encoding="utf-8"))
+        base = snapshot_dir / "uassets-filters"
+        file_contents = []
+        for record in manifest["files"]:
+            data = (base / pathlib.PurePosixPath(record["path"])).read_bytes()
+            file_contents.append((record["path"], data.decode("utf-8-sig")))
+        with tempfile.TemporaryDirectory(prefix="ublock-audit-", dir=snapshot_dir) as temp:
+            expected_path = pathlib.Path(temp) / "expected.txt"
+            module.write_txt(file_contents, expected_path)
+            _require_exact_text(actual, expected_path.read_text(encoding="utf-8"), "uBlock Origin")
+        return {"status": "exact", "source_file_count": len(file_contents)}
+
+    raise RuntimeError(f"No TXT parity auditor for {builder_name}")
+
+
 def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[dict]) -> None:
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
     from source_config import read_list, read_sources
@@ -108,6 +245,8 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
     else:
         raise RuntimeError(f"Unsupported source builder: {builder_name}")
 
+    txt_audit = audit_txt_parity(builder_name, snapshot_dir, records)
+
     outputs = {
         "build_adguard.py": ["rules/adguard.txt", "rules/adguard.srs"],
         "build_easylist.py": ["rules/easylist.txt", "rules/easylist.srs"],
@@ -127,7 +266,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         data = path.read_bytes()
         output_records.append({"path": relative, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
     report = {"builder": builder_name, "verified_http_responses": len(records),
-              "verified_git_files": git_files, "outputs": output_records}
+              "verified_git_files": git_files, "txt_parity": txt_audit, "outputs": output_records}
     (snapshot_dir / "validation-report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
     )
