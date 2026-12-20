@@ -64,4 +64,17 @@ class CaptureUpstreamTests(unittest.TestCase):
             capture_upstream.verify_snapshot_records(root, [record], 1)
 
 
+
+    def test_exact_txt_audit_accepts_matching_source_reconstruction(self):
+        capture_upstream._require_exact_text("source\\n", "source\\n", "fixture")
+
+    def test_exact_txt_audit_rejects_missing_source_line(self):
+        with self.assertRaises(RuntimeError):
+            capture_upstream._require_exact_text("source\\n", "source\\nextra\\n", "fixture")
+
+    def test_section_txt_audit_rejects_missing_upstream_section(self):
+        with self.assertRaises(RuntimeError):
+            capture_upstream._require_suffix("header\\nsource A\\n", "source A\\nsource B\\n", "fixture")
+
+
 if __name__=="__main__": unittest.main()
