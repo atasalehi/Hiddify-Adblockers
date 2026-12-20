@@ -35,4 +35,33 @@ class CaptureUpstreamTests(unittest.TestCase):
             response=wrapped("https://example.com/missing")
             self.assertEqual(response.status,404); self.assertEqual(response.read(),b"not found")
             self.assertEqual(records,[])
+
+    def test_rejects_incomplete_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaises(RuntimeError):
+                capture_upstream.verify_snapshot_records(pathlib.Path(temp), [], 2)
+
+    def test_rejects_tampered_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            (root / "001.bin").write_bytes(b"changed")
+            record = {
+                "http_status": 200, "file": "001.bin", "bytes": 7,
+                "sha256": __import__("hashlib").sha256(b"original").hexdigest(),
+            }
+            with self.assertRaises(RuntimeError):
+                capture_upstream.verify_snapshot_records(root, [record], 1)
+
+    def test_accepts_complete_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            data = b"source rules\\n"
+            (root / "001.bin").write_bytes(data)
+            record = {
+                "http_status": 200, "file": "001.bin", "bytes": len(data),
+                "sha256": __import__("hashlib").sha256(data).hexdigest(),
+            }
+            capture_upstream.verify_snapshot_records(root, [record], 1)
+
+
 if __name__=="__main__": unittest.main()
