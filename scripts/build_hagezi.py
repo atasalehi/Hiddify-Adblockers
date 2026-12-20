@@ -114,12 +114,8 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("SRS output is missing or empty")
 
-    # sing-box intentionally cannot decompile AdGuard-backed SRS files:
-    # its decompiler rejects rule sets containing AdGuardDomain entries.
-    # A successful official conversion plus non-empty output is the valid
-    # structural check for this source format. Do not use decompile here.
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("SRS output is missing or empty")
+    # sing-box cannot decompile AdGuardDomain entries; the compatibility
+    # workflow validates these by loading the binary through sing-box itself.
 
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
