@@ -2,7 +2,7 @@
 ! Upstream sources: 6
 ! Non-comment source entries before conversion: 644229
 ! Mobile push endpoint rules excluded: 10
-! Generated at: 2026-12-20T12:24:20.306297+00:00
+! Generated at: 2026-12-20T12:26:56.019616+00:00
 ! ===== HaGeZi upstream: pro-plus =====
 ! Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 [Adblock Plus]
