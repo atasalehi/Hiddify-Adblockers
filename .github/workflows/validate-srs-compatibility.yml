@@ -1,5 +1,7 @@
 name: Validate SRS compatibility
 
+# Re-run after SRS generator or compatibility-policy updates.
+
 on:
   workflow_dispatch:
   push:
