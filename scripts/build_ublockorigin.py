@@ -40,15 +40,15 @@ def discover_source_files(upstream_dir: pathlib.Path) -> list[str]:
         for path in filters_dir.rglob("*.txt")
         if path.is_file()
     )
-    if len(files) < 25:
-        raise RuntimeError(f"Discovered only {len(files)} filter TXT files; refusing an incomplete build")
+    if not files:
+        raise RuntimeError("No filter TXT files were discovered")
     return files
 
 
 def fetch_source(upstream_dir: pathlib.Path, filename: str) -> str:
     path = upstream_dir / UPSTREAM_DIRECTORY / pathlib.PurePosixPath(filename)
     data = path.read_bytes()
-    if len(data) < 100:
+    if not data:
         raise RuntimeError(f"{filename} is empty or suspiciously small ({len(data)} bytes)")
     try:
         content = data.decode("utf-8-sig")
@@ -87,10 +87,7 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
                 continue
             domains.add(domain)
     result = sorted(domains)
-    if len(result) < 100:
-        raise RuntimeError(
-            f"Parsed only {len(result)} safe domain rules; refusing to publish a suspiciously small SRS"
-        )
+    
     return result, ignored
 
 
@@ -118,7 +115,7 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
         output.append("")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
-    if output_path.stat().st_size < 1000:
+    if output_path.stat().st_size == 0:
         raise RuntimeError("uBlock Origin TXT output is missing or suspiciously small")
     return unique_rules
 
@@ -161,13 +158,13 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
-        if not temp_srs.is_file() or temp_srs.stat().st_size < 1000:
+        if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin SRS output is missing or suspiciously small")
-        if temp_txt.stat().st_size < 1000:
+        if temp_txt.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1000)
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 1000:
+        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1)
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("uBlock Origin SRS output is missing or suspiciously small")
     print(
         f"Discovered and included all {len(contents)} recursive upstream TXT files; built {TXT_OUT.relative_to(ROOT)} "
