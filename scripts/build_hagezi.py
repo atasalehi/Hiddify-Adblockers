@@ -86,7 +86,6 @@ def main() -> None:
         print(f"Fetched {source_id}: {len(entries)} filter entries")
 
     merged = "\n".join(sections)
-    
 
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(
@@ -109,7 +108,12 @@ def main() -> None:
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("SRS output is missing or suspiciously small")
 
-    # The official converter succeeded and produced a non-empty SRS file.
+    # sing-box intentionally cannot decompile AdGuard-backed SRS files:
+    # its decompiler rejects rule sets containing AdGuardDomain entries.
+    # A successful official conversion plus non-empty output is the valid
+    # structural check for this source format. Do not use decompile here.
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+        raise RuntimeError("SRS output is missing or suspiciously small")
 
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
