@@ -45,6 +45,8 @@ PUSH_SERVICE_SUFFIXES = {
     "mtalk.google.com",
     "android.googleapis.com",
     "push.apple.com",
+    "courier-push-apple.com.akadns.net",
+    "courier-sandbox-push-apple.com.akadns.net",
     "wns.windows.com",
     "notify.windows.com",
     "push.hicloud.com",
