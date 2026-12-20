@@ -76,6 +76,11 @@ def valid_domain(candidate: str) -> str | None:
     return domain
 
 
+def preserve_source_for_txt(content: str) -> str:
+    """Preserve every upstream line, including mobile push-delivery rules."""
+    return content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
+
+
 def parse(content: str) -> tuple[set[str], int]:
     domains: set[str] = set()
     ignored = 0
@@ -131,7 +136,7 @@ def main() -> None:
     for name, url in SOURCES:
         content = fetch(name, url)
         parsed, ignored = parse(content)
-        preserved = content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
+        preserved = preserve_source_for_txt(content)
         # Do not reject or discard a source because its DNS parser recognizes
         # no domains. Preserve its complete native source content in TXT;
         # Mobile Adblock applies no mobile-push endpoint exclusions.
