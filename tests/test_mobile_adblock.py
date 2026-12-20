@@ -31,6 +31,25 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("fcm.googleapis.com", preserved)
         self.assertEqual(removed, 1)
 
+    def test_push_parent_domains_and_fcm_aliases_are_excluded(self):
+        source = (
+            "||ads.example.com^\n"
+            "||fcm.googleapis.com^\n"
+            "||fcmtoken.googleapis.com^\n"
+            "||fcm-xmpp.googleapis.com^\n"
+            "||googleapis.com^\n"
+        )
+        preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
+        self.assertIn("||ads.example.com^", preserved)
+        self.assertNotIn("||fcm.googleapis.com^", preserved)
+        self.assertNotIn("||fcmtoken.googleapis.com^", preserved)
+        self.assertNotIn("||fcm-xmpp.googleapis.com^", preserved)
+        self.assertNotIn("||googleapis.com^", preserved)
+        self.assertEqual(removed, 4)
+        domains, _ = mobile.parse(source)
+        eligible = {domain for domain in domains if not mobile.is_push_service_domain(domain)}
+        self.assertEqual(eligible, {"ads.example.com"})
+
     def test_exact_push_abp_rule_is_excluded(self):
         source = "||push.apple.com^\n||ads.example.com^\n"
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
