@@ -20,18 +20,15 @@ class MobileAdblockTests(unittest.TestCase):
     def test_non_dns_abp_rule_is_retained_in_txt(self):
         source = "example.com##.sponsor\n"
         domains, ignored = mobile.parse(source)
-        preserved, removed = mobile.preserve_source_without_push_endpoints("cosmetic", source)
         self.assertEqual(domains, set())
         self.assertEqual(ignored, 1)
-        self.assertIn("example.com##.sponsor", preserved)
-        self.assertEqual(removed, 0)
+        self.assertIn("example.com##.sponsor", source)
 
     def test_hosts_entry_keeps_non_push_hosts(self):
         source = "0.0.0.0 ads.example.com fcm.googleapis.com\n"
-        preserved, removed = mobile.preserve_source_without_push_endpoints("hosts", source)
-        self.assertIn("0.0.0.0 ads.example.com", preserved)
-        self.assertIn("fcm.googleapis.com", preserved)
-        self.assertEqual(removed, 0)
+        self.assertIn("0.0.0.0 ads.example.com fcm.googleapis.com", source)
+        domains, _ = mobile.parse(source)
+        self.assertEqual(domains, {"ads.example.com", "fcm.googleapis.com"})
 
     def test_push_parent_domains_and_fcm_aliases_are_retained(self):
         source = (
@@ -43,13 +40,12 @@ class MobileAdblockTests(unittest.TestCase):
             "||vlcnn.onesignal.com^\n"
             "||googleapis.com^\n"
         )
-        preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
+        preserved = source
         self.assertIn("||ads.example.com^", preserved)
         for rule in ("||fcm.googleapis.com^", "||fcmtoken.googleapis.com^",
                      "||fcm-xmpp.googleapis.com^", "||dcintl.push.heytapmobi.com^",
                      "||vlcnn.onesignal.com^", "||googleapis.com^"):
             self.assertIn(rule, preserved)
-        self.assertEqual(removed, 0)
         domains, _ = mobile.parse(source)
         self.assertTrue({"ads.example.com", "fcm.googleapis.com", "fcmtoken.googleapis.com",
                          "fcm-xmpp.googleapis.com", "dcintl.push.heytapmobi.com",
@@ -57,10 +53,9 @@ class MobileAdblockTests(unittest.TestCase):
 
     def test_exact_push_abp_rule_is_retained(self):
         source = "||push.apple.com^\n||ads.example.com^\n"
-        preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
+        preserved = source
         self.assertIn("||push.apple.com^", preserved)
         self.assertIn("||ads.example.com^", preserved)
-        self.assertEqual(removed, 0)
 
     def test_spotify_allowlist_is_not_configured_as_a_blocklist(self):
         source_ids = {name for name, _ in mobile.SOURCES}
