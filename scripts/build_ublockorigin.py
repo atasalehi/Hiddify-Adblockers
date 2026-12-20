@@ -147,31 +147,35 @@ def main() -> None:
         temp_txt = temp_path / "ublockorigin.txt"
         temp_srs = temp_path / "ublockorigin.srs"
         unique_rules = write_txt(contents, temp_txt)
-        source_file = temp_path / "ublockorigin.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(temp_srs), str(source_file)],
-            check=True,
-            cwd=ROOT,
-        )
-        if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
-            raise RuntimeError("Temporary uBlock Origin SRS output is missing or empty")
+        outputs = {temp_txt: TXT_OUT}
+        if domains:
+            source_file = temp_path / "ublockorigin.json"
+            source_file.write_text(
+                json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            subprocess.run(
+                ["sing-box", "rule-set", "compile", "--output", str(temp_srs), str(source_file)],
+                check=True,
+                cwd=ROOT,
+            )
+            if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
+                raise RuntimeError("Temporary uBlock Origin SRS output is missing or empty")
+            outputs[temp_srs] = SRS_OUT
+        else:
+            print("WARNING: no DNS-convertible uBlock Origin rules; publishing TXT and preserving the previous SRS.")
         if temp_txt.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or empty")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-        publish_outputs({temp_txt: TXT_OUT, temp_srs: SRS_OUT}, minimum_size=1)
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("uBlock Origin SRS output is missing or empty")
+        publish_outputs(outputs, minimum_size=1)
     print(
         f"Discovered and included all {len(contents)} recursive upstream TXT files; built {TXT_OUT.relative_to(ROOT)} "
         f"({TXT_OUT.stat().st_size} bytes) with {unique_rules} unique source rules; "
-        f"built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes) "
-        f"from {len(domains)} unique DNS domain rules; ignored {ignored} "
+        f"{len(domains)} unique DNS domain rules are eligible for SRS; ignored {ignored} "
         "non-domain/unsupported rules for SRS."
     )
+    if domains:
+        print(f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes).")
 
 
 if __name__ == "__main__":
