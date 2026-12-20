@@ -25,20 +25,20 @@ GitHub Actions checks the upstream every two hours and rebuilds the SRS when the
 
 ## OISD Big
 
-The official OISD Big AdGuard list is parsed for domain-level blocking rules and compiled directly into one binary output:
+The official OISD Big AdGuard list is passed through sing-box's official AdGuard converter to produce one binary output:
 
 - `rules/oisd-big.srs` — binary sing-box rule-set.
 
-No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the parser keeps supported domain rules, validates and deduplicates domains, then compiles them with the official sing-box CLI. GitHub Actions checks the upstream every two hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
+No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the official converter handles the AdGuard filter syntax it supports. GitHub Actions checks the upstream every two hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
 
 ## EasyList
 
 The official EasyList Adblock Plus subscription is reduced to plain host-wide network blocking rules and compiled directly into one binary output:
 
-- `rules/easylist.txt` — sorted, deduplicated plain-text domain list used to build the SRS.
-- `rules/easylist.srs` — binary sing-box rule-set.
+- `rules/easylist.txt` — original EasyList filter content, with known mobile push-delivery endpoints excluded.
+- `rules/easylist.srs` — binary sing-box Rule Set produced by the official AdGuard converter.
 
-Both TXT and SRS outputs are published. The TXT contains the sorted, deduplicated host-wide domains retained by the parser. Because EasyList uses the full Adblock Plus syntax, only exact host-wide rules of the form `||domain^` are converted to domain-suffix rules. Exceptions, resource-specific options, URL/path patterns, and cosmetic filters are excluded to avoid silently changing their semantics. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
+The TXT retains the source's native filter syntax, including rules that cannot be represented by sing-box. The official converter is used for SRS rather than extracting only exact `||domain^` rules. Converter support is not equivalent to the full browser Adblock Plus engine; unsupported syntax must remain available in TXT. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync EasyList → Run workflow**.
 
 ## ShadowWhisperer BlockLists
 
@@ -54,9 +54,9 @@ The integration includes exactly two RAW categories: `Ads` and `Tracking`. The u
 Four configured AdGuard upstream lists are merged into two generated outputs:
 
 - `rules/adguard.txt` — combined AdGuard-compatible source rules.
-- `rules/adguard.srs` — binary sing-box rule-set compiled from supported domain rules.
+- `rules/adguard.srs` — binary sing-box Rule Set produced by the official AdGuard converter.
 
-The configured sources are AdGuard DNS Filter, first-party tracking servers, first-party ad servers, and ad servers. The standalone AdBlockID source and its embedded section are excluded. The TXT preserves supported upstream filter content; the SRS includes only validated domain rules that can be represented safely as DNS suffix matches. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync AdGuard → Run workflow**.
+The configured sources are AdGuard DNS Filter, first-party tracking servers, first-party ad servers, and ad servers. The standalone AdBlockID source and its embedded section are excluded. The TXT preserves upstream filter content, apart from the explicitly excluded embedded AdBlockID section. The SRS uses sing-box's official AdGuard converter and can therefore represent more than the builder's former exact-domain extraction. It still does not implement every browser filtering feature. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync AdGuard → Run workflow**.
 
 ## uBlock Origin uAssets
 
@@ -69,7 +69,7 @@ Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS
 
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, empty or suspiciously small inputs, and missing or suspiciously small SRS outputs. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, EasyList, GoodbyeAds, OISD Big, Mobile Adblock, ShadowWhisperer, and uBlock Origin are converted into sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi uses the official sing-box AdGuard conversion path.
+The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, EasyList, GoodbyeAds, OISD Big, Mobile Adblock, ShadowWhisperer, and uBlock Origin are converted into sing-box rule-set source format and compiled with `sing-box rule-set compile`; HaGeZi uses the official sing-box AdGuard conversion path.
 
 ## Upstream attribution
 
@@ -85,18 +85,19 @@ All source lists remain attributed to their respective upstream projects and lic
 
 Twelve mobile-focused upstream sources are merged into two generated outputs:
 
-- `rules/mobile-adblock.txt` — sorted, deduplicated plain-text domain list.
-- `rules/mobile-adblock.srs` — binary sing-box rule-set compiled with the official sing-box CLI.
+- `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
+- `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
 Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, five Spotify-focused lists, and Perflyst Android Tracking. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
 
-The builder accepts hosts-file mappings, plain domain-per-line lists, and exact host-wide Adblock Plus rules. It deliberately skips URL/path, regex, wildcard, cosmetic, and option-dependent rules (including third-party-only rules) because their semantics cannot be represented faithfully by DNS domain rules. Invalid IP/local entries are discarded, duplicates are removed, and known mobile push-delivery endpoints are excluded to reduce notification breakage. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
+The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Known mobile push-delivery endpoints are excluded from both outputs to reduce notification breakage. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
 
 
 ## انتشار امن و آزمون سازگاری SRS
 
 - انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.
-- Workflow جداگانهٔ `Validate SRS compatibility` فایل‌های SRS دامنه‌ای را با sing-box نسخه‌های 1.10.0 تا 1.14.10 بازخوانی و decompile می‌کند. این آزمون، خوانایی ساختار باینری را در نسخه‌های مشخص‌شده بررسی می‌کند.
-- فایل `adguard.srs` از قالب باینری اختصاصی AdGuard استفاده می‌کند و در آزمون decompile دامنه‌ای قرار نمی‌گیرد.
+- Workflow جداگانهٔ `Validate SRS compatibility` همهٔ فایل‌های SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.10 آزمایش می‌کند.
+- فایل‌های ساخته‌شده با مبدل AdGuard با `sing-box check` بارگذاری می‌شوند؛ برای این فایل‌ها decompile اجباری نیست، چون sing-box نمی‌تواند AdGuardDomain را به JSON برگرداند.
+- فایل‌های Rule Set معمولی علاوه بر بارگذاری، decompile و از نظر وجود قواعد بررسی می‌شوند.
 - قبولی Build یا آزمون decompile، اثبات‌کنندهٔ رفتار مسدودسازی در تمام نسخه‌ها و سیستم‌عامل‌های Hiddify نیست. برای تأیید رفتاری کامل، باید نسخهٔ دقیق Hiddify/Core روی دستگاه واقعی اجرا و درخواست‌های DNS و نتیجهٔ مسدودسازی آزموده شوند.
