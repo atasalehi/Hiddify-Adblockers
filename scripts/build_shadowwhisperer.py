@@ -65,7 +65,7 @@ def blocks_push_service_domain(domain: str) -> bool:
     """True when this domain entry could block a mobile push service host."""
     domain = domain.lower().rstrip(".")
     return any(
-        domain == suffix or suffix.endswith("." + domain)
+        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
         for suffix in PUSH_SERVICE_SUFFIXES
     )
 DOMAIN_RE = re.compile(
