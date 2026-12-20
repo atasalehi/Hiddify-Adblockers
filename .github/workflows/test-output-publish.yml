@@ -1,6 +1,7 @@
 name: Test output publication
 
 # Covers source snapshot integrity, output publication, and push-protection rules.
+# Includes regression checks that Mobile Adblock retains push rules and EasyList's SRS audit applies its exclusions.
 
 on:
   workflow_dispatch:
