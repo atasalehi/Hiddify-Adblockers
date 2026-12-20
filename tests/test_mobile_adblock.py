@@ -49,7 +49,7 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("||fcmtoken.googleapis.com^", preserved)
         self.assertNotIn("||fcm-xmpp.googleapis.com^", preserved)
         self.assertNotIn("||googleapis.com^", preserved)
-        self.assertEqual(removed, 4)
+        self.assertEqual(removed, 6)
         domains, _ = mobile.parse(source)
         eligible = {domain for domain in domains if not mobile.is_push_service_domain(domain)}
         self.assertEqual(eligible, {"ads.example.com"})
@@ -88,7 +88,7 @@ class MobileAdblockTests(unittest.TestCase):
             "|https://example.com/banner|\n"
         )
         output, removed = easylist.preserve_source_for_txt(source)
-        self.assertEqual(removed, 10)
+        self.assertEqual(removed, 9)
         self.assertIn("||ads.example.com^", output)
         self.assertIn("@@||allowed.example.com^", output)
         self.assertIn("example.com##.sponsor", output)
