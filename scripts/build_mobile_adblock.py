@@ -263,7 +263,7 @@ def main() -> None:
         f"ignored {ignored_total} non-DNS/invalid entries for SRS; "
         f"excluded {removed_push_total} push-related source entries."
     )
-    if FINAL_SRS_OUT.is_file() and SRS_OUT.is_file():
+    if domains:
         print(
             f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
             f"from {len(domains)} unique DNS domains."
