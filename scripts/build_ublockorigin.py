@@ -49,7 +49,7 @@ def fetch_source(upstream_dir: pathlib.Path, filename: str) -> str:
     path = upstream_dir / UPSTREAM_DIRECTORY / pathlib.PurePosixPath(filename)
     data = path.read_bytes()
     if not data:
-        raise RuntimeError(f"{filename} is empty or suspiciously small ({len(data)} bytes)")
+        raise RuntimeError(f"{filename} is empty ({len(data)} bytes)")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -115,7 +115,7 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
     if output_path.stat().st_size == 0:
-        raise RuntimeError("uBlock Origin TXT output is missing or suspiciously small")
+        raise RuntimeError("uBlock Origin TXT output is missing or empty")
     return unique_rules
 
 
@@ -157,7 +157,7 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
-        if not temp_srs.is_file() or temp_srs.stat().st_size == 00:
+        if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin SRS output is missing or suspiciously small")
         if temp_txt.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or suspiciously small")
