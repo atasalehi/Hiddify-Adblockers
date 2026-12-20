@@ -164,15 +164,13 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         removed_total = 0
         for (source_id, url), content in zip(pairs, contents):
             normalized = content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
-            preserved, removed = module.preserve_source_without_push_endpoints(normalized)
-            removed_total += removed
             sections.append(
                 f"! ===== HaGeZi upstream: {source_id} =====\n"
-                f"! Source: {url}\n{preserved}"
+                f"! Source: {url}\n{normalized}"
             )
         _require_suffix(actual, "\n".join(sections), "HaGeZi")
         return {"status": "all_source_sections_exact", "source_count": len(contents),
-                "excluded_push_lines": removed_total}
+                "excluded_push_lines": 0}
 
     if builder_name == "build_mobile_adblock.py":
         pairs = module.SOURCES
@@ -270,7 +268,7 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
         expected = set(module.parse_domains(contents[0])[0])
     elif builder_name == "build_easylist.py":
         domains, _ignored = module.parse_domains(contents[0])
-        expected = {domain for domain in domains if not module.blocks_push_service_domain(domain)}
+        expected = set(domains)
     elif builder_name == "build_mobile_adblock.py":
         for content in contents:
             domains, _ignored = module.parse(content)
