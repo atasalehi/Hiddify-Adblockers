@@ -35,10 +35,15 @@ PUSH_SERVICE_SUFFIXES = {
     "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
     "fcmregistrations.googleapis.com",
     "firebaseinstallations.googleapis.com", "mtalk.google.com",
-    "android.googleapis.com", "push.apple.com", "wns.windows.com",
-    "notify.windows.com", "push.hicloud.com", "push-api.cloud.huawei.com",
+    "android.googleapis.com", "push.apple.com",
+    "courier-push-apple.com.akadns.net",
+    "courier-sandbox-push-apple.com.akadns.net",
+    "push-apple.com.akadns.net",
+    "wns.windows.com", "notify.windows.com",
+    "push.hicloud.com", "push-api.cloud.huawei.com",
     "push.samsungosp.com", "api.xmpush.xiaomi.com",
-    "push.heytapmobi.com", "push.vivo.com.cn", "onesignal.com",
+    "vip-api.xmpush.xiaomi.com", "push.heytapmobi.com",
+    "push.vivo.com.cn", "onesignal.com",
 }
 
 
