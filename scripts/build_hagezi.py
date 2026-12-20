@@ -75,8 +75,11 @@ def main() -> None:
             line for line in content.splitlines()
             if line.strip() and not line.lstrip().startswith(("!", "#"))
         ]
+        # Keep each fetched source in the merged TXT even when it currently
+        # contains only comments/metadata. A zero count for one source is not a
+        # size/count threshold; validate the aggregate after fetching all sources.
         if not entries:
-            raise RuntimeError(f"No filter entries found in source: {source_id}")
+            print(f"WARNING: {source_id}: no non-comment filter entries found.")
         total_lines += len(entries)
         sections.append(
             f"! ===== HaGeZi upstream: {source_id} =====\n"
