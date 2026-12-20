@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/adguard.yaml"
       - "scripts/build_adguard.py"
+      - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
       - "scripts/adguard_convert.py"
@@ -46,7 +47,19 @@ jobs:
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Build AdGuard TXT and SRS
-        run: python3 scripts/build_adguard.py
+
+      - name: Archive exact upstream inputs and generated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-snapshot-adguard-${{ github.run_id }}
+          path: |
+            .upstream-snapshots/
+            rules/adguard.txt
+            rules/adguard.srs
+          if-no-files-found: error
+          retention-days: 90
+
+        run: python3 scripts/capture_upstream.py scripts/build_adguard.py
 
       - name: Commit generated outputs
         run: |

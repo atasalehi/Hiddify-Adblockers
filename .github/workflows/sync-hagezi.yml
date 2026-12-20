@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/hagezi.yaml"
       - "scripts/build_hagezi.py"
+      - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
       - "scripts/adguard_convert.py"
@@ -49,7 +50,19 @@ jobs:
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Build HaGeZi outputs
-        run: python3 scripts/build_hagezi.py
+
+      - name: Archive exact upstream inputs and generated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-snapshot-hagezi-${{ github.run_id }}
+          path: |
+            .upstream-snapshots/
+            rules/hagezi.txt
+            rules/hagezi.srs
+          if-no-files-found: error
+          retention-days: 90
+
+        run: python3 scripts/capture_upstream.py scripts/build_hagezi.py
 
       - name: Commit generated outputs
         run: |

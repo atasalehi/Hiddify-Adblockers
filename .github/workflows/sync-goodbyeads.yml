@@ -6,6 +6,7 @@ on:
     paths:
       - "config/sources/goodbyeads.yaml"
       - "scripts/build_goodbyeads.py"
+      - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
       - ".github/workflows/sync-goodbyeads.yml"
@@ -45,7 +46,18 @@ jobs:
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Build GoodbyeAds SRS
-        run: python3 scripts/build_goodbyeads.py
+
+      - name: Archive exact upstream inputs and generated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-snapshot-goodbyeads-${{ github.run_id }}
+          path: |
+            .upstream-snapshots/
+            rules/goodbyeads.srs
+          if-no-files-found: error
+          retention-days: 90
+
+        run: python3 scripts/capture_upstream.py scripts/build_goodbyeads.py
 
       - name: Commit generated SRS
         run: |
