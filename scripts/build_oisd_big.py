@@ -40,7 +40,7 @@ def fetch() -> str:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
     if not data:
-        raise RuntimeError("OISD Big response is empty or suspiciously small")
+        raise RuntimeError("OISD Big response is empty")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -82,25 +82,25 @@ def parse_domains(content: str) -> tuple[list[str], int]:
 
 def main() -> None:
     content = fetch()
-    domains, ignored = parse_domains(content)
+    # OISD is published as an AdGuard filter list. Use sing-box's official
+    # converter so SRS can include every rule type the converter understands,
+    # rather than only exact ||domain^ lines.
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="oisd-big-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "oisd-big.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
+        source_file = pathlib.Path(temp_dir) / "oisd-big.txt"
+        source_file.write_text(content, encoding="utf-8")
         subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            ["sing-box", "rule-set", "convert", "--type", "adguard",
+             "--output", str(SRS_OUT), str(source_file)],
             check=True,
             cwd=ROOT,
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("OISD SRS output is missing or suspiciously small")
+        raise RuntimeError("OISD SRS output is missing or empty")
     publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
-        f"from {len(domains)} unique domain rules; ignored {ignored} non-domain filters."
+        "using the official sing-box AdGuard converter."
     )
 
 
