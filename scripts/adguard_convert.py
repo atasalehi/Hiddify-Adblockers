@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 
-PARSED_RULES_RE = re.compile(r"parsed rules:\\s*(\\d+)\\s*/\\s*(\\d+)", re.IGNORECASE)
+PARSED_RULES_RE = re.compile(r"parsed rules:\s*(\d+)\s*/\s*(\d+)", re.IGNORECASE)
 
 
 def convert_adguard(source: pathlib.Path, output: pathlib.Path) -> int | None:
@@ -35,7 +35,7 @@ def convert_adguard(source: pathlib.Path, output: pathlib.Path) -> int | None:
     if result.stderr:
         print(result.stderr, end="", file=sys.stderr)
 
-    match = PARSED_RULES_RE.search(result.stdout + "\\n" + result.stderr)
+    match = PARSED_RULES_RE.search(result.stdout + "\n" + result.stderr)
     parsed_count = int(match.group(1)) if match else None
     if parsed_count == 0:
         output.unlink(missing_ok=True)
