@@ -59,6 +59,7 @@ jobs:
             rules/adguard.srs
           if-no-files-found: error
           retention-days: 90
+          include-hidden-files: true
 
 
       - name: Commit generated outputs

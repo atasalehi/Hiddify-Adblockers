@@ -58,6 +58,7 @@ jobs:
             rules/easylist.srs
           if-no-files-found: error
           retention-days: 90
+          include-hidden-files: true
 
 
       - name: Commit generated SRS
