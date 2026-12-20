@@ -115,27 +115,34 @@ def parse_domains(content: str) -> tuple[list[str], int]:
     return result, ignored
 
 
+def preserve_source_for_txt(content: str) -> tuple[str, int]:
+    """Return the published EasyList TXT and count of excluded push rules."""
+    preserved_lines: list[str] = []
+    removed_push_rules = 0
+    for raw_line in content.splitlines():
+        match = ABP_NETWORK_RULE_PREFIX.match(raw_line.strip())
+        if match and blocks_push_service_domain(match.group(1)):
+            removed_push_rules += 1
+            continue
+        # Preserve source whitespace and blank lines; only explicitly unsafe
+        # mobile-push network rules are omitted from the published TXT.
+        preserved_lines.append(raw_line)
+    output = (
+        "! Hiddify-Adblockers: combined EasyList source\n"
+        "! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.\n"
+        + "\n".join(preserved_lines).rstrip() + "\n"
+    )
+    return output, removed_push_rules
+
+
 def main() -> None:
     content = fetch()
     domains, ignored = parse_domains(content)
     push_excluded = {domain for domain in domains if blocks_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    # Preserve the full ABP source in TXT, including non-DNS rules.
-    preserved_lines = []
-    for raw_line in content.splitlines():
-        match = ABP_NETWORK_RULE_PREFIX.match(raw_line.strip())
-        if match and blocks_push_service_domain(match.group(1)):
-            continue
-        # Preserve source whitespace and blank lines; only explicitly unsafe
-        # mobile-push network rules are omitted from the published TXT.
-        preserved_lines.append(raw_line)
-    TXT_OUT.write_text(
-        "! Hiddify-Adblockers: combined EasyList source\n"
-        "! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.\n"
-        + "\n".join(preserved_lines).rstrip() + "\n",
-        encoding="utf-8",
-    )
+    txt_content, removed_push_rules = preserve_source_for_txt(content)
+    TXT_OUT.write_text(txt_content, encoding="utf-8")
     # EasyList is a general browser ABP subscription, not an AdGuard DNS
     # Filter. Keep SRS conservative: only exact host-wide blocking rules can
     # be represented without request/resource context. The full source remains
@@ -165,7 +172,7 @@ def main() -> None:
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
         f"{len(domains)} unique plain domain rules are eligible for SRS; ignored {ignored} "
-        f"other ABP filters; excluded {len(push_excluded)} mobile push service domains."
+        f"other ABP filters; excluded {len(push_excluded)} unique mobile push service domains and {removed_push_rules} TXT rules."
     )
     if domains:
         print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
