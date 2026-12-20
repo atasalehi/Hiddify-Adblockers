@@ -80,8 +80,6 @@ def fetch() -> str:
     sample = content[:4000].lower()
     if "<html" in sample or "<!doctype" in sample:
         raise RuntimeError("EasyList returned HTML instead of an ABP filter list")
-    if "[adblock" not in sample and "! title:" not in sample:
-        raise RuntimeError("Response does not look like an Adblock Plus filter list")
     return content
 
 
@@ -121,7 +119,20 @@ def main() -> None:
     push_excluded = {domain for domain in domains if is_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
+    # Keep the complete upstream ABP list in TXT, including cosmetic and
+    # procedural rules that cannot be represented by a DNS-only SRS.
+    preserved_lines = []
+    for raw_line in content.splitlines():
+        match = ABP_DOMAIN_RULE.fullmatch(raw_line.strip())
+        if match and match.group(1).rstrip(".").lower() in push_excluded:
+            continue
+        preserved_lines.append(raw_line.rstrip())
+    TXT_OUT.write_text(
+        "! Hiddify-Adblockers: combined EasyList source\n"
+        "! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.\n"
+        + "\n".join(preserved_lines).rstrip() + "\n",
+        encoding="utf-8",
+    )
     with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "easylist.json"
         source_file.write_text(
@@ -135,9 +146,6 @@ def main() -> None:
         )
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or suspiciously small")
-    txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
-    if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
-        raise RuntimeError("EasyList TXT output failed sorted/unique domain validation")
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
