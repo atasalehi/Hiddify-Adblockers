@@ -30,10 +30,10 @@ class MobileAdblockTests(unittest.TestCase):
         source = "0.0.0.0 ads.example.com fcm.googleapis.com\n"
         preserved, removed = mobile.preserve_source_without_push_endpoints("hosts", source)
         self.assertIn("0.0.0.0 ads.example.com", preserved)
-        self.assertNotIn("fcm.googleapis.com", preserved)
-        self.assertEqual(removed, 1)
+        self.assertIn("fcm.googleapis.com", preserved)
+        self.assertEqual(removed, 0)
 
-    def test_push_parent_domains_and_fcm_aliases_are_excluded(self):
+    def test_push_parent_domains_and_fcm_aliases_are_retained(self):
         source = (
             "||ads.example.com^\n"
             "||fcm.googleapis.com^\n"
@@ -45,21 +45,22 @@ class MobileAdblockTests(unittest.TestCase):
         )
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
         self.assertIn("||ads.example.com^", preserved)
-        self.assertNotIn("||fcm.googleapis.com^", preserved)
-        self.assertNotIn("||fcmtoken.googleapis.com^", preserved)
-        self.assertNotIn("||fcm-xmpp.googleapis.com^", preserved)
-        self.assertNotIn("||googleapis.com^", preserved)
-        self.assertEqual(removed, 6)
+        for rule in ("||fcm.googleapis.com^", "||fcmtoken.googleapis.com^",
+                     "||fcm-xmpp.googleapis.com^", "||dcintl.push.heytapmobi.com^",
+                     "||vlcnn.onesignal.com^", "||googleapis.com^"):
+            self.assertIn(rule, preserved)
+        self.assertEqual(removed, 0)
         domains, _ = mobile.parse(source)
-        eligible = {domain for domain in domains if not mobile.is_push_service_domain(domain)}
-        self.assertEqual(eligible, {"ads.example.com"})
+        self.assertTrue({"ads.example.com", "fcm.googleapis.com", "fcmtoken.googleapis.com",
+                         "fcm-xmpp.googleapis.com", "dcintl.push.heytapmobi.com",
+                         "vlcnn.onesignal.com", "googleapis.com"}.issubset(domains))
 
-    def test_exact_push_abp_rule_is_excluded(self):
+    def test_exact_push_abp_rule_is_retained(self):
         source = "||push.apple.com^\n||ads.example.com^\n"
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
-        self.assertNotIn("push.apple.com", preserved)
+        self.assertIn("||push.apple.com^", preserved)
         self.assertIn("||ads.example.com^", preserved)
-        self.assertEqual(removed, 1)
+        self.assertEqual(removed, 0)
 
     def test_spotify_allowlist_is_not_configured_as_a_blocklist(self):
         source_ids = {name for name, _ in mobile.SOURCES}
