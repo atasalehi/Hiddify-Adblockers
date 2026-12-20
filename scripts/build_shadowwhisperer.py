@@ -165,7 +165,7 @@ def main() -> None:
         )
 
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("ShadowWhisperer SRS output is missing or suspiciously small")
+        raise RuntimeError("ShadowWhisperer SRS output is missing or empty")
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("ShadowWhisperer TXT output is missing or suspiciously small")
 
