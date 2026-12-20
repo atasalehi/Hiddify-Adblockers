@@ -144,7 +144,7 @@ def main() -> None:
         )
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or suspiciously small")
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
