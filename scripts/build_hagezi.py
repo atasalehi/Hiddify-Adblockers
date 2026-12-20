@@ -148,6 +148,7 @@ def main() -> None:
         f"! Generated automatically. Do not edit manually.\n"
         f"! Upstream sources: {len(read_sources())}\n"
         f"! Non-comment source entries before conversion: {total_lines}\n"
+        f"! Mobile push endpoint rules excluded: {removed_push_total}\n"
         f"! Generated at: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
         f"{merged}",
         encoding="utf-8",
@@ -166,7 +167,8 @@ def main() -> None:
     publish_outputs(outputs, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
-        f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched."
+        f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched; "
+        f"excluded {removed_push_total} mobile push endpoint rules."
     )
     if parsed_count != 0:
         print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
