@@ -86,7 +86,23 @@ def parse_domains(content: str) -> tuple[list[str], int]:
                 continue
             domains.add(domain)
     result = sorted(domains)
-    ,
+    return result, ignored
+
+
+def main() -> None:
+    content = fetch()
+    domains, ignored = parse_domains(content)
+    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+
+    # Hosts input is normalized to sing-box source-format JSON in a temporary
+    # directory; only the compiled SRS artifact is published.
+    with tempfile.TemporaryDirectory(prefix="goodbyeads-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "goodbyeads.json"
+        source_file.write_text(
+            json.dumps(
+                {"version": 1, "rules": [{"domain": domains}]},
+                separators=(",", ":"),
+            ),
             encoding="utf-8",
         )
         subprocess.run(
