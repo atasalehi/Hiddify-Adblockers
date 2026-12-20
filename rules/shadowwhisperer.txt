@@ -1,5 +1,5 @@
 ! Hiddify-Adblockers: ShadowWhisperer Ads + Tracking source collection
-! Original upstream entries are retained; only configured mobile push endpoints are excluded.
+! Original upstream entries are retained; mobile push endpoints and parent-domain rules that could block them are excluded.
 ! ===== ShadowWhisperer upstream: Ads =====
 ! Source: https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Ads
 0063450bb8e5e3brave-friend.com
@@ -31304,7 +31304,6 @@ xmlwiz.com
 xmlwolf.com
 xml.wondenthaitings.com
 xml.yodirecxl.com
-xmpush.xiaomi.com
 xmshengchao.com
 xn--1qwynp09f.net
 xn--id-ov2cb7n32b01yl6auun2bpzk4p2dgip.com
