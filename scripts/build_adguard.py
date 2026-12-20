@@ -160,7 +160,7 @@ def main() -> None:
     publish_outputs(outputs, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
-        f"{unique_rules} unique source rules; converter parsed-rule count: {parsed_count}; "
+        f"{unique_rules} source rule lines (duplicates retained); converter parsed-rule count: {parsed_count}; "
         f"{len(domains)} exact domain rules were identified by the diagnostic parser; "
         f"removed {removed_embedded_sections} embedded excluded source sections."
     )
