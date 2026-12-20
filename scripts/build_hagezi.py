@@ -56,7 +56,7 @@ def fetch(url: str) -> str:
             raise RuntimeError(f"HTTP {response.status} for {url}")
         data = response.read()
     if not data:
-        raise RuntimeError(f"Upstream response is empty or suspiciously small: {url}")
+        raise RuntimeError(f"Upstream response is empty: {url}")
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
