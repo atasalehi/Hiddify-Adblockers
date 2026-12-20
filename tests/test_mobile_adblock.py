@@ -41,6 +41,10 @@ class MobileAdblockTests(unittest.TestCase):
             "||dcintl.push.heytapmobi.com^\n"
             "||vlcnn.onesignal.com^\n"
             "||googleapis.com^\n"
+            "||courier-push-apple.com.akadns.net^\n"
+            "||courier-sandbox-push-apple.com.akadns.net^\n"
+            "||push-apple.com.akadns.net^\n"
+            "||vip-api.xmpush.xiaomi.com^\n"
         )
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
         self.assertIn("||ads.example.com^", preserved)
