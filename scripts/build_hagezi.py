@@ -112,7 +112,7 @@ def main() -> None:
         cwd=ROOT,
     )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("SRS output is missing or suspiciously small")
+        raise RuntimeError("SRS output is missing or empty")
 
     # sing-box intentionally cannot decompile AdGuard-backed SRS files:
     # its decompiler rejects rule sets containing AdGuardDomain entries.
