@@ -8,6 +8,7 @@ import build_mobile_adblock as mobile
 import build_shadowwhisperer as shadow
 import build_easylist as easylist
 import build_hagezi as hagezi
+import build_goodbyeads as goodbye
 
 
 class MobileAdblockTests(unittest.TestCase):
@@ -118,6 +119,16 @@ class MobileAdblockTests(unittest.TestCase):
         domains, _ = easylist.parse_domains(source)
         eligible = [domain for domain in domains if not easylist.blocks_push_service_domain(domain)]
         self.assertEqual(eligible, ["ads.example.com"])
+
+    def test_goodbyeads_srs_parser_excludes_mobile_push_hosts_and_parents(self):
+        source = (
+            "0.0.0.0 ads.example.com onesignal.com cdn.onesignal.com "
+            "register.xmpush.xiaomi.com api.xmpush.xiaomi.com xmpush.xiaomi.com "
+            "fcm.googleapis.com courier-push-apple.com.akadns.net push.apple.com\n"
+        )
+        domains, ignored = goodbye.parse_domains(source)
+        self.assertEqual(domains, ["ads.example.com"])
+        self.assertEqual(ignored, 8)
 
     def test_shadow_excludes_parent_domain_that_could_block_push(self):
         source = "ads.example.com\ngoogleapis.com\ncom\nfcm.googleapis.com\nfcmtoken.googleapis.com\nfcm-xmpp.googleapis.com\nvip-api.xmpush.xiaomi.com\ndcintl.push.heytapmobi.com\nvlcnn.onesignal.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n"
