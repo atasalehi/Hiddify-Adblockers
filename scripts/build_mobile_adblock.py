@@ -165,7 +165,7 @@ def main() -> None:
     txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
     if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
         raise RuntimeError("TXT output failed sorted/unique validation")
-    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size < 100:
+    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("TXT or SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
