@@ -57,8 +57,6 @@ def fetch_source(name: str, url: str) -> str:
     sample = content[:5000].lower()
     if "<html" in sample or "<!doctype" in sample:
         raise RuntimeError(f"{name} returned HTML instead of a filter list")
-    if not any(marker in sample for marker in ("||", "[adblock", "! title", "!")):
-        raise RuntimeError(f"{name} response does not look like a filter list")
     return content
 
 
