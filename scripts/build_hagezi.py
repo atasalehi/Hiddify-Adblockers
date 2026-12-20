@@ -51,7 +51,7 @@ DOMAIN_RULE_PREFIX = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
 def blocks_push_service_domain(domain: str) -> bool:
     domain = domain.lower().rstrip(".")
     return any(
-        domain == suffix or suffix.endswith("." + domain)
+        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
         for suffix in PUSH_SERVICE_SUFFIXES
     )
 
