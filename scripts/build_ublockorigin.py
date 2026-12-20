@@ -91,11 +91,10 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
 
 
 def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int:
-    seen_rules: set[str] = set()
     output = [
         "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
         f"! Upstream ref: {UPSTREAM_REF}.",
-        "! All files in upstream filters/ are included; duplicate active rules are deduplicated.",
+        "! All files in upstream filters/ are included; source lines and duplicates are retained.",
         "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.",
         "",
     ]
@@ -103,12 +102,9 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
     for filename, content in contents:
         output.extend([f"! ===== uAssets/filters/{filename} =====", ""])
         for raw_line in content.splitlines():
-            line = raw_line.rstrip()
+            line = raw_line
             stripped = line.strip()
             if stripped and not stripped.startswith(("!", "#", "[")):
-                if stripped in seen_rules:
-                    continue
-                seen_rules.add(stripped)
                 unique_rules += 1
             output.append(line)
         output.append("")
@@ -170,7 +166,7 @@ def main() -> None:
         publish_outputs(outputs, minimum_size=1)
     print(
         f"Discovered and included all {len(contents)} recursive upstream TXT files; built {TXT_OUT.relative_to(ROOT)} "
-        f"({TXT_OUT.stat().st_size} bytes) with {unique_rules} unique source rules; "
+        f"({TXT_OUT.stat().st_size} bytes) with {unique_rules} source rule lines (duplicates retained); "
         f"{len(domains)} unique DNS domain rules are eligible for SRS; ignored {ignored} "
         "non-domain/unsupported rules for SRS."
     )
