@@ -14,6 +14,7 @@ on:
       - "scripts/source_config.py"
       - "config/sources/*.yaml"
       - ".github/workflows/validate-srs-compatibility.yml"
+      - ".github/workflows/sync-*.yml"
 
 permissions:
   contents: read
@@ -52,6 +53,7 @@ jobs:
           set -euo pipefail
           sing-box version
           echo "Validating SRS artifacts from commit: $(git rev-parse HEAD)"
+          mkdir -p srs-decompiled
           files=(
             rules/adguard.srs
             rules/easylist.srs
@@ -102,7 +104,16 @@ jobs:
               raise SystemExit(f"{sys.argv[2]}: no readable rules in decompiled SRS")
           print(f"{sys.argv[2]}: loaded and decompiled ({len(data['rules'])} top-level rules)")
           PY
+                cp "$decoded" "srs-decompiled/$(basename "$file" .srs).json"
                 ;;
             esac
             rm -f "$config" "$decoded"
           done
+      - name: Archive decompiled SRS inspection data
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: srs-decompiled-${{ matrix.version }}-${{ github.run_id }}
+          path: srs-decompiled/
+          if-no-files-found: warn
+          retention-days: 90
