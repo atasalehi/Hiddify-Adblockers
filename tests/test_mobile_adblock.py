@@ -9,12 +9,12 @@ import build_mobile_adblock as mobile
 
 class MobileAdblockTests(unittest.TestCase):
     def test_single_domain_source_is_accepted(self):
-        domains, ignored = mobile.parse("ads.example.com\\n")
+        domains, ignored = mobile.parse("ads.example.com\n")
         self.assertEqual(domains, {"ads.example.com"})
         self.assertEqual(ignored, 0)
 
     def test_non_dns_abp_rule_is_retained_in_txt(self):
-        source = "example.com##.sponsor\\n"
+        source = "example.com##.sponsor\n"
         domains, ignored = mobile.parse(source)
         preserved, removed = mobile.preserve_source_without_push_endpoints("cosmetic", source)
         self.assertEqual(domains, set())
@@ -23,21 +23,21 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(removed, 0)
 
     def test_hosts_entry_keeps_non_push_hosts(self):
-        source = "0.0.0.0 ads.example.com fcm.googleapis.com\\n"
+        source = "0.0.0.0 ads.example.com fcm.googleapis.com\n"
         preserved, removed = mobile.preserve_source_without_push_endpoints("hosts", source)
         self.assertIn("0.0.0.0 ads.example.com", preserved)
         self.assertNotIn("fcm.googleapis.com", preserved)
         self.assertEqual(removed, 1)
 
     def test_exact_push_abp_rule_is_excluded(self):
-        source = "||push.apple.com^\\n||ads.example.com^\\n"
+        source = "||push.apple.com^\n||ads.example.com^\n"
         preserved, removed = mobile.preserve_source_without_push_endpoints("abp", source)
         self.assertNotIn("push.apple.com", preserved)
         self.assertIn("||ads.example.com^", preserved)
         self.assertEqual(removed, 1)
 
     def test_small_valid_source_is_not_rejected_by_size(self):
-        source = "127.0.0.1 one.example\\n"
+        source = "127.0.0.1 one.example\n"
         domains, _ = mobile.parse(source)
         self.assertEqual(domains, {"one.example"})
 
