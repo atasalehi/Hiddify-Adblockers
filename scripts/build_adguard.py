@@ -114,7 +114,6 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
 
 
 def write_txt(contents: list[tuple[str, str]]) -> int:
-    seen_rules: set[str] = set()
     output: list[str] = [
         "! Hiddify-Adblockers: combined AdGuard source collection",
         "! Generated automatically; source rules are preserved where possible.",
@@ -124,12 +123,9 @@ def write_txt(contents: list[tuple[str, str]]) -> int:
     for name, content in contents:
         output.extend([f"! ===== {name} =====", ""])
         for raw_line in content.splitlines():
-            line = raw_line.rstrip()
+            line = raw_line
             stripped = line.strip()
             if stripped and not stripped.startswith(("!", "#", "[")):
-                if stripped in seen_rules:
-                    continue
-                seen_rules.add(stripped)
                 unique_rules += 1
             output.append(line)
         output.append("")
