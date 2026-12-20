@@ -133,8 +133,8 @@ def main() -> None:
         parsed, ignored = parse(content)
         preserved = content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
         # Do not reject or discard a source because its DNS parser recognizes
-        # no domains. Its original supported/unsupported filter syntax remains
-        # in the TXT output unless it targets a deliberately excluded push host.
+        # no domains. Preserve its complete native source content in TXT;
+        # Mobile Adblock applies no mobile-push endpoint exclusions.
         if not parsed:
             print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
