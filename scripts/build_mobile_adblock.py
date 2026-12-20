@@ -31,28 +31,6 @@ DOMAIN_RE = re.compile(
 )
 ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
-PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com",
-    "firebaseinstallations.googleapis.com", "mtalk.google.com",
-    "android.googleapis.com", "push.apple.com", "wns.windows.com",
-    "notify.windows.com", "push.hicloud.com", "push-api.cloud.huawei.com",
-    "push.samsungosp.com", "api.xmpush.xiaomi.com",
-    "push.heytapmobi.com", "push.vivo.com.cn", "onesignal.com",
-}
-
-
-def is_push_service_domain(domain: str) -> bool:
-    """True when a rule matches a push host or a parent domain of that host."""
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix
-        or domain.endswith("." + suffix)
-        or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
-
-
 def fetch(name: str, url: str) -> str:
     separator = "&" if "?" in url else "?"
     request_url = f"{url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
@@ -210,7 +188,7 @@ def main() -> None:
     for name, url in SOURCES:
         content = fetch(name, url)
         parsed, ignored = parse(content)
-        preserved, removed_push = preserve_source_without_push_endpoints(name, content)
+        preserved = content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
         # Do not reject or discard a source because its DNS parser recognizes
         # no domains. Its original supported/unsupported filter syntax remains
         # in the TXT output unless it targets a deliberately excluded push host.
@@ -218,7 +196,6 @@ def main() -> None:
             print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
         ignored_total += ignored
-        removed_push_total += removed_push
         per_source[name] = len(parsed)
         preserved_sections.append(
             f"! ===== Mobile Adblock upstream: {name} =====\n"
@@ -226,8 +203,6 @@ def main() -> None:
             f"{preserved}"
         )
 
-    push_excluded = {domain for domain in all_domains if is_push_service_domain(domain)}
-    all_domains.difference_update(push_excluded)
     domains = sorted(all_domains)
 
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -268,7 +243,7 @@ def main() -> None:
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
         f"from {len(SOURCES)} upstream sources; retained native rules; "
         f"ignored {ignored_total} non-DNS/invalid entries for SRS; "
-        f"excluded {removed_push_total} push-related source entries."
+        f"all source entries retained; no notification-domain exclusions."
     )
     if domains:
         print(
