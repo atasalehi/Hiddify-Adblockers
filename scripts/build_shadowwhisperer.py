@@ -55,6 +55,7 @@ PUSH_SERVICE_SUFFIXES = {
     "push.samsungosp.com",
     "api.xmpush.xiaomi.com",
     "vip-api.xmpush.xiaomi.com",
+    "xmpush.xiaomi.com",
     "push.heytapmobi.com",
     "push.vivo.com.cn",
     # OneSignal mobile push delivery
