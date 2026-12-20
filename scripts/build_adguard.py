@@ -166,8 +166,9 @@ def main() -> None:
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} unique source rules; built {FINAL_SRS_OUT.relative_to(ROOT)} "
-        f"({FINAL_SRS_OUT.stat().st_size} bytes) from {len(domains)} unique domain rules; "
-        f"ignored {ignored} non-domain or unsupported rules for SRS; removed {removed_embedded_sections} embedded excluded source sections."
+        f"({FINAL_SRS_OUT.stat().st_size} bytes) via the official AdGuard converter; "
+        f"{len(domains)} exact domain rules were identified by the diagnostic parser; "
+        f"removed {removed_embedded_sections} embedded excluded source sections."
     )
 
 
