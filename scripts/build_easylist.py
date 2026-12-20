@@ -72,7 +72,7 @@ def fetch() -> str:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
     if not data:
-        raise RuntimeError("EasyList response is empty or suspiciously small")
+        raise RuntimeError("EasyList response is empty")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -131,19 +131,16 @@ def main() -> None:
         + "\n".join(preserved_lines).rstrip() + "\n",
         encoding="utf-8",
     )
-    with tempfile.TemporaryDirectory(prefix="easylist-") as temp_dir:
-        source_file = pathlib.Path(temp_dir) / "easylist.json"
-        source_file.write_text(
-            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        subprocess.run(
-            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
-            check=True,
-            cwd=ROOT,
-        )
+    # Let the official AdGuard converter handle the supported ABP/AdGuard
+    # syntax rather than restricting SRS to exact host-wide ||domain^ rules.
+    subprocess.run(
+        ["sing-box", "rule-set", "convert", "--type", "adguard",
+         "--output", str(SRS_OUT), str(TXT_OUT)],
+        check=True,
+        cwd=ROOT,
+    )
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
-        raise RuntimeError("EasyList TXT output is missing or suspiciously small")
+        raise RuntimeError("EasyList TXT output is missing or empty")
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
