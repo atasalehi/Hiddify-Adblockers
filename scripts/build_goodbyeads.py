@@ -40,7 +40,7 @@ def fetch() -> str:
             raise RuntimeError(f"HTTP {response.status} for {SOURCE_URL}")
         data = response.read()
     if not data:
-        raise RuntimeError("GoodbyeAds response is empty or suspiciously small")
+        raise RuntimeError("GoodbyeAds response is empty")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -92,6 +92,8 @@ def parse_domains(content: str) -> tuple[list[str], int]:
 def main() -> None:
     content = fetch()
     domains, ignored = parse_domains(content)
+    if not domains:
+        raise RuntimeError("No valid blocking domains were found in the configured GoodbyeAds hosts source")
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
 
     # Hosts input is normalized to sing-box source-format JSON in a temporary
@@ -112,7 +114,7 @@ def main() -> None:
         )
 
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("SRS output is missing or suspiciously small")
+        raise RuntimeError("SRS output is missing or empty")
 
     publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
