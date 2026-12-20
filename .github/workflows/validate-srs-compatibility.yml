@@ -1,14 +1,8 @@
 name: Validate SRS compatibility
 
-# Re-run after SRS generator or compatibility-policy updates.
-# Final source-output validation after the complete source sync batch.
-# Final pass includes the GoodbyeAds mobile-push exclusions and all published SRS files.
-# Revalidate after the latest snapshot-backed TXT parity and SRS rebuilds.
-# Validate after the final source-snapshot and SRS semantic-parity batch.
-# Final compatibility pass after the GoodbyeAds push-exclusion rebuild.
-# Final pass after Xiaomi push-parent exclusions were rebuilt in all applicable lists.
-# Final compatibility verification after the JSON-reporting fix and all source rebuilds.
+# Re-run after SRS generator, source configuration, or compatibility-policy updates.
 # Also run after publishing new binaries from scheduled workflows (which use GITHUB_TOKEN).
+
 
 on:
   workflow_dispatch:
