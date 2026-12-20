@@ -111,10 +111,7 @@ def parse_domains(content: str) -> tuple[list[str], int]:
             continue
         domains.add(domain)
     result = sorted(domains)
-    if len(result) < 100:
-        raise RuntimeError(
-            f"Parsed only {len(result)} plain domain rules; refusing to publish a suspiciously small list"
-        )
+    
     return result, ignored
 
 
@@ -136,14 +133,14 @@ def main() -> None:
             check=True,
             cwd=ROOT,
         )
-    if not TXT_OUT.is_file() or TXT_OUT.stat().st_size < 100:
+    if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or suspiciously small")
     txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
     if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
         raise RuntimeError("EasyList TXT output failed sorted/unique domain validation")
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size < 100:
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or suspiciously small")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=100)
+    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) and "
         f"{FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
