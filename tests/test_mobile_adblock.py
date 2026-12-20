@@ -44,21 +44,35 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(domains, {"one.example.org"})
 
 
-    def test_easylist_excludes_push_endpoints_and_parent_domain_rules(self):
+    def test_easylist_txt_writer_excludes_push_endpoints_and_parent_domains(self):
         source = (
+            "! EasyList test fixture\n"
+            "[Adblock Plus 2.0]\n"
             "||ads.example.com^\n"
             "||fcm.googleapis.com^\n"
             "||googleapis.com^\n"
             "||push.apple.com^$important\n"
+            "@@||allowed.example.com^\n"
+            "example.com##.sponsor\n"
+            "|https://example.com/banner|\n"
         )
-        prefix = easylist.ABP_NETWORK_RULE_PREFIX
-        kept = []
-        for line in source.splitlines():
-            match = prefix.match(line.strip())
-            if match and easylist.blocks_push_service_domain(match.group(1)):
-                continue
-            kept.append(line)
-        self.assertEqual(kept, ["||ads.example.com^"])
+        output, removed = easylist.preserve_source_for_txt(source)
+        self.assertEqual(removed, 3)
+        self.assertIn("||ads.example.com^", output)
+        self.assertIn("@@||allowed.example.com^", output)
+        self.assertIn("example.com##.sponsor", output)
+        self.assertIn("|https://example.com/banner|", output)
+        self.assertNotIn("||fcm.googleapis.com^", output)
+        self.assertNotIn("||googleapis.com^", output)
+        self.assertNotIn("||push.apple.com^", output)
+
+    def test_easylist_srs_candidates_exclude_push_and_parent_domains(self):
+        source = (
+            "||ads.example.com^\n"
+            "||fcm.googleapis.com^\n"
+            "||googleapis.com^\n"
+            "||push.apple.com^\n"
+        )
         domains, _ = easylist.parse_domains(source)
         eligible = [domain for domain in domains if not easylist.blocks_push_service_domain(domain)]
         self.assertEqual(eligible, ["ads.example.com"])
