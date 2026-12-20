@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build combined AdGuard TXT and a domain-only sing-box SRS."""
+"""Build combined AdGuard TXT and a native sing-box AdGuard binary Rule Set."""
 from __future__ import annotations
 
 import datetime as dt
@@ -49,7 +49,7 @@ def fetch_source(name: str, url: str) -> str:
             raise RuntimeError(f"HTTP {response.status} for {name}: {url}")
         data = response.read()
     if not data:
-        raise RuntimeError(f"{name} response is empty or suspiciously small ({len(data)} bytes)")
+        raise RuntimeError(f"{name} response is empty ({len(data)} bytes)")
     try:
         content = data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -161,7 +161,7 @@ def main() -> None:
         cwd=ROOT,
     )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("AdGuard SRS output is missing or suspiciously small")
+        raise RuntimeError("AdGuard SRS output is missing or empty")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
