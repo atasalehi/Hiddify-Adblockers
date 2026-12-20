@@ -18,6 +18,7 @@ FINAL_SRS_OUT = ROOT / "rules/oisd-big.srs"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".oisd-big-stage-", dir=ROOT / "rules")
 SRS_OUT = pathlib.Path(STAGE_CONTEXT.name) / "oisd-big.srs"
 from output_publish import publish_outputs
+from adguard_convert import convert_adguard
 def fetch() -> str:
     separator = "&" if "?" in SOURCE_URL else "?"
     request_url = f"{SOURCE_URL}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
@@ -49,18 +50,13 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="oisd-big-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "oisd-big.txt"
         source_file.write_text(content, encoding="utf-8")
-        subprocess.run(
-            ["sing-box", "rule-set", "convert", "--type", "adguard",
-             "--output", str(SRS_OUT), str(source_file)],
-            check=True,
-            cwd=ROOT,
-        )
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("OISD SRS output is missing or empty")
+        parsed_count = convert_adguard(source_file, SRS_OUT)
+    if parsed_count == 0:
+        raise RuntimeError("OISD source contains no rules supported by the AdGuard converter; previous SRS was preserved")
     publish_outputs({SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
         f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
-        "using the official sing-box AdGuard converter."
+        f"using the official sing-box AdGuard converter; parsed-rule count: {parsed_count}."
     )
 
 
