@@ -148,7 +148,15 @@ def main() -> None:
     push_excluded = {d for d in all_domains if is_push_service_domain(d)}
     all_domains.difference_update(push_excluded)
     domains = sorted(all_domains)
-    
+
+    SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TXT_OUT.write_text("\n".join(domains) + "\n", encoding="utf-8")
+    with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
+        source_file.write_text(
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+            encoding="utf-8",
+        )
         subprocess.run(
             ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
             check=True, cwd=ROOT,
@@ -157,7 +165,7 @@ def main() -> None:
     txt_lines = TXT_OUT.read_text(encoding="utf-8").splitlines()
     if txt_lines != sorted(set(txt_lines)) or len(txt_lines) != len(domains):
         raise RuntimeError("TXT output failed sorted/unique validation")
-    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size == 0:
+    if TXT_OUT.stat().st_size == 0 or SRS_OUT.stat().st_size < 100:
         raise RuntimeError("TXT or SRS output is missing or suspiciously small")
     publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
     print(
