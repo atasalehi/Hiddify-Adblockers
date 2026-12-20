@@ -21,6 +21,7 @@ STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 TXT_OUT = STAGE_DIR / "adguard.txt"
 SRS_OUT = STAGE_DIR / "adguard.srs"
 from output_publish import publish_outputs
+from adguard_convert import convert_adguard
 CONFIG = ROOT / "config/sources/adguard.yaml"
 from source_config import read_sources
 SOURCES = read_sources(CONFIG)
@@ -154,22 +155,21 @@ def main() -> None:
     # Use sing-box's official AdGuard converter instead of extracting only
     # exact ||domain^ rules. This preserves additional AdGuard rule types that
     # the converter can represent in its native binary Rule Set format.
-    subprocess.run(
-        ["sing-box", "rule-set", "convert", "--type", "adguard",
-         "--output", str(SRS_OUT), str(TXT_OUT)],
-        check=True,
-        cwd=ROOT,
-    )
-    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-        raise RuntimeError("AdGuard SRS output is missing or empty")
-    publish_outputs({TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}, minimum_size=1)
+    parsed_count = convert_adguard(TXT_OUT, SRS_OUT)
+    outputs = {TXT_OUT: FINAL_TXT_OUT}
+    if parsed_count == 0:
+        print("WARNING: the AdGuard converter found no supported rules; publishing TXT and preserving the previous SRS.")
+    else:
+        outputs[SRS_OUT] = FINAL_SRS_OUT
+    publish_outputs(outputs, minimum_size=1)
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
-        f"{unique_rules} unique source rules; built {FINAL_SRS_OUT.relative_to(ROOT)} "
-        f"({FINAL_SRS_OUT.stat().st_size} bytes) via the official AdGuard converter; "
+        f"{unique_rules} unique source rules; converter parsed-rule count: {parsed_count}; "
         f"{len(domains)} exact domain rules were identified by the diagnostic parser; "
         f"removed {removed_embedded_sections} embedded excluded source sections."
     )
+    if parsed_count != 0:
+        print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
 
 
 if __name__ == "__main__":
