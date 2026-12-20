@@ -19,6 +19,8 @@ jobs:
       matrix:
         version: ["v1.10.0", "v1.11.0", "v1.12.0", "v1.13.0", "v1.14.10"]
     steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@v5
         with:
