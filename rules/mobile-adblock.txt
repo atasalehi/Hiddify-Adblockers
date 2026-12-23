@@ -39391,12 +39391,12 @@ www.adsensecustomsearchads.com
 ! ===== Mobile Adblock upstream: adguard-mobile =====
 ! Source: https://filters.adtidy.org/extension/ublock/filters/11.txt
 ![Adblock Plus 2.0]
-! Checksum: tkWvMByo0Jt4bWt+daxKKQ
-! Diff-Path: ../patches/11/11-s-1798020621-3600.patch
+! Checksum: lxUEzB3rbC+DA+RawzLy9g
+! Diff-Path: ../patches/11/11-s-1798038725-3600.patch
 ! Title: AdGuard Mobile Ads filter
 ! Description: Filter for all known mobile ad networks. Useful for mobile devices.
-! Version: 2.0.74.34
-! TimeUpdated: 2026-12-23T10:08:13+00:00
+! Version: 2.0.74.35
+! TimeUpdated: 2026-12-23T15:08:46+00:00
 ! Expires: 5 days (update frequency)
 ! Homepage: https://github.com/AdguardTeam/AdGuardFilters
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
@@ -41855,6 +41855,7 @@ sp.manga.nicovideo.jp##div[style^="--ads-width:"]
 !
 ! SECTION: Regular rules
 !
+krem.com##.old-universal-ad
 famitsu.com##div[class$="_movieBanner"]
 ||wikiwiki.jp/to/w/common/assets/dist/ad-insertion-
 kenbiya.com##.bnr_sp
@@ -64333,6 +64334,7 @@ rr1---sn-a5meknl6.googlevideo.com
 rr1---sn-a5meknzk.googlevideo.com
 rr1---sn-a5mlrn7d.googlevideo.com
 rr1---sn-a5mlrnek.googlevideo.com
+rr1---sn-aigl6nsd.googlevideo.com
 rr1---sn-aigzrnld.googlevideo.com
 rr1---sn-aj5ua5-52.googlevideo.com
 rr1---sn-aj5ua5-53.googlevideo.com
@@ -64396,6 +64398,7 @@ rr1---sn-q4fzene7.googlevideo.com
 rr1---sn-q4fzened.googlevideo.com
 rr1---sn-q4fzenee.googlevideo.com
 rr1---sn-q4fzenek.googlevideo.com
+rr1---sn-q4fzenes.googlevideo.com
 rr1---sn-q4fzeney.googlevideo.com
 rr1---sn-q4fzenle.googlevideo.com
 rr1---sn-q4fzenls.googlevideo.com
@@ -64406,6 +64409,7 @@ rr1---sn-uhvcpax0n5-nh46.googlevideo.com
 rr1---sn-uhvcpax0n5-nh4l.googlevideo.com
 rr1---sn-uhvcpax0n5-nh4z.googlevideo.com
 rr1---sn-uhvcpax0n5-nj3e.googlevideo.com
+rr1---sn-uhvcpax0n5-nwjl.googlevideo.com
 rr1---sn-vgqskn6d.googlevideo.com
 rr1.sn-a5mekn6s.googlevideo.com
 rr1.sn-a5mekn6z.googlevideo.com
@@ -64730,6 +64734,7 @@ rr4---sn-q4fzenlz.googlevideo.com
 rr4---sn-uhvcpax0n5-nh46.googlevideo.com
 rr4---sn-uhvcpax0n5-nh4l.googlevideo.com
 rr4---sn-uhvcpax0n5-nh4z.googlevideo.com
+rr4---sn-uhvcpax0n5-nwjl.googlevideo.com
 rr4.sn-a5mekn6s.googlevideo.com
 rr4.sn-a5mekned.googlevideo.com
 rr4.sn-a5meknl6.googlevideo.com
