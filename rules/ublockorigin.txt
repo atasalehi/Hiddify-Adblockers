@@ -40570,6 +40570,7 @@ tab-maker.com##+js(no-fetch-if, googletagmanager, length:10)
 netflix.com##+js(json-prune, result.adverts)
 ! https://github.com/uBlockOrigin/uAssets/issues/29689
 netflix.com##+js(json-prune, data.pinotPausedPlaybackPage)
+netflix.com##+js(json-prune-fetch-response, data.pinotPlaymodePausePageV2, , propsToMatch, /graphql)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26594
 worldpopulationreview.com###top_ad_container + div:style(padding-top: 4rem !important;)
@@ -41071,7 +41072,7 @@ pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,pow
 pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(aopw, Fingerprint2)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(nano-stb, grecaptcha.ready, *)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(nostif, test.remove, 100)
-pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*,powstreen.*##+js(nowoif)
+pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*,powstreen.*,powwideo.org##+js(nowoif)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(set, isAdb, false)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##[src^="/ben/mgnat.html?"]
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*###embed
@@ -41082,6 +41083,7 @@ ext=$script,1p,domain=pouvideo.*|povvideo.*|povw1deo.*|povwideo.*|powv1deo.*|pow
 *$frame,3p,denyallow=google.com,domain=pouvideo.*|povvideo.*|povw1deo.*|powvibeo.*|povwideo.*|powv1deo.*|powvideo.*|powvldeo.*|povvldeo.*|powcloud.*
 *$script,3p,denyallow=googleapis.com|google.com|gstatic.com,domain=povvldeo.*|povvldeo.lol|powcloud.*
 @@player*.html$frame,1p,domain=pouvideo.*|povvideo.*|povw1deo.*|powvibeo.*|povwideo.*|powv1deo.*|powvideo.*|powvldeo.*
+||povvvverz.one/dirpod.ha
 ||wontent.powvideo.net^
 ||zontent.powvideo.net^
 ||powcloud.*/js/hpu.js
@@ -42529,6 +42531,7 @@ series9movies.com##a[href*="?key="][target="_blank"]
 ! https://stickers.gg/ - anti-adb
 ||intergient.com^$script,domain=emoji.gg,redirect=noopjs
 emoji.gg,pngs.gg,stickers.gg,soundboards.gg##+js(no-xhr-if, adsbygoogle)
+emoji.gg,pngs.gg,stickers.gg,soundboards.gg##+js(nostif, strongCssBlocked)
 emoji.gg##+js(rmnt, script, self.loadPW)
 ! https://github.com/uBlockOrigin/uAssets/issues/10824
 pfps.gg##+js(set, ga, trueFunc)
@@ -44435,7 +44438,6 @@ steanplay.*##div[style*="z-index: 2147483647;"][style*="position: fixed;"]
 *$xhr,frame,3p,domain=steanplay.*,denyallow=spcdn.cc
 straemplay.org,stre4mpay.one,stre4mplay.*##.ad
 straemplay.org,stre4mpay.one,stre4mplay.*##+js(nowoif)
-straemplay.org,stre4mpay.one,stre4mplay.*##+js(aopr, puOverlay)
 straemplay.org,stre4mpay.one,stre4mplay.*##div[style*="z-index: 1000"][style*="background: transparent"]
 ||btent.stre4mpay.one^$popup
 
@@ -48650,13 +48652,11 @@ cracksports.me##+js(acs, JSON.parse, atob)
 ! https://streamvault.top/z-gdflygspv0
 /^https?:\/\/[a-z]{4,}\.top\/z-[a-z0-9]{7,10}$/$script,3p,match-case,to=top
 !#if env_safari
-/^https?:\/\/[a-z][a-z][a-z][a-z]+\.top\/z-[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]?[a-z0-9]?[a-z0-9]?$/$script,3p,match-case,to=top
+/^https?:\/\/[a-z][a-z][a-z][a-z]+\.top\/z-[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]?[a-z0-9]?[a-z0-9]?$/$script,3p,match-case
 !#endif
-/\/z-\d{8}\.js$/$script,match-case
-!#if env_safari
 /\/z-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]\.js$/$script,match-case
-!#endif
 ||strumyk.net/assets/z-
+||embed.settlar.io/m/
 ! https://github.com/uBlockOrigin/uAssets/issues/23459
 ! https://www.reddit.com/r/uBlockOrigin/comments/1cyfbpa/ad_block_stopped_working_on_sports_streaming/
 ! https://github.com/uBlockOrigin/uBlock-discussions/discussions/790#discussioncomment-9534899
@@ -57642,10 +57642,6 @@ maniac.de##[href^="https://www.maniac.de/linkout/"]
 ! https://github.com/uBlockOrigin/uAssets/issues/7043
 nibelungen-kurier.de##+js(set, nlf.custom.userCapabilities, false)
 
-! https://github.com/AdguardTeam/AdguardFilters/issues/61829
-coolsoft.altervista.org###block-block-30
-coolsoft.altervista.org###content-right-floatbox
-
 ! https://github.com/NanoMeow/QuickReports/issues/755
 @@||hanimesubth.com/assets/js/ads.core.js$script,1p
 hanimesubth.com##+js(aeld, load, nextFunction)
@@ -66161,6 +66157,7 @@ $removeparam=search_domain,domain=ya.ru|yandex.*
 ||google.*/search$removeparam=oe
 ||google.*/websearch$removeparam=visit_id
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240242
+! https://github.com/uBlockOrigin/uAssets/issues/35863
 ! ||google.*/search$removeparam=biw
 ! ||google.*/search$removeparam=bih
 ! ||google.*/search$removeparam=sa
@@ -70925,6 +70922,13 @@ pinterest.com##+js(trusted-rpnt, script, requestAnimationFrame(function(), /*sta
 ! https://github.com/AdguardTeam/AdguardFilters/issues/249859
 ||adwell.app^$3p,badfilter
 ||adwell.app/sdk.js
+
+! https://github.com/uBlockOrigin/uAssets/issues/36020
+@@||plicy.net^$ghide
+plicy.net##.adMiddleRect2Css
+plicy.net##ins.adsbygoogle[data-ad-client]
+plicy.net##ins.adsbygoogle[data-ad-slot]
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,from=plicy.net
 
 ! ===== uAssets/filters/resource-abuse.txt =====
 
