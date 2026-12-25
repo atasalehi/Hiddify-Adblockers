@@ -69779,10 +69779,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: W/xq61TgPcoABFQYjOHdWg
-! Version: 202612252052
+! Checksum: BBzDlwqn4Av33GcrTM6BXQ
+! Version: 202612252122
 ! Title: EasyList
-! Last modified: 25 Dec 2026 20:52 UTC
+! Last modified: 25 Dec 2026 21:22 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -70562,7 +70562,7 @@ z.moatads.com
 ://ad-api-
 ://ad1.
 ://adn.*/zone/$subdocument
-://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
+://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.n2l.com|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
 ://ads2.
 ://adsbb.
 ://adserving.
@@ -101150,6 +101150,7 @@ browsershots.org#@#.advert_area
 ||gelor.xyz^
 ||geloxptsfekia.website^
 ||gelscrower.com^
+||gelslzpotmida.site^
 ||gelvvcdvxbaan.space^
 ||gemanwnnxezww.website^
 ||gemcandock.com^
@@ -120850,6 +120851,7 @@ browsershots.org#@#.advert_area
 ||rvuwllnabfxoh.online^
 ||rvwcdvpihzfqx.online^
 ||rvxdfinwfunyj.site^
+||rvxnwfzwyibhk.website^
 ||rvzzlpmsg.com^
 ||rw360x.com^
 ||rwaddzdgiwsbu.site^
@@ -131256,6 +131258,7 @@ browsershots.org#@#.advert_area
 ||xnbbhxsnvxook.online^
 ||xnboo8l32flmyyzo.cfd^
 ||xncilrhkqmvrd.site^
+||xncqqwzejdyiy.site^
 ||xnfbhzbvsyepf.online^
 ||xnfjictwvrnuz.site^
 ||xngbmsgvckcqi.space^
@@ -131614,6 +131617,7 @@ browsershots.org#@#.advert_area
 ||xwzbpkku-i.site^
 ||xwzscawifwkeg.online^
 ||xwzyijhjcoijr.space^
+||xx3buh4ynyotu8kk3kb396bgb97lbhzb627e.cfd^
 ||xxaqqsdsafmre.online^
 ||xxbifrkzadx.com^
 ||xxdlfjdtazsju.website^
@@ -149004,6 +149008,7 @@ ascopost.com##.section--full-width-ad
 finextra.com##.section--minitextad
 finextra.com##.section--mpu
 wbur.org##.section--takeover
+mybrowseraddon.com##.section-a
 morningstar.com.au##.section-adzone
 morningstar.com.au##.section-container--ads__2
 morningstar.com.au##.section-container--ads__3
@@ -151280,7 +151285,6 @@ majorgeeks.com##img[alt="tip"] + b
 lastampausa.com##img[alt^="Static banner"]
 pasty.info##img[aria-label="Aliexpress partner network affiliate Link"]
 pasty.info##img[aria-label="Ebay partner network affiliate Link"]
-inkbotdesign.com##img[decoding="async"]
 cloutgist.com,codesnse.com##img[fetchpriority]
 nepallivetoday.com,wjr.com##img[height="100"]
 thomhartmann.com##img[height="200"]
@@ -159347,7 +159351,7 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612252052
+! Version: 202612252122
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
@@ -176083,9 +176087,9 @@ kleinanzeigen.de#@##btf-billboard
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612252004
+! Version: 202612252104
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 25 Dec 2026 20:04 UTC
+! Last modified: 25 Dec 2026 21:04 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
@@ -249258,6 +249262,7 @@ browsershots.org#@#.advert_area
 ||amirprinkskineses.cyou^
 ||amkdipsafdpo.in^
 ||amknvjsbjwqzb.online^
+||amkqtmjpkhygi.space^
 ||amkuayezfbcyp.online^
 ||ammankalians.qpon^
 ||ammhmvurnghxn.space^
@@ -254003,6 +254008,7 @@ browsershots.org#@#.advert_area
 ||ciboneysoiledclonk.cyou^
 ||ciboriababasu.cfd^
 ||cibptyzwua.in^
+||cibtrwfdwjvfo.site^
 ||cibvjgghtqwzx.site^
 ||cicebrvdvnibmh.com^
 ||cicerupscrewlagers.qpon^
@@ -261469,6 +261475,7 @@ browsershots.org#@#.advert_area
 ||frozenpayerpregnant.com^
 ||frozryxu.in^
 ||frpprbdipakwp.space^
+||frqdriyjtmzfv.site^
 ||frqekpjbgfnew.space^
 ||frrhcvblgskvz.site^
 ||frrkdiszpiclc.online^
@@ -267019,6 +267026,7 @@ browsershots.org#@#.advert_area
 ||jbnkvvvgawjdd.site^
 ||jboppyhawqzfo.online^
 ||jbowosrjcuqgu.space^
+||jbpedlysrhtmq.online^
 ||jbpqyfefyppfff.com^
 ||jbptzpyfnbakb.space^
 ||jbpxftegijjxt.space^
@@ -267384,6 +267392,7 @@ browsershots.org#@#.advert_area
 ||jiwwtotahc.in^
 ||jiydbkfdwoxwe.space^
 ||jiyrljjteuhoe.space^
+||jizjiracko.de^
 ||jizzarchives.com^
 ||jjawkuiltqrfh.online^
 ||jjbkqgadhxdvq.online^
@@ -274117,6 +274126,7 @@ browsershots.org#@#.advert_area
 ||nope.xn--ygba1c.wtf^
 ||nopetrawley.cfd^
 ||nopewrhyjbp.com^
+||nophmhqowvyyf.online^
 ||noqxfuqrbngpi.space^
 ||noriceplage.rest^
 ||noritobaldy.qpon^
@@ -274161,6 +274171,7 @@ browsershots.org#@#.advert_area
 ||notonthebedsheets.com^
 ||notorietycheerypositively.com^
 ||notorietysoldduplicate.com^
+||notschewsjigs.cyou^
 ||noudais.com^
 ||nouezbrn.com^
 ||noughttrustthreshold.com^
@@ -274685,6 +274696,7 @@ browsershots.org#@#.advert_area
 ||o18.click^
 ||o18.link^
 ||o2c7dks4.de^
+||o2l2jiiez8qkpxt954ebt9j2f.cfd^
 ||o2t5fhgqxluyw2kphcx7.cfd^
 ||o333o.com^
 ||o368sxdu.xyz^
@@ -286175,6 +286187,7 @@ browsershots.org#@#.advert_area
 ||tkmuhrblkxwov.site^
 ||tkmwrpqilprfm.site^
 ||tknbcxkeydeqa.space^
+||tknc6hfwkuyv1mx1c3oupm.rest^
 ||tknjwonueowwc.online^
 ||tknnawozqehad.online^
 ||tkoozmsagpi.in^
@@ -286189,6 +286202,7 @@ browsershots.org#@#.advert_area
 ||tkytthdefsrmf.online^
 ||tkzzfimgjttah.website^
 ||tl2go.com^
+||tlaihaaylyerw.site^
 ||tlawfknxxcgay.space^
 ||tlbiqmqbefcty.space^
 ||tlbxptgzplybk.online^
@@ -292243,6 +292257,7 @@ browsershots.org#@#.advert_area
 ||xmaguskz.in^
 ||xmaseseveners.click^
 ||xmayktavadugm.site^
+||xmccrelarzjhm.site^
 ||xmcoepzjqqmak.site^
 ||xmekxlhqdcqbj.site^
 ||xmglndqezthda.site^
@@ -297453,6 +297468,7 @@ browsershots.org#@#.advert_area
 ||waterfallplain.com^
 ||wavesnow.pro^
 ||weatherheath.info^
+||whalebrook.me^
 ||whatfastfen.com^
 ||wheretill.com^
 ||whichfreely.com^
