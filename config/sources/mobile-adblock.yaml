@@ -26,3 +26,15 @@ sources:
     url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt
   - id: spotify-x0uid
     url: https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt
+  - id: easylist
+    url: https://easylist-downloads.adblockplus.org/easylist.txt
+  - id: abp-anti-circumvention
+    url: https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt
+  - id: abp-acceptable-ads
+    url: https://easylist-downloads.adblockplus.org/exceptionrules.txt
+  - id: ultimate-ad-filter
+    url: https://filters.adavoid.org/ultimate-ad-filter.txt
+  - id: ultimate-privacy-filter
+    url: https://filters.adavoid.org/ultimate-privacy-filter.txt
+  - id: ultimate-security-filter
+    url: https://filters.adavoid.org/ultimate-security-filter.txt
