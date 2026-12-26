@@ -10,18 +10,18 @@
       {
         "id": "easylist",
         "url": "https://easylist.to/easylist/easylist.txt",
-        "bytes": 2239465,
-        "sha256": "4ca98b6c375f822f7dcc9b4e5bcb71cf3bdd2f92dcab33d680bd005e27260450",
-        "line_count": 85809,
-        "nonempty_lines": 85809,
-        "unique_nonempty_lines": 85782,
+        "bytes": 2239495,
+        "sha256": "b0cbe6d333c17904af3914c52e1a7515286dd5b7e763773226654b0c7a5547e7",
+        "line_count": 85810,
+        "nonempty_lines": 85810,
+        "unique_nonempty_lines": 85783,
         "duplicate_nonempty_lines": 27,
         "dns_domain_count": 51499
       }
     ],
     "quality_metrics": {
       "source_count": 1,
-      "total_nonempty_source_lines": 85809,
+      "total_nonempty_source_lines": 85810,
       "total_duplicate_source_lines": 27,
       "dns_overlap": {
         "sum_of_source_domain_counts": 51499,
@@ -43,7 +43,7 @@
   },
   "quality_metrics": {
     "source_count": 1,
-    "total_nonempty_source_lines": 85809,
+    "total_nonempty_source_lines": 85810,
     "total_duplicate_source_lines": 27,
     "dns_overlap": {
       "sum_of_source_domain_counts": 51499,
@@ -72,8 +72,8 @@
     "outputs": [
       {
         "path": "rules/easylist.txt",
-        "bytes": 2239593,
-        "sha256": "268b4f542bb07f053dc977d52dbf2492cf904854989c6ee3b37bd9a1f9d0d927"
+        "bytes": 2239623,
+        "sha256": "b304e8cbec2f1284dcbeca6cbe9b259043c3363767ac5da73a0fc68929de746c"
       },
       {
         "path": "rules/easylist.srs",
