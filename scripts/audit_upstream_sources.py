@@ -315,8 +315,8 @@ def main() -> int:
         "- MATCH: live bytes equal the SHA-256 snapshot recorded when the current output was built.",
         "- CHANGED: upstream bytes changed; this audit does not rebuild or silently replace outputs.",
         "- UNAVAILABLE: no freshness conclusion is possible.",
-        "- uBlock Origin's 25 recorded files are checked individually against its current configured Git ref.",
-        "- This audit does not detect newly added or removed uBlock Origin files; repository inventory parity remains a separate check.",
+        "- uBlock Origin files recorded in the manifest are checked individually against the configured Git ref.",
+        "- The recursive filters/**/*.txt inventory is also compared with the manifest; added or removed files are reported as CHANGED.",
         "- A successful audit does not prove semantic equivalence of TXT/SRS conversion; build and parity tests remain separate gates.",
         "",
     ]
