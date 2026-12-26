@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "builder": "build_goodbyeads.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "goodbyeads",
+        "url": "https://cdn.jsdelivr.net/gh/jerryn70/GoodbyeAds@master/Hosts/GoodbyeAds.txt",
+        "bytes": 9086748,
+        "sha256": "3ece2c35d8cb86f21c66baf1d6e9077403c8efdc11791dcb1bc47f399689f53f",
+        "line_count": 277874,
+        "nonempty_lines": 277874,
+        "unique_nonempty_lines": 277860,
+        "duplicate_nonempty_lines": 14,
+        "dns_domain_count": 277738
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 1,
+      "total_nonempty_source_lines": 277874,
+      "total_duplicate_source_lines": 14,
+      "dns_overlap": {
+        "sum_of_source_domain_counts": 277738,
+        "aggregate_unique_domains": 277738,
+        "overlap_occurrences": 0,
+        "unique_domains_by_source": {
+          "goodbyeads": 277738
+        },
+        "domains_unique_to_one_source": {
+          "goodbyeads": 277738
+        },
+        "top_overlapping_source_pairs": []
+      }
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 1,
+    "total_nonempty_source_lines": 277874,
+    "total_duplicate_source_lines": 14,
+    "dns_overlap": {
+      "sum_of_source_domain_counts": 277738,
+      "aggregate_unique_domains": 277738,
+      "overlap_occurrences": 0,
+      "unique_domains_by_source": {
+        "goodbyeads": 277738
+      },
+      "domains_unique_to_one_source": {
+        "goodbyeads": 277738
+      },
+      "top_overlapping_source_pairs": []
+    }
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "not_applicable",
+      "reason": "source is published as SRS only"
+    },
+    "srs_domain_parity": {
+      "status": "exact",
+      "expected_domains": 277738,
+      "actual_domains": 277738
+    },
+    "outputs": [
+      {
+        "path": "rules/goodbyeads.srs",
+        "bytes": 2065421,
+        "sha256": "f0aeb2ec47eeb15bb2aa4cb155efd123136ea5cc61c6df0a7dbe8eda24e4336b"
+      }
+    ]
+  }
+}
