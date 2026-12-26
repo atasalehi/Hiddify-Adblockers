@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import ipaddress
 import os
 import json
 import pathlib
@@ -19,16 +18,13 @@ SRS_OUT = ROOT / "rules/ublockorigin.srs"
 CONFIG = ROOT / "config/sources/ublockorigin.yaml"
 from source_config import read_scalar
 from output_publish import publish_outputs
+from domain_utils import normalize_domain
 UPSTREAM_REPOSITORY = read_scalar(CONFIG, "repository", "upstream")
 UPSTREAM_REF = read_scalar(CONFIG, "ref", "upstream")
 UPSTREAM_DIRECTORY = read_scalar(CONFIG, "directory", "upstream").strip("/")
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
 # Only plain domain rules and $all rules can be represented safely as DNS suffixes.
 # $third-party requires request context, which DNS rule-sets cannot preserve.
-DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$all)?$", re.IGNORECASE)
+DOMAIN_RULE = re.compile(r"^\|\|([^\s^$*]+)\^(?:\$all)?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
@@ -82,17 +78,8 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
             if not match:
                 ignored += 1
                 continue
-            domain = match.group(1).rstrip(".").lower()
-            if domain.endswith(LOCAL_SUFFIXES):
-                ignored += 1
-                continue
-            try:
-                ipaddress.ip_address(domain)
-                ignored += 1
-                continue
-            except ValueError:
-                pass
-            if not DOMAIN_RE.fullmatch(domain):
+            domain = normalize_domain(match.group(1))
+            if not domain or domain.endswith(LOCAL_SUFFIXES):
                 ignored += 1
                 continue
             domains.add(domain)

@@ -21,27 +21,11 @@ TXT_OUT = STAGE_DIR / "hagezi.txt"
 SRS_OUT = STAGE_DIR / "hagezi.srs"
 from output_publish import publish_outputs
 from adguard_convert import convert_adguard
+from source_config import read_sources as load_yaml_sources
 
-# Keep the source configuration deliberately simple and dependency-free.
 def read_sources() -> list[tuple[str, str]]:
-    lines = CONFIG.read_text(encoding="utf-8").splitlines()
-    sources: list[tuple[str, str]] = []
-    current_id: str | None = None
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith("- id:"):
-            current_id = stripped.split(":", 1)[1].strip()
-        elif stripped.startswith("url:"):
-            if not current_id:
-                raise ValueError("Source URL found without an id")
-            sources.append((current_id, stripped.split(":", 1)[1].strip()))
-            current_id = None
-    if not sources:
-        raise ValueError("No HaGeZi sources are configured")
-    source_ids = [source_id for source_id, _ in sources]
-    if len(source_ids) != len(set(source_ids)):
-        raise ValueError("Duplicate HaGeZi source IDs are configured")
-    return sources
+    """Return validated HaGeZi sources using the shared YAML loader."""
+    return load_yaml_sources(CONFIG)
 
 
 def fetch(url: str) -> str:

@@ -6,7 +6,6 @@ import datetime as dt
 import ipaddress
 import json
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -21,10 +20,7 @@ FINAL_SRS_OUT = ROOT / "rules/goodbyeads.srs"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".goodbyeads-stage-", dir=ROOT / "rules")
 SRS_OUT = pathlib.Path(STAGE_CONTEXT.name) / "goodbyeads.srs"
 from output_publish import publish_outputs
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
+from domain_utils import normalize_domain
 LOCAL_NAMES = {"localhost", "localhost.localdomain", "local", "broadcasthost"}
 
 def fetch() -> str:
@@ -70,17 +66,8 @@ def parse_domains(content: str) -> tuple[list[str], int]:
             ignored += 1
             continue
         for raw_domain in fields[1:]:
-            domain = raw_domain.rstrip(".").lower()
-            if domain in LOCAL_NAMES or domain.endswith((".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")):
-                ignored += 1
-                continue
-            try:
-                ipaddress.ip_address(domain)
-                ignored += 1
-                continue
-            except ValueError:
-                pass
-            if not DOMAIN_RE.fullmatch(domain):
+            domain = normalize_domain(raw_domain)
+            if not domain or domain in LOCAL_NAMES or domain.endswith((".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")):
                 ignored += 1
                 continue
             domains.add(domain)

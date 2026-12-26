@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
 import json
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -24,16 +22,13 @@ from output_publish import publish_outputs
 from adguard_convert import convert_adguard
 CONFIG = ROOT / "config/sources/adguard.yaml"
 from source_config import read_sources
+from domain_utils import normalize_domain
 SOURCES = read_sources(CONFIG)
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
 # Only plain domain rules and $all rules are safe to represent as DNS
 # domain_suffix rules. $third-party is excluded because DNS cannot preserve
 # its first-party/third-party context.
 DOMAIN_RULE = re.compile(
-    r"^\|\|([a-z0-9.-]+)\^(?:\$all)?$",
+    r"^\|\|([^\s^$*]+)\^(?:\$all)?$",
     re.IGNORECASE,
 )
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
@@ -95,17 +90,8 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
             if not match:
                 ignored += 1
                 continue
-            domain = match.group(1).rstrip(".").lower()
-            if domain.endswith(LOCAL_SUFFIXES):
-                ignored += 1
-                continue
-            try:
-                ipaddress.ip_address(domain)
-                ignored += 1
-                continue
-            except ValueError:
-                pass
-            if not DOMAIN_RE.fullmatch(domain):
+            domain = normalize_domain(match.group(1))
+            if not domain or domain.endswith(LOCAL_SUFFIXES):
                 ignored += 1
                 continue
             domains.add(domain)
