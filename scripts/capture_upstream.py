@@ -178,14 +178,15 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         sections = []
         removed_total = 0
         for (source_id, url), content in zip(pairs, contents):
-            preserved, _excluded_push = module.preserve_source_for_txt(content, source_id)
+            preserved, excluded_push = module.preserve_source_for_txt(content, source_id)
+            removed_total += excluded_push
             sections.append(
                 f"! ===== Mobile Adblock upstream: {source_id} =====\n"
                 f"! Source: {url}\n{preserved}"
             )
         _require_suffix(actual, "\n".join(sections), "Mobile Adblock")
         return {"status": "all_source_sections_exact", "source_count": len(contents),
-                "excluded_push_entries": 0}
+                "excluded_push_entries": removed_total}
 
     if builder_name == "build_shadowwhisperer.py":
         categories = module.CATEGORIES
