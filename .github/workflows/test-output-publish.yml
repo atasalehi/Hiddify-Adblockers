@@ -8,6 +8,10 @@ on:
   pull_request:
   push:
     paths:
+      - "rules/*.txt"
+      - "rules/*.srs"
+      - "rules/index.json"
+      - "rules/manifests/*.json"
       - "scripts/output_publish.py"
       - "scripts/capture_upstream.py"
       - "tests/test_output_publish.py"
@@ -59,3 +63,14 @@ jobs:
         run: python3 -m pip install --requirement requirements.txt
       - name: Run repository unit tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Validate generated artifacts and manifest hashes
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import sys
+          sys.path.insert(0, "scripts")
+          from validate_release_inputs import validate_artifacts_and_manifests
+          summary = validate_artifacts_and_manifests(pathlib.Path("."))
+          print("Generated artifacts and manifests are consistent:", summary)
+          PY
