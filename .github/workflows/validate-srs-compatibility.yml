@@ -18,6 +18,10 @@ on:
       - ".github/workflows/validate-srs-compatibility.yml"
       - ".github/workflows/sync-*.yml"
 
+concurrency:
+  group: validate-srs-compatibility
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
