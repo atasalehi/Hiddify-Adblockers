@@ -102,6 +102,8 @@ The upstream EasyList `exceptionrules.txt` subscription is kept separately from 
 The source is defined in `config/sources/mobile-abp-auxiliary.yaml` and synced by **Actions → Sync Mobile ABP Auxiliary** every two hours.
 ## انتشار امن و آزمون سازگاری SRS
 
+پس از پایان موفق هر یک از Workflowهای همگام‌سازی منبع، دو اعتبارسنجی به‌صورت خودکار از رویداد `workflow_run` اجرا می‌شوند: آزمون‌های واحد و یکپارچگی Manifestها، و ماتریس سازگاری هر هشت SRS. این رویداد مستقل از محدودیت اجرای مجدد Workflowها توسط commitهای ساخته‌شده با `GITHUB_TOKEN` است. در این مسیر، هر دو Workflow شاخهٔ جاری `main` را پس از پایان Sync بررسی می‌کنند؛ اگر خود Sync ناموفق باشد، اعتبارسنجی پس‌ازانتشار اجرا نمی‌شود.
+
 - انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.
 - Workflow جداگانهٔ `Validate SRS compatibility` هر هشت فایل SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.11 و دو build دقیق از fork رسمی Hiddify (Core v6.2.1 و commit فعلی Core main) آزمایش می‌کند. این Workflow با تغییر خروجی‌های SRS، اسکریپت‌های سازنده یا تنظیمات منابع نیز اجرا می‌شود.
 - فایل‌های ساخته‌شده با مبدل AdGuard با `sing-box check` بارگذاری می‌شوند؛ برای این فایل‌ها decompile اجباری نیست، چون sing-box نمی‌تواند AdGuardDomain را به JSON برگرداند.
