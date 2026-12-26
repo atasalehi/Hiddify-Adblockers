@@ -91,8 +91,7 @@ def preserve_category_for_txt(category: str, content: str) -> tuple[str, int]:
     for raw_line in content.splitlines(keepends=True):
         body = raw_line.rstrip("\r\n")
         candidate = body.split("#", 1)[0].strip()
-        domain = normalize_domain(candidate)
-        if domain and blocks_push_service_domain(domain):
+        if candidate and blocks_push_service_domain(candidate):
             removed += 1
             continue
         kept_lines.append(raw_line)
