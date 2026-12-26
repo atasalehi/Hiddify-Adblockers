@@ -1,9 +1,5 @@
 name: Validate SRS compatibility
 
-# Re-run after SRS generator, source configuration, or compatibility-policy updates.
-# Also run after publishing new binaries from scheduled workflows (which use GITHUB_TOKEN).
-
-
 on:
   workflow_dispatch:
   schedule:
@@ -15,6 +11,7 @@ on:
       - "scripts/adguard_convert.py"
       - "scripts/source_config.py"
       - "config/sources/*.yaml"
+      - "requirements.txt"
       - ".github/workflows/validate-srs-compatibility.yml"
       - ".github/workflows/sync-*.yml"
 
@@ -27,33 +24,81 @@ permissions:
 
 jobs:
   compatibility:
-    name: sing-box ${{ matrix.version }}
+    name: \${{ matrix.label }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        version: ["v1.10.0", "v1.11.0", "v1.12.0", "v1.13.0", "v1.14.10", "v1.14.11"]
+        include:
+          - label: sing-box v1.10.0
+            engine: upstream
+            ref: v1.10.0
+          - label: sing-box v1.11.0
+            engine: upstream
+            ref: v1.11.0
+          - label: sing-box v1.12.0
+            engine: upstream
+            ref: v1.12.0
+          - label: sing-box v1.13.0
+            engine: upstream
+            ref: v1.13.0
+          - label: sing-box v1.14.10
+            engine: upstream
+            ref: v1.14.10
+          - label: sing-box v1.14.11
+            engine: upstream
+            ref: v1.14.11
+          - label: Hiddify Core v6.2.1 fork
+            engine: hiddify
+            ref: 5a7894ca3148a27fc2eab43709dab7c6f13c63e8
+          - label: Hiddify Core main fork
+            engine: hiddify
+            ref: c44e968b2463758aadcbb66957d6e99e0cbfaef0
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
 
-      - name: Checkout
-        uses: actions/checkout@v5
+      - name: Checkout rule-set repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
+          path: project
+          persist-credentials: false
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version: stable
+          go-version: "1.27.3"
           cache: false
 
-      - name: Install sing-box
-        run: |
-          go install github.com/sagernet/sing-box/cmd/sing-box@${{ matrix.version }}
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Install upstream sing-box CLI
+        if: matrix.engine == 'upstream'
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@ \${{ matrix.ref }}
+
+      - name: Checkout exact Hiddify sing-box fork commit
+        if: matrix.engine == 'hiddify'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: hiddify/hiddify-sing-box
+          ref: \${{ matrix.ref }}
+          path: hiddify-sing-box
+          persist-credentials: false
+
+      - name: Build Hiddify sing-box fork CLI
+        if: matrix.engine == 'hiddify'
+        working-directory: hiddify-sing-box
+        run: go build -trimpath -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
+
+      - name: Add upstream engine to PATH
+        if: matrix.engine == 'upstream'
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Add Hiddify engine to PATH
+        if: matrix.engine == 'hiddify'
+        run: echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Load every SRS and inspect supported formats
+        working-directory: project
         shell: bash
         run: |
           set -euo pipefail
@@ -70,8 +115,8 @@ jobs:
             rules/shadowwhisperer.srs
             rules/ublockorigin.srs
           )
-          test "${#files[@]}" -eq 8
-          for file in "${files[@]}"; do
+          test "\${#files[@]}" -eq 8
+          for file in "\${files[@]}"; do
             test -s "$file"
             config="$(mktemp --suffix=.json)"
             decoded="$(mktemp --suffix=.json)"
@@ -82,20 +127,13 @@ jobs:
           config = {
               "log": {"level": "error"},
               "outbounds": [{"type": "direct", "tag": "direct"}],
-              "route": {
-                  "rule_set": [{
-                      "tag": "validation",
-                      "type": "local",
-                      "format": "binary",
-                      "path": rule_path,
-                  }]
-              },
+              "route": {"rule_set": [{
+                  "tag": "validation", "type": "local",
+                  "format": "binary", "path": rule_path,
+              }]},
           }
           config_path.write_text(json.dumps(config), encoding="utf-8")
           PY
-            # Loading the SRS through the actual core is the authoritative
-            # structural check. It also supports AdGuardDomain SRS, which the
-            # sing-box decompiler intentionally cannot export as JSON.
             sing-box check -c "$config"
             case "$file" in
               rules/adguard.srs|rules/hagezi.srs|rules/oisd-big.srs)
@@ -115,11 +153,12 @@ jobs:
             esac
             rm -f "$config" "$decoded"
           done
+
       - name: Archive decompiled SRS inspection data
         if: success()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: srs-decompiled-${{ matrix.version }}-${{ github.run_id }}
-          path: srs-decompiled/
+          name: srs-decompiled-\${{ matrix.engine }}-\${{ matrix.ref }}-\${{ github.run_id }}
+          path: project/srs-decompiled/
           if-no-files-found: warn
           retention-days: 90
