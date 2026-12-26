@@ -3,10 +3,12 @@ name: Audit live upstream sources
 
 on:
   workflow_dispatch:
-  # Run after all two-hourly source mirrors (the latest currently starts at :55).
-  # Avoid auditing during parallel mirror commits, which creates transient false CHANGED results.
+  # Source mirrors run in even UTC hours (latest starts at :55). Audit in the
+  # following odd hour: :10 gives 15 minutes for the final mirror to settle and
+  # leaves 50 minutes before the next mirror wave. The 45-minute job timeout
+  # prevents the scheduled audit from overlapping that next wave.
   schedule:
-    - cron: "59 */2 * * *"
+    - cron: "10 1-23/2 * * *"
 
 permissions:
   contents: read
