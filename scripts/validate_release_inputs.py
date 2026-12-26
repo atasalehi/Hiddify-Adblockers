@@ -89,6 +89,27 @@ def validate_artifacts_and_manifests(root: pathlib.Path) -> dict[str, int]:
             f"expected {EXPECTED_ARTIFACTS}"
         )
 
+    # The index must enumerate every generated TXT/SRS output. This prevents
+    # retired or accidental artifacts (for example all.txt, all.srs or
+    # easylist-upstream.txt) from silently reappearing.
+    output_directory = root / "rules"
+    actual_output_paths = {
+        path.relative_to(root).as_posix()
+        for path in output_directory.rglob("*")
+        if path.is_file() and path.suffix.lower() in {".txt", ".srs"}
+    }
+    extra_outputs = actual_output_paths - artifact_paths
+    missing_outputs = artifact_paths - actual_output_paths
+    if extra_outputs or missing_outputs:
+        details = []
+        if extra_outputs:
+            details.append("unindexed: " + ", ".join(sorted(extra_outputs)))
+        if missing_outputs:
+            details.append("missing: " + ", ".join(sorted(missing_outputs)))
+        raise RuntimeError(
+            "Generated TXT/SRS files differ from rules/index.json (" + "; ".join(details) + ")"
+        )
+
     manifest_dir = root / "rules/manifests"
     manifest_paths = sorted(manifest_dir.glob("*.json"))
     if len(manifest_paths) != EXPECTED_MANIFESTS:
