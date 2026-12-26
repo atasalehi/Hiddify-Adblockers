@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T17:50:42.369101+00:00",
+  "generated_at": "2026-12-26T17:52:24.527548+00:00",
   "upstream": {
     "sources": [
       {
@@ -19,22 +19,22 @@
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2242220,
-        "sha256": "31434fb0b5c542af0fd2f7e0ad8ba6e660f243e30976e4ea512fb205993e72fa"
+        "bytes": 2242242,
+        "sha256": "5b183614bb556b139487fc43482b99f0930a62af90b0affc40b626d50b52a8f6"
       },
       {
         "id": "hagezi",
         "kind": "repository_artifact",
         "path": "rules/hagezi.txt",
         "bytes": 13532943,
-        "sha256": "4b25335f86d70c17986cbb884002498d0af5472d5d53c6d6e7dc3015715d0109"
+        "sha256": "725741a3eeebc5742bb864a23e817645f4b3481d5b340580717dd39cf6cfe9f8"
       },
       {
         "id": "mobile-adblock",
         "kind": "repository_artifact",
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31105705,
-        "sha256": "1997e4734fad45f3c87fdc1a49d59e017cb0bd24d262c7e95853996b0754e528"
+        "bytes": 31105759,
+        "sha256": "27ad47546f60c573ac591fe594266fc7049b023065cec7d2844e57264657e51d"
       },
       {
         "id": "shadowwhisperer",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990031,
-    "srs_parsed_rule_count": 989313,
+    "dns_candidate_lines": 990032,
+    "srs_parsed_rule_count": 989314,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74142837,
-        "sha256": "51befc41b2a7acb9ee275a4c11328cb7e40caa69d4ce1beced8255d6ebc03ee9"
+        "bytes": 74142913,
+        "sha256": "52ba7356c50d4a37f46f993bf749a1d85766631a1a93330536623641d7fb6c66"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418381,
-        "sha256": "229373c8bb00babd361c41b230ab61a2b25af3371c952b9918b92ceb06beda09"
+        "bytes": 7418929,
+        "sha256": "8effa80d717fd935560acff77f2053e29965f76a8a18afbb106184a4fe5ded3a"
       }
     ]
   }
