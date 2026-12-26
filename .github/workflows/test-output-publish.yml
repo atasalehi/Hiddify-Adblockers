@@ -65,7 +65,7 @@ jobs:
       - name: Run repository unit tests
         run: python3 -m unittest discover -s tests -v
 
-      # Keep repository integrity checks independent from the release-license gate.
+      # Keep generated-artifact integrity checks independent from unit-test execution.
       - name: Validate generated artifacts and manifest hashes
         run: |
           python3 - <<'PY'
