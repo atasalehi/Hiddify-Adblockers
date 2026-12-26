@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "builder": "build_ublockorigin.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "annoyances-cookies.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 379754,
+        "sha256": "6a748b67a93d7b9d2808b0af1651cccb551ace3134b88a3b16030b09805cd9e1",
+        "line_count": 5828,
+        "nonempty_lines": 4358,
+        "dns_domain_count": 1
+      },
+      {
+        "id": "annoyances-others.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 408237,
+        "sha256": "21e07c68238bf93d0795dfc8bb68c4e5080e1bf6884895c137aa9fbc851e02eb",
+        "line_count": 8087,
+        "nonempty_lines": 6018,
+        "dns_domain_count": 1
+      },
+      {
+        "id": "annoyances.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 417,
+        "sha256": "9bfdede1f588b2f31fb137a837b0cc6e813060cb0368362535a54daf6a3d23df",
+        "line_count": 9,
+        "nonempty_lines": 8,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "badlists.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 8287,
+        "sha256": "8cfbf74055627aa34dda41640d5ada1b9d5fc841a13e580633245c5fee0c6add",
+        "line_count": 140,
+        "nonempty_lines": 123,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "badware.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 268838,
+        "sha256": "52a3c6fa52fbf5017040489c49f5836a58b4ecbb97ef9aa0c3116bee75d4f393",
+        "line_count": 6911,
+        "nonempty_lines": 6367,
+        "dns_domain_count": 1055
+      },
+      {
+        "id": "experimental.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 15233,
+        "sha256": "f3d8342de7a7e3cbaaab35dc3896da985036c2a9df9cc6b401efe8ca6bfb5a4a",
+        "line_count": 47,
+        "nonempty_lines": 45,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "filters-2020.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 130263,
+        "sha256": "fe802055f753280993af5cff722b1571678f71e3572535916d96c6a9d874f32a",
+        "line_count": 3153,
+        "nonempty_lines": 2478,
+        "dns_domain_count": 9
+      },
+      {
+        "id": "filters-2021.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 159569,
+        "sha256": "e5cb2ae2ea21b6f6883bf34e2595ddd9a5146424cb71d519fb9e0a0a9b32ae95",
+        "line_count": 3847,
+        "nonempty_lines": 3098,
+        "dns_domain_count": 10
+      },
+      {
+        "id": "filters-2022.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 156662,
+        "sha256": "b5197f9d457adf09264a3b31125e7f01f6ca589966e85feb8cb593db1320e418",
+        "line_count": 3757,
+        "nonempty_lines": 2996,
+        "dns_domain_count": 22
+      },
+      {
+        "id": "filters-2023.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 215213,
+        "sha256": "a31b18e8db4afe0d2dd69d5a7499c13fb99a13a91fccd51ca11a3a02e4639a7e",
+        "line_count": 4623,
+        "nonempty_lines": 3717,
+        "dns_domain_count": 13
+      },
+      {
+        "id": "filters-2024.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 230296,
+        "sha256": "428b109c3f4b6271de1aa533d81e1d26305534535520bae9fa753a44d853a394",
+        "line_count": 4204,
+        "nonempty_lines": 3415,
+        "dns_domain_count": 21
+      },
+      {
+        "id": "filters-2025.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 170896,
+        "sha256": "e68e6b12cbced43494864309c8478b2447d21021f52445ddbdd49fdd4372eb24",
+        "line_count": 3660,
+        "nonempty_lines": 2965,
+        "dns_domain_count": 42
+      },
+      {
+        "id": "filters-2026.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 127334,
+        "sha256": "abb2e1cd7707eb6c9698331233df39b86c0c26c998d7928f0f3cab64bae38ef5",
+        "line_count": 2781,
+        "nonempty_lines": 2238,
+        "dns_domain_count": 68
+      },
+      {
+        "id": "filters-general.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 712147,
+        "sha256": "f7a531f1df3343f08e55d41f018a1bf8508765bac49f068b5c6d84e572854c3a",
+        "line_count": 4458,
+        "nonempty_lines": 4095,
+        "dns_domain_count": 110
+      },
+      {
+        "id": "filters-mobile.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 20903,
+        "sha256": "d47b240a3305d4ff5d401dbe13297cac4500cb60c4758b46e33cc118e6cbe81e",
+        "line_count": 231,
+        "nonempty_lines": 182,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "filters.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 454877,
+        "sha256": "88d37b8e8872dca4a20166321935cbd287dced5f27b9294ce3ada6f6437eb91f",
+        "line_count": 10489,
+        "nonempty_lines": 8540,
+        "dns_domain_count": 38
+      },
+      {
+        "id": "lan-block.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 10838,
+        "sha256": "4ceb953201fa09b87584a44adc831771b9c1df93b368b490eb2597101e03a539",
+        "line_count": 194,
+        "nonempty_lines": 184,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "legacy.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 25299,
+        "sha256": "eca8305a8c7b60323dd4fb0e404998edb8effd6be338f3563f3064a6a33e20e4",
+        "line_count": 170,
+        "nonempty_lines": 144,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "privacy-removeparam.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 182577,
+        "sha256": "2d5c542739b7166c6de888dfa361640aa17b377fff4217fbf37655ab4f2e0130",
+        "line_count": 4072,
+        "nonempty_lines": 4071,
+        "dns_domain_count": 0
+      },
+      {
+        "id": "privacy.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 186730,
+        "sha256": "d8d43967a3de4b6c8d382fae012d5922078f4144e054553a878c8a13256043d9",
+        "line_count": 3463,
+        "nonempty_lines": 2950,
+        "dns_domain_count": 92
+      },
+      {
+        "id": "quick-fixes.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 108565,
+        "sha256": "a7962f3844457916df2775e3d6e053f9880dea50d5414b27f185c1270c9e45c4",
+        "line_count": 770,
+        "nonempty_lines": 722,
+        "dns_domain_count": 3
+      },
+      {
+        "id": "resource-abuse.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 9256,
+        "sha256": "1eb1cad657f4dea835f2ccbfaefeaf780b3b3bd218c271e12435fed3fe1a7d64",
+        "line_count": 228,
+        "nonempty_lines": 162,
+        "dns_domain_count": 1
+      },
+      {
+        "id": "ubo-link-shorteners.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 125696,
+        "sha256": "c8ebd42ab8779981c17502d16946327dacd5958d7bc1ff576a530f5348abb4b5",
+        "line_count": 1975,
+        "nonempty_lines": 1771,
+        "dns_domain_count": 89
+      },
+      {
+        "id": "ubol-filters.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 35304,
+        "sha256": "7e328b4d49febccf399c034b9f7898c9f43bca0b7beb6d7be8100c3ea3236050",
+        "line_count": 355,
+        "nonempty_lines": 298,
+        "dns_domain_count": 13
+      },
+      {
+        "id": "unbreak.txt",
+        "upstream_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+        "bytes": 282357,
+        "sha256": "d7a36c716f9107680f9e2c21e7c4808489c4c7e99087cf5ae47560e7bbfb9fa7",
+        "line_count": 6105,
+        "nonempty_lines": 4512,
+        "dns_domain_count": 4
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 25,
+      "total_nonempty_source_lines": 65457,
+      "total_duplicate_source_lines": 0,
+      "dns_overlap": {
+        "sum_of_source_domain_counts": 1592,
+        "aggregate_unique_domains": 1586,
+        "overlap_occurrences": 6,
+        "unique_domains_by_source": {
+          "annoyances-cookies.txt": 1,
+          "annoyances-others.txt": 1,
+          "annoyances.txt": 0,
+          "badlists.txt": 0,
+          "badware.txt": 1055,
+          "experimental.txt": 0,
+          "filters-2020.txt": 9,
+          "filters-2021.txt": 10,
+          "filters-2022.txt": 22,
+          "filters-2023.txt": 13,
+          "filters-2024.txt": 21,
+          "filters-2025.txt": 42,
+          "filters-2026.txt": 68,
+          "filters-general.txt": 110,
+          "filters-mobile.txt": 0,
+          "filters.txt": 38,
+          "lan-block.txt": 0,
+          "legacy.txt": 0,
+          "privacy-removeparam.txt": 0,
+          "privacy.txt": 92,
+          "quick-fixes.txt": 3,
+          "resource-abuse.txt": 1,
+          "ubo-link-shorteners.txt": 89,
+          "ubol-filters.txt": 13,
+          "unbreak.txt": 4
+        },
+        "domains_unique_to_one_source": {
+          "annoyances-cookies.txt": 1,
+          "annoyances-others.txt": 1,
+          "annoyances.txt": 0,
+          "badlists.txt": 0,
+          "badware.txt": 1050,
+          "experimental.txt": 0,
+          "filters-2020.txt": 9,
+          "filters-2021.txt": 10,
+          "filters-2022.txt": 22,
+          "filters-2023.txt": 13,
+          "filters-2024.txt": 21,
+          "filters-2025.txt": 41,
+          "filters-2026.txt": 68,
+          "filters-general.txt": 109,
+          "filters-mobile.txt": 0,
+          "filters.txt": 38,
+          "lan-block.txt": 0,
+          "legacy.txt": 0,
+          "privacy-removeparam.txt": 0,
+          "privacy.txt": 92,
+          "quick-fixes.txt": 3,
+          "resource-abuse.txt": 1,
+          "ubo-link-shorteners.txt": 89,
+          "ubol-filters.txt": 8,
+          "unbreak.txt": 4
+        },
+        "top_overlapping_source_pairs": [
+          {
+            "left": "badware.txt",
+            "right": "ubol-filters.txt",
+            "shared_domains": 4
+          },
+          {
+            "left": "badware.txt",
+            "right": "filters-general.txt",
+            "shared_domains": 1
+          },
+          {
+            "left": "filters-2025.txt",
+            "right": "ubol-filters.txt",
+            "shared_domains": 1
+          }
+        ]
+      }
+    },
+    "git_repository": "uBlockOrigin/uAssets",
+    "git_ref": "master",
+    "git_commit": "7bc5335803778b4893eb5621dff5fe276e5f8c2a",
+    "git_file_count": 25
+  },
+  "quality_metrics": {
+    "source_count": 25,
+    "total_nonempty_source_lines": 65457,
+    "total_duplicate_source_lines": 0,
+    "dns_overlap": {
+      "sum_of_source_domain_counts": 1592,
+      "aggregate_unique_domains": 1586,
+      "overlap_occurrences": 6,
+      "unique_domains_by_source": {
+        "annoyances-cookies.txt": 1,
+        "annoyances-others.txt": 1,
+        "annoyances.txt": 0,
+        "badlists.txt": 0,
+        "badware.txt": 1055,
+        "experimental.txt": 0,
+        "filters-2020.txt": 9,
+        "filters-2021.txt": 10,
+        "filters-2022.txt": 22,
+        "filters-2023.txt": 13,
+        "filters-2024.txt": 21,
+        "filters-2025.txt": 42,
+        "filters-2026.txt": 68,
+        "filters-general.txt": 110,
+        "filters-mobile.txt": 0,
+        "filters.txt": 38,
+        "lan-block.txt": 0,
+        "legacy.txt": 0,
+        "privacy-removeparam.txt": 0,
+        "privacy.txt": 92,
+        "quick-fixes.txt": 3,
+        "resource-abuse.txt": 1,
+        "ubo-link-shorteners.txt": 89,
+        "ubol-filters.txt": 13,
+        "unbreak.txt": 4
+      },
+      "domains_unique_to_one_source": {
+        "annoyances-cookies.txt": 1,
+        "annoyances-others.txt": 1,
+        "annoyances.txt": 0,
+        "badlists.txt": 0,
+        "badware.txt": 1050,
+        "experimental.txt": 0,
+        "filters-2020.txt": 9,
+        "filters-2021.txt": 10,
+        "filters-2022.txt": 22,
+        "filters-2023.txt": 13,
+        "filters-2024.txt": 21,
+        "filters-2025.txt": 41,
+        "filters-2026.txt": 68,
+        "filters-general.txt": 109,
+        "filters-mobile.txt": 0,
+        "filters.txt": 38,
+        "lan-block.txt": 0,
+        "legacy.txt": 0,
+        "privacy-removeparam.txt": 0,
+        "privacy.txt": 92,
+        "quick-fixes.txt": 3,
+        "resource-abuse.txt": 1,
+        "ubo-link-shorteners.txt": 89,
+        "ubol-filters.txt": 8,
+        "unbreak.txt": 4
+      },
+      "top_overlapping_source_pairs": [
+        {
+          "left": "badware.txt",
+          "right": "ubol-filters.txt",
+          "shared_domains": 4
+        },
+        {
+          "left": "badware.txt",
+          "right": "filters-general.txt",
+          "shared_domains": 1
+        },
+        {
+          "left": "filters-2025.txt",
+          "right": "ubol-filters.txt",
+          "shared_domains": 1
+        }
+      ]
+    }
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "exact",
+      "source_file_count": 25
+    },
+    "srs_domain_parity": {
+      "status": "exact",
+      "expected_domains": 1586,
+      "actual_domains": 1586
+    },
+    "outputs": [
+      {
+        "path": "rules/ublockorigin.txt",
+        "bytes": 4427034,
+        "sha256": "c745e6be90bbb326d31b31782d954dd8d7996ebc415595714d6c034bcccdc3af"
+      },
+      {
+        "path": "rules/ublockorigin.srs",
+        "bytes": 18589,
+        "sha256": "3ccc2a928df3f5b06b5539d4a603aee2799ec1718876756071a9267d30488cf9"
+      }
+    ]
+  }
+}
