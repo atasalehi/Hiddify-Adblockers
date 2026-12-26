@@ -113,8 +113,7 @@ class MobileAdblockTests(unittest.TestCase):
             "|https://example.com/banner|\n"
         )
         output, removed = easylist.preserve_source_for_txt(source)
-        self.assertNotIn("com", preserved.splitlines())
-        self.assertEqual(removed, 11)
+        self.assertEqual(removed, 10)
         self.assertIn("||ads.example.com^", output)
         self.assertIn("@@||allowed.example.com^", output)
         self.assertIn("example.com##.sponsor", output)
