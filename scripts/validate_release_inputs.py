@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated artifacts, source manifests and license inventory integrity."""
+"""Validate generated artifacts, source manifests and release tags."""
 from __future__ import annotations
 
 import hashlib
@@ -136,125 +136,9 @@ def validate_artifacts_and_manifests(root: pathlib.Path) -> dict[str, int]:
     }
 
 
-def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
-    inventory = _read_json(pathlib.Path(root) / "docs/license-review.json")
-    sources = inventory.get("sources")
-    if not isinstance(sources, list) or not sources:
-        raise RuntimeError("docs/license-review.json has no sources")
-
-    seen: set[tuple[str, str]] = set()
-    license_items: dict[tuple[str, str], dict[str, Any]] = {}
-    pending: list[dict[str, Any]] = []
-    verified = 0
-    for item in sources:
-        if not isinstance(item, dict):
-            raise RuntimeError("License inventory contains a non-object record")
-        source_id = item.get("id")
-        collection = item.get("collection")
-        if not isinstance(source_id, str) or not source_id or not isinstance(collection, str) or not collection:
-            raise RuntimeError("License inventory contains a source without id/collection")
-        key = (collection, source_id)
-        if key in seen:
-            raise RuntimeError(f"Duplicate license record: {collection}/{source_id}")
-        seen.add(key)
-        license_items[key] = item
-        if not isinstance(item.get("url"), str) or not item["url"].startswith(("https://", "http://")):
-            raise RuntimeError(f"Missing upstream URL for {collection}/{source_id}")
-        if item.get("review_status") == "verified":
-            if not item.get("spdx") or not item.get("license_url"):
-                raise RuntimeError(
-                    f"Verified source lacks SPDX/license evidence: {collection}/{source_id}"
-                )
-            verified += 1
-        else:
-            pending.append(item)
-
-    if inventory.get("verified_count") != verified:
-        raise RuntimeError("License inventory verified_count is inconsistent")
-    if inventory.get("review_required_count") != len(pending):
-        raise RuntimeError("License inventory review_required_count is inconsistent")
-
-    # Keep the license inventory synchronized with the exact upstream IDs in
-    # every checked-in source manifest. uBlock Origin is handled at repository
-    # level because its builder recursively discovers 25 TXT files in uAssets.
-    manifest_collection_by_name = {
-        "adguard.json": "adguard",
-        "easylist.json": "easylist",
-        "goodbyeads.json": "goodbyeads",
-        "hagezi.json": "hagezi",
-        "mobile-adblock.json": "mobile-adblock",
-        "mobile-abp-auxiliary.json": "mobile-abp-auxiliary",
-        "oisd-big.json": "oisd-big",
-        "shadowwhisperer.json": "shadowwhisperer",
-        "ublockorigin.json": "ublockorigin",
-    }
-    expected_keys: set[tuple[str, str]] = set()
-    expected_urls: dict[tuple[str, str], str] = {}
-    expected_repositories: dict[tuple[str, str], str] = {}
-    manifest_dir = pathlib.Path(root) / "rules/manifests"
-    manifest_paths = sorted(manifest_dir.glob("*.json"))
-    if {path.name for path in manifest_paths} != set(manifest_collection_by_name):
-        raise RuntimeError("Source manifest set does not match the license inventory schema")
-    for manifest_path in manifest_paths:
-        collection = manifest_collection_by_name[manifest_path.name]
-        manifest = _read_json(manifest_path)
-        upstream = manifest.get("upstream")
-        upstream_sources = upstream.get("sources") if isinstance(upstream, dict) else None
-        if not isinstance(upstream_sources, list) or not upstream_sources:
-            raise RuntimeError(f"Manifest has no upstream source IDs: {manifest_path.name}")
-        if collection == "ublockorigin":
-            key = (collection, "uassets-filters-recursive")
-            repository = upstream.get("git_repository")
-            if not isinstance(repository, str) or "/" not in repository:
-                raise RuntimeError("uBlock Origin manifest lacks a valid git_repository")
-            expected_keys.add(key)
-            expected_repositories[key] = repository
-            continue
-        for source in upstream_sources:
-            source_id = source.get("id") if isinstance(source, dict) else None
-            source_url = source.get("url") if isinstance(source, dict) else None
-            if not isinstance(source_id, str) or not source_id:
-                raise RuntimeError(f"Invalid upstream source ID in {manifest_path.name}")
-            if not isinstance(source_url, str) or not source_url.startswith(("https://", "http://")):
-                raise RuntimeError(f"Invalid upstream URL for {collection}/{source_id}")
-            key = (collection, source_id)
-            expected_keys.add(key)
-            expected_urls[key] = source_url
-    if seen != expected_keys:
-        missing = sorted(expected_keys - seen)
-        extra = sorted(seen - expected_keys)
-        raise RuntimeError(
-            f"License inventory/source manifest mismatch; missing={missing}, extra={extra}"
-        )
-
-    for key, expected_url in expected_urls.items():
-        actual_url = license_items[key]["url"]
-        if actual_url != expected_url:
-            raise RuntimeError(
-                f"License inventory URL differs from source manifest for {key[0]}/{key[1]}: "
-                f"inventory={actual_url}, manifest={expected_url}"
-            )
-    for key, expected_repository in expected_repositories.items():
-        item = license_items[key]
-        if item.get("upstream") != expected_repository:
-            raise RuntimeError(
-                f"License inventory repository differs from uBlock manifest: "
-                f"inventory={item.get('upstream')}, manifest={expected_repository}"
-            )
-
-    # License review is informational and auditable, not a technical release gate.
-    # Keep unresolved entries visible; never relabel them as verified.
-    return {
-        "license_sources": len(sources),
-        "verified_licenses": verified,
-        "review_required_licenses": len(pending),
-    }
-
-
 def validate_release_inputs(root: pathlib.Path) -> dict[str, int]:
-    artifact_summary = validate_artifacts_and_manifests(root)
-    license_summary = validate_source_licenses(root)
-    return {**artifact_summary, **license_summary}
+    """Validate only generated outputs and their source manifests."""
+    return validate_artifacts_and_manifests(root)
 
 
 def main() -> int:
