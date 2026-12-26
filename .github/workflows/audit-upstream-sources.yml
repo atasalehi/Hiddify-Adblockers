@@ -55,8 +55,11 @@ jobs:
           done
           echo "Timed out waiting for mirror/publication workflows; refusing a potentially inconsistent audit."
           exit 1
-      - name: Checkout
+      - name: Checkout latest main after mirrors settle
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          fetch-depth: 1
       - name: Audit all manifest-pinned upstream sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
