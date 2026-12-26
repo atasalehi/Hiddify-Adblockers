@@ -113,7 +113,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
         self.assertEqual(summary, {"license_sources": 10, "verified_licenses": 10})
 
     def test_hash_mismatch_is_rejected(self):
-        manifest = self.root / "rules/manifests/source-0.json"
+        manifest = self.root / "rules/manifests/adguard.json"
         data = json.loads(manifest.read_text(encoding="utf-8"))
         data["validation"]["outputs"][0]["sha256"] = "0" * 64
         manifest.write_text(json.dumps(data), encoding="utf-8")
@@ -137,7 +137,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
             validate_artifacts_and_manifests(self.root)
 
     def test_missing_manifest_is_rejected(self):
-        (self.root / "rules/manifests/source-0.json").unlink()
+        (self.root / "rules/manifests/adguard.json").unlink()
         with self.assertRaisesRegex(RuntimeError, "Expected 9 source manifests"):
             validate_artifacts_and_manifests(self.root)
 
@@ -164,7 +164,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
     def test_all_release_inputs_pass_together(self):
         summary = validate_release_inputs(self.root)
         self.assertEqual(summary["checked_hashes"], 15)
-        self.assertEqual(summary["verified_licenses"], 1)
+        self.assertEqual(summary["verified_licenses"], 10)
 
 
 if __name__ == "__main__":
