@@ -7,7 +7,9 @@ on:
     workflows:
       - Sync EasyList
     types: [completed]
+    branches: [main]
   push:
+    branches: [main]
     paths:
       - "config/sources/mobile-adblock.yaml"
       - "scripts/build_mobile_adblock.py"
@@ -33,7 +35,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
