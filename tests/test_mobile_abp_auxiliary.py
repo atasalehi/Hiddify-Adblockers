@@ -13,7 +13,7 @@ class MobileABPAuxiliaryTests(unittest.TestCase):
 
     def test_wildcard_network_filters_are_accepted(self):
         self.assertEqual(
-            auxiliary.validate_filter_subscription("*$document\\n*://example.com/ads/*\\n"),
+            auxiliary.validate_filter_subscription("*$document\n*://example.com/ads/*\n"),
             2,
         )
 
