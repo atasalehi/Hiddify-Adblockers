@@ -154,7 +154,7 @@
         "id": "ultimate-ad-filter",
         "url": "https://filters.adavoid.org/ultimate-ad-filter.txt",
         "bytes": 6318192,
-        "sha256": "d13b7574dd03ac8b83661b8535542f260f0b69d49c8eb916248ba881e5f018ea",
+        "sha256": "92ea9648fe56a606d7b2d327048020ca13a03b9ead6ab47544b8aff8abd1ee49",
         "line_count": 145861,
         "nonempty_lines": 145860,
         "unique_nonempty_lines": 144968,
@@ -599,7 +599,7 @@
       {
         "path": "rules/mobile-adblock.txt",
         "bytes": 31109067,
-        "sha256": "884d9cc63d2f23ebddfbd53840e77385320f7061847231f755e02afc722d7eaa"
+        "sha256": "4bb9d8a64da6f18d5f2d2bc76a596d5f80d83b124d2bfe6e105c583f96c78335"
       },
       {
         "path": "rules/mobile-adblock.srs",
