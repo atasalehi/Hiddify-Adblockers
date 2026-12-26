@@ -21,9 +21,9 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "rules" / "manifests"
 REPORT_DIR = ROOT / "reports" / "upstream-audit"
-USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.6"
+USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.7"
 MAX_BYTES = 150 * 1024 * 1024
-MAX_WORKERS = 8
+MAX_WORKERS = 4
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -36,7 +36,7 @@ def download(url: str) -> tuple[str, int, str]:
         request_url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
     )
     last_error = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
         try:
             digest = hashlib.sha256()
             total = 0
@@ -56,8 +56,8 @@ def download(url: str) -> tuple[str, int, str]:
                 return digest.hexdigest(), total, response.geturl()
         except (OSError, urllib.error.URLError, TimeoutError, RuntimeError) as exc:
             last_error = exc
-            if attempt < 3:
-                time.sleep(attempt * 3)
+            if attempt < 4:
+                time.sleep(min(2 ** attempt, 16))
     raise RuntimeError(str(last_error))
 
 
