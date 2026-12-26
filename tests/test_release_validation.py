@@ -109,6 +109,18 @@ class ReleaseInputValidationTests(unittest.TestCase):
         )
 
 
+    def test_every_workflow_configures_sha256_before_checkout(self):
+        workflow_dir = ROOT / ".github/workflows"
+        for path in sorted(workflow_dir.glob("*.yml")):
+            content = path.read_text(encoding="utf-8")
+            if "uses: actions/checkout@" not in content:
+                continue
+            with self.subTest(workflow=path.name):
+                setup = content.find("git config --global init.defaultObjectFormat sha256")
+                checkout = content.find("uses: actions/checkout@")
+                self.assertGreaterEqual(setup, 0, "missing SHA-256 Git setup")
+                self.assertLess(setup, checkout, "SHA-256 Git setup must precede checkout")
+
     def test_semver_release_tags_are_accepted(self):
         for tag in ("v0.0.0", "v1.2.3", "v1.2.3-rc.1", "v1.2.3-rc.1+build.7"):
             with self.subTest(tag=tag):
