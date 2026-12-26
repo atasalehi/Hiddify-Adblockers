@@ -5,36 +5,36 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T16:45:17.393017+00:00",
+  "generated_at": "2026-12-26T16:47:07.291558+00:00",
   "upstream": {
     "sources": [
       {
         "id": "adguard",
         "kind": "repository_artifact",
         "path": "rules/adguard.txt",
-        "bytes": 5398175,
-        "sha256": "ebac59cee0f345563fb75b19cbf7f0c6416d056166106d27657799d43f15b2f3"
+        "bytes": 5398787,
+        "sha256": "1d3425b04e8052248a4d8661d649b689081232689094e5634dfa395696167f0c"
       },
       {
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2241575,
-        "sha256": "ff3488ac16f5cf13e2185b7374af17705e0a9464739a110e43d39be5eff1cc49"
+        "bytes": 2241694,
+        "sha256": "c472bff56d47e34956e618a3c57a5fdc3de20f43b041822e34a94b1048498ad0"
       },
       {
         "id": "hagezi",
         "kind": "repository_artifact",
         "path": "rules/hagezi.txt",
         "bytes": 13532943,
-        "sha256": "3b2e8c19ca8ce06259c264e7c87208b66d36f1d94b92d1c2e8c12ae1a48c332b"
+        "sha256": "401363c8b8f5cea7fc277a708a830ebf8fb6b518ec17175be0b46c521ed8ee22"
       },
       {
         "id": "mobile-adblock",
         "kind": "repository_artifact",
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31103281,
-        "sha256": "f44e40ca7758b3d4228695e0689c76810d545e942ec21a96cf96c577b93914bc"
+        "bytes": 31103323,
+        "sha256": "919a74cd8abeff90031f67dd9c3b8aa1326479e6bac9268f1e913785dde27b11"
       },
       {
         "id": "shadowwhisperer",
@@ -47,8 +47,8 @@
         "id": "ublockorigin",
         "kind": "repository_artifact",
         "path": "rules/ublockorigin.txt",
-        "bytes": 4409155,
-        "sha256": "15c825267c9ff1b0e2e54f5752941690f58d3059fccc387518c293a626fe8371"
+        "bytes": 4409245,
+        "sha256": "0d6889f330b9b56ab4b4865566327a1a4dfe26c293200f9501527149f5fe8da4"
       },
       {
         "id": "goodbyeads",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 989982,
-    "srs_parsed_rule_count": 989264,
+    "dns_candidate_lines": 989987,
+    "srs_parsed_rule_count": 989269,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74137712,
-        "sha256": "1d3de002ee027b5456527e2168a9eaa4cf740eba449bdc7e030f4886464b0553"
+        "bytes": 74138575,
+        "sha256": "c773b09d16e5e0b01e78ff8ce32077dc85a18e0290b09dd8d3e6c16f70412e64"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7417313,
-        "sha256": "23c4bfef09dc8ec97167fb41de0f8ae5db6d869f28bc64e39ceba3c40c536191"
+        "bytes": 7417971,
+        "sha256": "dc2585064654771d9aea476c540a2ebd9cbbd9aa3d15d9bf521cb689759d270f"
       }
     ]
   }
