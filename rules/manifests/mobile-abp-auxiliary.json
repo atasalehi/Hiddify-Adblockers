@@ -11,7 +11,7 @@
         "id": "abp-exceptionrules",
         "url": "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         "bytes": 18330376,
-        "sha256": "a72dfe88f1da1b8676e6b41e68b27cf405e0fec45032821c7643bf71c3cc7da3",
+        "sha256": "249e26f96dd8880a26aeeb5ae215610956ded064a3b69239225172939dee57ec",
         "line_count": 16734,
         "nonempty_lines": 16734,
         "unique_nonempty_lines": 16573,
@@ -55,7 +55,7 @@
       {
         "path": "rules/mobile-abp-auxiliary.txt",
         "bytes": 18330692,
-        "sha256": "2be07bc9dd72e9db0aa8e5bfdf7352a1a69c18c9702de09c8063abc162dc0780"
+        "sha256": "2435d9c6921790fbbf55824e2bd861a355b32dcd3c87a45aea868cb678d6288a"
       }
     ]
   }
