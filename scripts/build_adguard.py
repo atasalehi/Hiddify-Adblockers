@@ -65,7 +65,7 @@ def render_txt(contents: list[tuple[str, str]]) -> tuple[str, int]:
         "\n",
     ]
     source_rule_lines = 0
-    for name, content in contents:
+    for index, (name, content) in enumerate(contents):
         output.append(f"! ===== {name} =====\n\n")
         source_rule_lines += sum(
             1 for line in content.splitlines()
@@ -74,7 +74,8 @@ def render_txt(contents: list[tuple[str, str]]) -> tuple[str, int]:
         output.append(content)
         if content and not content.endswith(("\n", "\r")):
             output.append("\n")
-        output.append("\n")
+        if index < len(contents) - 1:
+            output.append("\n")
     return "".join(output), source_rule_lines
 
 
