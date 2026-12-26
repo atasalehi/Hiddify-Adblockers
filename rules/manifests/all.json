@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T18:05:48.797859+00:00",
+  "generated_at": "2026-12-26T18:07:20.158308+00:00",
   "upstream": {
     "sources": [
       {
@@ -19,8 +19,8 @@
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2242284,
-        "sha256": "c06bf807a000c4d3e830c59ad8f3643c65cc0dcdd18abd497717ebde45ce8c34"
+        "bytes": 2242454,
+        "sha256": "495642867097c088d5d90eea0544b395410001a7bc61859e9851f4512f668fc2"
       },
       {
         "id": "hagezi",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990034,
-    "srs_parsed_rule_count": 989316,
+    "dns_candidate_lines": 990041,
+    "srs_parsed_rule_count": 989323,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74143019,
-        "sha256": "73973b9e3c108ee3de1884bca2925e8c1efd3f365f680bdf68b2614c64c3071e"
+        "bytes": 74143189,
+        "sha256": "a8d7c6665cf193ccc9561b3c74c580d9d9f50fb1e3daa694d7db2c98c56854c2"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418537,
-        "sha256": "6c09f09d9ac9f237363e153403366e8b2fcca7b80e2d77a6b85d2b95130d68c2"
+        "bytes": 7418276,
+        "sha256": "cec81a902d46d16e541b363cc55bf713f915d051d9f6d69dda46f2398c468e1a"
       }
     ]
   }
