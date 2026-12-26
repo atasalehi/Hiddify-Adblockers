@@ -57,26 +57,25 @@ def fetch_source(name: str, url: str) -> str:
     return content
 
 
-def strip_embedded_excluded_sources(content: str) -> tuple[str, int]:
-    """Remove excluded third-party sections embedded inside an upstream list."""
-    lines = content.splitlines()
-    marker = ("! source name: " + "adblock" + "id adservers").casefold()
-    kept: list[str] = []
-    removed_sections = 0
-    index = 0
-    while index < len(lines):
-        if lines[index].strip().casefold() == marker:
-            end = index + 1
-            while end < len(lines) and not lines[end].strip().casefold().startswith("! source name:"):
-                end += 1
-            if end == len(lines):
-                raise RuntimeError("An embedded excluded source section has no closing source boundary")
-            removed_sections += 1
-            index = end
-            continue
-        kept.append(lines[index])
-        index += 1
-    return "\n".join(kept) + "\n", removed_sections
+def render_txt(contents: list[tuple[str, str]]) -> tuple[str, int]:
+    """Add source attribution while preserving every upstream line verbatim."""
+    output = [
+        "! Hiddify-Adblockers: combined AdGuard source collection\n",
+        "! Generated automatically; upstream filter content is retained.\n",
+        "\n",
+    ]
+    source_rule_lines = 0
+    for name, content in contents:
+        output.append(f"! ===== {name} =====\n\n")
+        source_rule_lines += sum(
+            1 for line in content.splitlines()
+            if line.strip() and not line.lstrip().startswith(("!", "#", "["))
+        )
+        output.append(content)
+        if content and not content.endswith(("\n", "\r")):
+            output.append("\n")
+        output.append("\n")
+    return "".join(output), source_rule_lines
 
 
 def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
@@ -101,38 +100,16 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
 
 
 def write_txt(contents: list[tuple[str, str]]) -> int:
-    output: list[str] = [
-        "! Hiddify-Adblockers: combined AdGuard source collection",
-        "! Generated automatically; source rules are preserved where possible.",
-        "",
-    ]
-    unique_rules = 0
-    for name, content in contents:
-        output.extend([f"! ===== {name} =====", ""])
-        for raw_line in content.splitlines():
-            line = raw_line
-            stripped = line.strip()
-            if stripped and not stripped.startswith(("!", "#", "[")):
-                unique_rules += 1
-            output.append(line)
-        output.append("")
+    rendered, source_rule_lines = render_txt(contents)
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TXT_OUT.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
+    TXT_OUT.write_text(rendered, encoding="utf-8", newline="")
     if TXT_OUT.stat().st_size == 0:
         raise RuntimeError("AdGuard TXT output is missing or empty")
-    return unique_rules
+    return source_rule_lines
 
 
 def main() -> None:
     contents = [(name, fetch_source(name, url)) for name, url in SOURCES]
-    cleaned_contents: list[tuple[str, str]] = []
-    removed_embedded_sections = 0
-    for name, content in contents:
-        if name == "adguard-dns-filter":
-            content, removed = strip_embedded_excluded_sources(content)
-            removed_embedded_sections += removed
-        cleaned_contents.append((name, content))
-    contents = cleaned_contents
     domains, ignored = collect_domains(contents)
     unique_rules = write_txt(contents)
     # Use sing-box's official AdGuard converter instead of extracting only
@@ -152,7 +129,7 @@ def main() -> None:
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} source rule lines (duplicates retained); converter parsed-rule count: {parsed_count}; "
         f"{len(domains)} exact domain rules were identified by the diagnostic parser; "
-        f"removed {removed_embedded_sections} embedded excluded source sections."
+        f"ignored {ignored} non-domain or unsupported entries for the diagnostic parser."
     )
     if parsed_count != 0:
         print(f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes).")
