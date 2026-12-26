@@ -53,10 +53,10 @@ jobs:
       - name: Add Go binary to PATH
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Build HaGeZi outputs
       - name: Install pinned Python dependencies
         run: python3 -m pip install --requirement requirements.txt
 
+      - name: Build HaGeZi outputs
         run: python3 scripts/capture_upstream.py scripts/build_hagezi.py
 
       - name: Archive exact upstream inputs and generated outputs

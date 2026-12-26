@@ -49,10 +49,10 @@ jobs:
       - name: Add Go binary to PATH
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Build EasyList SRS
       - name: Install pinned Python dependencies
         run: python3 -m pip install --requirement requirements.txt
 
+      - name: Build EasyList SRS
         run: python3 scripts/capture_upstream.py scripts/build_easylist.py
 
       - name: Archive exact upstream inputs and generated outputs
