@@ -1,50 +1,69 @@
-"""Small dependency-free reader for this repository's source YAML files."""
+#!/usr/bin/env python3
+"""Validated YAML readers for upstream source and repository configuration."""
 from __future__ import annotations
+
 import pathlib
-import re
+from urllib.parse import urlparse
+
+import yaml
+
+
+def load_config(path: pathlib.Path) -> dict:
+    path = pathlib.Path(path)
+    try:
+        value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise ValueError(f"Cannot load YAML configuration {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ValueError(f"Configuration root must be a YAML mapping: {path}")
+    return value
+
 
 def read_sources(path: pathlib.Path) -> list[tuple[str, str]]:
-    pairs=[]; current=None
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        line=raw.strip()
-        if line.startswith("- id:"):
-            current=line.split(":",1)[1].strip().strip("'\"")
-        elif line.startswith("url:"):
-            if not current: raise ValueError(f"URL without source id in {path}")
-            url=line.split(":",1)[1].strip().strip("'\"")
-            pairs.append((current,url)); current=None
-    if not pairs: raise ValueError(f"No sources configured in {path}")
-    ids=[x[0] for x in pairs]
-    if len(ids)!=len(set(ids)): raise ValueError(f"Duplicate source IDs in {path}")
+    config = load_config(path)
+    entries = config.get("sources")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError(f"No sources configured in {path}")
+    pairs: list[tuple[str, str]] = []
+    for index, item in enumerate(entries, start=1):
+        if not isinstance(item, dict):
+            raise ValueError(f"Source #{index} must be a mapping in {path}")
+        source_id, url = item.get("id"), item.get("url")
+        if not isinstance(source_id, str) or not source_id.strip():
+            raise ValueError(f"Source #{index} has no valid id in {path}")
+        if not isinstance(url, str) or not url.strip():
+            raise ValueError(f"Source {source_id!r} has no valid URL in {path}")
+        parsed = urlparse(url.strip())
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError(f"Source {source_id!r} has an invalid HTTP(S) URL in {path}")
+        pairs.append((source_id.strip(), url.strip()))
+    ids = [source_id for source_id, _ in pairs]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"Duplicate source IDs in {path}")
     return pairs
 
+
+def _section(path: pathlib.Path, section: str | None) -> dict:
+    config = load_config(path)
+    value = config if section is None else config.get(section)
+    if not isinstance(value, dict):
+        raise ValueError(f"Missing or invalid YAML section {section!r} in {path}")
+    return value
+
+
 def read_scalar(path: pathlib.Path, key: str, section: str | None = None) -> str:
-    active = section is None
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        if section and re.match(rf"^{re.escape(section)}:\s*$", raw):
-            active=True; continue
-        if section and active and raw and not raw[0].isspace() and not raw.startswith("#"):
-            active=False
-        if active:
-            m=re.match(rf"^\s*{re.escape(key)}:\s*(.*?)\s*$",raw)
-            if m: return m.group(1).strip("'\"")
-    raise ValueError(f"Missing {key} in {path}")
+    value = _section(path, section).get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Missing or invalid scalar {key!r} in {path}")
+    return value.strip()
+
 
 def read_list(path: pathlib.Path, key: str, section: str | None = None) -> list[str]:
-    active=section is None; in_list=False; values=[]
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        if section and re.match(rf"^{re.escape(section)}:\s*$",raw):
-            active=True; continue
-        if section and active and raw and not raw[0].isspace() and not raw.startswith("#"):
-            active=False
-        if not active: continue
-        if re.match(rf"^\s*{re.escape(key)}:\s*$",raw):
-            in_list=True; continue
-        if in_list:
-            m=re.match(r"^\s+-\s+(.+?)\s*$",raw)
-            if m: values.append(m.group(1).strip("'\"")); continue
-            if raw.strip() and not raw.lstrip().startswith("#"): break
-    if not values: raise ValueError(f"Missing list {key} in {path}")
-    return values
-
-# Trigger a synchronized rebuild of all source outputs.
+    value = _section(path, section).get(key)
+    if not isinstance(value, list) or not value:
+        raise ValueError(f"Missing or invalid list {key!r} in {path}")
+    if any(not isinstance(item, str) or not item.strip() for item in value):
+        raise ValueError(f"List {key!r} must contain only non-empty strings in {path}")
+    if len(value) != len(set(value)):
+        raise ValueError(f"List {key!r} contains duplicates in {path}")
+    return [item.strip() for item in value]

@@ -11,6 +11,7 @@ import build_adguard
 import build_easylist
 import build_hagezi
 import build_mobile_adblock
+import build_ublockorigin
 
 
 class FailClosedSrsBuildTests(unittest.TestCase):
@@ -72,6 +73,10 @@ class FailClosedSrsBuildTests(unittest.TestCase):
                      self.assertRaises(RuntimeError):
                     build_mobile_adblock.main()
             publish.assert_not_called()
+
+    def test_ublock_empty_dns_conversion_is_rejected(self):
+        with self.assertRaises(RuntimeError):
+            build_ublockorigin.require_dns_domains([])
 
 
 if __name__ == "__main__":

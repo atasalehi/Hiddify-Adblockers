@@ -146,15 +146,22 @@ def parse(content: str) -> tuple[set[str], int]:
         line = raw.strip()
         if not line or line.startswith(("!", "#", "[", ";")):
             continue
-        # Hosts-file entries: 0.0.0.0 domain, 127.0.0.1 domain, ::1 domain.
+        # Only sinkhole/loopback hosts mappings represent blocking entries.
+        # Ordinary public/private/documentation IP mappings must not become blocks.
         fields = line.split()
         if len(fields) >= 2:
             try:
-                ipaddress.ip_address(fields[0])
-                candidates = fields[1:]
+                hosts_ip = ipaddress.ip_address(fields[0])
             except ValueError:
-                candidates = []
-            if candidates:
+                hosts_ip = None
+            if hosts_ip is not None:
+                candidates = fields[1:]
+                if not (hosts_ip.is_unspecified or hosts_ip.is_loopback):
+                    ignored += max(1, len(candidates))
+                    continue
+                if not candidates:
+                    ignored += 1
+                    continue
                 for candidate in candidates:
                     domain = valid_domain(candidate)
                     if domain:

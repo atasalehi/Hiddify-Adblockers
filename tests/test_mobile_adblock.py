@@ -63,6 +63,24 @@ class MobileAdblockTests(unittest.TestCase):
         source_ids = {name for name, _ in mobile.SOURCES}
         self.assertNotIn("spotify-captainhook", source_ids)
 
+    def test_hosts_parser_only_accepts_sinkhole_or_loopback_mappings(self):
+        source = (
+            "0.0.0.0 sinkhole.example.com\n"
+            "127.0.0.1 loopback.example.com\n"
+            "::1 ipv6-loopback.example.com\n"
+            ":: ipv6-unspecified.example.com\n"
+            "8.8.8.8 public.example.com\n"
+            "192.0.2.1 documentation.example.com\n"
+            "192.168.1.2 private.example.com\n"
+            "2001:4860:4860::8888 public-ipv6.example.com\n"
+        )
+        domains, ignored = mobile.parse(source)
+        self.assertEqual(domains, {
+            "sinkhole.example.com", "loopback.example.com",
+            "ipv6-loopback.example.com", "ipv6-unspecified.example.com",
+        })
+        self.assertEqual(ignored, 4)
+
     def test_small_valid_source_is_not_rejected_by_size(self):
         source = "127.0.0.1 one.example.org\n"
         domains, _ = mobile.parse(source)

@@ -61,6 +61,15 @@ def fetch_source(upstream_dir: pathlib.Path, filename: str) -> str:
     return content
 
 
+def require_dns_domains(domains: list[str]) -> list[str]:
+    if not domains:
+        raise RuntimeError(
+            "No DNS-convertible uBlock Origin rules remain; refusing to publish a new TXT "
+            "while retaining a stale SRS."
+        )
+    return domains
+
+
 def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
     domains: set[str] = set()
     ignored = 0
@@ -177,26 +186,24 @@ def main() -> None:
         )
         contents = [(filename, fetch_source(upstream_dir, filename)) for filename in source_files]
         domains, ignored = collect_domains(contents)
+        domains = require_dns_domains(domains)
         temp_txt = temp_path / "ublockorigin.txt"
         temp_srs = temp_path / "ublockorigin.srs"
         unique_rules = write_txt(contents, temp_txt)
         outputs = {temp_txt: TXT_OUT}
-        if domains:
-            source_file = temp_path / "ublockorigin.json"
-            source_file.write_text(
-                json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-                encoding="utf-8",
-            )
-            subprocess.run(
-                ["sing-box", "rule-set", "compile", "--output", str(temp_srs), str(source_file)],
-                check=True,
-                cwd=ROOT,
-            )
-            if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
-                raise RuntimeError("Temporary uBlock Origin SRS output is missing or empty")
-            outputs[temp_srs] = SRS_OUT
-        else:
-            print("WARNING: no DNS-convertible uBlock Origin rules; publishing TXT and preserving the previous SRS.")
+        source_file = temp_path / "ublockorigin.json"
+        source_file.write_text(
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            ["sing-box", "rule-set", "compile", "--output", str(temp_srs), str(source_file)],
+            check=True,
+            cwd=ROOT,
+        )
+        if not temp_srs.is_file() or temp_srs.stat().st_size == 0:
+            raise RuntimeError("Temporary uBlock Origin SRS output is missing or empty")
+        outputs[temp_srs] = SRS_OUT
         if temp_txt.stat().st_size == 0:
             raise RuntimeError("Temporary uBlock Origin TXT output is missing or empty")
         TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -207,8 +214,7 @@ def main() -> None:
         f"{len(domains)} unique DNS domain rules are eligible for SRS; ignored {ignored} "
         "non-domain/unsupported rules for SRS."
     )
-    if domains:
-        print(f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes).")
+    print(f"Built {SRS_OUT.relative_to(ROOT)} ({SRS_OUT.stat().st_size} bytes).")
 
 
 if __name__ == "__main__":
