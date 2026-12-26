@@ -1,3 +1,4 @@
+import hashlib
 import json
 import pathlib
 import sys
@@ -7,10 +8,46 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from audit_upstream_sources import compare_ublock_inventory, fetch_ublock_tree
+from audit_upstream_sources import audit_one, compare_ublock_inventory, fetch_ublock_tree
 
 
 class UBlockInventoryAuditTests(unittest.TestCase):
+    def test_repository_artifact_snapshot_is_compared_locally(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            artifact = root / "rules" / "easylist.txt"
+            artifact.parent.mkdir()
+            data = b"source snapshot\\n"
+            artifact.write_bytes(data)
+            item = {
+                "manifest": "all.json",
+                "source_id": "easylist",
+                "kind": "repository_artifact",
+                "path": "rules/easylist.txt",
+                "expected_sha256": hashlib.sha256(data).hexdigest(),
+            }
+            with mock.patch("audit_upstream_sources.ROOT", root):
+                result = audit_one(item)
+            self.assertEqual(result["status"], "MATCH")
+            self.assertEqual(result["actual_bytes"], len(data))
+
+    def test_repository_artifact_hash_mismatch_is_detected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            artifact = root / "rules" / "easylist.txt"
+            artifact.parent.mkdir()
+            artifact.write_bytes(b"newer source\\n")
+            item = {
+                "manifest": "all.json",
+                "source_id": "easylist",
+                "kind": "repository_artifact",
+                "path": "rules/easylist.txt",
+                "expected_sha256": hashlib.sha256(b"old source\\n").hexdigest(),
+            }
+            with mock.patch("audit_upstream_sources.ROOT", root):
+                result = audit_one(item)
+            self.assertEqual(result["status"], "CHANGED")
+
     def test_inventory_request_uses_available_github_token(self):
         response = mock.MagicMock()
         response.__enter__.return_value = response
