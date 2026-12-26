@@ -20,7 +20,6 @@ FINAL_SRS_OUT = ROOT / "rules/easylist.srs"
 FINAL_TXT_OUT = ROOT / "rules/easylist.txt"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".easylist-stage-", dir=ROOT / "rules")
 STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
-RAW_OUT = STAGE_DIR / "easylist-upstream.txt"
 SRS_OUT = STAGE_DIR / "easylist.srs"
 TXT_OUT = STAGE_DIR / "easylist.txt"
 from output_publish import publish_outputs
