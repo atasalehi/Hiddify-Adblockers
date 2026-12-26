@@ -8,6 +8,24 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("capture_upstream",ROOT/"scripts"/"capture_upstream.py")
 capture_upstream=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(capture_upstream)
 class CaptureUpstreamTests(unittest.TestCase):
+    def test_local_snapshot_override_bypasses_remote_cdn_and_is_captured(self):
+        with tempfile.TemporaryDirectory() as temp:
+            snapshot = pathlib.Path(temp) / "snapshot"
+            records = []
+            url = "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt"
+            body = b"||ads.example.com^\\n"
+            original = mock.Mock(side_effect=AssertionError("remote CDN must not be called"))
+            capture = capture_upstream.make_capture_urlopen(
+                original, snapshot, records, {url: body}
+            )
+            request = capture_upstream.urllib.request.Request(url + "?_sync=123")
+            with capture(request) as response:
+                self.assertEqual(response.read(), body)
+            original.assert_not_called()
+            self.assertEqual(len(records), 1)
+            self.assertEqual(records[0]["sha256"], __import__("hashlib").sha256(body).hexdigest())
+            self.assertEqual((snapshot / records[0]["file"]).read_bytes(), body)
+
     def test_mobile_txt_parity_preserves_all_upstream_source_text(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)

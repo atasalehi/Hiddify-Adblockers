@@ -23,15 +23,26 @@ class BufferedResponse(io.BytesIO):
     def info(self): return self.headers
     def __enter__(self): return self
     def __exit__(self, exc_type, exc, traceback): self.close(); return False
-def make_capture_urlopen(original_urlopen, snapshot_dir: pathlib.Path, records: list[dict]):
+def make_capture_urlopen(original_urlopen, snapshot_dir: pathlib.Path, records: list[dict],
+                         local_overrides: dict[str, bytes] | None = None):
     snapshot_dir.mkdir(parents=True, exist_ok=True)
+    local_overrides = local_overrides or {}
     def capture(request, *args, **kwargs):
-        response=original_urlopen(request,*args,**kwargs)
         request_url=getattr(request,"full_url",str(request))
-        final_url=response.geturl() if hasattr(response,"geturl") else request_url
-        status=response.getcode() if hasattr(response,"getcode") else getattr(response,"status",200)
-        headers=getattr(response,"headers",None); body=response.read()
-        if hasattr(response,"close"): response.close()
+        canonical_url=request_url.split("?", 1)[0]
+        if canonical_url in local_overrides:
+            # Serve shared, already-captured source bytes locally. This avoids
+            # CDN cache lag when a dependent builder consumes the same snapshot.
+            body=local_overrides[canonical_url]
+            final_url=canonical_url
+            status=200
+            headers=None
+        else:
+            response=original_urlopen(request,*args,**kwargs)
+            final_url=response.geturl() if hasattr(response,"geturl") else request_url
+            status=response.getcode() if hasattr(response,"getcode") else getattr(response,"status",200)
+            headers=getattr(response,"headers",None); body=response.read()
+            if hasattr(response,"close"): response.close()
         if status==200:
             digest=hashlib.sha256(body).hexdigest()
             filename=f"{len(records)+1:03d}-{digest[:16]}.bin"
@@ -682,7 +693,14 @@ def main():
     run_id=os.environ.get("GITHUB_RUN_ID","local")
     snapshot_dir=pathlib.Path(".upstream-snapshots")/f"{safe}-{run_id}"
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
-    urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records)
+    local_overrides = {}
+    if builder.name == "build_mobile_adblock.py":
+        canonical_url = "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt"
+        canonical_file = pathlib.Path(__file__).resolve().parents[1] / "rules/easylist-upstream.txt"
+        if not canonical_file.is_file():
+            raise RuntimeError("Mobile Adblock requires the published canonical EasyList snapshot")
+        local_overrides[canonical_url] = canonical_file.read_bytes()
+    urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records,local_overrides)
     validated = False
     try:
         sys.argv=[str(builder),*sys.argv[2:]]
