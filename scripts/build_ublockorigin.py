@@ -96,7 +96,7 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
         "\n",
     ]
     unique_rules = 0
-    for filename, content in contents:
+    for index, (filename, content) in enumerate(contents):
         output.append(f"! ===== uAssets/filters/{filename} =====\n\n")
         for raw_line in content.splitlines():
             stripped = raw_line.strip()
@@ -105,7 +105,8 @@ def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int
         output.append(content)
         if content and not content.endswith(("\n", "\r")):
             output.append("\n")
-        output.append("\n")
+        if index < len(contents) - 1:
+            output.append("\n")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("".join(output), encoding="utf-8", newline="")
     if output_path.stat().st_size == 0:
