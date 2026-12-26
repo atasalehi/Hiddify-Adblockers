@@ -5,6 +5,19 @@ name: Test output publication
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Sync AdGuard
+      - Sync EasyList
+      - Sync GoodbyeAds
+      - Sync HaGeZi
+      - Sync Mobile ABP Auxiliary
+      - Sync Mobile Adblock
+      - Sync OISD Big
+      - Sync ShadowWhisperer
+      - Sync uBlock Origin uAssets
+    types: [completed]
+    branches: [main]
   pull_request:
   push:
     paths:
@@ -30,6 +43,7 @@ on:
       - "tests/test_domain_utils.py"
       - "scripts/validate_release_inputs.py"
       - "tests/test_release_validation.py"
+      - "tests/test_ci_post_sync.py"
       - "scripts/build_mobile_adblock.py"
       - "scripts/build_mobile_abp_auxiliary.py"
       - "scripts/source_config.py"
@@ -50,12 +64,17 @@ permissions:
 
 jobs:
   unit-tests:
+    # GITHUB_TOKEN pushes do not start new workflows; workflow_run validates the resulting main snapshot.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          # Validate the completed sync's final, latest main snapshot, not its pre-build event SHA.
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
