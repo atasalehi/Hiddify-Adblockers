@@ -1,5 +1,6 @@
 name: Audit live upstream sources
-# Recheck all live sources after the latest targeted EasyList and Mobile refreshes.
+# Recheck every live source after the latest targeted EasyList and Mobile refreshes.
+# This comment-only revision also launches the post-refresh integrity audit.
 
 on:
   workflow_dispatch:
