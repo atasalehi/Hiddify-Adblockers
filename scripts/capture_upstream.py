@@ -191,13 +191,11 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         if len(pairs) != len(contents):
             raise RuntimeError("Mobile Adblock snapshot count differs from configured source count")
         sections = []
-        removed_total = 0
         for (source_id, url), content in zip(pairs, contents):
-            preserved, excluded_push = module.preserve_source_for_txt(content, source_id)
-            removed_total += excluded_push
+            # Mobile Adblock now preserves each upstream source verbatim in TXT.
             sections.append(
                 f"! ===== Mobile Adblock upstream: {source_id} =====\n"
-                f"! Source: {url}\n{preserved}"
+                f"! Source: {url}\n{content}"
             )
         expected = (
             "! Hiddify-Adblockers: Mobile Adblock source collection\n"
@@ -206,7 +204,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         )
         _require_exact_text(actual, expected, "Mobile Adblock")
         return {"status": "exact", "source_count": len(contents),
-                "excluded_push_entries": removed_total}
+                "excluded_push_entries": 0}
 
     if builder_name == "build_shadowwhisperer.py":
         categories = module.CATEGORIES
@@ -389,8 +387,8 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
             if not module.blocks_push_service_domain(domain)
         }
     elif builder_name == "build_mobile_adblock.py":
-        for (source_id, _url), content in zip(module.SOURCES, contents):
-            domains, _ignored = module.parse_source(content, source_id)
+        for content in contents:
+            domains, _ignored = module.parse(content)
             expected.update(domains)
     elif builder_name == "build_shadowwhisperer.py":
         for category, content in zip(module.CATEGORIES, contents):
