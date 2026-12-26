@@ -1,6 +1,7 @@
 name: Validate SRS compatibility
 
 # Validate the committed SRS files at the event revision across supported engines.
+# This matrix is also rerun after a full upstream refresh to validate the newly published binaries.
 
 on:
   workflow_dispatch:
