@@ -192,6 +192,27 @@ def main() -> None:
         staged_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         # TXT and SRS share a directory and are published as one recoverable transaction.
         publish_outputs({staged_txt: TXT_OUT, staged_srs: SRS_OUT}, minimum_size=1)
+        # Register the new artifacts only after both output files are installed.
+        index_path = RULES / "index.json"
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        indexed = {item.get("path") for item in index.get("artifacts", [])}
+        for item in (
+            {"path": "rules/all.txt", "format": "txt",
+             "description": "Combined source-attributed project blocking TXT collection plus raw GoodbyeAds and OISD Big sources",
+             "source_count": 8,
+             "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/all.txt"},
+            {"path": "rules/all.srs", "format": "srs",
+             "description": "Combined sing-box binary DNS blocking rule-set from DNS-convertible project sources",
+             "source_count": 8,
+             "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/all.srs"},
+        ):
+            if item["path"] not in indexed:
+                index.setdefault("artifacts", []).append(item)
+        index_temp = index_path.with_name(".index-all.tmp")
+        index_temp.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        with index_temp.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(index_temp, index_path)
         # Publish the manifest last so it never advertises hashes for outputs not yet installed.
         MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
         manifest_temp = MANIFEST_OUT.with_name(".all-manifest.tmp")
