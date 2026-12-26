@@ -1000523,11 +1000523,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
 [Adblock Plus 2.0]
-! Version: 202612261748
+! Version: 202612261751
 ! Title: EasyList
-! Last modified: 26 Dec 2026 17:48 UTC
+! Last modified: 26 Dec 2026 17:51 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 1e6d416e7d87d1024506f69d761d216570244eff
+! Commit: ee9db8a5a6dbead5473e43000d93997a1af035a8
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -1030259,6 +1030259,7 @@ browsershots.org#@#.advert_area
 ||ffdagjkfnjmil.site^
 ||ffdlzdsluvwjn.online^
 ||ffedxcvoplxjd.website^
+||ffektvzrqfpcy.online^
 ||fffcb81bb4.com^
 ||ffhuaiwestbtl.site^
 ||ffiahobjyrbzoc.com^
@@ -1067464,6 +1067465,7 @@ browsershots.org#@#.advert_area
 ||treasurealerts.com^
 ||treedrizzle.me^
 ||tulipaspen.com^
+||tulipmaple.com^
 ||tulipstone.biz^
 ||tulipstone.info^
 ||tunahill.com^
