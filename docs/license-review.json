@@ -3,8 +3,8 @@
   "repository": "atasalehi/Hiddify-Adblockers",
   "purpose": "Source-level license evidence snapshot for generated filter-list inputs.",
   "release_policy": "Release publishing is blocked while any source has review_status other than verified. Verified repository-level licenses do not automatically clear independently embedded third-party material; those sources remain review_required where applicable.",
-  "verified_count": 22,
-  "review_required_count": 21,
+  "verified_count": 21,
+  "review_required_count": 22,
   "sources": [
     {
       "id": "adaway",
@@ -281,10 +281,10 @@
       "collection": "adguard",
       "upstream": "AdguardTeam/AdGuardSDNSFilter",
       "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
-      "review_status": "verified",
+      "review_status": "review_required",
       "spdx": "GPL-3.0",
       "license_url": "https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE",
-      "notes": "The upstream DNS filter is a composite of other filters; verify its third-party source notices as well."
+      "notes": "The repository declares GPL-3.0, but the DNS list is composed from multiple upstream filter projects (including third-party lists). The individual input-source licensing/attribution chain remains to be verified before treating this aggregate as fully cleared."
     },
     {
       "id": "adguard-firstparty-tracking",

@@ -2,7 +2,7 @@
 
 This repository aggregates third-party filtering data. The files below identify each configured upstream source and preserve its URL for attribution and reproducibility.
 
-**License status:** a source-by-source evidence snapshot is maintained in [`license-review.json`](license-review.json). It records the upstream URL, declared SPDX license where confirmed, evidence URL and current review state. The snapshot currently contains 22 sources with a confirmed upstream/repository-level license and 21 sources still requiring review. Public accessibility is not redistribution permission.
+**License status:** a source-by-source evidence snapshot is maintained in [`license-review.json`](license-review.json). It records the upstream URL, declared SPDX license where confirmed, evidence URL and current review state. The snapshot currently contains 21 sources with a confirmed upstream/repository-level license and 22 sources still requiring review. Public accessibility is not redistribution permission.
 
 ## Mobile Adblock blocklist (26 sources)
 
