@@ -26,68 +26,9 @@ CONFIG = ROOT / "config/sources/mobile-adblock.yaml"
 from source_config import read_sources
 SOURCES = read_sources(CONFIG)
 from domain_utils import normalize_domain
-from push_services import blocks_push_service_domain
 
 ABP_RE = re.compile(r"^\|\|([^\s^$*]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
-PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule", "justvanbloom-appads"}
-ABP_NETWORK_RULE = re.compile(r"^\|\|([^\s^$*]+)\^", re.IGNORECASE)
-
-def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
-    """Preserve upstream lines verbatim except designated notification rules."""
-    if source_id not in PUSH_FILTERED_SOURCE_IDS:
-        return content, 0
-
-    kept: list[str] = []
-    removed = 0
-    for raw_line in content.splitlines(keepends=True):
-        line = raw_line.rstrip("\r\n")
-        stripped = line.strip()
-        match = ABP_NETWORK_RULE.match(stripped)
-        if match and blocks_push_service_domain(match.group(1)):
-            removed += 1
-            continue
-
-        before_comment, marker, comment = line.partition("#")
-        fields = before_comment.split()
-        if len(fields) >= 2:
-            try:
-                ipaddress.ip_address(fields[0])
-            except ValueError:
-                pass
-            else:
-                candidates = fields[1:]
-                safe = [
-                    domain for domain in candidates
-                    if not blocks_push_service_domain(domain)
-                ]
-                removed += len(candidates) - len(safe)
-                if len(safe) == len(candidates):
-                    kept.append(raw_line)
-                elif safe:
-                    newline = raw_line[len(line):]
-                    leading = line[:len(line) - len(line.lstrip())]
-                    suffix = marker + comment if marker else ""
-                    kept.append(
-                        leading + fields[0] + " " + " ".join(safe)
-                        + suffix + newline
-                    )
-                continue
-
-        if len(fields) == 1 and blocks_push_service_domain(fields[0]):
-            removed += 1
-            continue
-        kept.append(raw_line)
-
-    return "".join(kept), removed
-
-def parse_source(content: str, source_id: str) -> tuple[set[str], int]:
-    domains, ignored = parse(content)
-    if source_id in PUSH_FILTERED_SOURCE_IDS:
-        blocked = {domain for domain in domains if blocks_push_service_domain(domain)}
-        domains.difference_update(blocked)
-        ignored += len(blocked)
-    return domains, ignored
 
 def fetch(name: str, url: str) -> str:
     separator = "&" if "?" in url else "?"
@@ -189,13 +130,10 @@ def main() -> None:
     preserved_sections: list[str] = []
     for name, url in SOURCES:
         content = fetch(name, url)
-        parsed, ignored = parse_source(content, name)
-        preserved, excluded_push = preserve_source_for_txt(content, name)
-        if excluded_push:
-            print(f"  {name}: excluded {excluded_push} push-related source entries from TXT")
+        parsed, ignored = parse(content)
+        preserved = content
         # Do not reject or discard a source because its DNS parser recognizes
         # no domains. Preserve its complete native source content in TXT.
-        # The source-scoped push exclusions above apply only to three sources.
         if not parsed:
             print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
@@ -210,7 +148,7 @@ def main() -> None:
     domains = sorted(all_domains)
     if not domains:
         raise RuntimeError(
-            "No DNS-convertible Mobile Adblock rules remain after source-scoped push exclusions; "
+            "No DNS-convertible Mobile Adblock rules remain; "
             "refusing to publish TXT while retaining a stale SRS."
         )
 
@@ -251,8 +189,7 @@ def main() -> None:
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
         f"from {len(SOURCES)} upstream sources; retained native rules; "
-        f"ignored {ignored_total} non-DNS/invalid or push-related entries for SRS; "
-        f"push exclusions applied only to {len(PUSH_FILTERED_SOURCE_IDS)} designated sources."
+        f"ignored {ignored_total} non-DNS/invalid entries for SRS."
     )
     if domains:
         print(
