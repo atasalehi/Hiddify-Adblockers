@@ -81,6 +81,10 @@ class MobileAdblockTests(unittest.TestCase):
         })
         self.assertEqual(ignored, 4)
 
+    def test_acceptable_ads_source_is_not_part_of_mobile_blocklist(self):
+        ids = {source_id for source_id, _url in mobile.SOURCES}
+        self.assertNotIn("abp-acceptable-ads", ids)
+
     def test_small_valid_source_is_not_rejected_by_size(self):
         source = "127.0.0.1 one.example.org\n"
         domains, _ = mobile.parse(source)
