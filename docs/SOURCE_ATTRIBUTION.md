@@ -39,7 +39,7 @@ This repository aggregates third-party filtering data. The files below identify 
 
 | Source ID | Upstream |
 |---|---|
-| `abp-acceptable-ads` | [EasyList exception rules](https://easylist-downloads.adblockplus.org/exceptionrules.txt) |
+| `abp-exceptionrules` | [EasyList exception rules](https://easylist-downloads.adblockplus.org/exceptionrules.txt) |
 
 These native ABP rules remain in `rules/mobile-abp-auxiliary.txt`. Although the upstream is named `exceptionrules.txt`, the fetched revision also contains network and cosmetic filter entries; it is therefore not labelled as a pure allowlist. It is not converted to SRS and must not be merged into the DNS blocklist.
 
