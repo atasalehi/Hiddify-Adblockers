@@ -64,6 +64,7 @@ def read_list(path: pathlib.Path, key: str, section: str | None = None) -> list[
         raise ValueError(f"Missing or invalid list {key!r} in {path}")
     if any(not isinstance(item, str) or not item.strip() for item in value):
         raise ValueError(f"List {key!r} must contain only non-empty strings in {path}")
-    if len(value) != len(set(value)):
-        raise ValueError(f"List {key!r} contains duplicates in {path}")
-    return [item.strip() for item in value]
+    normalized = [item.strip() for item in value]
+    if len(normalized) != len(set(normalized)):
+        raise ValueError(f"List {key!r} contains duplicates after whitespace normalization in {path}")
+    return normalized
