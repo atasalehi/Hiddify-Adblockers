@@ -2,10 +2,37 @@ import importlib.util
 import pathlib
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("capture_upstream",ROOT/"scripts"/"capture_upstream.py")
 capture_upstream=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(capture_upstream)
 class CaptureUpstreamTests(unittest.TestCase):
+    def test_mobile_txt_parity_preserves_all_upstream_source_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            snapshot.mkdir()
+            (root / "rules").mkdir()
+            content = "fcm.googleapis.com\\nads.example.com  \\n"
+            (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
+            expected = (
+                "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
+                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\\n"
+                "! ===== Mobile Adblock upstream: fixture =====\\n"
+                "! Source: https://example.test/list\\n"
+                + content
+            )
+            (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
+            module = SimpleNamespace(SOURCES=[("fixture", "https://example.test/list")])
+            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+                result = capture_upstream.audit_txt_parity(
+                    "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
+                )
+            self.assertEqual(result["status"], "exact")
+            self.assertEqual(result["source_count"], 1)
+            self.assertEqual(result["excluded_push_entries"], 0)
+
     def test_archives_exact_response_and_returns_same_bytes(self):
         class FakeResponse:
             status=200; headers={"Content-Type":"text/plain"}
