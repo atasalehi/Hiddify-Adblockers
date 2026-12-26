@@ -1,4 +1,5 @@
 name: Audit live upstream sources
+# Post-refresh live audit after EasyList, Mobile Adblock and ABP auxiliary sync.
 # Final live upstream audit after canonical EasyList parity validation.
 # Final parity audit after standalone and embedded EasyList were refreshed to one snapshot.
 # Post-refresh verification after the AdGuard mirror update.
