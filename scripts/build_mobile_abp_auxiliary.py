@@ -48,8 +48,8 @@ def validate_filter_subscription(content: str) -> int:
 
 
 def render_txt(content: str, source_url: str) -> str:
-    normalized = content.replace("\r\n", "\n").replace("\r", "\n")
-    if normalized and not normalized.endswith("\n"):
+    normalized = content
+    if normalized and not normalized.endswith(("\n", "\r")):
         normalized += "\n"
     return (
         "! Hiddify-Adblockers: Mobile ABP auxiliary subscription (native ABP syntax; no SRS)\n"
