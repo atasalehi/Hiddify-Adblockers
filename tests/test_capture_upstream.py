@@ -33,6 +33,39 @@ class CaptureUpstreamTests(unittest.TestCase):
             self.assertEqual(result["source_count"], 1)
             self.assertNotIn("excluded_push_entries", result)
 
+    def test_mobile_embedded_easylist_must_match_canonical_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            (root / "rules").mkdir(parents=True)
+            snapshot.mkdir()
+            content = "||ads.example.com^\n! stable snapshot\n"
+            (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
+            (root / "rules/easylist-upstream.txt").write_text(content, encoding="utf-8", newline="")
+            expected = (
+                "! Hiddify-Adblockers: Mobile Adblock source collection\n"
+                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+                "! ===== Mobile Adblock upstream: easylist =====\n"
+                "! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt\n"
+                + content
+            )
+            (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
+            module = SimpleNamespace(SOURCES=[(
+                "easylist",
+                "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt",
+            )])
+            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+                result = capture_upstream.audit_txt_parity(
+                    "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
+                )
+            self.assertEqual(result["status"], "exact")
+            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\n", encoding="utf-8")
+            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+                with self.assertRaisesRegex(RuntimeError, "canonical snapshot"):
+                    capture_upstream.audit_txt_parity(
+                        "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
+                    )
+
     def test_easylist_audit_requires_exact_shared_raw_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
