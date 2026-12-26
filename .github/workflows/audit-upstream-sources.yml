@@ -1,4 +1,5 @@
 name: Audit live upstream sources
+# Audit refreshed ABP exceptionrules and latest aggregate on main (2026-12-27 02:00).
 # Final live-source audit after refreshing EasyList, ABP exceptions and OISD (2026-12-27 00:50).
 # Verify latest main after shared EasyList snapshot and aggregate parity rebuild (2026-12-27 00:30).
 # Verify the refreshed main-branch manifests after the aggregate rebuild (2026-12-27).
