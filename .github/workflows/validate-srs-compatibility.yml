@@ -1,7 +1,7 @@
 name: Validate SRS compatibility
 
 # Validate the committed SRS files at the event revision across supported engines.
-# This matrix is rerun against the final committed outputs after the latest source refresh, including uBlock Origin.
+# This matrix validates the latest synchronized SRS outputs across all supported engines.
 
 on:
   workflow_dispatch:
