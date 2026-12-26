@@ -11,6 +11,7 @@ import build_adguard
 import build_easylist
 import build_hagezi
 import build_mobile_adblock
+import build_shadowwhisperer
 import build_ublockorigin
 
 
@@ -72,6 +73,17 @@ class FailClosedSrsBuildTests(unittest.TestCase):
                      mock.patch.object(build_mobile_adblock, "fetch", return_value="example.com##.sponsor\\n"), \
                      self.assertRaises(RuntimeError):
                     build_mobile_adblock.main()
+            publish.assert_not_called()
+
+    def test_shadow_all_push_domains_does_not_publish_empty_srs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            patches, publish = self._redirect_outputs(build_shadowwhisperer, root, "shadow")
+            with patches[0], patches[1], patches[2], patches[3], patches[4]:
+                with mock.patch.object(build_shadowwhisperer, "CATEGORIES", ["Ads"]), \
+                     mock.patch.object(build_shadowwhisperer, "fetch_category", return_value="fcm.googleapis.com\\n"), \
+                     self.assertRaisesRegex(RuntimeError, "after push-service exclusions"):
+                    build_shadowwhisperer.main()
             publish.assert_not_called()
 
     def test_ublock_empty_dns_conversion_is_rejected(self):
