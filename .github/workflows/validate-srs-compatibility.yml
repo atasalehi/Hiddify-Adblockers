@@ -5,6 +5,9 @@ name: Validate SRS compatibility
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Build All Aggregate]
+    types: [completed]
   pull_request:
   schedule:
     - cron: "20 1-23/2 * * *"
@@ -39,6 +42,7 @@ permissions:
 
 jobs:
   compatibility:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     strategy:
