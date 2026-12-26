@@ -308671,7 +308671,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Generated automatically. Do not edit manually.
 ! Upstream sources: 6
 ! Non-comment source entries before conversion: 622602
-! Generated at: 2026-12-26T21:05:38.990127+00:00
+! Generated at: 2026-12-26T21:27:57.241653+00:00
 ! ===== HaGeZi upstream: pro-plus =====
 ! Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 [Adblock Plus]
