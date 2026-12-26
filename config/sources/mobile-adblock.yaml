@@ -38,3 +38,17 @@ sources:
     url: https://filters.adavoid.org/ultimate-privacy-filter.txt
   - id: ultimate-security-filter
     url: https://filters.adavoid.org/ultimate-security-filter.txt
+  - id: runaque-google-ads-mobile
+    url: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/google-ads-mobile-blocklist.txt
+  - id: runaque-ios-ads-tracking
+    url: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/ios-ads-tracking-blocklist.txt
+  - id: runaque-android-game-ads
+    url: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/android-game-ads-blocklist.txt
+  - id: runaque-xiaomi
+    url: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/xiaomi-blocklist.txt
+  - id: ray-adguard-mobile-spyware
+    url: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileSpyware.txt
+  - id: ray-adguard-tracking
+    url: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt
+  - id: ray-adguard-mobile-ads
+    url: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt
