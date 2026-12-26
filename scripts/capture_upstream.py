@@ -130,24 +130,17 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         source_pairs = module.SOURCES
         if len(source_pairs) != len(contents):
             raise RuntimeError("AdGuard snapshot count differs from configured source count")
-        sections = []
-        for (name, _url), content in zip(source_pairs, contents):
-            if name == "adguard-dns-filter":
-                content, _removed = module.strip_embedded_excluded_sources(content)
-            sections.append((name, content))
-        output = [
-            "! Hiddify-Adblockers: combined AdGuard source collection",
-            "! Generated automatically; source rules are preserved where possible.",
-            "",
+        sections = [
+            (name, content)
+            for (name, _url), content in zip(source_pairs, contents)
         ]
-        for name, content in sections:
-            output.extend([f"! ===== {name} =====", ""])
-            output.extend(content.splitlines())
-            output.append("")
-        expected = "\n".join(output).rstrip() + "\n"
+        expected, source_rule_lines = module.render_txt(sections)
         _require_exact_text(actual, expected, "AdGuard")
-        return {"status": "exact", "source_count": len(contents),
-                "nonempty_source_lines": sum(len(x.splitlines()) for _, x in sections)}
+        return {
+            "status": "exact_source_content",
+            "source_count": len(contents),
+            "source_rule_lines": source_rule_lines,
+        }
 
     if builder_name == "build_easylist.py":
         expected, removed = module.preserve_source_for_txt(contents[0])
