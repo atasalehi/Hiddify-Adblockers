@@ -1,7 +1,7 @@
 name: Validate SRS compatibility
 
 # Validate the committed SRS files at the event revision across supported engines.
-# This matrix is also rerun after the final Mobile Adblock refresh to validate all published binaries.
+# This matrix is rerun against the final committed outputs after each full source refresh.
 
 on:
   workflow_dispatch:
