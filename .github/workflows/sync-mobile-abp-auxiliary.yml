@@ -1,16 +1,16 @@
-name: Sync Mobile Allowlist
+name: Sync Mobile ABP Auxiliary
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - "config/sources/mobile-allowlist.yaml"
-      - "scripts/build_mobile_allowlist.py"
+      - "config/sources/mobile-abp-auxiliary.yaml"
+      - "scripts/build_mobile_abp_auxiliary.py"
       - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
       - "requirements.txt"
-      - ".github/workflows/sync-mobile-allowlist.yml"
+      - ".github/workflows/sync-mobile-abp-auxiliary.yml"
   schedule:
     - cron: "05 */2 * * *"
 
@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-mobile-allowlist
+  group: sync-mobile-abp-auxiliary
   cancel-in-progress: false
 
 jobs:
@@ -27,46 +27,40 @@ jobs:
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
-
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           fetch-depth: 1
-
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
-
       - name: Install pinned Python dependencies
         run: python3 -m pip install --requirement requirements.txt
-
-      - name: Build Mobile Allowlist TXT
-        run: python3 scripts/capture_upstream.py scripts/build_mobile_allowlist.py
-
+      - name: Build Mobile ABP Auxiliary TXT
+        run: python3 scripts/capture_upstream.py scripts/build_mobile_abp_auxiliary.py
       - name: Archive exact upstream input and generated output
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: upstream-snapshot-mobile-allowlist-${{ github.run_id }}
+          name: upstream-snapshot-mobile-abp-auxiliary-${{ github.run_id }}
           path: |
             .upstream-snapshots/
-            rules/mobile-allowlist.txt
-            rules/manifests/mobile-allowlist.json
+            rules/mobile-abp-auxiliary.txt
+            rules/manifests/mobile-abp-auxiliary.json
           if-no-files-found: error
           retention-days: 90
           include-hidden-files: true
-
-      - name: Commit generated allowlist and manifest
+      - name: Commit generated auxiliary subscription and manifest
         run: |
-          git add rules/mobile-allowlist.txt rules/manifests/mobile-allowlist.json
+          git add rules/mobile-abp-auxiliary.txt rules/manifests/mobile-abp-auxiliary.json
           if git diff --cached --quiet; then
-            echo "No upstream changes; generated allowlist is already current."
+            echo "No upstream changes; generated ABP auxiliary subscription is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "build: update Mobile Allowlist"
+          git commit -m "build: update Mobile ABP auxiliary subscription"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
@@ -76,5 +70,5 @@ jobs:
             echo "Push attempt $attempt failed; retrying after rebasing on latest main."
             sleep $((attempt * 2))
           done
-          echo "Unable to push generated allowlist after 5 attempts."
+          echo "Unable to push generated auxiliary subscription after 5 attempts."
           exit 1

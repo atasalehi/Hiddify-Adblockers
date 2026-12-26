@@ -88,21 +88,20 @@ Twenty-six mobile-focused upstream blocklist sources are merged into two generat
 - `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
 - `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList and ABP anti-circumvention filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The Acceptable Ads exception list is intentionally excluded from this blocklist and published separately as `rules/mobile-allowlist.txt`. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`; the current blocklist source count is 26. A durable `rules/manifests/mobile-adblock.json` records source hashes, line counts, per-source DNS-domain counts and overlap metrics. The same manifest approach is used for the other collections.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList and ABP anti-circumvention filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The Acceptable Ads exception list is intentionally excluded from this blocklist and published separately as `rules/mobile-abp-auxiliary.txt`. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`; the current blocklist source count is 26. A durable `rules/manifests/mobile-adblock.json` records source hashes, line counts, per-source DNS-domain counts and overlap metrics. The same manifest approach is used for the other collections.
 
 The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Existing mobile sources retain their established notification rules. For the three designated aggregated sources X-O-R-R-O Mobile Ads, AWAvenue Ads Rule, and justvanbloom appads only, known mobile push-delivery endpoints and parent-domain rules that could block them are excluded from both TXT and SRS. These source-scoped exclusions include FCM, APNs, WNS, Xiaomi/OPPO/vivo/Huawei push, OneSignal, Pushwoosh, JPush, Umeng, TPNS, and selected MIUI notification hosts; they cannot guarantee compatibility with every app-specific notification provider. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
 
-## Mobile Allowlist
+## Mobile ABP Auxiliary
 
-ABP exception rules from the Acceptable Ads subscription are kept separate from blocklists:
+The upstream EasyList `exceptionrules.txt` subscription is kept separately from the Mobile Adblock blocklist:
 
-- `rules/mobile-allowlist.txt` — source-attributed ABP exception rules only.
-- No SRS is generated: allowlist semantics must not be converted into DNS blocking rules.
-- The builder rejects active non-exception rules and publishes only after validating that all active entries begin with `@@`.
+- `rules/mobile-abp-auxiliary.txt` — source-attributed native ABP filter subscription.
+- The upstream contains network exceptions and can also contain network/cosmetic filter entries; it is **not a pure allowlist**.
+- No SRS is generated. The original ABP syntax is preserved and must not be merged into DNS blocklists.
 
-The source is defined in `config/sources/mobile-allowlist.yaml` and synced by **Actions → Sync Mobile Allowlist** every two hours. Do not merge this file into a blocking rule-set.
-
+The source is defined in `config/sources/mobile-abp-auxiliary.yaml` and synced by **Actions → Sync Mobile ABP Auxiliary** every two hours.
 ## انتشار امن و آزمون سازگاری SRS
 
 - انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.

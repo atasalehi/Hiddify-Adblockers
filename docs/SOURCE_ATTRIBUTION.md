@@ -35,13 +35,13 @@ This repository aggregates third-party filtering data. The files below identify 
 | `justvanbloom-appads` | [Source](https://raw.githubusercontent.com/justvanbloom/Pi-Hole-Lists/master/appads.txt) |
 | `awavenue-ads-rule` | [Source](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) |
 
-## Mobile Allowlist (separate; not a blocklist)
+## Mobile ABP Auxiliary subscription (separate; not a DNS blocklist)
 
 | Source ID | Upstream |
 |---|---|
 | `abp-acceptable-ads` | [EasyList exception rules](https://easylist-downloads.adblockplus.org/exceptionrules.txt) |
 
-These ABP exception rules remain in `rules/mobile-allowlist.txt`; they are not converted to SRS and must not be merged into blocking outputs.
+These native ABP rules remain in `rules/mobile-abp-auxiliary.txt`. Although the upstream is named `exceptionrules.txt`, the fetched revision also contains network and cosmetic filter entries; it is therefore not labelled as a pure allowlist. It is not converted to SRS and must not be merged into the DNS blocklist.
 
 ## Other configured collections
 

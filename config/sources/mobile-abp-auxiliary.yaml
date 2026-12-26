@@ -1,0 +1,7 @@
+name: Mobile ABP Auxiliary
+output:
+  txt: rules/mobile-abp-auxiliary.txt
+format: adblock-plus
+sources:
+  - id: abp-exceptionrules
+    url: https://easylist-downloads.adblockplus.org/exceptionrules.txt

@@ -1,7 +1,0 @@
-name: Mobile Allowlist
-output:
-  txt: rules/mobile-allowlist.txt
-format: adblock-plus-exceptions
-sources:
-  - id: abp-acceptable-ads
-    url: https://easylist-downloads.adblockplus.org/exceptionrules.txt
