@@ -133,6 +133,11 @@ def main() -> None:
     all_domains.difference_update(push_excluded)
 
     domains = sorted(all_domains)
+    if not domains:
+        raise RuntimeError(
+            "No DNS-convertible ShadowWhisperer domains remain after push-service exclusions; "
+            "refusing to publish TXT while retaining a stale SRS."
+        )
 
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(
