@@ -91,7 +91,7 @@ def main() -> None:
     rules_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".mobile-abp-auxiliary-stage-", dir=rules_dir) as temp:
         staged = pathlib.Path(temp) / "mobile-abp-auxiliary.txt"
-        staged.write_text(rendered, encoding="utf-8", newline="\n")
+        staged.write_text(rendered, encoding="utf-8", newline="")
         if staged.stat().st_size == 0:
             raise RuntimeError("Mobile ABP Auxiliary TXT output is missing or empty")
         publish_outputs({staged: FINAL_TXT_OUT}, minimum_size=1)
