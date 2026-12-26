@@ -47,7 +47,7 @@ PUSH_SERVICE_SUFFIXES = {
     "umeng.com", "tpns.tencent.com", "firebaseperusertopics.googleapis.com",
     "notify.sec.miui.com",
 }
-PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule"}
+PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule", "justvanbloom-appads"}
 ABP_NETWORK_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
 
 def blocks_push_service_domain(domain: str) -> bool:
@@ -137,10 +137,6 @@ def valid_domain(candidate: str) -> str | None:
         return None
     return domain
 
-
-def preserve_source_for_txt(content: str) -> str:
-    """Preserve every upstream line, including mobile push-delivery rules."""
-    return content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
 
 
 def parse(content: str) -> tuple[set[str], int]:
