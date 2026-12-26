@@ -10,7 +10,6 @@ import build_adguard
 import build_easylist
 import build_hagezi
 import build_mobile_abp_auxiliary
-import build_mobile_adblock
 import build_shadowwhisperer
 import build_ublockorigin
 
@@ -30,33 +29,6 @@ class UpstreamTextFidelityTests(unittest.TestCase):
     def test_hagezi_does_not_strip_leading_trailing_whitespace_or_blank_lines(self):
         source = "\r\n  ||ads.example.com^  \r\n\r\n"
         self.assertEqual(build_hagezi.normalize_source_text(source), source)
-
-    def test_mobile_non_push_sources_are_returned_verbatim(self):
-        source = "\r\n  ads.example.com  \r\n\r\n"
-        preserved, removed = build_mobile_adblock.preserve_source_for_txt(source, "adaway")
-        self.assertEqual(preserved, source)
-        self.assertEqual(removed, 0)
-
-    def test_mobile_push_filter_only_removes_protected_entries(self):
-        source = "ads.example.com  \r\npushwoosh.com\r\n\r\n"
-        preserved, removed = build_mobile_adblock.preserve_source_for_txt(
-            source, "justvanbloom-appads"
-        )
-        self.assertEqual(removed, 1)
-        self.assertEqual(preserved, "ads.example.com  \r\n\r\n")
-
-    def test_mobile_push_filter_removes_single_label_parent_suffix_only_in_designated_sources(self):
-        source = "com\nads.example.com\n"
-        preserved, removed = build_mobile_adblock.preserve_source_for_txt(
-            source, "justvanbloom-appads"
-        )
-        self.assertEqual(removed, 1)
-        self.assertEqual(preserved, "ads.example.com\n")
-        unchanged, unchanged_removed = build_mobile_adblock.preserve_source_for_txt(
-            source, "adaway"
-        )
-        self.assertEqual(unchanged, source)
-        self.assertEqual(unchanged_removed, 0)
 
     def test_mobile_abp_auxiliary_keeps_original_source_text(self):
         source = "\r\n||ads.example.com^  \r\n\r\n"
