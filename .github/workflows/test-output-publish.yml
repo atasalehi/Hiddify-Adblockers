@@ -21,6 +21,8 @@ on:
       - "scripts/build_shadowwhisperer.py"
       - "scripts/build_adguard.py"
       - "scripts/build_ublockorigin.py"
+      - "scripts/build_oisd_big.py"
+      - "config/sources/*.yaml"
       - ".github/workflows/test-output-publish.yml"
 
 permissions:
@@ -35,7 +37,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Run repository unit tests
