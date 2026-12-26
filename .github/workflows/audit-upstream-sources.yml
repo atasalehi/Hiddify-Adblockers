@@ -2,15 +2,10 @@ name: Audit live upstream sources
 
 on:
   workflow_dispatch:
+  # Run after all two-hourly source mirrors (the latest currently starts at :55).
+  # Avoid auditing during parallel mirror commits, which creates transient false CHANGED results.
   schedule:
-    - cron: "23 4 * * *"
-  push:
-    paths:
-      - "rules/manifests/**"
-      - "scripts/audit_upstream_sources.py"
-      - "scripts/build_*.py"
-      - "scripts/capture_upstream.py"
-      - ".github/workflows/audit-upstream-sources.yml"
+    - cron: "59 */2 * * *"
 
 permissions:
   contents: read
