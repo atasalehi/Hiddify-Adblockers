@@ -8,23 +8,6 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("capture_upstream",ROOT/"scripts"/"capture_upstream.py")
 capture_upstream=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(capture_upstream)
 class CaptureUpstreamTests(unittest.TestCase):
-    def test_local_snapshot_override_bypasses_remote_cdn_and_is_captured(self):
-        with tempfile.TemporaryDirectory() as temp:
-            snapshot = pathlib.Path(temp) / "snapshot"
-            records = []
-            url = "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt"
-            body = b"||ads.example.com^\n"
-            original = mock.Mock(side_effect=AssertionError("remote CDN must not be called"))
-            capture = capture_upstream.make_capture_urlopen(
-                original, snapshot, records, {url: body}
-            )
-            request = capture_upstream.urllib.request.Request(url + "?_sync=123")
-            with capture(request) as response:
-                self.assertEqual(response.read(), body)
-            original.assert_not_called()
-            self.assertEqual(len(records), 1)
-            self.assertEqual(records[0]["sha256"], __import__("hashlib").sha256(body).hexdigest())
-            self.assertEqual((snapshot / records[0]["file"]).read_bytes(), body)
 
     def test_mobile_txt_parity_preserves_all_upstream_source_text(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -51,66 +34,58 @@ class CaptureUpstreamTests(unittest.TestCase):
             self.assertEqual(result["source_count"], 1)
             self.assertNotIn("excluded_push_entries", result)
 
-    def test_mobile_embedded_easylist_must_match_canonical_snapshot(self):
+    def test_mobile_embedded_easylist_uses_official_upstream_without_local_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
             snapshot = root / "snapshot"
             (root / "rules").mkdir(parents=True)
             snapshot.mkdir()
-            content = "||ads.example.com^\n! stable snapshot\n"
+            content = "||ads.example.com^\\n! stable snapshot\\n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
-            (root / "rules/easylist-upstream.txt").write_text(content, encoding="utf-8", newline="")
+            source_url = "https://easylist.to/easylist/easylist.txt"
             expected = (
-                "! Hiddify-Adblockers: Mobile Adblock source collection\n"
-                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
-                "! ===== Mobile Adblock upstream: easylist =====\n"
-                "! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt\n"
+                "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
+                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\\n"
+                "! ===== Mobile Adblock upstream: easylist =====\\n"
+                f"! Source: {source_url}\\n"
                 + content
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
-            module = SimpleNamespace(SOURCES=[(
-                "easylist",
-                "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt",
-            )])
+            module = SimpleNamespace(SOURCES=[("easylist", source_url)])
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
                 )
             self.assertEqual(result["status"], "exact")
-            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\n", encoding="utf-8")
-            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
-                with self.assertRaisesRegex(RuntimeError, "canonical snapshot"):
-                    capture_upstream.audit_txt_parity(
-                        "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
-                    )
+            self.assertEqual(result["source_count"], 1)
+            self.assertFalse((root / "rules/easylist-upstream.txt").exists())
 
-    def test_easylist_audit_requires_exact_shared_raw_snapshot(self):
+    def test_easylist_audit_reconstructs_txt_without_shared_raw_snapshot_file(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
             snapshot = root / "snapshot"
             (root / "rules").mkdir(parents=True)
             snapshot.mkdir()
-            content = "||ads.example.com^\n"
+            content = "||ads.example.com^\\n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
-            (root / "rules/easylist-upstream.txt").write_text(content, encoding="utf-8", newline="")
-            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\n" + value, 0))
-            (root / "rules/easylist.txt").write_text("header\n" + content, encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
+            (root / "rules/easylist.txt").write_text("header\\n" + content, encoding="utf-8", newline="")
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_easylist.py", snapshot, [{"file": "001.txt"}], root=root
                 )
             self.assertEqual(result["status"], "exact")
+            self.assertFalse((root / "rules/easylist-upstream.txt").exists())
 
-    def test_easylist_audit_rejects_different_shared_raw_snapshot(self):
+    def test_easylist_audit_rejects_txt_that_differs_from_captured_source(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
             snapshot = root / "snapshot"
             (root / "rules").mkdir(parents=True)
             snapshot.mkdir()
-            (snapshot / "001.txt").write_text("||ads.example.com^\n", encoding="utf-8", newline="")
-            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\n", encoding="utf-8", newline="")
-            (root / "rules/easylist.txt").write_text("header\n", encoding="utf-8", newline="")
-            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\n" + value, 0))
+            (snapshot / "001.txt").write_text("||ads.example.com^\\n", encoding="utf-8", newline="")
+            (root / "rules/easylist.txt").write_text("header\\n", encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 with self.assertRaises(RuntimeError):
                     capture_upstream.audit_txt_parity(
