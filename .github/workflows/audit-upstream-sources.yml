@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - ".github/workflows/audit-upstream-sources.yml"
+      - "scripts/audit_upstream_sources.py"
+      - "tests/test_upstream_audit.py"
   # Source mirrors run in even UTC hours (latest starts at :55). Audit at :00
   # in the following odd hour, leaving 60 minutes before the next mirror wave.
   # A preflight check fails closed if any sync workflow is still queued/running.
