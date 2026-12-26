@@ -13,7 +13,6 @@ on:
       - "rules/index.json"
       - "rules/manifests/*.json"
       - "scripts/output_publish.py"
-      - "scripts/build_all.py"
       - ".github/workflows/build-all.yml"
       - "scripts/capture_upstream.py"
       - "tests/test_output_publish.py"
