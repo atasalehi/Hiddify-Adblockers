@@ -1,3 +1,4 @@
+import json
 import pathlib
 import sys
 import tempfile
@@ -9,10 +10,28 @@ from source_config import read_list, read_scalar, read_sources
 
 
 class SourceConfigTests(unittest.TestCase):
-    def test_reads_mobile_sources_after_allowlist_split(self):
+    def test_reads_mobile_sources_after_exceptionrules_were_embedded(self):
         sources = read_sources(ROOT / "config/sources/mobile-adblock.yaml")
-        self.assertEqual(len(sources), 26)
-        self.assertNotIn("abp-acceptable-ads", {source_id for source_id, _ in sources})
+        self.assertEqual(len(sources), 27)
+        source_map = dict(sources)
+        self.assertEqual(
+            source_map.get("abp-exceptionrules"),
+            "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
+        )
+        self.assertNotIn("abp-acceptable-ads", source_map)
+
+    def test_mobile_index_source_counts_match_yaml_config(self):
+        sources = read_sources(ROOT / "config/sources/mobile-adblock.yaml")
+        index = json.loads((ROOT / "rules/index.json").read_text(encoding="utf-8"))
+        mobile_outputs = [
+            item for item in index["artifacts"]
+            if item.get("source_config") == "config/sources/mobile-adblock.yaml"
+        ]
+        self.assertEqual(
+            {item["path"] for item in mobile_outputs},
+            {"rules/mobile-adblock.txt", "rules/mobile-adblock.srs"},
+        )
+        self.assertTrue(all(item.get("source_count") == len(sources) for item in mobile_outputs))
 
     def test_reads_nested_scalars_and_lists(self):
         path = ROOT / "config/sources/shadowwhisperer.yaml"
