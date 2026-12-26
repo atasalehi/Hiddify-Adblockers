@@ -87,9 +87,9 @@ These native ABP rules remain in `rules/mobile-abp-auxiliary.txt`. Although the 
 Source changes are tracked in `config/sources/*.yaml`. The corresponding durable build manifests record source URLs, content hashes and output hashes.
 
 
-## License evidence and release gate
+## License evidence and release validation
 
-The machine-readable inventory at [`docs/license-review.json`](license-review.json) is authoritative for the release gate. The workflow refuses to publish a GitHub Release while any source is marked `review_required`. That gate does not delete or alter existing generated files; it prevents a new tagged release from bundling sources whose redistribution basis is not yet documented.
+The machine-readable inventory at [`docs/license-review.json`](license-review.json) records source-level license evidence and review status. Release validation checks that this inventory remains structurally consistent with configured upstream sources and build manifests, but an unresolved `review_required` status no longer blocks the technical release workflow. Unresolved status is not permission to redistribute: verify applicable upstream terms and preserve required notices before distributing third-party content.
 
 Confirmed examples include: AdAway's `hosts.txt` explicitly states CC BY 3.0; the AdGuard DNS and AdGuard Filters repositories declare GPL-3.0; EasyList's official license page states dual licensing under GPLv3-or-later or CC BY-SA 3.0-or-later for covered repository content; GoodbyeAds declares MIT; OISD's maintainer FAQ states GPLv3; ShadowWhisperer declares Unlicense; and uBlock Origin uAssets declares GPL-3.0. These are upstream/repository-level findings, not a blanket legal opinion about every embedded third-party rule. For composite lists (notably AdGuard DNS, HaGeZi and uAssets), each underlying source's notices and attribution conditions must also be checked before the review can be marked complete.
 
