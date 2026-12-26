@@ -9,6 +9,7 @@ on:
       - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
       - "scripts/output_publish.py"
+      - "tests/test_mobile_adblock.py"
       - ".github/workflows/sync-mobile-adblock.yml"
   schedule:
     - cron: "35 */2 * * *"
