@@ -1,7 +1,5 @@
 name: Audit live upstream sources
-# Recheck every live source after the latest targeted EasyList and Mobile refreshes.
-# This comment-only revision also launches the post-refresh integrity audit and verifies refreshed mirrors.
-
+# Audit after the mirror wave, with a bounded wait for any delayed sync/build publication.
 on:
   workflow_dispatch:
   push:
@@ -9,11 +7,10 @@ on:
       - ".github/workflows/audit-upstream-sources.yml"
       - "scripts/audit_upstream_sources.py"
       - "tests/test_upstream_audit.py"
-  # Source mirrors run in even UTC hours (latest starts at :55). Audit at :00
-  # in the following odd hour, leaving 60 minutes before the next mirror wave.
-  # A preflight check fails closed if any sync workflow is still queued/running.
+  # Sync workflows start in even UTC hours; run at :10 in odd hours.
+  # The job also waits for any queued/running mirror and output-publication jobs.
   schedule:
-    - cron: "0 1-23/2 * * *"
+    - cron: "10 1-23/2 * * *"
 
 permissions:
   actions: read
@@ -33,20 +30,23 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - name: Verify all mirror workflows have settled
+      - name: Wait for mirrors and generated-output publication to settle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for status in queued in_progress; do
-            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?status=${status}&per_page=100" --jq '[.workflow_runs[] | select((.path // "") | startswith(".github/workflows/sync-")) | {name, status, html_url}]')"
-            if [[ "$active" != "[]" ]]; then
-              echo "Refusing to audit while mirror workflows are ${status}:"
-              echo "$active"
-              exit 1
+          for attempt in $(seq 1 70); do
+            active="\$(gh api "repos/\${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/build-all.yml" or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
+            if [[ "\$active" == "[]" ]]; then
+              echo "All mirror and output-publication workflows are idle."
+              exit 0
             fi
+            echo "Attempt \$attempt/70: waiting for active mirror/publication workflows:"
+            echo "\$active"
+            if [[ "\$attempt" -lt 70 ]]; then sleep 30; fi
           done
-          echo "All source mirror workflows are idle."
+          echo "Timed out waiting for mirror/publication workflows; refusing a potentially inconsistent audit."
+          exit 1
       - name: Audit all manifest-pinned upstream sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
