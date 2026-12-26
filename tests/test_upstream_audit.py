@@ -39,7 +39,7 @@ class UBlockInventoryAuditTests(unittest.TestCase):
             artifact.parent.mkdir()
             artifact.write_bytes(b"newer source\\n")
             item = {
-                "manifest": "all.json",
+                "manifest": "easylist.json",
                 "source_id": "easylist",
                 "kind": "repository_artifact",
                 "path": "rules/easylist.txt",
