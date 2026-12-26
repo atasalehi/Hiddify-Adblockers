@@ -29,24 +29,24 @@ class ReleaseInputValidationTests(unittest.TestCase):
         manifests_dir = rules / "manifests"
         manifests_dir.mkdir(parents=True)
         artifacts = []
-        outputs_by_manifest = [[] for _ in range(9)]
+        outputs_by_manifest = [[] for _ in range(10)]
 
-        for index in range(7):
+        for index in range(8):
             relative = f"rules/list-{index}.txt"
             content = f"txt fixture {index}\n".encode()
             (self.root / relative).write_bytes(content)
             artifacts.append({"path": relative, "format": "txt"})
-            outputs_by_manifest[index % 9].append({
+            outputs_by_manifest[index % 10].append({
                 "path": relative,
                 "sha256": hashlib.sha256(content).hexdigest(),
             })
 
-        for index in range(8):
+        for index in range(9):
             relative = f"rules/list-{index}.srs"
             content = f"srs fixture {index}".encode()
             (self.root / relative).write_bytes(content)
             artifacts.append({"path": relative, "format": "srs"})
-            outputs_by_manifest[(index + 7) % 9].append({
+            outputs_by_manifest[(index + 8) % 10].append({
                 "path": relative,
                 "sha256": hashlib.sha256(content).hexdigest(),
             })
@@ -64,6 +64,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
             ("oisd-big.json", "oisd-big", ["fixture"]),
             ("shadowwhisperer.json", "shadowwhisperer", ["Ads", "Tracking"]),
             ("ublockorigin.json", "ublockorigin", ["one.txt", "two.txt"]),
+            ("all.json", "all", ["adguard", "easylist", "goodbyeads", "hagezi", "mobile-adblock", "shadowwhisperer", "ublockorigin", "oisd-big"]),
         ]
         for index, (filename, _collection, source_ids) in enumerate(manifest_specs):
             (manifests_dir / filename).write_text(
@@ -107,11 +108,11 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_valid_artifact_index_and_manifests_pass(self):
         summary = validate_artifacts_and_manifests(self.root)
-        self.assertEqual(summary["indexed_artifacts"], 15)
-        self.assertEqual(summary["txt_artifacts"], 7)
-        self.assertEqual(summary["srs_artifacts"], 8)
-        self.assertEqual(summary["manifests"], 9)
-        self.assertEqual(summary["checked_hashes"], 15)
+        self.assertEqual(summary["indexed_artifacts"], 17)
+        self.assertEqual(summary["txt_artifacts"], 8)
+        self.assertEqual(summary["srs_artifacts"], 9)
+        self.assertEqual(summary["manifests"], 10)
+        self.assertEqual(summary["checked_hashes"], 17)
 
 
     def test_artifact_extension_must_match_declared_format(self):
@@ -148,12 +149,12 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_missing_manifest_is_rejected(self):
         (self.root / "rules/manifests/adguard.json").unlink()
-        with self.assertRaisesRegex(RuntimeError, "Expected 9 source manifests"):
+        with self.assertRaisesRegex(RuntimeError, "Expected 10 source manifests"):
             validate_artifacts_and_manifests(self.root)
 
     def test_all_release_inputs_pass_together(self):
         summary = validate_release_inputs(self.root)
-        self.assertEqual(summary["checked_hashes"], 15)
+        self.assertEqual(summary["checked_hashes"], 17)
 
 
 if __name__ == "__main__":
