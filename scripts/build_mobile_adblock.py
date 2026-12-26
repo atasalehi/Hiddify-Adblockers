@@ -220,7 +220,7 @@ def main() -> None:
         "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
         + "\n".join(preserved_sections),
         encoding="utf-8",
-        newline="\n",
+        newline="",
     )
     outputs = {TXT_OUT: FINAL_TXT_OUT}
 
