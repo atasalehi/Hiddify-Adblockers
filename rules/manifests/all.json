@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T18:21:02.510138+00:00",
+  "generated_at": "2026-12-26T18:22:47.045921+00:00",
   "upstream": {
     "sources": [
       {
@@ -33,8 +33,8 @@
         "id": "mobile-adblock",
         "kind": "repository_artifact",
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31106330,
-        "sha256": "5681a4d4823a1bee18fa6d044b3c5b54db8babdcf848cb6df63c3ca088443baa"
+        "bytes": 31106433,
+        "sha256": "5b485294320851fe810a7de89bf89b3e687cb48055e54e02dcb9e2903bc8ddea"
       },
       {
         "id": "shadowwhisperer",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990044,
-    "srs_parsed_rule_count": 989326,
+    "dns_candidate_lines": 990045,
+    "srs_parsed_rule_count": 989327,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74144804,
-        "sha256": "50f7006b5b5fd969cf2d5c9d5e2b4508cfe7d5ed7218d585161de81e98a040d5"
+        "bytes": 74144907,
+        "sha256": "b0a553c9559ac63f5f7a680b4bd8752c60be6c8a141986b758212d0927c5d833"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7419080,
-        "sha256": "81085870c613752db44d1cc0743f0646b4041f619b066e9b4b183ead2d4c3142"
+        "bytes": 7418676,
+        "sha256": "753eba2a41335c02655524b45058ace76225ecfeada110989688c7f3cd968867"
       }
     ]
   }
