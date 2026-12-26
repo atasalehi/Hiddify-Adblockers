@@ -79,7 +79,7 @@ jobs:
 
       - name: Commit aggregate outputs
         run: |
-          git add rules/all.txt rules/all.srs rules/manifests/all.json
+          git add rules/all.txt rules/all.srs rules/index.json rules/manifests/all.json
           if git diff --cached --quiet; then
             echo "Aggregate outputs are already current."
             exit 0
