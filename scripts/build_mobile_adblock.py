@@ -198,8 +198,8 @@ def main() -> None:
         if excluded_push:
             print(f"  {name}: excluded {excluded_push} push-related source entries from TXT")
         # Do not reject or discard a source because its DNS parser recognizes
-        # no domains. Preserve its complete native source content in TXT;
-        # Mobile Adblock applies no mobile-push endpoint exclusions.
+        # no domains. Preserve its complete native source content in TXT.
+        # The source-scoped push exclusions above apply only to three sources.
         if not parsed:
             print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
