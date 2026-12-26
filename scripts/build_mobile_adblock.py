@@ -32,7 +32,7 @@ DOMAIN_RE = re.compile(
 ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
-# Keep known mobile notification transports out of the two aggregated app-ad lists.
+# Keep known mobile notification transports out of the three designated app-ad lists.
 # These exclusions are deliberately source-scoped; the existing mobile sources
 # retain their established behavior.
 PUSH_SERVICE_SUFFIXES = {
