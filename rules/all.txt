@@ -222687,11 +222687,11 @@ ad.broadstreetads.com
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612262116
+! Version: 202612262124
 ! Title: EasyList
-! Last modified: 26 Dec 2026 21:16 UTC
+! Last modified: 26 Dec 2026 21:24 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 5dd872e7fff4c56f43949658ce619a016ab6725a
+! Commit: 078eb63edd1990568108ff553a77733c11c6983f
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -260535,6 +260535,7 @@ browsershots.org#@#.advert_area
 ||kfbdqryzvkgjf.website^
 ||kfbo2e64uz5lucn6.cfd^
 ||kfbysoxcbleqk.space^
+||kfccxhehegsom.space^
 ||kfcevsqyahjej.space^
 ||kfcupwsdhu.com^
 ||kfdjjedtasohc.website^
@@ -308671,7 +308672,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Generated automatically. Do not edit manually.
 ! Upstream sources: 6
 ! Non-comment source entries before conversion: 622602
-! Generated at: 2026-12-26T21:27:57.241653+00:00
+! Generated at: 2026-12-26T21:37:52.812861+00:00
 ! ===== HaGeZi upstream: pro-plus =====
 ! Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 [Adblock Plus]
@@ -1001224,11 +1001225,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
 [Adblock Plus 2.0]
-! Version: 202612262116
+! Version: 202612262124
 ! Title: EasyList
-! Last modified: 26 Dec 2026 21:16 UTC
+! Last modified: 26 Dec 2026 21:24 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 5dd872e7fff4c56f43949658ce619a016ab6725a
+! Commit: 078eb63edd1990568108ff553a77733c11c6983f
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -1039072,6 +1039073,7 @@ browsershots.org#@#.advert_area
 ||kfbdqryzvkgjf.website^
 ||kfbo2e64uz5lucn6.cfd^
 ||kfbysoxcbleqk.space^
+||kfccxhehegsom.space^
 ||kfcevsqyahjej.space^
 ||kfcupwsdhu.com^
 ||kfdjjedtasohc.website^
@@ -2086857,11 +2086859,15 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 
 ! https://pahe.ink/under-siege-1992-remastered-bluray-480p-720p-1080p-2160p/
 @@?$xhr,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+@@.js|$script,3p,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+||dd133.com/vignette.min.js|$script,important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
 @@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@||h8ww9.clksz.com^
 @@||zmfcxr.srnky.com^
 *$script,1p,redirect-rule=noopjs,domain=intercelestial.com|pahe.plus
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#a[href][target="_blank"]
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##a[href][target="_blank"]:style(visibility: hidden !important; pointer-events: none !important;)
 pahe.plus##footer, .text-left, #link-view > [href], .box-main > [href]
 pahe.plus##+js(set, blurred, false)
 ! New
