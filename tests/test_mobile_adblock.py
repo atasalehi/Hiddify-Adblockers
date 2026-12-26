@@ -52,7 +52,7 @@ class MobileAdblockTests(unittest.TestCase):
             "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         )
         domains, ignored = mobile.parse(
-            "@@||allowed.example^\\n||blocked.example^\\n"
+            "@@||allowed.example^\n||blocked.example^\n"
         )
         self.assertEqual(domains, {"blocked.example"})
         self.assertGreaterEqual(ignored, 1)
