@@ -13,7 +13,7 @@ class CaptureUpstreamTests(unittest.TestCase):
             snapshot = pathlib.Path(temp) / "snapshot"
             records = []
             url = "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt"
-            body = b"||ads.example.com^\\n"
+            body = b"||ads.example.com^\n"
             original = mock.Mock(side_effect=AssertionError("remote CDN must not be called"))
             capture = capture_upstream.make_capture_urlopen(
                 original, snapshot, records, {url: body}
