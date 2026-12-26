@@ -61,7 +61,7 @@ jobs:
           printf '%s\n' "${files[@]}" > "$RUNNER_TEMP/release-files.txt"
           printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Validate release artifacts, manifests and source licenses
+      - name: Validate release artifacts, manifests and license inventory
         run: python3 scripts/validate_release_inputs.py
 
       - name: Create or update GitHub Release
