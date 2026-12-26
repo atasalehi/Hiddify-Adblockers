@@ -146,6 +146,13 @@ def audit_txt_parity(
         }
 
     if builder_name == "build_easylist.py":
+        raw_snapshot = root / "rules/easylist-upstream.txt"
+        if not raw_snapshot.is_file():
+            raise RuntimeError("EasyList canonical raw upstream snapshot is missing")
+        _require_exact_text(
+            raw_snapshot.read_text(encoding="utf-8"), contents[0],
+            "EasyList canonical raw upstream snapshot",
+        )
         expected, removed = module.preserve_source_for_txt(contents[0])
         _require_exact_text(actual, expected, "EasyList")
         return {"status": "exact", "source_count": 1, "excluded_push_lines": removed}
