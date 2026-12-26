@@ -78,7 +78,7 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
 
       - name: Checkout rule-set repository
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: project
           persist-credentials: false
@@ -101,7 +101,7 @@ jobs:
 
       - name: Checkout Hiddify sing-box v5 history
         if: matrix.engine == 'hiddify'
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hiddify/hiddify-sing-box
           ref: v5
