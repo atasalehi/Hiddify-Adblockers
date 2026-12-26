@@ -5,6 +5,18 @@ name: Validate SRS compatibility
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Sync AdGuard
+      - Sync EasyList
+      - Sync GoodbyeAds
+      - Sync HaGeZi
+      - Sync Mobile Adblock
+      - Sync OISD Big
+      - Sync ShadowWhisperer
+      - Sync uBlock Origin uAssets
+    types: [completed]
+    branches: [main]
   pull_request:
   schedule:
     - cron: "20 1-23/2 * * *"
@@ -39,6 +51,8 @@ permissions:
 
 jobs:
   compatibility:
+    # Skip validation when the upstream sync itself failed.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     strategy:
@@ -77,6 +91,8 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           path: project
+          # workflow_run uses the latest published main snapshot; other events keep their event SHA.
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
           persist-credentials: false
 
       # The checked-out project uses SHA-256 objects. Reset the global default
