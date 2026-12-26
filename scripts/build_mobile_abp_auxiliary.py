@@ -63,7 +63,7 @@ def render_txt(content: str, source_url: str) -> str:
 def fetch(source_id: str, source_url: str) -> str:
     separator = "&" if "?" in source_url else "?"
     request_url = f"{source_url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
-    request = urllib.request.Request(request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"})
+    request = urllib.request.Request(request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.1"})
     with urllib.request.urlopen(request, timeout=180) as response:
         if response.status != 200:
             raise RuntimeError(f"{source_id}: HTTP {response.status}")
