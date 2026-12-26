@@ -63,7 +63,7 @@
       "path": "rules/mobile-adblock.txt",
       "format": "txt",
       "description": "Source-attributed mobile blocklist rules",
-      "source_count": 26,
+      "source_count": 27,
       "source_config": "config/sources/mobile-adblock.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.txt"
     },
@@ -71,7 +71,7 @@
       "path": "rules/mobile-adblock.srs",
       "format": "srs",
       "description": "sing-box binary domain rule-set",
-      "source_count": 26,
+      "source_count": 27,
       "source_config": "config/sources/mobile-adblock.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.srs"
     },
