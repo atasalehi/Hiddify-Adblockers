@@ -16,7 +16,7 @@
         "nonempty_lines": 277874,
         "unique_nonempty_lines": 277860,
         "duplicate_nonempty_lines": 14,
-        "dns_domain_count": 277738
+        "dns_domain_count": 277742
       }
     ],
     "quality_metrics": {
@@ -24,14 +24,14 @@
       "total_nonempty_source_lines": 277874,
       "total_duplicate_source_lines": 14,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 277738,
-        "aggregate_unique_domains": 277738,
+        "sum_of_source_domain_counts": 277742,
+        "aggregate_unique_domains": 277742,
         "overlap_occurrences": 0,
         "unique_domains_by_source": {
-          "goodbyeads": 277738
+          "goodbyeads": 277742
         },
         "domains_unique_to_one_source": {
-          "goodbyeads": 277738
+          "goodbyeads": 277742
         },
         "top_overlapping_source_pairs": []
       }
@@ -46,14 +46,14 @@
     "total_nonempty_source_lines": 277874,
     "total_duplicate_source_lines": 14,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 277738,
-      "aggregate_unique_domains": 277738,
+      "sum_of_source_domain_counts": 277742,
+      "aggregate_unique_domains": 277742,
       "overlap_occurrences": 0,
       "unique_domains_by_source": {
-        "goodbyeads": 277738
+        "goodbyeads": 277742
       },
       "domains_unique_to_one_source": {
-        "goodbyeads": 277738
+        "goodbyeads": 277742
       },
       "top_overlapping_source_pairs": []
     }
@@ -65,14 +65,14 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 277738,
-      "actual_domains": 277738
+      "expected_domains": 277742,
+      "actual_domains": 277742
     },
     "outputs": [
       {
         "path": "rules/goodbyeads.srs",
-        "bytes": 2065421,
-        "sha256": "f0aeb2ec47eeb15bb2aa4cb155efd123136ea5cc61c6df0a7dbe8eda24e4336b"
+        "bytes": 2064970,
+        "sha256": "bbe16168ac527a7220bbec85398bfa09261018e3a76c412a05bd21694d257f7d"
       }
     ]
   }
