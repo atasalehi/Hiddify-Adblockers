@@ -49,7 +49,14 @@ def fetch(url: str) -> str:
         raise RuntimeError(f"Upstream is not UTF-8 text: {url}") from exc
     if "<html" in text[:500].lower() or "<!doctype" in text[:500].lower():
         raise RuntimeError(f"Upstream returned HTML instead of a filter: {url}")
-    return text.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+    return normalize_source_text(text)
+
+
+def normalize_source_text(content: str) -> str:
+    """Keep all upstream characters; add only a delimiter newline if absent."""
+    if content and not content.endswith(("\n", "\r")):
+        return content + "\n"
+    return content
 
 
 def main() -> None:
