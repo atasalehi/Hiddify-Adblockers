@@ -5,9 +5,6 @@ name: Test output publication
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [Build All Aggregate]
-    types: [completed]
   pull_request:
   push:
     paths:
@@ -53,7 +50,6 @@ permissions:
 
 jobs:
   unit-tests:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
