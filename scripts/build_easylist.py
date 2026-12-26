@@ -109,8 +109,6 @@ def main() -> None:
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     txt_content, removed_push_rules = preserve_source_for_txt(content)
     TXT_OUT.write_text(txt_content, encoding="utf-8", newline="")
-    # Keep the exact decoded upstream snapshot for Mobile Adblock to reuse.
-    RAW_OUT.write_text(content, encoding="utf-8", newline="")
     # EasyList is a general browser ABP subscription, not an AdGuard DNS
     # Filter. Keep SRS conservative: only exact host-wide blocking rules can
     # be represented without request/resource context. The full source remains
