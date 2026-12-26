@@ -94,11 +94,6 @@ def _require_exact_text(actual: str, expected: str, label: str) -> None:
         raise RuntimeError(f"{label}: TXT output differs from the deterministic source reconstruction")
 
 
-def _require_suffix(actual: str, expected_suffix: str, label: str) -> None:
-    if not actual.endswith(expected_suffix):
-        raise RuntimeError(f"{label}: one or more source sections are missing or altered in TXT output")
-
-
 def _load_builder_module(builder_name: str):
     scripts_dir = pathlib.Path(__file__).resolve().parents[1] / "scripts"
     sys.path.insert(0, str(scripts_dir))
@@ -117,6 +112,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         "build_easylist.py": "rules/easylist.txt",
         "build_hagezi.py": "rules/hagezi.txt",
         "build_mobile_adblock.py": "rules/mobile-adblock.txt",
+        "build_mobile_allowlist.py": "rules/mobile-allowlist.txt",
         "build_shadowwhisperer.py": "rules/shadowwhisperer.txt",
         "build_ublockorigin.py": "rules/ublockorigin.txt",
     }
@@ -158,20 +154,43 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         _require_exact_text(actual, expected, "EasyList")
         return {"status": "exact", "source_count": 1, "excluded_push_lines": removed}
 
+    if builder_name == "build_mobile_allowlist.py":
+        if len(contents) != 1 or len(module.SOURCES) != 1:
+            raise RuntimeError("Mobile Allowlist snapshot count differs from configured source count")
+        count = module.validate_allowlist(contents[0])
+        _require_exact_text(actual, module.render_txt(contents[0], module.SOURCES[0][1]), "Mobile Allowlist")
+        return {"status": "exact", "source_count": 1, "exception_rule_count": count}
+
     if builder_name == "build_hagezi.py":
         pairs = module.read_sources()
         if len(pairs) != len(contents):
             raise RuntimeError("HaGeZi snapshot count differs from configured source count")
         sections = []
+        total_lines = 0
         for (source_id, url), content in zip(pairs, contents):
-            normalized = content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
-            sections.append(
-                f"! ===== HaGeZi upstream: {source_id} =====\n"
-                f"! Source: {url}\n{normalized}"
+            total_lines += sum(
+                1 for line in content.splitlines()
+                if line.strip() and not line.lstrip().startswith(("!", "#"))
             )
-        _require_suffix(actual, "\n".join(sections), "HaGeZi")
-        return {"status": "all_source_sections_exact", "source_count": len(contents),
-                "excluded_push_lines": 0}
+            sections.append(f"! ===== HaGeZi upstream: {source_id} =====\n! Source: {url}\n{content}")
+        header = actual.splitlines(keepends=True)[:4]
+        expected_header = [
+            "! Generated automatically. Do not edit manually.\n",
+            f"! Upstream sources: {len(pairs)}\n",
+            f"! Non-comment source entries before conversion: {total_lines}\n",
+        ]
+        if len(header) != 4 or header[:3] != expected_header:
+            raise RuntimeError("HaGeZi: generated TXT metadata header does not match the source snapshot")
+        timestamp = header[3].strip()
+        if not timestamp.startswith("! Generated at: "):
+            raise RuntimeError("HaGeZi: generated timestamp header is missing")
+        try:
+            dt.datetime.fromisoformat(timestamp.removeprefix("! Generated at: "))
+        except ValueError as exc:
+            raise RuntimeError("HaGeZi: generated timestamp is invalid") from exc
+        _require_exact_text(actual, "".join(header) + "\n".join(sections), "HaGeZi")
+        return {"status": "exact_except_validated_generation_timestamp", "source_count": len(contents),
+                "non_comment_source_entries": total_lines, "excluded_push_lines": 0}
 
     if builder_name == "build_mobile_adblock.py":
         pairs = module.SOURCES
@@ -186,8 +205,13 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
                 f"! ===== Mobile Adblock upstream: {source_id} =====\n"
                 f"! Source: {url}\n{preserved}"
             )
-        _require_suffix(actual, "\n".join(sections), "Mobile Adblock")
-        return {"status": "all_source_sections_exact", "source_count": len(contents),
+        expected = (
+            "! Hiddify-Adblockers: Mobile Adblock source collection\n"
+            "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+            + "\n".join(sections)
+        )
+        _require_exact_text(actual, expected, "Mobile Adblock")
+        return {"status": "exact", "source_count": len(contents),
                 "excluded_push_entries": removed_total}
 
     if builder_name == "build_shadowwhisperer.py":
@@ -200,8 +224,13 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
             section, removed = module.preserve_category_for_txt(category, content)
             sections.append(section)
             removed_total += removed
-        _require_suffix(actual, "\n".join(sections), "ShadowWhisperer")
-        return {"status": "all_source_sections_exact", "source_count": len(contents),
+        expected = (
+            "! Hiddify-Adblockers: ShadowWhisperer Ads + Tracking source collection\n"
+            "! Original upstream entries are retained; mobile push endpoints and parent-domain rules that could block them are excluded.\n"
+            + "\n".join(sections)
+        )
+        _require_exact_text(actual, expected, "ShadowWhisperer")
+        return {"status": "exact", "source_count": len(contents),
                 "excluded_push_lines": removed_total}
 
     if builder_name == "build_ublockorigin.py":
@@ -412,6 +441,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         "build_goodbyeads.py": "goodbyeads.yaml",
         "build_hagezi.py": "hagezi.yaml",
         "build_mobile_adblock.py": "mobile-adblock.yaml",
+        "build_mobile_allowlist.py": "mobile-allowlist.yaml",
         "build_oisd_big.py": "oisd-big.yaml",
     }
     if builder_name == "build_ublockorigin.py":
@@ -438,6 +468,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         "build_goodbyeads.py": ["rules/goodbyeads.srs"],
         "build_hagezi.py": ["rules/hagezi.txt", "rules/hagezi.srs"],
         "build_mobile_adblock.py": ["rules/mobile-adblock.txt", "rules/mobile-adblock.srs"],
+        "build_mobile_allowlist.py": ["rules/mobile-allowlist.txt"],
         "build_oisd_big.py": ["rules/oisd-big.srs"],
         "build_shadowwhisperer.py": ["rules/shadowwhisperer.txt", "rules/shadowwhisperer.srs"],
         "build_ublockorigin.py": ["rules/ublockorigin.txt", "rules/ublockorigin.srs"],
@@ -457,6 +488,148 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
     )
     print("Snapshot validation passed: " + json.dumps(report, ensure_ascii=False))
 
+
+def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
+                           records: list[dict]) -> dict:
+    """Build durable source hashes, line metrics, DNS contribution and overlap data."""
+    root = pathlib.Path(__file__).resolve().parents[1]
+    module = _load_builder_module(builder_name)
+    source_pairs = []
+    git_manifest = None
+
+    if builder_name == "build_ublockorigin.py":
+        git_manifest = json.loads((snapshot_dir / "git-source-manifest.json").read_text(encoding="utf-8"))
+        source_pairs = [(item["path"], item["path"]) for item in git_manifest["files"]]
+        contents = [
+            (name, (snapshot_dir / "uassets-filters" / pathlib.PurePosixPath(name)).read_bytes().decode("utf-8-sig"))
+            for name, _ in source_pairs
+        ]
+        source_records = []
+        for item, (name, content) in zip(git_manifest["files"], contents):
+            source_records.append({
+                "id": name, "upstream_commit": git_manifest["resolved_commit"],
+                "bytes": item["bytes"], "sha256": item["sha256"],
+                "line_count": len(content.splitlines()),
+                "nonempty_lines": sum(bool(line.strip()) for line in content.splitlines()),
+            })
+    else:
+        if hasattr(module, "SOURCES"):
+            source_pairs = module.SOURCES
+        elif hasattr(module, "read_sources"):
+            source_pairs = module.read_sources()
+        elif hasattr(module, "CATEGORIES"):
+            source_pairs = [(category, f"{module.BASE_URL}/{category}") for category in module.CATEGORIES]
+        elif hasattr(module, "SOURCE_URL"):
+            source_pairs = [(builder_name.removeprefix("build_").removesuffix(".py"), module.SOURCE_URL)]
+        if len(source_pairs) != len(records):
+            raise RuntimeError(f"{builder_name}: source metrics count does not match captured upstream responses")
+        contents = [
+            (source_id, (snapshot_dir / record["file"]).read_bytes().decode("utf-8-sig"))
+            for (source_id, _url), record in zip(source_pairs, records)
+        ]
+        source_records = []
+        for (source_id, url), record, (_name, content) in zip(source_pairs, records, contents):
+            lines = [line.strip() for line in content.splitlines() if line.strip()]
+            source_records.append({
+                "id": source_id, "url": url,
+                "request_url": record["request_url"], "final_url": record["final_url"],
+                "bytes": record["bytes"], "sha256": record["sha256"],
+                "line_count": len(content.splitlines()), "nonempty_lines": len(lines),
+                "unique_nonempty_lines": len(set(lines)),
+                "duplicate_nonempty_lines": len(lines) - len(set(lines)),
+            })
+
+    domain_sets = []
+    if builder_name == "build_mobile_adblock.py":
+        for source_id, content in contents:
+            domains, _ignored = module.parse_source(content, source_id)
+            domain_sets.append((source_id, set(domains)))
+    elif builder_name == "build_shadowwhisperer.py":
+        for category, (_name, content) in zip(module.CATEGORIES, contents):
+            domains, _ignored = module.parse_category(category, content)
+            domains = {d for d in domains if not module.blocks_push_service_domain(d)}
+            domain_sets.append((category, set(domains)))
+    elif builder_name == "build_easylist.py":
+        domains, _ignored = module.parse_domains(contents[0][1])
+        domains = {d for d in domains if not module.blocks_push_service_domain(d)}
+        domain_sets = [("easylist", set(domains))]
+    elif builder_name == "build_goodbyeads.py":
+        domains, _ignored = module.parse_domains(contents[0][1])
+        domain_sets = [("goodbyeads", set(domains))]
+    elif builder_name == "build_ublockorigin.py":
+        for filename, content in contents:
+            domains, _ignored = module.collect_domains([(filename, content)])
+            domain_sets.append((filename, set(domains)))
+
+    overlap = {}
+    if domain_sets:
+        union = set().union(*(domains for _, domains in domain_sets))
+        total = sum(len(domains) for _, domains in domain_sets)
+        unique_contribution = {}
+        pairs = []
+        for index, (source_id, domains) in enumerate(domain_sets):
+            others = set().union(*(other for other_id, other in domain_sets if other_id != source_id))
+            unique_contribution[source_id] = len(domains - others)
+            for other_id, other in domain_sets[index + 1:]:
+                shared = len(domains & other)
+                if shared:
+                    pairs.append({"left": source_id, "right": other_id, "shared_domains": shared})
+        pairs.sort(key=lambda item: (-item["shared_domains"], item["left"], item["right"]))
+        overlap = {
+            "sum_of_source_domain_counts": total,
+            "aggregate_unique_domains": len(union),
+            "overlap_occurrences": total - len(union),
+            "unique_domains_by_source": {source_id: len(domains) for source_id, domains in domain_sets},
+            "domains_unique_to_one_source": unique_contribution,
+            "top_overlapping_source_pairs": pairs[:15],
+        }
+        by_source = {source_id: len(domains) for source_id, domains in domain_sets}
+        for record in source_records:
+            if record["id"] in by_source:
+                record["dns_domain_count"] = by_source[record["id"]]
+
+    source_count = len(source_records)
+    quality = {
+        "source_count": source_count,
+        "total_nonempty_source_lines": sum(item.get("nonempty_lines", 0) for item in source_records),
+        "total_duplicate_source_lines": sum(item.get("duplicate_nonempty_lines", 0) for item in source_records),
+        "dns_overlap": overlap,
+    }
+    return {
+        "sources": source_records,
+        "quality_metrics": quality,
+        "git_repository": git_manifest.get("repository") if git_manifest else None,
+        "git_ref": git_manifest.get("configured_ref") if git_manifest else None,
+        "git_commit": git_manifest.get("resolved_commit") if git_manifest else None,
+        "git_file_count": git_manifest.get("file_count") if git_manifest else 0,
+    }
+
+
+def write_durable_manifest(builder_name: str, snapshot_dir: pathlib.Path,
+                           records: list[dict], validation_report: dict) -> pathlib.Path:
+    root = pathlib.Path(__file__).resolve().parents[1]
+    upstream = source_quality_metrics(builder_name, snapshot_dir, records)
+    payload = {
+        "schema_version": 1,
+        "builder": builder_name,
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "pipeline_commit": os.environ.get("GITHUB_SHA"),
+        "converter": {"name": "sing-box", "version": os.environ.get("SING_BOX_VERSION", "not-recorded")},
+        "upstream": upstream,
+        "quality_metrics": upstream["quality_metrics"],
+        "validation": {
+            "txt_parity": validation_report["txt_parity"],
+            "srs_domain_parity": validation_report["srs_domain_parity"],
+            "outputs": validation_report["outputs"],
+        },
+    }
+    directory = root / "rules" / "manifests"
+    directory.mkdir(parents=True, exist_ok=True)
+    name = builder_name.removeprefix("build_").removesuffix(".py") + ".json"
+    path = directory / name
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
 def main():
     if len(sys.argv)<2: raise SystemExit("Usage: capture_upstream.py <builder.py> [arguments]")
     builder=pathlib.Path(sys.argv[1]).resolve()
@@ -467,15 +640,21 @@ def main():
     snapshot_dir=pathlib.Path(".upstream-snapshots")/f"{safe}-{run_id}"
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
     urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records)
+    validated = False
     try:
         sys.argv=[str(builder),*sys.argv[2:]]
         runpy.run_path(str(builder),run_name="__main__")
         validate_build(builder.name, snapshot_dir, records)
+        report = json.loads((snapshot_dir / "validation-report.json").read_text(encoding="utf-8"))
+        durable = write_durable_manifest(builder.name, snapshot_dir, records, report)
+        validated = True
+        print(f"Durable source manifest written: {durable.relative_to(pathlib.Path.cwd())}")
     finally:
         urllib.request.urlopen=original; sys.argv=original_argv
         manifest={"schema_version":1,"workflow":workflow,"run_id":run_id,
             "git_sha":os.environ.get("GITHUB_SHA"),
             "captured_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
+            "build_and_validation_passed":validated,
             "response_count":len(records),"responses":records}
         snapshot_dir.mkdir(parents=True,exist_ok=True)
         (snapshot_dir/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
