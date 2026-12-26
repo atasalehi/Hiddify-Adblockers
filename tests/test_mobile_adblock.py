@@ -57,6 +57,26 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(domains, {"blocked.example.org"})
         self.assertGreaterEqual(ignored, 1)
 
+    def test_mobile_push_services_are_excluded_but_abp_exceptions_are_kept(self):
+        source = (
+            "0.0.0.0 ads.example.com fcm.googleapis.com\\n"
+            "||googleapis.com^\\n"
+            "||push.apple.com^\\n"
+            "@@||fcm.googleapis.com^\\n"
+            "other.example.com\\n"
+        )
+        domains, _ = mobile.parse(source)
+        self.assertEqual(domains, {"ads.example.com", "other.example.com"})
+
+        preserved, removed = mobile.preserve_source_for_txt(source)
+        self.assertIn("0.0.0.0 ads.example.com", preserved)
+        self.assertIn("@@||fcm.googleapis.com^", preserved)
+        self.assertIn("other.example.com", preserved)
+        self.assertNotIn("||googleapis.com^", preserved)
+        self.assertNotIn("||push.apple.com^", preserved)
+        self.assertNotIn("fcm.googleapis.com", preserved.splitlines()[0])
+        self.assertEqual(removed, 3)
+
     def test_acceptable_ads_source_is_not_part_of_mobile_blocklist(self):
         ids = {source_id for source_id, _url in mobile.SOURCES}
         self.assertNotIn("abp-acceptable-ads", ids)
