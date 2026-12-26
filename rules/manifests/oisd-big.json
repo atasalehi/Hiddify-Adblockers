@@ -10,17 +10,17 @@
       {
         "id": "oisd-big",
         "url": "https://big.oisd.nl",
-        "bytes": 4912403,
-        "sha256": "16677571d31bc0df3313d60bdbabce086d03746ed146b4edc150f0a6fcf82348",
-        "line_count": 218272,
-        "nonempty_lines": 218271,
-        "unique_nonempty_lines": 218271,
+        "bytes": 4914182,
+        "sha256": "75874ff5515886b679e31228f9949e715ddfb5e718c8a4d3324f9f8c5f7b594c",
+        "line_count": 218438,
+        "nonempty_lines": 218437,
+        "unique_nonempty_lines": 218437,
         "duplicate_nonempty_lines": 0
       }
     ],
     "quality_metrics": {
       "source_count": 1,
-      "total_nonempty_source_lines": 218271,
+      "total_nonempty_source_lines": 218437,
       "total_duplicate_source_lines": 0,
       "dns_overlap": {
         "status": "not_applicable",
@@ -34,7 +34,7 @@
   },
   "quality_metrics": {
     "source_count": 1,
-    "total_nonempty_source_lines": 218271,
+    "total_nonempty_source_lines": 218437,
     "total_duplicate_source_lines": 0,
     "dns_overlap": {
       "status": "not_applicable",
@@ -48,15 +48,15 @@
     },
     "srs_domain_parity": {
       "status": "exact_reproducible_binary",
-      "parsed_rule_count": 218260,
-      "bytes": 1688692,
-      "sha256": "f1555c3905a3f89a117734457ff0d4cffc948df658f4cc9bcdbf819e8b617a9a"
+      "parsed_rule_count": 218426,
+      "bytes": 1689114,
+      "sha256": "bd0851dd96d8fbef38fc8fa75c8de758b012a93923e8aa35b1c1b74400cd6103"
     },
     "outputs": [
       {
         "path": "rules/oisd-big.srs",
-        "bytes": 1688692,
-        "sha256": "f1555c3905a3f89a117734457ff0d4cffc948df658f4cc9bcdbf819e8b617a9a"
+        "bytes": 1689114,
+        "sha256": "bd0851dd96d8fbef38fc8fa75c8de758b012a93923e8aa35b1c1b74400cd6103"
       }
     ]
   }
