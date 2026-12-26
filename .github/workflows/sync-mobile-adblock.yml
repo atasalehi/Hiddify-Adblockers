@@ -1,5 +1,5 @@
 name: Sync Mobile Adblock
-# Trigger a fresh upstream snapshot and rebuild after the EasyList drift audit.
+# Refresh upstream snapshot and regenerate Mobile Adblock TXT/SRS plus its pinned manifest.
 
 on:
   workflow_dispatch:
