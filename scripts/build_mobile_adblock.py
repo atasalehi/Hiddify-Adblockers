@@ -93,7 +93,7 @@ def fetch(name: str, url: str) -> str:
     separator = "&" if "?" in url else "?"
     request_url = f"{url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
     request = urllib.request.Request(
-        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
+        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.1"}
     )
     for attempt in range(1, 5):
         try:
