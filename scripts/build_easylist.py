@@ -18,7 +18,6 @@ from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
 FINAL_SRS_OUT = ROOT / "rules/easylist.srs"
 FINAL_TXT_OUT = ROOT / "rules/easylist.txt"
-FINAL_RAW_OUT = ROOT / "rules/easylist-upstream.txt"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".easylist-stage-", dir=ROOT / "rules")
 STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 RAW_OUT = STAGE_DIR / "easylist-upstream.txt"
