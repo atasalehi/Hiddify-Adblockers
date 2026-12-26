@@ -34,32 +34,52 @@ PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule", "justvanblo
 ABP_NETWORK_RULE = re.compile(r"^\|\|([^\s^$*]+)\^", re.IGNORECASE)
 
 def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
+    """Preserve upstream lines verbatim except designated notification rules."""
     if source_id not in PUSH_FILTERED_SOURCE_IDS:
-        return content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n", 0
-    kept = []
+        return content, 0
+
+    kept: list[str] = []
     removed = 0
-    for raw in content.splitlines():
-        line = raw.strip()
-        match = ABP_NETWORK_RULE.match(line)
+    for raw_line in content.splitlines(keepends=True):
+        line = raw_line.rstrip("\r\n")
+        stripped = line.strip()
+        match = ABP_NETWORK_RULE.match(stripped)
         if match and blocks_push_service_domain(match.group(1)):
             removed += 1
             continue
-        fields = line.split()
+
+        before_comment, marker, comment = line.partition("#")
+        fields = before_comment.split()
         if len(fields) >= 2:
             try:
                 ipaddress.ip_address(fields[0])
-                safe = [domain for domain in fields[1:] if not blocks_push_service_domain(domain)]
-                removed += len(fields[1:]) - len(safe)
-                if safe:
-                    kept.append(fields[0] + " " + " ".join(safe))
-                continue
             except ValueError:
                 pass
+            else:
+                candidates = fields[1:]
+                safe = [
+                    domain for domain in candidates
+                    if not blocks_push_service_domain(domain)
+                ]
+                removed += len(candidates) - len(safe)
+                if len(safe) == len(candidates):
+                    kept.append(raw_line)
+                elif safe:
+                    newline = raw_line[len(line):]
+                    leading = line[:len(line) - len(line.lstrip())]
+                    suffix = marker + comment if marker else ""
+                    kept.append(
+                        leading + fields[0] + " " + " ".join(safe)
+                        + suffix + newline
+                    )
+                continue
+
         if len(fields) == 1 and valid_domain(fields[0]) and blocks_push_service_domain(fields[0]):
             removed += 1
             continue
-        kept.append(raw)
-    return "\n".join(kept).rstrip() + "\n", removed
+        kept.append(raw_line)
+
+    return "".join(kept), removed
 
 def parse_source(content: str, source_id: str) -> tuple[set[str], int]:
     domains, ignored = parse(content)
