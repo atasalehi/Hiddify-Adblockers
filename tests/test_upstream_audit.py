@@ -15,6 +15,7 @@ class UBlockInventoryAuditTests(unittest.TestCase):
         response = mock.MagicMock()
         response.__enter__.return_value = response
         response.__exit__.return_value = False
+        response.status = 200
         response.read.return_value = json.dumps({
             "truncated": False,
             "tree": [{"type": "blob", "path": "filters/core.txt"}],
