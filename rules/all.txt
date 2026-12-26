@@ -222589,11 +222589,11 @@ ad.broadstreetads.com
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612261537
+! Version: 202612261612
 ! Title: EasyList
-! Last modified: 26 Dec 2026 15:37 UTC
+! Last modified: 26 Dec 2026 16:12 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 19a815f2060d1a843295f1b28729ce8913a3f1a0
+! Commit: af5b13c068d118fa59c98f5ba95003321ca3a8b6
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -247728,6 +247728,7 @@ browsershots.org#@#.advert_area
 ||damasksnunship.qpon^
 ||damedamehoy.xyz^
 ||damericantpast.org^
+||dammedacetals.com^
 ||dammishdoormen.shop^
 ||dammishgramper.com^
 ||damnerfussier.cfd^
@@ -248894,6 +248895,7 @@ browsershots.org#@#.advert_area
 ||dltawrvjtzizg.site^
 ||dlvakopvbuiwi.website^
 ||dlvqttjsamdol.online^
+||dlvrbewxwyrjh.site^
 ||dlvtovzizpsie.online^
 ||dlwmkldaebzds.website^
 ||dlwrdwlinolah.space^
@@ -255970,6 +255972,7 @@ browsershots.org#@#.advert_area
 ||hellingaliment.com^
 ||helltraffic.com^
 ||heloeflitch.click^
+||helosisnautics.com^
 ||helpfulmusic.biz^
 ||helpsmuermo.com^
 ||helvellreest.com^
@@ -260078,6 +260081,7 @@ browsershots.org#@#.advert_area
 ||kagdqaxcvkjsm.website^
 ||kagonst.com^
 ||kahblkqxbjscd.website^
+||kahedvnialqdb.space^
 ||kahenyptedkzt.website^
 ||kahrucmzafqan.online^
 ||kahzlsujylqiqe.com^
@@ -262245,6 +262249,7 @@ browsershots.org#@#.advert_area
 ||liwmwijpufa.com^
 ||liwsgkgwjanzi.space^
 ||lixelrcsuiiis.site^
+||lixstcxabjzez.online^
 ||liylbxiozjhkg.online^
 ||liyzeqeyezorg.online^
 ||lizardvibrateencumbrance.com^
@@ -264229,6 +264234,7 @@ browsershots.org#@#.advert_area
 ||mmdcokadaklfg.website^
 ||mmddervkdtpae.website^
 ||mmentorapp.com^
+||mmfarauan.com^
 ||mmfmfputtadfl.space^
 ||mmfykwayhgftt.space^
 ||mmgzxnkwgjpnx.space^
@@ -265076,6 +265082,7 @@ browsershots.org#@#.advert_area
 ||mythad.com^
 ||mythings.com^
 ||mythusaptera.cfd^
+||mytnshqoebesv.site^
 ||mytsyoisjverr.space^
 ||myuaxrapewxas.online^
 ||myupbbotesmna.website^
@@ -268871,6 +268878,7 @@ browsershots.org#@#.advert_area
 ||pelagrageotaxysehyo.cfd^
 ||pelewrappen.com^
 ||pelliancalmato.com^
+||pellianstuff.com^
 ||pellilecanthusrumples.qpon^
 ||peltaedepulse.click^
 ||peltishpushful.com^
@@ -271385,6 +271393,7 @@ browsershots.org#@#.advert_area
 ||qobfocmmyhbaw.space^
 ||qobpndboehbrn.online^
 ||qoclick.com^
+||qocmpfmniopzq.online^
 ||qodqynakgsfho.space^
 ||qodvvsjijuxel.space^
 ||qoebdgzpnonpu.online^
@@ -276766,6 +276775,7 @@ browsershots.org#@#.advert_area
 ||sulkweapon.com^
 ||sullanwashaki.com^
 ||sulqwycuvqpa.in^
+||sumachkupper.com^
 ||sumatrasyringe.click^
 ||sumcdmkbznict.site^
 ||sumevkazgqtpz.website^
@@ -278391,6 +278401,7 @@ browsershots.org#@#.advert_area
 ||toolpreoccupy.com^
 ||toolsorganized.com^
 ||tooniboy.com^
+||toonimmersestrial.cyou^
 ||toonsnylons.com^
 ||tootersdarwin.com^
 ||tootersilysia.com^
