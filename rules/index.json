@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "repository": "atasalehi/Hiddify-Adblockers",
+  "generated_by": "maintained source inventory",
+  "artifacts": [
+    {
+      "path": "rules/adguard.txt",
+      "format": "txt",
+      "description": "AdGuard filter rules",
+      "source_count": 4,
+      "source_config": "config/sources/adguard.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/adguard.txt"
+    },
+    {
+      "path": "rules/adguard.srs",
+      "format": "srs",
+      "description": "sing-box AdGuardDomain binary rule-set",
+      "source_count": 4,
+      "source_config": "config/sources/adguard.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/adguard.srs"
+    },
+    {
+      "path": "rules/easylist.txt",
+      "format": "txt",
+      "description": "ABP subscription source",
+      "source_count": 1,
+      "source_config": "config/sources/easylist.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist.txt"
+    },
+    {
+      "path": "rules/easylist.srs",
+      "format": "srs",
+      "description": "sing-box binary domain rule-set",
+      "source_count": 1,
+      "source_config": "config/sources/easylist.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist.srs"
+    },
+    {
+      "path": "rules/goodbyeads.srs",
+      "format": "srs",
+      "description": "sing-box binary domain rule-set",
+      "source_count": 1,
+      "source_config": "config/sources/goodbyeads.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/goodbyeads.srs"
+    },
+    {
+      "path": "rules/hagezi.txt",
+      "format": "txt",
+      "description": "Merged AdGuard-compatible source rules",
+      "source_count": 6,
+      "source_config": "config/sources/hagezi.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/hagezi.txt"
+    },
+    {
+      "path": "rules/hagezi.srs",
+      "format": "srs",
+      "description": "sing-box AdGuardDomain binary rule-set",
+      "source_count": 6,
+      "source_config": "config/sources/hagezi.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/hagezi.srs"
+    },
+    {
+      "path": "rules/mobile-adblock.txt",
+      "format": "txt",
+      "description": "Source-attributed mobile blocklist rules",
+      "source_count": 26,
+      "source_config": "config/sources/mobile-adblock.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.txt"
+    },
+    {
+      "path": "rules/mobile-adblock.srs",
+      "format": "srs",
+      "description": "sing-box binary domain rule-set",
+      "source_count": 26,
+      "source_config": "config/sources/mobile-adblock.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.srs"
+    },
+    {
+      "path": "rules/mobile-allowlist.txt",
+      "format": "txt",
+      "description": "ABP exception rules only; do not use as a DNS blocklist",
+      "source_count": 1,
+      "source_config": "config/sources/mobile-allowlist.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-allowlist.txt"
+    },
+    {
+      "path": "rules/oisd-big.srs",
+      "format": "srs",
+      "description": "sing-box AdGuardDomain binary rule-set",
+      "source_count": 1,
+      "source_config": "config/sources/oisd-big.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/oisd-big.srs"
+    },
+    {
+      "path": "rules/shadowwhisperer.txt",
+      "format": "txt",
+      "description": "Source-attributed Ads and Tracking categories",
+      "source_count": 2,
+      "source_config": "config/sources/shadowwhisperer.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/shadowwhisperer.txt"
+    },
+    {
+      "path": "rules/shadowwhisperer.srs",
+      "format": "srs",
+      "description": "sing-box binary domain rule-set",
+      "source_count": 2,
+      "source_config": "config/sources/shadowwhisperer.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/shadowwhisperer.srs"
+    },
+    {
+      "path": "rules/ublockorigin.txt",
+      "format": "txt",
+      "description": "All recursive upstream filters/*.txt files",
+      "source_count": null,
+      "source_count_policy": "All recursively discovered upstream TXT files under filters/",
+      "source_config": "config/sources/ublockorigin.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.txt"
+    },
+    {
+      "path": "rules/ublockorigin.srs",
+      "format": "srs",
+      "description": "sing-box binary supported DNS-domain subset",
+      "source_count": null,
+      "source_count_policy": "All recursively discovered upstream TXT files under filters/",
+      "source_config": "config/sources/ublockorigin.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.srs"
+    }
+  ]
+}

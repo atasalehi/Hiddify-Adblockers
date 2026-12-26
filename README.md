@@ -65,15 +65,15 @@ The builder checks out the configured uBlock Origin uAssets repository and recur
 - `rules/ublockorigin.txt` — merged filter content from all discovered recursive TXT files, preserving source lines and duplicates.
 - `rules/ublockorigin.srs` — binary sing-box rule-set containing only supported DNS domain rules.
 
-Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. If a future upstream revision contains no DNS-convertible rules, TXT is still published and the previous SRS is preserved. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
+Cosmetic, procedural, scriptlet, exception, resource-specific, and other non-DNS rules remain in TXT and are not misrepresented as DNS rules in SRS. If a future upstream revision contains no DNS-convertible rules, the build fails closed and does not publish a new TXT beside a stale SRS. GitHub Actions checks upstream every two hours and supports manual runs through **Actions → Sync uBlock Origin uAssets → Run workflow**.
 
 ## Validation
 
-The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. TXT builders retain unsupported/non-DNS source entries for inspection; only explicitly documented exclusions are applied: mobile push endpoints are excluded only by EasyList, ShadowWhisperer, and the explicitly designated Mobile Adblock sources; the embedded AdBlockID section is excluded from AdGuard. Duplicate active rules are retained in AdGuard and uBlock Origin TXT outputs rather than silently discarded. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, HaGeZi and OISD Big use the official `sing-box rule-set convert --type adguard` path. EasyList, GoodbyeAds, Mobile Adblock, ShadowWhisperer and uBlock Origin are normalized to sing-box rule-set JSON and compiled with `sing-box rule-set compile`. The official AdGuard converter supports a documented subset of AdGuard DNS Filter syntax; it is not a complete browser filtering engine.
+The workflows reject failed downloads, HTML/error responses, and missing or empty staged outputs. The YAML source configuration is parsed with pinned PyYAML rather than a line-oriented parser. Build workflows pin the Go toolchain, sing-box CLI version and GitHub Actions to immutable action commit SHAs. They do not impose minimum byte-size or rule-count thresholds: a small source with valid rules is accepted. TXT builders retain unsupported/non-DNS source entries for inspection; only explicitly documented exclusions are applied: mobile push endpoints are excluded only by EasyList, ShadowWhisperer, and the explicitly designated Mobile Adblock sources; the embedded AdBlockID section is excluded from AdGuard. Duplicate active rules are retained in AdGuard and uBlock Origin TXT outputs rather than silently discarded. A source with no DNS-convertible rules can still contribute to TXT; builders that require an SRS-only result fail safely rather than publishing an empty replacement. HaGeZi uses the official `sing-box rule-set convert --type adguard` converter. AdGuard, HaGeZi and OISD Big use the official `sing-box rule-set convert --type adguard` path. EasyList, GoodbyeAds, Mobile Adblock, ShadowWhisperer and uBlock Origin are normalized to sing-box rule-set JSON and compiled with `sing-box rule-set compile`. The official AdGuard converter supports a documented subset of AdGuard DNS Filter syntax; it is not a complete browser filtering engine.
 
 ## Upstream attribution
 
-All source lists remain attributed to their respective upstream projects and licenses:
+All source lists remain attributed to their respective upstream projects. Source URLs and the current license-verification status are documented in [`docs/SOURCE_ATTRIBUTION.md`](docs/SOURCE_ATTRIBUTION.md). A public URL or a repository listing is not, by itself, evidence of a permissive license; licenses must be verified at each upstream.
 
 - HaGeZi: https://github.com/hagezi/dns-blocklists
 - HaGeZi license: https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
@@ -83,21 +83,38 @@ All source lists remain attributed to their respective upstream projects and lic
 
 ## Mobile Adblock
 
-Twenty-seven mobile-focused upstream sources are merged into two generated outputs:
+Twenty-six mobile-focused upstream blocklist sources are merged into two generated outputs:
 
 - `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
 - `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList and ABP anti-circumvention/acceptable-ads filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList and ABP anti-circumvention filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The Acceptable Ads exception list is intentionally excluded from this blocklist and published separately as `rules/mobile-allowlist.txt`. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`; the current blocklist source count is 26. A durable `rules/manifests/mobile-adblock.json` records source hashes, line counts, per-source DNS-domain counts and overlap metrics. The same manifest approach is used for the other collections.
 
 The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Existing mobile sources retain their established notification rules. For the three designated aggregated sources X-O-R-R-O Mobile Ads, AWAvenue Ads Rule, and justvanbloom appads only, known mobile push-delivery endpoints and parent-domain rules that could block them are excluded from both TXT and SRS. These source-scoped exclusions include FCM, APNs, WNS, Xiaomi/OPPO/vivo/Huawei push, OneSignal, Pushwoosh, JPush, Umeng, TPNS, and selected MIUI notification hosts; they cannot guarantee compatibility with every app-specific notification provider. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
 
+## Mobile Allowlist
+
+ABP exception rules from the Acceptable Ads subscription are kept separate from blocklists:
+
+- `rules/mobile-allowlist.txt` — source-attributed ABP exception rules only.
+- No SRS is generated: allowlist semantics must not be converted into DNS blocking rules.
+- The builder rejects active non-exception rules and publishes only after validating that all active entries begin with `@@`.
+
+The source is defined in `config/sources/mobile-allowlist.yaml` and synced by **Actions → Sync Mobile Allowlist** every two hours. Do not merge this file into a blocking rule-set.
 
 ## انتشار امن و آزمون سازگاری SRS
 
 - انتشار چند خروجی با journal پایدار و نسخه‌های پشتیبان در همان پوشه انجام می‌شود. اگر پردازش وسط جایگزینی قطع شود، اجرای بعدی پیش از انتشار جدید، خروجی‌های نسل قبلی را بازیابی می‌کند. این روش **بازیابی‌پذیری پس از crash** را فراهم می‌کند؛ جایگزینی چند نام فایل مستقل در فایل‌سیستم، از نظر مشاهده هم‌زمان، یک عملیات اتمیک گروهی نیست.
-- Workflow جداگانهٔ `Validate SRS compatibility` هر هشت فایل SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.10 آزمایش می‌کند. این Workflow با تغییر خروجی‌های SRS، اسکریپت‌های سازنده یا تنظیمات منابع نیز اجرا می‌شود.
+- Workflow جداگانهٔ `Validate SRS compatibility` هر هشت فایل SRS را با بارگذاری واقعی در sing-box نسخه‌های 1.10.0 تا 1.14.11 و دو build دقیق از fork رسمی Hiddify (Core v6.2.1 و commit فعلی Core main) آزمایش می‌کند. این Workflow با تغییر خروجی‌های SRS، اسکریپت‌های سازنده یا تنظیمات منابع نیز اجرا می‌شود.
 - فایل‌های ساخته‌شده با مبدل AdGuard با `sing-box check` بارگذاری می‌شوند؛ برای این فایل‌ها decompile اجباری نیست، چون sing-box نمی‌تواند AdGuardDomain را به JSON برگرداند.
 - فایل‌های Rule Set معمولی علاوه بر بارگذاری، decompile و از نظر وجود قواعد بررسی می‌شوند.
 - قبولی Build یا آزمون decompile، اثبات‌کنندهٔ رفتار مسدودسازی در تمام نسخه‌ها و سیستم‌عامل‌های Hiddify نیست. برای تأیید رفتاری کامل، باید نسخهٔ دقیق Hiddify/Core روی دستگاه واقعی اجرا و درخواست‌های DNS و نتیجهٔ مسدودسازی آزموده شوند.
+
+## Published index and releases
+
+- `rules/index.json` lists every generated TXT/SRS artifact, format, source configuration and source count.
+- `rules/manifests/*.json` contains per-build upstream hashes, exact output hashes, converter version, and available quality/overlap metrics.
+- Pushing a `v*` tag creates a GitHub Release containing all published TXT/SRS files, the output index and source manifests.
+
+Generated artifacts and manifests are committed to `main`; do not edit them manually.
