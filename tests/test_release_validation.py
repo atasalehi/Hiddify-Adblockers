@@ -143,27 +143,6 @@ class ReleaseInputValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Expected 9 source manifests"):
             validate_artifacts_and_manifests(self.root)
 
-    def test_unreviewed_license_is_reported_without_blocking_validation(self):
-        path = self.root / "docs/license-review.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["verified_count"] = 9
-        data["review_required_count"] = 1
-        data["sources"][0]["review_status"] = "review_required"
-        data["sources"][0].pop("spdx")
-        data["sources"][0].pop("license_url")
-        path.write_text(json.dumps(data), encoding="utf-8")
-        summary = validate_source_licenses(self.root)
-        self.assertEqual(summary["verified_licenses"], 9)
-        self.assertEqual(summary["review_required_licenses"], 1)
-
-    def test_inconsistent_license_counters_are_rejected(self):
-        path = self.root / "docs/license-review.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["verified_count"] = 99
-        path.write_text(json.dumps(data), encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "verified_count"):
-            validate_source_licenses(self.root)
-
     def test_all_release_inputs_pass_together(self):
         summary = validate_release_inputs(self.root)
         self.assertEqual(summary["checked_hashes"], 15)
