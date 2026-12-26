@@ -1,5 +1,5 @@
 name: Audit live upstream sources
-# Audit after the mirror wave, with a bounded wait for any delayed sync/build publication.
+# Full repository audit: wait for mirror publication, then verify live upstream hashes.
 on:
   workflow_dispatch:
   push:
