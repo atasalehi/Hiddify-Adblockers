@@ -1,7 +1,7 @@
 name: Validate SRS compatibility
 
 # Validate the committed SRS files at the event revision across supported engines.
-# This matrix validates the final post-refresh SRS outputs after the latest Mobile Adblock refresh.
+# This matrix validates every committed SRS output, including the project-wide aggregate.
 
 on:
   workflow_dispatch:
@@ -127,6 +127,7 @@ jobs:
           mkdir -p srs-decompiled
           files=(
             rules/adguard.srs
+            rules/all.srs
             rules/easylist.srs
             rules/goodbyeads.srs
             rules/hagezi.srs
@@ -135,7 +136,7 @@ jobs:
             rules/shadowwhisperer.srs
             rules/ublockorigin.srs
           )
-          test "${#files[@]}" -eq 8
+          test "${#files[@]}" -eq 9
           for file in "${files[@]}"; do
             test -s "$file"
             config="$(mktemp --suffix=.json)"
