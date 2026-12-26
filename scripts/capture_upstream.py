@@ -200,6 +200,15 @@ def audit_txt_parity(
         pairs = module.SOURCES
         if len(pairs) != len(contents):
             raise RuntimeError("Mobile Adblock snapshot count differs from configured source count")
+        # The embedded EasyList must be the exact decoded canonical snapshot
+        # published by the standalone EasyList sync, not a second live fetch.
+        for (source_id, _url), content in zip(pairs, contents):
+            if source_id == "easylist":
+                raw_snapshot = root / "rules/easylist-upstream.txt"
+                if not raw_snapshot.is_file():
+                    raise RuntimeError("Mobile Adblock requires the canonical EasyList upstream snapshot")
+                canonical = raw_snapshot.read_text(encoding="utf-8-sig")
+                _require_exact_text(content, canonical, "Mobile embedded EasyList canonical snapshot")
         sections = []
         for (source_id, url), content in zip(pairs, contents):
             # Mobile Adblock now preserves each upstream source verbatim in TXT.
