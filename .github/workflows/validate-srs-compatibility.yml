@@ -113,7 +113,10 @@ jobs:
       - name: Select exact Hiddify fork revision
         if: matrix.engine == 'hiddify'
         working-directory: hiddify-sing-box
-        run: git checkout --detach "${{ matrix.ref }}"
+        run: |
+          git checkout --detach "${{ matrix.ref }}"
+          git submodule sync --recursive
+          git submodule update --init --recursive
 
       - name: Build Hiddify sing-box fork CLI
         if: matrix.engine == 'hiddify'
