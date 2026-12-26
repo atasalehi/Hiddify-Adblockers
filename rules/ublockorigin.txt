@@ -47100,7 +47100,7 @@ vidhigh-play.com,vidhigh-player.com,vidhigh-embed.com,vidhigh-stream.com##+js(js
 icy-veins.com##+js(set-local-storage-item, fs.cdi, 0)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/36049
-vidsrc.mov##+js(aopw, LieDetector)
+press4tv.st,push2play.st,vidsrc.mov##+js(aopw, LieDetector)
 embedbandit.com##+js(nowoif, _blank)
 player.vidmario.net,vidrock.net##+js(trusted-suppress-native-method, TextEncoder.prototype.encode, /^G2[5-7]\|\d{10}$/)
 ||cozygelato.com^
@@ -72915,10 +72915,6 @@ link.snipcash.com##+js(rmnt, script, /urlPC|popunderShown|window\.open/)
 link.snipcash.com##+js(set, go_popup, {})
 link.snipcash.com##+js(set, blurred, false)
 ||wimsedas.xyz^$popup
-
-! https://github.com/uBlockOrigin/uAssets/issues/34674
-||zmfcxr.srnky.com^
-||srnky.com/u1710i/polyfill.
 
 ! https://fileroy.com/BnkmWjgqGR0y/file
 @@||fileroy.com/assets/$script,1p
