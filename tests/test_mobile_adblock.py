@@ -202,6 +202,18 @@ class MobileAdblockTests(unittest.TestCase):
         for blocked in ("pushwoosh.com", "register.xmpush.xiaomi.com", "fcm.googleapis.com"):
             self.assertNotIn(blocked, preserved)
 
+    def test_justvanbloom_appads_excludes_push_from_txt_and_srs(self):
+        source_id = "justvanbloom-appads"
+        source = "ads.example.com\\npushwoosh.com\\nuop.umeng.com\\n||ads.example.org^\\n"
+        domains, _ = mobile.parse_source(source, source_id)
+        self.assertEqual(domains, {"ads.example.com", "ads.example.org"})
+        preserved, removed = mobile.preserve_source_for_txt(source, source_id)
+        self.assertEqual(removed, 2)
+        self.assertIn("ads.example.com", preserved)
+        self.assertIn("ads.example.org", preserved)
+        self.assertNotIn("pushwoosh.com", preserved)
+        self.assertNotIn("uop.umeng.com", preserved)
+
     def test_existing_mobile_sources_keep_original_notification_rules(self):
         source = "fcm.googleapis.com\n||push.apple.com^\n"
         domains, _ = mobile.parse_source(source, "adaway")
