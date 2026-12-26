@@ -5,29 +5,29 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T20:34:57.778787+00:00",
+  "generated_at": "2026-12-26T20:36:18.967210+00:00",
   "upstream": {
     "sources": [
       {
         "id": "adguard",
         "kind": "repository_artifact",
         "path": "rules/adguard.txt",
-        "bytes": 5399832,
-        "sha256": "c93af130fcd98cccf32f2b90236a79da4ce51d81e0e168a37712c7976e42e932"
+        "bytes": 5400381,
+        "sha256": "8b65e008a21532904944e4a35c6f61b25bd5e76e7e25ef51647b622a752fc02d"
       },
       {
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2242517,
-        "sha256": "e785342953c8b711a2ef080fe671ee29d646586ac9522496176f8ec9faae45d6"
+        "bytes": 2243111,
+        "sha256": "df4ddd8b345a1389aa826b98bed6d2585e9faa17e3f2e943ea52ea519006e2eb"
       },
       {
         "id": "hagezi",
         "kind": "repository_artifact",
         "path": "rules/hagezi.txt",
-        "bytes": 13532943,
-        "sha256": "d2b6621d67247c8e12221d8a77180b01190e7930eccb941de82379135021dae5"
+        "bytes": 13545977,
+        "sha256": "09f2d7198076e2c77eab895fc56ae1b3b70714fa8c2527871a5422be0dd412ff"
       },
       {
         "id": "mobile-adblock",
@@ -47,8 +47,8 @@
         "id": "ublockorigin",
         "kind": "repository_artifact",
         "path": "rules/ublockorigin.txt",
-        "bytes": 4409298,
-        "sha256": "6cdf3af5408bcac0aac69ac1013e0909419c17789facf9ce9bef4f51d14934d1"
+        "bytes": 4408106,
+        "sha256": "dd06ef9c102eb9adfe6552b8d427dbc49bf90422493179f5b44a4d8d1de7b31a"
       },
       {
         "id": "goodbyeads",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990060,
-    "srs_parsed_rule_count": 989342,
+    "dns_candidate_lines": 990810,
+    "srs_parsed_rule_count": 990092,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74146145,
-        "sha256": "68334becfbb81ad7ef6bf9e4505c04d485420f1192c26e3cb617eb1fc4898a7b"
+        "bytes": 74159130,
+        "sha256": "518ad5187d53da374afea45c031cf73277110c3b8a9990abeb5caa164834e7a8"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7419207,
-        "sha256": "f703c453754781a666e553c417a4cd36db6b23af0be83159e136cb7ae6f39a34"
+        "bytes": 7426201,
+        "sha256": "0bdce1f7df9235a3cb09a7c748d8b26c322badf224cfa4be9703e7e666e5a3e4"
       }
     ]
   }
