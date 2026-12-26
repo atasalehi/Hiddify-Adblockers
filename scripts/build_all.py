@@ -42,6 +42,7 @@ LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", "
 COSMETIC_MARKERS = ("##", "#@#", "#$#", "#?#", "#%#", "#$#")
 ABP_EXACT = re.compile(r"^\|\|([^\s^$*]+)\^$", re.IGNORECASE)
 UBO_EXACT = re.compile(r"^\|\|([^\s^$*]+)\^(?:\$all)?$", re.IGNORECASE)
+MOBILE_ABP_EXACT = re.compile(r"^\|\|([^\s^$*]+)\^(?:\$important)?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
@@ -131,7 +132,7 @@ def mobile_dns_rules(content: str) -> list[str]:
                 add_domain_rule(rules, candidate)
                 if len(rules) > before:
                     continue
-        match = ABP_EXACT.fullmatch(line)
+        match = MOBILE_ABP_EXACT.fullmatch(line)
         if match:
             add_domain_rule(rules, match.group(1))
     return rules
