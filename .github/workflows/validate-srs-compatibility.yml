@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - "rules/*.srs"
+      - "rules/index.json"
       - "scripts/build_*.py"
       - "scripts/adguard_convert.py"
       - "scripts/source_config.py"
