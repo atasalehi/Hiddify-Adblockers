@@ -1,4 +1,5 @@
 name: Mobile Adblock
+# Trigger live upstream refresh after detected source drift (2026-12-26).
 output:
   srs: rules/mobile-adblock.srs
   txt: rules/mobile-adblock.txt
