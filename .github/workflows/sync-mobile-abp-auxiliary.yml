@@ -1,4 +1,5 @@
 name: Sync Mobile ABP Auxiliary
+# Refresh upstream snapshot and regenerate the auxiliary TXT plus its pinned manifest.
 
 on:
   workflow_dispatch:
