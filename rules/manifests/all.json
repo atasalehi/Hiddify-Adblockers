@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T17:30:40.132897+00:00",
+  "generated_at": "2026-12-26T17:32:41.207433+00:00",
   "upstream": {
     "sources": [
       {
@@ -19,8 +19,8 @@
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2241694,
-        "sha256": "c472bff56d47e34956e618a3c57a5fdc3de20f43b041822e34a94b1048498ad0"
+        "bytes": 2242044,
+        "sha256": "d456926a7ba9ae610591946012288ae76c097d3a6859927819e1223eba2374d1"
       },
       {
         "id": "hagezi",
@@ -33,8 +33,8 @@
         "id": "mobile-adblock",
         "kind": "repository_artifact",
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31104863,
-        "sha256": "70e5c54da70e6111be48aea253a5d742ff2ad37e6faadc5d01191093ffb2f62b"
+        "bytes": 31105529,
+        "sha256": "e8de31f71c83eb82201e03e36e5e7d4e0b5537ed4b57a4e7338dbf8c8f32977f"
       },
       {
         "id": "shadowwhisperer",
@@ -47,8 +47,8 @@
         "id": "ublockorigin",
         "kind": "repository_artifact",
         "path": "rules/ublockorigin.txt",
-        "bytes": 4409245,
-        "sha256": "0d6889f330b9b56ab4b4865566327a1a4dfe26c293200f9501527149f5fe8da4"
+        "bytes": 4409298,
+        "sha256": "6cdf3af5408bcac0aac69ac1013e0909419c17789facf9ce9bef4f51d14934d1"
       },
       {
         "id": "goodbyeads",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990012,
-    "srs_parsed_rule_count": 989294,
+    "dns_candidate_lines": 990023,
+    "srs_parsed_rule_count": 989305,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74141416,
-        "sha256": "a64ed023059930eeca33229f84e9750f7f2495a0161c33e3abd5acdbb3864a12"
+        "bytes": 74142485,
+        "sha256": "07056eb31aed6d90e46eadd62398ffdb7b75a1ec03d280b04e778ce5b15901af"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418085,
-        "sha256": "ede0814d37c1904f11ef6cdbf9e6061600fbb2630064856a756c66bf7e2e2433"
+        "bytes": 7418812,
+        "sha256": "6b082551dc76b76ddd8f73d8ea1616f9b06ff6a7050d34d4d96c5eb5e5d05640"
       }
     ]
   }
