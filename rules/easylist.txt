@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612260959
+! Version: 202612261006
 ! Title: EasyList
-! Last modified: 26 Dec 2026 09:59 UTC
+! Last modified: 26 Dec 2026 10:06 UTC
 ! Expires: 4 days (update frequency)
-! Commit: d46a5a64633f173e5767bb525501bbfdd5ea1dbd
+! Commit: b18360f0da65fde3812f7edebd032b6c0486ca7b
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -39505,6 +39505,7 @@ browsershots.org#@#.advert_area
 ||limenturmut.qpon^
 ||limetreeloadherself.com^
 ||limiestsewseaghan.cfd^
+||limitalense.click^
 ||limitationluck.com^
 ||limitationplumage.com^
 ||limitedquantity.pro^
@@ -50140,6 +50141,7 @@ browsershots.org#@#.advert_area
 ||retriedbow.cfd^
 ||retriertyromas.com^
 ||retrimpeters.com^
+||retripdrowsykerasin.cfd^
 ||retrodjeans.com^
 ||rettornrhema.com^
 ||retypedwormilsumbrose.cfd^
@@ -60732,6 +60734,7 @@ browsershots.org#@#.advert_area
 ||wpyhziiepacds.site^
 ||wpyirxebjtvdh.site^
 ||wpymvtahjqlxv.site^
+||wpzdhvhw.click^
 ||wqahdceczbxar.com^
 ||wqalnytxkurow.space^
 ||wqbghtlchfeir.online^
