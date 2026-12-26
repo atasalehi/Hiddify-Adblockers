@@ -21,7 +21,7 @@ ABP_COSMETIC_SEPARATORS = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@
 
 
 def _is_recognized_abp_filter(line: str) -> bool:
-    if line.startswith(("@@", "||", "|")):
+    if line.startswith(("@@", "||", "|", "*", "$")):
         return True
     if len(line) > 2 and line.startswith("/") and line.endswith("/"):
         return True
