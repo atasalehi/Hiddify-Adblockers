@@ -131,13 +131,13 @@
       {
         "id": "easylist",
         "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt",
-        "bytes": 2243418,
-        "sha256": "fcc4fe1958f3e9f271be74a4490e91710e19d4ea8df59211c62a57cb364cb3b6",
-        "line_count": 85982,
-        "nonempty_lines": 85982,
-        "unique_nonempty_lines": 85955,
+        "bytes": 2243443,
+        "sha256": "a58358f3ba9e1b51a93a364a195d9da3627630c964d4547097d0e9616ddc2c93",
+        "line_count": 85983,
+        "nonempty_lines": 85983,
+        "unique_nonempty_lines": 85956,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 51786
+        "dns_domain_count": 51787
       },
       {
         "id": "abp-anti-circumvention",
@@ -153,13 +153,13 @@
       {
         "id": "ultimate-ad-filter",
         "url": "https://filters.adavoid.org/ultimate-ad-filter.txt",
-        "bytes": 6317639,
-        "sha256": "5660134e08b297ba6616a10da512ce4bb9c050d3a8bed247015d82938f9cfadf",
-        "line_count": 145837,
-        "nonempty_lines": 145836,
-        "unique_nonempty_lines": 144944,
+        "bytes": 6318192,
+        "sha256": "d13b7574dd03ac8b83661b8535542f260f0b69d49c8eb916248ba881e5f018ea",
+        "line_count": 145861,
+        "nonempty_lines": 145860,
+        "unique_nonempty_lines": 144968,
         "duplicate_nonempty_lines": 892,
-        "dns_domain_count": 66101
+        "dns_domain_count": 66125
       },
       {
         "id": "ultimate-privacy-filter",
@@ -296,12 +296,12 @@
     ],
     "quality_metrics": {
       "source_count": 26,
-      "total_nonempty_source_lines": 915428,
+      "total_nonempty_source_lines": 915453,
       "total_duplicate_source_lines": 1475,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 437306,
-        "aggregate_unique_domains": 233966,
-        "overlap_occurrences": 203340,
+        "sum_of_source_domain_counts": 437331,
+        "aggregate_unique_domains": 233967,
+        "overlap_occurrences": 203364,
         "unique_domains_by_source": {
           "adaway": 6538,
           "sandergit": 37,
@@ -314,9 +314,9 @@
           "spotify-opus-x": 622,
           "android-tracking": 80,
           "spotify-x0uid": 3778,
-          "easylist": 51786,
+          "easylist": 51787,
           "abp-anti-circumvention": 1441,
-          "ultimate-ad-filter": 66101,
+          "ultimate-ad-filter": 66125,
           "ultimate-privacy-filter": 120833,
           "ultimate-security-filter": 56,
           "runaque-google-ads-mobile": 33,
@@ -342,7 +342,7 @@
           "spotify-opus-x": 5,
           "android-tracking": 15,
           "spotify-x0uid": 3085,
-          "easylist": 52,
+          "easylist": 29,
           "abp-anti-circumvention": 489,
           "ultimate-ad-filter": 13525,
           "ultimate-privacy-filter": 2954,
@@ -367,7 +367,7 @@
           {
             "left": "easylist",
             "right": "ultimate-ad-filter",
-            "shared_domains": 51733
+            "shared_domains": 51757
           },
           {
             "left": "ios-regular-hosts",
@@ -444,12 +444,12 @@
   },
   "quality_metrics": {
     "source_count": 26,
-    "total_nonempty_source_lines": 915428,
+    "total_nonempty_source_lines": 915453,
     "total_duplicate_source_lines": 1475,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 437306,
-      "aggregate_unique_domains": 233966,
-      "overlap_occurrences": 203340,
+      "sum_of_source_domain_counts": 437331,
+      "aggregate_unique_domains": 233967,
+      "overlap_occurrences": 203364,
       "unique_domains_by_source": {
         "adaway": 6538,
         "sandergit": 37,
@@ -462,9 +462,9 @@
         "spotify-opus-x": 622,
         "android-tracking": 80,
         "spotify-x0uid": 3778,
-        "easylist": 51786,
+        "easylist": 51787,
         "abp-anti-circumvention": 1441,
-        "ultimate-ad-filter": 66101,
+        "ultimate-ad-filter": 66125,
         "ultimate-privacy-filter": 120833,
         "ultimate-security-filter": 56,
         "runaque-google-ads-mobile": 33,
@@ -490,7 +490,7 @@
         "spotify-opus-x": 5,
         "android-tracking": 15,
         "spotify-x0uid": 3085,
-        "easylist": 52,
+        "easylist": 29,
         "abp-anti-circumvention": 489,
         "ultimate-ad-filter": 13525,
         "ultimate-privacy-filter": 2954,
@@ -515,7 +515,7 @@
         {
           "left": "easylist",
           "right": "ultimate-ad-filter",
-          "shared_domains": 51733
+          "shared_domains": 51757
         },
         {
           "left": "ios-regular-hosts",
@@ -592,19 +592,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 233966,
-      "actual_domains": 233966
+      "expected_domains": 233967,
+      "actual_domains": 233967
     },
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31108489,
-        "sha256": "b68eaf91c947b3b41fa315157787761b1c37ebd95af6554c9f41b3e53b3cb31f"
+        "bytes": 31109067,
+        "sha256": "884d9cc63d2f23ebddfbd53840e77385320f7061847231f755e02afc722d7eaa"
       },
       {
         "path": "rules/mobile-adblock.srs",
-        "bytes": 2063918,
-        "sha256": "cbe80401a613b9727e8f9bc49cda0082cb143ffc9b955cdc6e9b049fe2fbeef6"
+        "bytes": 2063898,
+        "sha256": "e2f64ea4532bf1664bcb17e11b1c518bdd8f8ec5ca193ae60a1c087e4e61a1a2"
       }
     ]
   }
