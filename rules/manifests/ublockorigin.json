@@ -50,7 +50,7 @@
         "sha256": "52a3c6fa52fbf5017040489c49f5836a58b4ecbb97ef9aa0c3116bee75d4f393",
         "line_count": 6911,
         "nonempty_lines": 6367,
-        "dns_domain_count": 1055
+        "dns_domain_count": 1056
       },
       {
         "id": "experimental.txt",
@@ -238,15 +238,15 @@
       "total_nonempty_source_lines": 65457,
       "total_duplicate_source_lines": 0,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 1592,
-        "aggregate_unique_domains": 1586,
+        "sum_of_source_domain_counts": 1593,
+        "aggregate_unique_domains": 1587,
         "overlap_occurrences": 6,
         "unique_domains_by_source": {
           "annoyances-cookies.txt": 1,
           "annoyances-others.txt": 1,
           "annoyances.txt": 0,
           "badlists.txt": 0,
-          "badware.txt": 1055,
+          "badware.txt": 1056,
           "experimental.txt": 0,
           "filters-2020.txt": 9,
           "filters-2021.txt": 10,
@@ -273,7 +273,7 @@
           "annoyances-others.txt": 1,
           "annoyances.txt": 0,
           "badlists.txt": 0,
-          "badware.txt": 1050,
+          "badware.txt": 1051,
           "experimental.txt": 0,
           "filters-2020.txt": 9,
           "filters-2021.txt": 10,
@@ -324,15 +324,15 @@
     "total_nonempty_source_lines": 65457,
     "total_duplicate_source_lines": 0,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 1592,
-      "aggregate_unique_domains": 1586,
+      "sum_of_source_domain_counts": 1593,
+      "aggregate_unique_domains": 1587,
       "overlap_occurrences": 6,
       "unique_domains_by_source": {
         "annoyances-cookies.txt": 1,
         "annoyances-others.txt": 1,
         "annoyances.txt": 0,
         "badlists.txt": 0,
-        "badware.txt": 1055,
+        "badware.txt": 1056,
         "experimental.txt": 0,
         "filters-2020.txt": 9,
         "filters-2021.txt": 10,
@@ -359,7 +359,7 @@
         "annoyances-others.txt": 1,
         "annoyances.txt": 0,
         "badlists.txt": 0,
-        "badware.txt": 1050,
+        "badware.txt": 1051,
         "experimental.txt": 0,
         "filters-2020.txt": 9,
         "filters-2021.txt": 10,
@@ -407,8 +407,8 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 1586,
-      "actual_domains": 1586
+      "expected_domains": 1587,
+      "actual_domains": 1587
     },
     "outputs": [
       {
@@ -418,8 +418,8 @@
       },
       {
         "path": "rules/ublockorigin.srs",
-        "bytes": 18589,
-        "sha256": "3ccc2a928df3f5b06b5539d4a603aee2799ec1718876756071a9267d30488cf9"
+        "bytes": 18697,
+        "sha256": "1440d70ac18241712c9391daf188432457f9fe1a6763e652059d18f550f135ad"
       }
     ]
   }
