@@ -1,4 +1,5 @@
 name: HaGeZi
+# Refresh upstream snapshot after live audit drift (2026-12-27).
 output:
   txt: rules/hagezi.txt
   srs: rules/hagezi.srs
