@@ -69777,10 +69777,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: qJzErIEL55mkqKJeYLPh5g
-! Version: 202612260332
+! Checksum: h7m4aIee6vZbi69AcsaJGw
+! Version: 202612260342
 ! Title: EasyList
-! Last modified: 26 Dec 2026 03:32 UTC
+! Last modified: 26 Dec 2026 03:42 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -98716,6 +98716,7 @@ browsershots.org#@#.advert_area
 ||eweszlrjysczx.site^
 ||ewetrotreset.com^
 ||ewfashuomphim.website^
+||ewfhpdrzunywr.space^
 ||ewftroiauuftd.site^
 ||ewfyuviawtnqv.website^
 ||ewgnolruloumk.site^
@@ -113074,6 +113075,7 @@ browsershots.org#@#.advert_area
 ||noftclykhdllg.space^
 ||nofvbfkeaisfc.online^
 ||nogsdjlayhgfl.online^
+||nohdfuhouqyyd.space^
 ||nohowsankhya.com^
 ||noirepatin.com^
 ||noiseshilding.com^
