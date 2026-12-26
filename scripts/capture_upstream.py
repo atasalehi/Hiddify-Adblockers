@@ -120,7 +120,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         return {"status": "not_applicable", "reason": "source is published as SRS only"}
 
     module = _load_builder_module(builder_name)
-    actual = (root / txt_paths[builder_name]).read_text(encoding="utf-8")
+    actual = (root / txt_paths[builder_name]).read_bytes().decode("utf-8")
     contents = [
         (snapshot_dir / record["file"]).read_bytes().decode("utf-8-sig")
         for record in records
@@ -237,7 +237,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         with tempfile.TemporaryDirectory(prefix="ublock-audit-", dir=snapshot_dir) as temp:
             expected_path = pathlib.Path(temp) / "expected.txt"
             module.write_txt(file_contents, expected_path)
-            _require_exact_text(actual, expected_path.read_text(encoding="utf-8"), "uBlock Origin")
+            _require_exact_text(actual, expected_path.read_bytes().decode("utf-8"), "uBlock Origin")
         return {"status": "exact", "source_file_count": len(file_contents)}
 
     raise RuntimeError(f"No TXT parity auditor for {builder_name}")
