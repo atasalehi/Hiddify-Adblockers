@@ -588,8 +588,7 @@
   "validation": {
     "txt_parity": {
       "status": "exact",
-      "source_count": 26,
-      "excluded_push_entries": 0
+      "source_count": 26
     },
     "srs_domain_parity": {
       "status": "exact",
