@@ -81,7 +81,7 @@ class FailClosedSrsBuildTests(unittest.TestCase):
             patches, publish = self._redirect_outputs(build_shadowwhisperer, root, "shadow")
             with patches[0], patches[1], patches[2], patches[3], patches[4]:
                 with mock.patch.object(build_shadowwhisperer, "CATEGORIES", ["Ads"]), \
-                     mock.patch.object(build_shadowwhisperer, "fetch_category", return_value="fcm.googleapis.com\\n"), \
+                     mock.patch.object(build_shadowwhisperer, "fetch_category", return_value="fcm.googleapis.com\n"), \
                      self.assertRaisesRegex(RuntimeError, "after push-service exclusions"):
                     build_shadowwhisperer.main()
             publish.assert_not_called()
