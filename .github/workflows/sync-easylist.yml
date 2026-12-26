@@ -1,4 +1,5 @@
 name: Sync EasyList
+# Refresh upstream snapshot and regenerate TXT/SRS plus the pinned manifest.
 
 on:
   workflow_dispatch:
