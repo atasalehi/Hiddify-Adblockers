@@ -3,6 +3,7 @@ name: Audit live upstream sources
 # Post-refresh verification after the AdGuard mirror update.
 # Full repository audit: wait for mirror publication, then verify live upstream hashes.
 # Final parity audit after all refreshed mirrors and aggregate publication (2026-12-26).
+# Final post-aggregate parity audit (2026-12-26 18:00 UTC).
 on:
   workflow_dispatch:
   push:
