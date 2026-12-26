@@ -205,6 +205,8 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
             records.append({
                 "manifest": path.name,
                 "source_id": source.get("id", "unknown"),
+                "kind": source.get("kind"),
+                "path": source.get("path"),
                 "url": source.get("url"),
                 "expected_sha256": source.get("sha256"),
             })
@@ -214,6 +216,39 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
 def audit_one(item: dict) -> dict:
     result = dict(item)
     if result.get("status"):
+        return result
+    expected = result.get("expected_sha256")
+    if result.get("kind") == "repository_artifact":
+        raw_path = result.get("path")
+        if (
+            not isinstance(raw_path, str)
+            or not raw_path
+            or "\\" in raw_path
+            or "\\x00" in raw_path
+            or pathlib.PurePosixPath(raw_path).is_absolute()
+            or ".." in pathlib.PurePosixPath(raw_path).parts
+        ):
+            result.update(status="INVALID_MANIFEST", error="invalid repository artifact path")
+            return result
+        if not isinstance(expected, str) or not SHA256_RE.fullmatch(expected):
+            result.update(status="INVALID_MANIFEST", error="missing or invalid pinned SHA-256")
+            return result
+        target = (ROOT / pathlib.PurePosixPath(raw_path)).resolve()
+        try:
+            target.relative_to(ROOT.resolve())
+        except ValueError:
+            result.update(status="INVALID_MANIFEST", error="repository artifact path escapes checkout")
+            return result
+        try:
+            data = target.read_bytes()
+            actual = hashlib.sha256(data).hexdigest()
+            result.update(
+                status="MATCH" if actual == expected else "CHANGED",
+                actual_sha256=actual,
+                actual_bytes=len(data),
+            )
+        except OSError as exc:
+            result.update(status="UNAVAILABLE", error=f"{type(exc).__name__}: {exc}")
         return result
     url = result.get("url")
     expected = result.get("expected_sha256")
