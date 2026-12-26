@@ -76,14 +76,20 @@ jobs:
         if: matrix.engine == 'upstream'
         run: go install github.com/sagernet/sing-box/cmd/sing-box@${{ matrix.ref }}
 
-      - name: Checkout exact Hiddify sing-box fork commit
+      - name: Checkout Hiddify sing-box v5 history
         if: matrix.engine == 'hiddify'
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           repository: hiddify/hiddify-sing-box
-          ref: ${{ matrix.ref }}
+          ref: v5
+          fetch-depth: 0
           path: hiddify-sing-box
           persist-credentials: false
+
+      - name: Select exact Hiddify fork revision
+        if: matrix.engine == 'hiddify'
+        working-directory: hiddify-sing-box
+        run: git checkout --detach "${{ matrix.ref }}"
 
       - name: Build Hiddify sing-box fork CLI
         if: matrix.engine == 'hiddify'
