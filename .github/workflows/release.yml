@@ -32,10 +32,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
-            echo "Release tag must be a semantic version such as v1.2.3."
-            exit 1
-          fi
+          python3 - "$RELEASE_TAG" <<'PY'
+          import pathlib
+          import sys
+
+          sys.path.insert(0, str(pathlib.Path("scripts").resolve()))
+          from validate_release_inputs import validate_release_tag
+
+          validate_release_tag(sys.argv[1])
+          PY
           git check-ref-format "refs/tags/$RELEASE_TAG"
           tag_commit="$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")"
           head_commit="$(git rev-parse HEAD)"

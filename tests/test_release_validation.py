@@ -12,6 +12,7 @@ from validate_release_inputs import (
     validate_artifacts_and_manifests,
     validate_source_licenses,
     validate_release_inputs,
+    validate_release_tag,
 )
 
 
@@ -99,6 +100,19 @@ class ReleaseInputValidationTests(unittest.TestCase):
         (docs / "license-review.json").write_text(
             json.dumps(licenses), encoding="utf-8"
         )
+
+
+    def test_semver_release_tags_are_accepted(self):
+        for tag in ("v0.0.0", "v1.2.3", "v1.2.3-rc.1", "v1.2.3-rc.1+build.7"):
+            with self.subTest(tag=tag):
+                self.assertEqual(validate_release_tag(tag), tag)
+
+    def test_malformed_semver_release_tags_are_rejected(self):
+        for tag in ("1.2.3", "v01.2.3", "v1.2", "v1.2.3-", "v1.2.3-a..b",
+                    "v1.2.3-01", "v1.2.3+meta..data", "v1.2.3; echo unsafe"):
+            with self.subTest(tag=tag):
+                with self.assertRaisesRegex(RuntimeError, "Invalid release tag"):
+                    validate_release_tag(tag)
 
     def test_valid_artifact_index_and_manifests_pass(self):
         summary = validate_artifacts_and_manifests(self.root)

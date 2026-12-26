@@ -12,6 +12,19 @@ from typing import Any
 EXPECTED_ARTIFACTS = {"txt": 7, "srs": 8}
 EXPECTED_MANIFESTS = 9
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SEMVER_TAG_RE = re.compile(
+    r"^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
+    r"(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)"
+    r"(?:\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+)
+
+
+def validate_release_tag(tag: str) -> str:
+    """Require a valid v-prefixed SemVer 2.0.0 tag."""
+    if not isinstance(tag, str) or not SEMVER_TAG_RE.fullmatch(tag):
+        raise RuntimeError(f"Invalid release tag: {tag!r}; expected vMAJOR.MINOR.PATCH")
+    return tag
 
 
 def _read_json(path: pathlib.Path) -> dict[str, Any]:
