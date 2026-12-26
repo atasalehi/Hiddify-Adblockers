@@ -114,6 +114,14 @@ class ReleaseInputValidationTests(unittest.TestCase):
         self.assertEqual(summary["checked_hashes"], 15)
 
 
+    def test_artifact_extension_must_match_declared_format(self):
+        index_path = self.root / "rules/index.json"
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+        data["artifacts"][0]["format"] = "srs"
+        index_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Artifact path/format mismatch"):
+            validate_artifacts_and_manifests(self.root)
+
     def test_hash_mismatch_is_rejected(self):
         manifest = self.root / "rules/manifests/adguard.json"
         data = json.loads(manifest.read_text(encoding="utf-8"))
