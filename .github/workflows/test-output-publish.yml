@@ -17,6 +17,8 @@ on:
       - "tests/test_mobile_abp_auxiliary.py"
       - "tests/test_source_config.py"
       - "tests/test_upstream_text_fidelity.py"
+      - "tests/test_upstream_audit.py"
+      - "scripts/audit_upstream_sources.py"
       - "tests/test_adguard_convert.py"
       - "scripts/adguard_convert.py"
       - "scripts/domain_utils.py"
