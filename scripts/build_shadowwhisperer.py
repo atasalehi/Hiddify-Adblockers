@@ -123,8 +123,9 @@ def main() -> None:
     if not all_domains:
         raise RuntimeError("No DNS-convertible domains were found across the configured ShadowWhisperer categories")
 
-    # Exclude only known push-delivery hostnames and their subdomains.
-    # Do not exempt broad vendor roots (for example google.com or apple.com).
+    # Exclude known push-delivery hostnames, their subdomains, and any parent
+    # suffix that would also match a protected endpoint in DNS domain_suffix rules.
+    # This deliberately trades some broad vendor-root coverage for notification safety.
     push_excluded = {domain for domain in all_domains if blocks_push_service_domain(domain)}
     all_domains.difference_update(push_excluded)
 

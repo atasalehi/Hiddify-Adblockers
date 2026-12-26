@@ -268,7 +268,9 @@ class MobileAdblockTests(unittest.TestCase):
             "fcm.googleapis.com", "courier-push-apple.com.akadns.net",
         ):
             self.assertTrue(blocks_push_service_domain(candidate), candidate)
-        for candidate in ("ads.example.com", "google.com", "apple.com"):
+        for candidate in ("google.com", "apple.com"):
+            self.assertTrue(blocks_push_service_domain(candidate), candidate)
+        for candidate in ("ads.example.com", "googleusercontent.com", "appleid.apple.com"):
             self.assertFalse(blocks_push_service_domain(candidate), candidate)
 
     def test_easylist_and_shadow_filter_the_full_shared_push_set(self):
