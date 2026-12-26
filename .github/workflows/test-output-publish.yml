@@ -21,6 +21,8 @@ on:
       - "scripts/domain_utils.py"
       - "scripts/push_services.py"
       - "tests/test_domain_utils.py"
+      - "scripts/validate_release_inputs.py"
+      - "tests/test_release_validation.py"
       - "scripts/build_mobile_adblock.py"
       - "scripts/build_mobile_abp_auxiliary.py"
       - "scripts/source_config.py"

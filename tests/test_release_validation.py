@@ -1,0 +1,148 @@
+import hashlib
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from validate_release_inputs import (
+    validate_artifacts_and_manifests,
+    validate_source_licenses,
+    validate_release_inputs,
+)
+
+
+class ReleaseInputValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.temp.name)
+        self._make_valid_fixture()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def _make_valid_fixture(self):
+        rules = self.root / "rules"
+        manifests_dir = rules / "manifests"
+        manifests_dir.mkdir(parents=True)
+        artifacts = []
+        outputs_by_manifest = [[] for _ in range(9)]
+
+        for index in range(7):
+            relative = f"rules/list-{index}.txt"
+            content = f"txt fixture {index}\n".encode()
+            (self.root / relative).write_bytes(content)
+            artifacts.append({"path": relative, "format": "txt"})
+            outputs_by_manifest[index % 9].append({
+                "path": relative,
+                "sha256": hashlib.sha256(content).hexdigest(),
+            })
+
+        for index in range(8):
+            relative = f"rules/list-{index}.srs"
+            content = f"srs fixture {index}".encode()
+            (self.root / relative).write_bytes(content)
+            artifacts.append({"path": relative, "format": "srs"})
+            outputs_by_manifest[index % 9].append({
+                "path": relative,
+                "sha256": hashlib.sha256(content).hexdigest(),
+            })
+
+        (rules / "index.json").write_text(
+            json.dumps({"artifacts": artifacts}), encoding="utf-8"
+        )
+        for index, outputs in enumerate(outputs_by_manifest):
+            (manifests_dir / f"source-{index}.json").write_text(
+                json.dumps({"validation": {"outputs": outputs}}),
+                encoding="utf-8",
+            )
+        licenses = {
+            "verified_count": 1,
+            "review_required_count": 0,
+            "sources": [{
+                "id": "fixture",
+                "collection": "fixture",
+                "url": "https://example.com/list.txt",
+                "review_status": "verified",
+                "spdx": "MIT",
+                "license_url": "https://example.com/LICENSE",
+            }],
+        }
+        docs = self.root / "docs"
+        docs.mkdir()
+        (docs / "license-review.json").write_text(
+            json.dumps(licenses), encoding="utf-8"
+        )
+
+    def test_valid_artifact_index_and_manifests_pass(self):
+        summary = validate_artifacts_and_manifests(self.root)
+        self.assertEqual(summary["indexed_artifacts"], 15)
+        self.assertEqual(summary["txt_artifacts"], 7)
+        self.assertEqual(summary["srs_artifacts"], 8)
+        self.assertEqual(summary["manifests"], 9)
+        self.assertEqual(summary["checked_hashes"], 15)
+
+    def test_valid_license_inventory_passes(self):
+        summary = validate_source_licenses(self.root)
+        self.assertEqual(summary, {"license_sources": 1, "verified_licenses": 1})
+
+    def test_hash_mismatch_is_rejected(self):
+        manifest = self.root / "rules/manifests/source-0.json"
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        data["validation"]["outputs"][0]["sha256"] = "0" * 64
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
+            validate_artifacts_and_manifests(self.root)
+
+    def test_duplicate_index_paths_are_rejected(self):
+        index_path = self.root / "rules/index.json"
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+        data["artifacts"].append(data["artifacts"][0])
+        index_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Duplicate indexed"):
+            validate_artifacts_and_manifests(self.root)
+
+    def test_path_traversal_is_rejected(self):
+        index_path = self.root / "rules/index.json"
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+        data["artifacts"][0]["path"] = "../outside.txt"
+        index_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Unsafe relative path"):
+            validate_artifacts_and_manifests(self.root)
+
+    def test_missing_manifest_is_rejected(self):
+        (self.root / "rules/manifests/source-0.json").unlink()
+        with self.assertRaisesRegex(RuntimeError, "Expected 9 source manifests"):
+            validate_artifacts_and_manifests(self.root)
+
+    def test_unreviewed_license_blocks_release(self):
+        path = self.root / "docs/license-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["verified_count"] = 0
+        data["review_required_count"] = 1
+        data["sources"][0]["review_status"] = "review_required"
+        data["sources"][0].pop("spdx")
+        data["sources"][0].pop("license_url")
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Release blocked"):
+            validate_source_licenses(self.root)
+
+    def test_inconsistent_license_counters_are_rejected(self):
+        path = self.root / "docs/license-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["verified_count"] = 99
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "verified_count"):
+            validate_source_licenses(self.root)
+
+    def test_all_release_inputs_pass_together(self):
+        summary = validate_release_inputs(self.root)
+        self.assertEqual(summary["checked_hashes"], 15)
+        self.assertEqual(summary["verified_licenses"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
