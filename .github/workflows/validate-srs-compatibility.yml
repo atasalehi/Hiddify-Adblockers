@@ -12,7 +12,14 @@ on:
     paths:
       - "rules/*.srs"
       - "rules/index.json"
-      - "scripts/build_*.py"
+      - "scripts/build_adguard.py"
+      - "scripts/build_easylist.py"
+      - "scripts/build_goodbyeads.py"
+      - "scripts/build_hagezi.py"
+      - "scripts/build_mobile_adblock.py"
+      - "scripts/build_oisd_big.py"
+      - "scripts/build_shadowwhisperer.py"
+      - "scripts/build_ublockorigin.py"
       - "scripts/adguard_convert.py"
       - "scripts/source_config.py"
       - "scripts/domain_utils.py"
@@ -157,7 +164,7 @@ jobs:
           PY
             sing-box check -c "$config"
             case "$file" in
-              rules/adguard.srs|rules/hagezi.srs|rules/oisd-big.srs)
+              rules/adguard.srs|rules/all.srs|rules/hagezi.srs|rules/oisd-big.srs)
                 echo "$file: loaded successfully (AdGuard-converted binary format)"
                 ;;
               *)
