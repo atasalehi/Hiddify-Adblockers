@@ -63,6 +63,26 @@ class PostSyncCITests(unittest.TestCase):
         paths = load_workflow("test-output-publish.yml")["on"]["push"]["paths"]
         self.assertIn("tests/test_ci_post_sync.py", paths)
 
+    def test_source_sync_workflows_are_restricted_to_main(self):
+        sync_paths = sorted(WORKFLOW_DIR.glob("sync-*.yml"))
+        self.assertEqual(len(sync_paths), len(SYNC_WORKFLOWS))
+
+        for path in sync_paths:
+            with self.subTest(workflow=path.name):
+                workflow = load_workflow(path.name)
+                events = workflow.get("on", {})
+                self.assertEqual(events.get("push", {}).get("branches"), ["main"])
+                build_job = workflow["jobs"]["build"]
+                self.assertIn("github.ref == 'refs/heads/main'", build_job.get("if", ""))
+
+                if path.name == "sync-mobile-adblock.yml":
+                    workflow_run = events.get("workflow_run", {})
+                    self.assertEqual(workflow_run.get("branches"), ["main"])
+                    self.assertIn(
+                        "github.event.workflow_run.head_branch == 'main'",
+                        build_job.get("if", ""),
+                    )
+
     def test_srs_compatibility_runs_after_every_srs_producing_sync(self):
         self.assert_post_sync_validation(
             "validate-srs-compatibility.yml",
