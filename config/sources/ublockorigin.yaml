@@ -1,4 +1,5 @@
 name: uBlock Origin uAssets
+# Trigger a fresh recursive uAssets snapshot after the live drift audit (2026-12-26).
 output:
   txt: rules/ublockorigin.txt
   srs: rules/ublockorigin.srs
