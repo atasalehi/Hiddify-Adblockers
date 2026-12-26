@@ -222615,11 +222615,11 @@ ad.broadstreetads.com
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612261726
+! Version: 202612261735
 ! Title: EasyList
-! Last modified: 26 Dec 2026 17:26 UTC
+! Last modified: 26 Dec 2026 17:35 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 4637d0b4f3ea8104baeaafb0837d391193e633b3
+! Commit: 3cb488f8c3158232cbf654e67b33e47e48d80a47
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -244704,6 +244704,7 @@ browsershots.org#@#.advert_area
 ||bxfgfcmeltucf.site^
 ||bxflacvuc.com^
 ||bxfvaugytecwq.online^
+||bxgrzmmmbuktt.online^
 ||bxgxdcdnvons.com^
 ||bxgyvwuizfipu.website^
 ||bxhnfmijbikzg.space^
@@ -248923,6 +248924,7 @@ browsershots.org#@#.advert_area
 ||dlqetfcxdfzxr.online^
 ||dlsihvemqkywa.online^
 ||dltawrvjtzizg.site^
+||dltohcxqymleq.space^
 ||dlvakopvbuiwi.website^
 ||dlvqttjsamdol.online^
 ||dlvrbewxwyrjh.site^
@@ -252304,6 +252306,7 @@ browsershots.org#@#.advert_area
 ||ferocitycandour.com^
 ||ferrelstremble.cfd^
 ||ferriestaxon.com^
+||ferruleexample.click^
 ||ferthhagboat.com^
 ||fertilehybridsstep.com^
 ||fertilisedconductiveplank.com^
@@ -254400,6 +254403,7 @@ browsershots.org#@#.advert_area
 ||gitoninmegrel.com^
 ||gitoxgmnnauiz.space^
 ||givenconserve.com^
+||givindiode.cyou^
 ||givingsol.com^
 ||givviictvunqi.online^
 ||givxxujxyxqjm.site^
@@ -263608,6 +263612,7 @@ browsershots.org#@#.advert_area
 ||meantimenourishclothes.com^
 ||meanwhilecalculateconsistent.com^
 ||measuringrules.com^
+||meatheramrace.cyou^
 ||meatshane.com^
 ||meatusbyway.cfd^
 ||meatusrunch.com^
