@@ -8,6 +8,7 @@ on:
       - "scripts/build_oisd_big.py"
       - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
+      - "requirements.txt"
       - "scripts/output_publish.py"
       - "scripts/adguard_convert.py"
       - ".github/workflows/sync-oisd-big.yml"
@@ -16,6 +17,9 @@ on:
 
 permissions:
   contents: write
+
+env:
+  SING_BOX_VERSION: "v1.14.11"
 
 concurrency:
   group: sync-oisd-big
@@ -29,33 +33,37 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
 
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           fetch-depth: 1
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version: stable
+          go-version: "1.27.3"
           cache: false
 
       - name: Install official sing-box CLI
-        run: go install github.com/sagernet/sing-box/cmd/sing-box@latest
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@v1.14.11
 
       - name: Add Go binary to PATH
         run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Python dependencies
+        run: python3 -m pip install --requirement requirements.txt
 
       - name: Build OISD Big SRS
         run: python3 scripts/capture_upstream.py scripts/build_oisd_big.py
 
       - name: Archive exact upstream inputs and generated outputs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: upstream-snapshot-oisd-big-${{ github.run_id }}
           path: |
             .upstream-snapshots/
             rules/oisd-big.srs
+            rules/manifests/oisd-big.json
           if-no-files-found: error
           retention-days: 90
           include-hidden-files: true
@@ -63,7 +71,7 @@ jobs:
 
       - name: Commit generated SRS
         run: |
-          git add rules/oisd-big.srs
+          git add rules/oisd-big.srs rules/manifests/oisd-big.json
           if git diff --cached --quiet; then
             echo "No upstream changes; generated SRS is already current."
             exit 0
