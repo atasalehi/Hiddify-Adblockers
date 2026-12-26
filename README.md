@@ -81,19 +81,19 @@ All source lists remain attributed to their respective upstream projects. Their 
 
 ## Mobile Adblock
 
-Twenty-six mobile-focused upstream blocklist sources are merged into two generated outputs:
+Twenty-seven mobile-focused upstream blocklist sources are merged into two generated outputs:
 
 - `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
 - `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList and ABP anti-circumvention filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The Acceptable Ads exception list is intentionally excluded from this blocklist and published separately as `rules/mobile-abp-auxiliary.txt`. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`; the current blocklist source count is 26. A durable `rules/manifests/mobile-adblock.json` records source hashes, line counts, per-source DNS-domain counts and overlap metrics. The same manifest approach is used for the other collections.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, EasyList, ABP exceptionrules and ABP anti-circumvention filters, three AdAvoid filters, four Runaque mobile lists, three r-a-y mobile lists, justvanbloom appads, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The Acceptable Ads allowlist is intentionally excluded. The canonical ABP `exceptionrules.txt` subscription is included as the 27th source and retained in native syntax in TXT; its `@@` exception rules are not converted into SRS blocking domains. The same upstream subscription is also published as the standalone `rules/mobile-abp-auxiliary.txt` output. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`; the current blocklist source count is 27. A durable `rules/manifests/mobile-adblock.json` records source hashes, line counts, per-source DNS-domain counts and overlap metrics. The same manifest approach is used for the other collections.
 
 The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. A source with no DNS-convertible rules is still retained in TXT; if the source collection has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
 
 ## Mobile ABP Auxiliary
 
-The upstream EasyList `exceptionrules.txt` subscription is kept separately from the Mobile Adblock blocklist:
+The same upstream EasyList `exceptionrules.txt` subscription is included in `rules/mobile-adblock.txt` as native ABP input and is also kept as a standalone auxiliary output:
 
 - `rules/mobile-abp-auxiliary.txt` — source-attributed native ABP filter subscription.
 - The upstream contains network exceptions and can also contain network/cosmetic filter entries; it is **not a pure allowlist**.
