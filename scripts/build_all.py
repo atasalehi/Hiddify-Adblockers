@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import ipaddress
 import json
 import os
 import pathlib
@@ -39,7 +40,9 @@ LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", "
 # from the DNS conversion input. The official converter handles supported
 # AdGuard network rules after this conservative pre-filter.
 COSMETIC_MARKERS = ("##", "#@#", "#$#", "#?#", "#%#", "#$#")
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+ABP_EXACT = re.compile(r"^\|\|([^\s^$*]+)\^$", re.IGNORECASE)
+UBO_EXACT = re.compile(r"^\|\|([^\s^$*]+)\^(?:\$all)?$", re.IGNORECASE)
+LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
 def fetch(url: str) -> bytes:
@@ -96,6 +99,69 @@ def dns_candidate(line: str) -> bool:
     return True
 
 
+
+def add_domain_rule(target: list[str], candidate: str) -> None:
+    domain = normalize_domain(candidate)
+    if domain and not domain.endswith(LOCAL_SUFFIXES):
+        target.append(f"||{domain}^")
+
+
+def mobile_dns_rules(content: str) -> list[str]:
+    rules: list[str] = []
+    for raw in content.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("!", "#", "[", ";")):
+            continue
+        fields = line.split()
+        if len(fields) >= 2:
+            try:
+                address = ipaddress.ip_address(fields[0])
+            except ValueError:
+                address = None
+            if address is not None:
+                if address.is_unspecified or address.is_loopback:
+                    for item in fields[1:]:
+                        add_domain_rule(rules, item)
+                continue
+        if len(fields) == 1:
+            candidate = fields[0]
+            if "##" not in candidate and "#@#" not in candidate:
+                candidate = candidate.split("#", 1)[0].strip()
+                before = len(rules)
+                add_domain_rule(rules, candidate)
+                if len(rules) > before:
+                    continue
+        match = ABP_EXACT.fullmatch(line)
+        if match:
+            add_domain_rule(rules, match.group(1))
+    return rules
+
+
+def dns_rules_for_source(source_id: str, content: str) -> list[str]:
+    rules: list[str] = []
+    if source_id in {"adguard", "hagezi"}:
+        # Use the official AdGuard parser for these native AdGuard collections.
+        return [line for line in content.splitlines() if dns_candidate(line)]
+    if source_id == "easylist":
+        for line in content.splitlines():
+            match = ABP_EXACT.fullmatch(line.strip())
+            if match:
+                add_domain_rule(rules, match.group(1))
+    elif source_id == "mobile-adblock":
+        rules.extend(mobile_dns_rules(content))
+    elif source_id == "shadowwhisperer":
+        for raw in content.splitlines():
+            candidate = raw.split("#", 1)[0].strip()
+            if candidate:
+                add_domain_rule(rules, candidate)
+    elif source_id == "ublockorigin":
+        for line in content.splitlines():
+            match = UBO_EXACT.fullmatch(line.strip())
+            if match:
+                add_domain_rule(rules, match.group(1))
+    return rules
+
+
 def main() -> None:
     source_records: list[dict] = []
     sections: list[str] = [
@@ -119,7 +185,7 @@ def main() -> None:
             "sha256": hashlib.sha256(data).hexdigest(),
         })
         sections.extend([f"! ===== {label} ({path.name}) =====", content.rstrip("\r\n"), ""])
-        conversion_lines.extend(line for line in content.splitlines() if dns_candidate(line))
+        conversion_lines.extend(dns_rules_for_source(path.stem, content))
 
     goodbye_data = fetch(GOODBYEADS_URL)
     goodbye_text = goodbye_data.decode("utf-8-sig")
@@ -149,6 +215,8 @@ def main() -> None:
     conversion_lines.extend(line for line in oisd_text.splitlines() if dns_candidate(line))
 
     txt_content = "\n".join(sections).rstrip() + "\n"
+    # De-duplicate DNS candidates without changing source-preserving TXT content.
+    conversion_lines = sorted(set(conversion_lines))
     if not conversion_lines:
         raise RuntimeError("No DNS-convertible blocking candidates were collected")
 
