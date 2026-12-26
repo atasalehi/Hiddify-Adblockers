@@ -1,4 +1,5 @@
 name: Mobile Adblock
+# Refresh source after live audit drift (2026-12-27 02:20).
 # Sequential parity refresh after standalone EasyList sync 2026-12-26T17:40Z.
 # Refresh embedded EasyList from the same live snapshot after standalone EasyList sync (2026-12-26).
 # Final synchronized EasyList snapshot refresh (2026-12-26).
