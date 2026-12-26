@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "builder": "build_mobile_abp_auxiliary.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "not-recorded"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "abp-exceptionrules",
+        "url": "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
+        "bytes": 18330376,
+        "sha256": "c850981effe32d7ca5f0c4b5321a7510c8df96f4f8c7df8e72ace877bdb02ae7",
+        "line_count": 16734,
+        "nonempty_lines": 16734,
+        "unique_nonempty_lines": 16573,
+        "duplicate_nonempty_lines": 161
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 1,
+      "total_nonempty_source_lines": 16734,
+      "total_duplicate_source_lines": 161,
+      "dns_overlap": {
+        "status": "not_applicable",
+        "reason": "ABP auxiliary rules stay in native ABP syntax and are not converted to DNS rules."
+      }
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 1,
+    "total_nonempty_source_lines": 16734,
+    "total_duplicate_source_lines": 161,
+    "dns_overlap": {
+      "status": "not_applicable",
+      "reason": "ABP auxiliary rules stay in native ABP syntax and are not converted to DNS rules."
+    }
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "exact",
+      "source_count": 1,
+      "active_filter_line_count": 15701
+    },
+    "srs_domain_parity": {
+      "status": "not_applicable",
+      "reason": "allowlist is intentionally TXT-only; no SRS is generated"
+    },
+    "outputs": [
+      {
+        "path": "rules/mobile-abp-auxiliary.txt",
+        "bytes": 18330692,
+        "sha256": "d64600d960868a2dd8e02290cb4ffbbb050eddf1e6fcf72599b22deb37efc1ba"
+      }
+    ]
+  }
+}
