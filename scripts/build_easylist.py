@@ -18,7 +18,8 @@ from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
 FINAL_SRS_OUT = ROOT / "rules/easylist.srs"
 FINAL_TXT_OUT = ROOT / "rules/easylist.txt"
-RAW_OUT = ROOT / "rules/easylist-upstream.txt"
+FINAL_RAW_OUT = ROOT / "rules/easylist-upstream.txt"
+RAW_OUT = STAGE_DIR / "easylist-upstream.txt"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".easylist-stage-", dir=ROOT / "rules")
 STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 SRS_OUT = STAGE_DIR / "easylist.srs"
@@ -129,7 +130,7 @@ def main() -> None:
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or empty")
-    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT, RAW_OUT: RAW_OUT}
+    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT, RAW_OUT: FINAL_RAW_OUT}
 
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
