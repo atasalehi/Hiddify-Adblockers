@@ -1000530,11 +1000530,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
 [Adblock Plus 2.0]
-! Version: 202612261751
+! Version: 202612261802
 ! Title: EasyList
-! Last modified: 26 Dec 2026 17:51 UTC
+! Last modified: 26 Dec 2026 18:02 UTC
 ! Expires: 4 days (update frequency)
-! Commit: ee9db8a5a6dbead5473e43000d93997a1af035a8
+! Commit: 3f10e8181317e192cd3c6f401284038fdabd476c
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -1016577,6 +1016577,7 @@ browsershots.org#@#.advert_area
 ||4171ea7508.com^
 ||41fun8xi9zh53ic.cfd^
 ||41hckkm9.xyz^
+||41oqkfu54vop1l6b3w3.cfd^
 ||41yrolo837ewwb72un48.cfd^
 ||42299b10ef.com^
 ||42c978b2c6.com^
@@ -1016894,6 +1016895,7 @@ browsershots.org#@#.advert_area
 ||6rt8rx5jkthofxb.cfd^
 ||6ru92m5g.xyz^
 ||6ruoo1fjuizfz1xzpmu2m55g.cfd^
+||6u6myfb2uwoobc.rest^
 ||6u8no5fq2f2r51.rest^
 ||6v41p4bsq.com^
 ||6v5lljx5tj283h.rest^
@@ -1019864,6 +1019866,7 @@ browsershots.org#@#.advert_area
 ||atwkcgcygfmoo.website^
 ||atwola.com^
 ||atwpnsdqxrmfx.site^
+||atxiemybpdnuu.online^
 ||atyvapfwastoa.space^
 ||atznwgwkbswnj.site^
 ||atzonebd.com^
@@ -1022146,6 +1022149,7 @@ browsershots.org#@#.advert_area
 ||brinktrayne.cyou^
 ||brioletredeyes.com^
 ||brionyamanist.com^
+||brisantoltunna.cyou^
 ||brisecaba.com^
 ||briseispingo.cfd^
 ||brisknessdebtordismiss.com^
@@ -1031042,6 +1031046,7 @@ browsershots.org#@#.advert_area
 ||fowlpwlythika.space^
 ||foxcalqued.cyou^
 ||foxeryploughs.cfd^
+||foxfireplainscodein.cyou^
 ||foxpush.io^
 ||foxtbkmussqnq.online^
 ||foxuljhpvcbic.online^
@@ -1042045,6 +1042050,7 @@ browsershots.org#@#.advert_area
 ||mistysteel.co^
 ||misuragowf.cfd^
 ||misweenownself.com^
+||misyokequiteve.click^
 ||miteredtaglock.cyou^
 ||mithanmagbote.click^
 ||mitopamosal.com^
@@ -1060452,6 +1060458,7 @@ browsershots.org#@#.advert_area
 ||weakerscripts.com^
 ||wealthn.com^
 ||weanerssouls.com^
+||weanocschrik.cyou^
 ||weaponsrefused.com^
 ||wearadmiration.com^
 ||wearbald.care^
@@ -1090481,9 +1090488,9 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612261704
+! Version: 202612261804
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 26 Dec 2026 17:04 UTC
+! Last modified: 26 Dec 2026 18:04 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
@@ -1161587,6 +1161594,7 @@ browsershots.org#@#.advert_area
 ||6nzhw9kn5948ztnx2nlju.cfd^
 ||6oozp2z9keti3yoxpw1.cfd^
 ||6opo.com^
+||6ovmh8t2ll7m9bk.rest^
 ||6ped2nd3yp.com^
 ||6qymnpzi.xyz^
 ||6rt8rx5jkthofxb.cfd^
@@ -1161679,6 +1161687,7 @@ browsershots.org#@#.advert_area
 ||7d6e366acd.com^
 ||7d7eab9082.com^
 ||7de1da816b.com^
+||7e5f5c9pi5y7jo74hz158lil5m.cfd^
 ||7eit28evocng5gjuu.rest^
 ||7f777a77a6.com^
 ||7f853d11fc.com^
@@ -1171532,6 +1171541,7 @@ browsershots.org#@#.advert_area
 ||dltawrvjtzizg.site^
 ||dlvakopvbuiwi.website^
 ||dlvqttjsamdol.online^
+||dlvrbewxwyrjh.site^
 ||dlvtovzizpsie.online^
 ||dlwmkldaebzds.website^
 ||dlwrdwlinolah.space^
@@ -1177476,6 +1177486,7 @@ browsershots.org#@#.advert_area
 ||gowwtsfqlwyfxn.com^
 ||goxsvozfwjktk.space^
 ||goyanaspudderseckel.cyou^
+||goyjjnlhfydpn.online^
 ||goylecalmy.com^
 ||goznsiriuwirz.space^
 ||gpawrschgrqzb.space^
@@ -1178214,6 +1178225,7 @@ browsershots.org#@#.advert_area
 ||hallucinatecognizance.com^
 ||halmfrisii.com^
 ||halogennetwork.com^
+||halokpgfdwjnb.website^
 ||haltslatestrenay.cyou^
 ||halvedsheds.click^
 ||halvepassionglow.com^
@@ -1180161,6 +1180173,7 @@ browsershots.org#@#.advert_area
 ||ihitsatrewkqo.website^
 ||ihixaaflnjkkp.site^
 ||ihixmyzlqb.com^
+||ihmbludniucay.website^
 ||ihocayhncdijs.site^
 ||ihpkdfnisctqr.space^
 ||ihpngsxgjfdtn.website^
@@ -1181524,6 +1181537,7 @@ browsershots.org#@#.advert_area
 ||jbchzbhwbtvvt.site^
 ||jbcihoawsbpmq.site^
 ||jbcotssmdjetb.site^
+||jbdknfrwhynnl.website^
 ||jbdtnnoeozuek.website^
 ||jbheaolymgnkr.website^
 ||jbkdjuxuymejr.site^
@@ -1181811,6 +1181825,7 @@ browsershots.org#@#.advert_area
 ||jhhaekcwnbqhp.site^
 ||jhigujqqfkzhx.online^
 ||jhjgzxkdlztab.site^
+||jhjsufrmhpqyh.space^
 ||jhkfd.com^
 ||jhkgzbupzluiz.online^
 ||jhkrexvvfd.com^
@@ -1182711,6 +1182726,7 @@ browsershots.org#@#.advert_area
 ||kagdqaxcvkjsm.website^
 ||kagonst.com^
 ||kahblkqxbjscd.website^
+||kahedvnialqdb.space^
 ||kahenyptedkzt.website^
 ||kahrucmzafqan.online^
 ||kahzlsujylqiqe.com^
@@ -1183466,6 +1183482,7 @@ browsershots.org#@#.advert_area
 ||knsveecsvcxxl.online^
 ||kntlfthwgqsbqv.com^
 ||kntuknifvkfmw.space^
+||knubletbabbievimen.cyou^
 ||knucklemonthsedifice.com^
 ||knucqgzjrzyxs.online^
 ||knueqofkktzpk.site^
@@ -1196285,6 +1196302,7 @@ browsershots.org#@#.advert_area
 ||rtmark.net^
 ||rtmkoajpevprj.space^
 ||rtmtuclivckwu.site^
+||rtmwaiihmnwfz.space^
 ||rtmyrhdfbzsmk.com^
 ||rtnews.pro^
 ||rtnnipdbaxlnv.website^
@@ -1209011,6 +1209029,7 @@ browsershots.org#@#.advert_area
 ||zmiqtnsxzbthu.online^
 ||zmjlrxckuqcpe.online^
 ||zmjyyrdtjgmlq.online^
+||zmkxrwxeykfgb.website^
 ||zmljotlmpycwm.online^
 ||zmlyltflfjpdn.site^
 ||zmmidkfvtocsp.website^
@@ -1211529,6 +1211548,7 @@ browsershots.org#@#.advert_area
 ||cloudybarn.com^
 ||cloudylemon.pro^
 ||cloudylinen.biz^
+||cloudypasta.info^
 ||coastspark.pro^
 ||colorfulalmond.com^
 ||colorfulbonsai.com^
@@ -1211715,6 +1211735,7 @@ browsershots.org#@#.advert_area
 ||grandband.biz^
 ||grandband.pro^
 ||grandbook.pro^
+||grandzebra.me^
 ||grassmoss.com^
 ||grassviolet.com^
 ||gratefulcarbon.com^
