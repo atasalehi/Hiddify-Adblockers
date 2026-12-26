@@ -28,7 +28,7 @@ env:
   SING_BOX_VERSION: "v1.14.11"
 
 concurrency:
-  group: sync-mobile-adblock
+  group: upstream-easylist-mobile
   cancel-in-progress: false
 
 jobs:
