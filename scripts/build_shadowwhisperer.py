@@ -141,6 +141,7 @@ def main() -> None:
         "! Original upstream entries are retained; mobile push endpoints and parent-domain rules that could block them are excluded.\n"
         + "\n".join(preserved_sections),
         encoding="utf-8",
+        newline="",
     )
     with tempfile.TemporaryDirectory(prefix="shadowwhisperer-") as temp_dir:
         source_file = pathlib.Path(temp_dir) / "shadowwhisperer.json"
