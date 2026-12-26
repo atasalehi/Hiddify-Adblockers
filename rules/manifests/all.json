@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T15:40:05.883994+00:00",
+  "generated_at": "2026-12-26T15:41:59.757844+00:00",
   "upstream": {
     "sources": [
       {
@@ -33,8 +33,8 @@
         "id": "mobile-adblock",
         "kind": "repository_artifact",
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31102684,
-        "sha256": "0205ea0780ace50f300474a281da0349324f541357428665cd97994c5d02ce2b"
+        "bytes": 31102724,
+        "sha256": "d70731ef39475845476f8e54b1c77aed801cce3d5842c13f77cedd56f6348032"
       },
       {
         "id": "shadowwhisperer",
@@ -81,8 +81,8 @@
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74136805,
-        "sha256": "240018d42f57d4779a099449734aeeb74a109d31bbead2d0fb4d4146059ca115"
+        "bytes": 74136845,
+        "sha256": "1899dfa5f6206971dfd2ed958e3ca858ea21205c6ce98af1e79a3adb17efe2b8"
       },
       {
         "path": "rules/all.srs",
