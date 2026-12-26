@@ -45,6 +45,18 @@ class MobileAdblockTests(unittest.TestCase):
         })
         self.assertEqual(ignored, 4)
 
+    def test_abp_exceptionrules_is_embedded_as_native_txt_only(self):
+        sources = dict(mobile.SOURCES)
+        self.assertEqual(
+            sources.get("abp-exceptionrules"),
+            "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
+        )
+        domains, ignored = mobile.parse(
+            "@@||allowed.example^\\n||blocked.example^\\n"
+        )
+        self.assertEqual(domains, {"blocked.example"})
+        self.assertGreaterEqual(ignored, 1)
+
     def test_acceptable_ads_source_is_not_part_of_mobile_blocklist(self):
         ids = {source_id for source_id, _url in mobile.SOURCES}
         self.assertNotIn("abp-acceptable-ads", ids)
