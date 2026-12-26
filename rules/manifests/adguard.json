@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "builder": "build_adguard.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "adguard-dns-filter",
+        "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+        "bytes": 5098555,
+        "sha256": "a060f18e1e1ab24779f567a277b7db1203286783f23c6b7790bcff846e74f096",
+        "line_count": 210544,
+        "nonempty_lines": 210544,
+        "unique_nonempty_lines": 209864,
+        "duplicate_nonempty_lines": 680
+      },
+      {
+        "id": "adguard-firstparty-tracking",
+        "url": "https://adguardteam.github.io/AdguardFilters/SpywareFilter/sections/tracking_servers_firstparty.txt",
+        "bytes": 246823,
+        "sha256": "6f2f5ad4c0d10054b80b4ad143d733a941f80db2a608809f278f76cbbf662903",
+        "line_count": 9967,
+        "nonempty_lines": 9967,
+        "unique_nonempty_lines": 9951,
+        "duplicate_nonempty_lines": 16
+      },
+      {
+        "id": "adguard-firstparty-adservers",
+        "url": "https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers_firstparty.txt",
+        "bytes": 9868,
+        "sha256": "4be05d05df093afbbd8d87f6b9b221a165f63181da70d82554491908d1433a2c",
+        "line_count": 345,
+        "nonempty_lines": 345,
+        "unique_nonempty_lines": 343,
+        "duplicate_nonempty_lines": 2
+      },
+      {
+        "id": "adguard-adservers",
+        "url": "https://adguardteam.github.io/AdguardFilters/BaseFilter/sections/adservers.txt",
+        "bytes": 37546,
+        "sha256": "74c1574bf1bdeec15f98553ef47bf63dac5daa53886eb377cf547463aa73a108",
+        "line_count": 1482,
+        "nonempty_lines": 1482,
+        "unique_nonempty_lines": 1426,
+        "duplicate_nonempty_lines": 56
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 4,
+      "total_nonempty_source_lines": 222338,
+      "total_duplicate_source_lines": 754,
+      "dns_overlap": {}
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 4,
+    "total_nonempty_source_lines": 222338,
+    "total_duplicate_source_lines": 754,
+    "dns_overlap": {}
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "exact",
+      "source_count": 4,
+      "nonempty_source_lines": 222288
+    },
+    "srs_domain_parity": {
+      "status": "exact_reproducible_binary",
+      "parsed_rule_count": 219670,
+      "bytes": 1844265,
+      "sha256": "4e15ad49fa35c7890e1b07a3274b40693032612cd0b9e9e383a0b9d4c9f3d31b"
+    },
+    "outputs": [
+      {
+        "path": "rules/adguard.txt",
+        "bytes": 5392235,
+        "sha256": "b1884188cc86f013335744f0cbb249563c9c7c7c53b3c6de927697143bb642f1"
+      },
+      {
+        "path": "rules/adguard.srs",
+        "bytes": 1844265,
+        "sha256": "4e15ad49fa35c7890e1b07a3274b40693032612cd0b9e9e383a0b9d4c9f3d31b"
+      }
+    ]
+  }
+}
