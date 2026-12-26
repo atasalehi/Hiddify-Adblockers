@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_mobile_adblock as mobile
 import build_easylist as easylist
+import build_goodbyeads as goodbye
 from domain_utils import normalize_domain
 
 
