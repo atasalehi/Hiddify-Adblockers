@@ -66,6 +66,7 @@ jobs:
             .upstream-snapshots/
             rules/easylist.txt
             rules/easylist.srs
+            rules/easylist-upstream.txt
             rules/manifests/easylist.json
           if-no-files-found: error
           retention-days: 90
@@ -74,7 +75,7 @@ jobs:
 
       - name: Commit generated SRS
         run: |
-          git add rules/easylist.srs rules/easylist.txt rules/manifests/easylist.json
+          git add rules/easylist.srs rules/easylist.txt rules/easylist-upstream.txt rules/manifests/easylist.json
           if git diff --cached --quiet; then
             echo "No upstream changes; generated SRS is already current."
             exit 0
