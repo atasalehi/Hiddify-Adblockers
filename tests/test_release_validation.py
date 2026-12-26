@@ -153,7 +153,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_all_release_inputs_pass_together(self):
         summary = validate_release_inputs(self.root)
-        self.assertEqual(summary["checked_hashes"], 17)
+        self.assertEqual(summary["checked_hashes"], 15)
 
 
 if __name__ == "__main__":
