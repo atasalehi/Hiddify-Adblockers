@@ -5,22 +5,22 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T18:19:01.905081+00:00",
+  "generated_at": "2026-12-26T18:21:02.510138+00:00",
   "upstream": {
     "sources": [
       {
         "id": "adguard",
         "kind": "repository_artifact",
         "path": "rules/adguard.txt",
-        "bytes": 5398787,
-        "sha256": "1d3425b04e8052248a4d8661d649b689081232689094e5634dfa395696167f0c"
+        "bytes": 5399832,
+        "sha256": "c93af130fcd98cccf32f2b90236a79da4ce51d81e0e168a37712c7976e42e932"
       },
       {
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2242454,
-        "sha256": "495642867097c088d5d90eea0544b395410001a7bc61859e9851f4512f668fc2"
+        "bytes": 2242517,
+        "sha256": "e785342953c8b711a2ef080fe671ee29d646586ac9522496176f8ec9faae45d6"
       },
       {
         "id": "hagezi",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990041,
-    "srs_parsed_rule_count": 989323,
+    "dns_candidate_lines": 990044,
+    "srs_parsed_rule_count": 989326,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74143696,
-        "sha256": "39e16a5e62f9be2b512cd1b643bce9233944e5b2a6a83a1a9dcbbfb12e20a9bd"
+        "bytes": 74144804,
+        "sha256": "50f7006b5b5fd969cf2d5c9d5e2b4508cfe7d5ed7218d585161de81e98a040d5"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418276,
-        "sha256": "cec81a902d46d16e541b363cc55bf713f915d051d9f6d69dda46f2398c468e1a"
+        "bytes": 7419080,
+        "sha256": "81085870c613752db44d1cc0743f0646b4041f619b066e9b4b183ead2d4c3142"
       }
     ]
   }
