@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612261416
+! Version: 202612261518
 ! Title: EasyList
-! Last modified: 26 Dec 2026 14:16 UTC
+! Last modified: 26 Dec 2026 15:18 UTC
 ! Expires: 4 days (update frequency)
-! Commit: a1cb67354c58a0e9501c1ba2dc6ea2d5c1bcaefe
+! Commit: 132ed9cd2430e1a219abaf74f5538bd1ba90072b
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -23643,6 +23643,7 @@ browsershots.org#@#.advert_area
 ||cnabusictviht.site^
 ||cnaqflcgqohiw.site^
 ||cncfrvamgekxm.space^
+||cncnifgxmcxao.online^
 ||cndhzrfxylfkj.site^
 ||cndkpvokgivtq.website^
 ||cnejpkmvsjvft.com^
@@ -34932,6 +34933,7 @@ browsershots.org#@#.advert_area
 ||ihitsatrewkqo.website^
 ||ihixaaflnjkkp.site^
 ||ihixmyzlqb.com^
+||ihmbludniucay.website^
 ||ihocayhncdijs.site^
 ||ihpkdfnisctqr.space^
 ||ihpngsxgjfdtn.website^
@@ -36582,6 +36584,7 @@ browsershots.org#@#.advert_area
 ||jhhaekcwnbqhp.site^
 ||jhigujqqfkzhx.online^
 ||jhjgzxkdlztab.site^
+||jhjsufrmhpqyh.space^
 ||jhkfd.com^
 ||jhkgzbupzluiz.online^
 ||jhkrexvvfd.com^
@@ -38205,6 +38208,7 @@ browsershots.org#@#.advert_area
 ||knixlyhtqfroz.site^
 ||knjasgnwitdwf.space^
 ||knk17hyeer4qrup2gk98hikx.cfd^
+||knkmrytbzcboo.site^
 ||knknoqpaxluaa.online^
 ||knlfcbbcoxvgs.website^
 ||knmvkzbtelsim.online^
@@ -42762,6 +42766,7 @@ browsershots.org#@#.advert_area
 ||nclacrzisshzq.online^
 ||ncmwkzpijn.com^
 ||ncnqvqyekbvno.site^
+||ncoejgexrebkk.online^
 ||ncpgfmbhzxqba.online^
 ||ncpvujvccobra.online^
 ||ncqbhbltopuqq.site^
@@ -51054,6 +51059,7 @@ browsershots.org#@#.advert_area
 ||rtmark.net^
 ||rtmkoajpevprj.space^
 ||rtmtuclivckwu.site^
+||rtmwaiihmnwfz.space^
 ||rtmyrhdfbzsmk.com^
 ||rtnews.pro^
 ||rtnnipdbaxlnv.website^
@@ -56757,6 +56763,7 @@ browsershots.org#@#.advert_area
 ||tztbijfdycgdd.space^
 ||tzttazld.com^
 ||tzvpn.site^
+||tzyuigwzjyppo.online^
 ||u1u738wyr5liojf.rest^
 ||u2i5wwueyiwvf1r3owyl.cfd^
 ||u2smartlinks.com^
@@ -66491,6 +66498,7 @@ browsershots.org#@#.advert_area
 ||grandband.biz^
 ||grandband.pro^
 ||grandbook.pro^
+||grandzebra.me^
 ||grassmoss.com^
 ||grassviolet.com^
 ||gratefulcarbon.com^
