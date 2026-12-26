@@ -76,9 +76,7 @@ The workflows reject failed downloads, HTML/error responses, and missing or empt
 All source lists remain attributed to their respective upstream projects. Their source URLs are documented in [`docs/SOURCE_ATTRIBUTION.md`](docs/SOURCE_ATTRIBUTION.md).
 
 - HaGeZi: https://github.com/hagezi/dns-blocklists
-- HaGeZi license: https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
 - GoodbyeAds: https://github.com/jerryn70/GoodbyeAds
-- GoodbyeAds license: https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE
 - ShadowWhisperer BlockLists: https://github.com/ShadowWhisperer/BlockLists
 
 ## Mobile Adblock
