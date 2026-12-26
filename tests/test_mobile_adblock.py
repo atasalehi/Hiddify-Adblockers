@@ -53,7 +53,8 @@ class MobileAdblockTests(unittest.TestCase):
 
     def test_mobile_txt_writer_retains_push_and_non_push_abp_rules(self):
         source = "||push.apple.com^\n||fcm.googleapis.com^\n||ads.example.com^\n"
-        preserved = mobile.preserve_source_for_txt(source)
+        preserved, removed = mobile.preserve_source_for_txt(source, "adaway")
+        self.assertEqual(removed, 0)
         self.assertIn("||push.apple.com^", preserved.splitlines())
         self.assertIn("||fcm.googleapis.com^", preserved.splitlines())
         self.assertIn("||ads.example.com^", preserved.splitlines())
