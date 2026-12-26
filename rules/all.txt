@@ -1000465,10 +1000465,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: hJVPgQi5OIoVQuN2ICPI4w
-! Version: 202612261532
+! Checksum: 1zwTbop4DfnKgZGX3s+kuw
+! Version: 202612261622
 ! Title: EasyList
-! Last modified: 26 Dec 2026 15:32 UTC
+! Last modified: 26 Dec 2026 16:22 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -1025595,6 +1025595,7 @@ browsershots.org#@#.advert_area
 ||damasksnunship.qpon^
 ||damedamehoy.xyz^
 ||damericantpast.org^
+||dammedacetals.com^
 ||dammishdoormen.shop^
 ||dammishgramper.com^
 ||damnerfussier.cfd^
@@ -1026761,6 +1026762,7 @@ browsershots.org#@#.advert_area
 ||dltawrvjtzizg.site^
 ||dlvakopvbuiwi.website^
 ||dlvqttjsamdol.online^
+||dlvrbewxwyrjh.site^
 ||dlvtovzizpsie.online^
 ||dlwmkldaebzds.website^
 ||dlwrdwlinolah.space^
@@ -1032705,6 +1032707,7 @@ browsershots.org#@#.advert_area
 ||gowwtsfqlwyfxn.com^
 ||goxsvozfwjktk.space^
 ||goyanaspudderseckel.cyou^
+||goyjjnlhfydpn.online^
 ||goylecalmy.com^
 ||goznsiriuwirz.space^
 ||gpawrschgrqzb.space^
@@ -1033443,6 +1033446,7 @@ browsershots.org#@#.advert_area
 ||hallucinatecognizance.com^
 ||halmfrisii.com^
 ||halogennetwork.com^
+||halokpgfdwjnb.website^
 ||haltslatestrenay.cyou^
 ||halvedsheds.click^
 ||halvepassionglow.com^
@@ -1033835,6 +1033839,7 @@ browsershots.org#@#.advert_area
 ||hellingaliment.com^
 ||helltraffic.com^
 ||heloeflitch.click^
+||helosisnautics.com^
 ||helpfulmusic.biz^
 ||helpsmuermo.com^
 ||helvellreest.com^
@@ -1037943,6 +1037948,7 @@ browsershots.org#@#.advert_area
 ||kagdqaxcvkjsm.website^
 ||kagonst.com^
 ||kahblkqxbjscd.website^
+||kahedvnialqdb.space^
 ||kahenyptedkzt.website^
 ||kahrucmzafqan.online^
 ||kahzlsujylqiqe.com^
@@ -1040110,6 +1040116,7 @@ browsershots.org#@#.advert_area
 ||liwmwijpufa.com^
 ||liwsgkgwjanzi.space^
 ||lixelrcsuiiis.site^
+||lixstcxabjzez.online^
 ||liylbxiozjhkg.online^
 ||liyzeqeyezorg.online^
 ||lizardvibrateencumbrance.com^
@@ -1042094,6 +1042101,7 @@ browsershots.org#@#.advert_area
 ||mmdcokadaklfg.website^
 ||mmddervkdtpae.website^
 ||mmentorapp.com^
+||mmfarauan.com^
 ||mmfmfputtadfl.space^
 ||mmfykwayhgftt.space^
 ||mmgzxnkwgjpnx.space^
@@ -1042941,6 +1042949,7 @@ browsershots.org#@#.advert_area
 ||mythad.com^
 ||mythings.com^
 ||mythusaptera.cfd^
+||mytnshqoebesv.site^
 ||mytsyoisjverr.space^
 ||myuaxrapewxas.online^
 ||myupbbotesmna.website^
@@ -1046736,6 +1046745,7 @@ browsershots.org#@#.advert_area
 ||pelagrageotaxysehyo.cfd^
 ||pelewrappen.com^
 ||pelliancalmato.com^
+||pellianstuff.com^
 ||pellilecanthusrumples.qpon^
 ||peltaedepulse.click^
 ||peltishpushful.com^
@@ -1049250,6 +1049260,7 @@ browsershots.org#@#.advert_area
 ||qobfocmmyhbaw.space^
 ||qobpndboehbrn.online^
 ||qoclick.com^
+||qocmpfmniopzq.online^
 ||qodqynakgsfho.space^
 ||qodvvsjijuxel.space^
 ||qoebdgzpnonpu.online^
@@ -1054631,6 +1054642,7 @@ browsershots.org#@#.advert_area
 ||sulkweapon.com^
 ||sullanwashaki.com^
 ||sulqwycuvqpa.in^
+||sumachkupper.com^
 ||sumatrasyringe.click^
 ||sumcdmkbznict.site^
 ||sumevkazgqtpz.website^
@@ -1056256,6 +1056268,7 @@ browsershots.org#@#.advert_area
 ||toolpreoccupy.com^
 ||toolsorganized.com^
 ||tooniboy.com^
+||toonimmersestrial.cyou^
 ||toonsnylons.com^
 ||tootersdarwin.com^
 ||tootersilysia.com^
@@ -1066771,6 +1066784,7 @@ browsershots.org#@#.advert_area
 ||cloudybarn.com^
 ||cloudylemon.pro^
 ||cloudylinen.biz^
+||cloudypasta.info^
 ||coastspark.pro^
 ||colorfulalmond.com^
 ||colorfulbonsai.com^
@@ -1090329,9 +1090343,9 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612261505
+! Version: 202612261604
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 26 Dec 2026 15:05 UTC
+! Last modified: 26 Dec 2026 16:04 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
