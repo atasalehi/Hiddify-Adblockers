@@ -52,3 +52,7 @@ sources:
     url: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt
   - id: ray-adguard-mobile-ads
     url: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt
+  - id: xorro-mobile-ads
+    url: https://raw.githubusercontent.com/x-o-r-r-o/Pi-Hole-Block-Lists/master/mobile-ads.txt
+  - id: awavenue-ads-rule
+    url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt
