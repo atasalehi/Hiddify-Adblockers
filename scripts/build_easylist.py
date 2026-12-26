@@ -126,7 +126,7 @@ def main() -> None:
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or empty")
-    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT, RAW_OUT: FINAL_RAW_OUT}
+    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}
 
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
