@@ -72,7 +72,10 @@
       "source_count": 6,
       "total_nonempty_source_lines": 625200,
       "total_duplicate_source_lines": 16,
-      "dns_overlap": {}
+      "dns_overlap": {
+        "status": "not_applicable",
+        "reason": "The AdGuard converter output does not expose source-level domain decomposition."
+      }
     },
     "git_repository": null,
     "git_ref": null,
@@ -83,7 +86,10 @@
     "source_count": 6,
     "total_nonempty_source_lines": 625200,
     "total_duplicate_source_lines": 16,
-    "dns_overlap": {}
+    "dns_overlap": {
+      "status": "not_applicable",
+      "reason": "The AdGuard converter output does not expose source-level domain decomposition."
+    }
   },
   "validation": {
     "txt_parity": {
@@ -102,7 +108,7 @@
       {
         "path": "rules/hagezi.txt",
         "bytes": 13562502,
-        "sha256": "a1447d4fe77f203ab51f0317ce4fb5c4950e6fc6ff8c366846b2bf9183138ce5"
+        "sha256": "9ab58214fca9b6e64dabe28ebf992cbe153f82fb9bcb91aaaf08e2fa0311c48d"
       },
       {
         "path": "rules/hagezi.srs",
