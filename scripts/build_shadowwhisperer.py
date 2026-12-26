@@ -85,20 +85,24 @@ def parse_category(category: str, content: str) -> tuple[set[str], int]:
 
 
 def preserve_category_for_txt(category: str, content: str) -> tuple[str, int]:
-    """Preserve every upstream line except explicitly excluded push domains."""
+    """Preserve original upstream lines except notification-breaking domains."""
     kept_lines: list[str] = []
     removed = 0
-    for raw_line in content.splitlines():
-        candidate = raw_line.split("#", 1)[0].strip()
+    for raw_line in content.splitlines(keepends=True):
+        body = raw_line.rstrip("\r\n")
+        candidate = body.split("#", 1)[0].strip()
         domain = normalize_domain(candidate)
         if domain and blocks_push_service_domain(domain):
             removed += 1
             continue
-        kept_lines.append(raw_line.rstrip())
+        kept_lines.append(raw_line)
+    source_content = "".join(kept_lines)
+    if source_content and not source_content.endswith(("\n", "\r")):
+        source_content += "\n"
     section = (
         f"! ===== ShadowWhisperer upstream: {category} =====\n"
         f"! Source: {BASE_URL}/{category}\n"
-        + "\n".join(kept_lines).rstrip() + "\n"
+        + source_content
     )
     return section, removed
 
