@@ -4,6 +4,7 @@ name: Sync Mobile ABP Auxiliary
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "config/sources/mobile-abp-auxiliary.yaml"
       - "scripts/build_mobile_abp_auxiliary.py"
@@ -24,6 +25,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
