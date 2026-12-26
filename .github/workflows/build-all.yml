@@ -1,0 +1,102 @@
+name: Build All Aggregate
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Sync AdGuard
+      - Sync EasyList
+      - Sync GoodbyeAds
+      - Sync HaGeZi
+      - Sync Mobile ABP Auxiliary
+      - Sync Mobile Adblock
+      - Sync OISD Big
+      - Sync ShadowWhisperer
+      - Sync uBlock Origin uAssets
+    types: [completed]
+  schedule:
+    - cron: "59 */2 * * *"
+  push:
+    paths:
+      - "scripts/build_all.py"
+      - ".github/workflows/build-all.yml"
+      - "config/sources/*.yaml"
+      - "rules/index.json"
+      - "scripts/adguard_convert.py"
+      - "scripts/domain_utils.py"
+      - "scripts/output_publish.py"
+      - "requirements.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-all-aggregate
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout latest main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: "1.27.3"
+          cache: false
+
+      - name: Install official sing-box CLI
+        run: go install github.com/sagernet/sing-box/cmd/sing-box@v1.14.11
+
+      - name: Add Go binary to PATH
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Python dependencies
+        run: python3 -m pip install --requirement requirements.txt
+
+      - name: Build aggregate TXT and SRS
+        run: python3 scripts/build_all.py
+
+      - name: Validate aggregate outputs and all project artifacts
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import sys
+          sys.path.insert(0, "scripts")
+          from validate_release_inputs import validate_artifacts_and_manifests
+          print(validate_artifacts_and_manifests(pathlib.Path(".")))
+          PY
+          sing-box check -c <(printf '{"log":{"level":"error"},"dns":{"servers":[{"type":"https","tag":"doh","server":"1.1.1.1"}],"rules":[],"final":"doh"},"outbounds":[{"type":"direct","tag":"direct"}],"route":{"final":"direct"}}')
+          test -s rules/all.txt
+          test -s rules/all.srs
+
+      - name: Commit aggregate outputs
+        run: |
+          git add rules/all.txt rules/all.srs rules/manifests/all.json
+          if git diff --cached --quiet; then
+            echo "Aggregate outputs are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: update all aggregate TXT and SRS"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after rebasing."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to publish aggregate outputs after 5 attempts."
+          exit 1
