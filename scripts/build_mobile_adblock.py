@@ -31,6 +31,68 @@ DOMAIN_RE = re.compile(
 )
 ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
+
+# Keep known mobile notification transports out of the two aggregated app-ad lists.
+# These exclusions are deliberately source-scoped; the existing mobile sources
+# retain their established behavior.
+PUSH_SERVICE_SUFFIXES = {
+    "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
+    "fcmregistrations.googleapis.com", "firebaseinstallations.googleapis.com",
+    "mtalk.google.com", "android.googleapis.com", "push.apple.com",
+    "courier-push-apple.com.akadns.net", "courier-sandbox-push-apple.com.akadns.net",
+    "wns.windows.com", "notify.windows.com", "push.hicloud.com",
+    "push-api.cloud.huawei.com", "push.samsungosp.com", "api.xmpush.xiaomi.com",
+    "vip-api.xmpush.xiaomi.com", "xmpush.xiaomi.com", "push.heytapmobi.com",
+    "push.vivo.com.cn", "onesignal.com", "pushwoosh.com", "jpush.cn", "jpush.io",
+    "umeng.com", "tpns.tencent.com", "firebaseperusertopics.googleapis.com",
+    "notify.sec.miui.com",
+}
+PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule"}
+ABP_NETWORK_RULE = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^", re.IGNORECASE)
+
+def blocks_push_service_domain(domain: str) -> bool:
+    domain = domain.lower().rstrip(".")
+    return any(
+        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
+        for suffix in PUSH_SERVICE_SUFFIXES
+    )
+
+def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
+    if source_id not in PUSH_FILTERED_SOURCE_IDS:
+        return content.replace("\\r\\n", "\\n").replace("\\r", "\\n").rstrip() + "\\n", 0
+    kept = []
+    removed = 0
+    for raw in content.splitlines():
+        line = raw.strip()
+        match = ABP_NETWORK_RULE.match(line)
+        if match and blocks_push_service_domain(match.group(1)):
+            removed += 1
+            continue
+        fields = line.split()
+        if len(fields) >= 2:
+            try:
+                ipaddress.ip_address(fields[0])
+                safe = [domain for domain in fields[1:] if not blocks_push_service_domain(domain)]
+                removed += len(fields[1:]) - len(safe)
+                if safe:
+                    kept.append(fields[0] + " " + " ".join(safe))
+                continue
+            except ValueError:
+                pass
+        if len(fields) == 1 and valid_domain(fields[0]) and blocks_push_service_domain(fields[0]):
+            removed += 1
+            continue
+        kept.append(raw)
+    return "\\n".join(kept).rstrip() + "\\n", removed
+
+def parse_source(content: str, source_id: str) -> tuple[set[str], int]:
+    domains, ignored = parse(content)
+    if source_id in PUSH_FILTERED_SOURCE_IDS:
+        blocked = {domain for domain in domains if blocks_push_service_domain(domain)}
+        domains.difference_update(blocked)
+        ignored += len(blocked)
+    return domains, ignored
+
 def fetch(name: str, url: str) -> str:
     separator = "&" if "?" in url else "?"
     request_url = f"{url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
@@ -135,8 +197,10 @@ def main() -> None:
     preserved_sections: list[str] = []
     for name, url in SOURCES:
         content = fetch(name, url)
-        parsed, ignored = parse(content)
-        preserved = preserve_source_for_txt(content)
+        parsed, ignored = parse_source(content, name)
+        preserved, excluded_push = preserve_source_for_txt(content, name)
+        if excluded_push:
+            print(f"  {name}: excluded {excluded_push} push-related source entries from TXT")
         # Do not reject or discard a source because its DNS parser recognizes
         # no domains. Preserve its complete native source content in TXT;
         # Mobile Adblock applies no mobile-push endpoint exclusions.
@@ -190,8 +254,8 @@ def main() -> None:
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) "
         f"from {len(SOURCES)} upstream sources; retained native rules; "
-        f"ignored {ignored_total} non-DNS/invalid entries for SRS; "
-        f"all source entries retained; no notification-domain exclusions."
+        f"ignored {ignored_total} non-DNS/invalid or push-related entries for SRS; "
+        f"push exclusions applied only to {len(PUSH_FILTERED_SOURCE_IDS)} designated sources."
     )
     if domains:
         print(
