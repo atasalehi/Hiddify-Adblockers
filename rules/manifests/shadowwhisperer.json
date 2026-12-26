@@ -16,7 +16,7 @@
         "nonempty_lines": 31892,
         "unique_nonempty_lines": 31892,
         "duplicate_nonempty_lines": 0,
-        "dns_domain_count": 31882
+        "dns_domain_count": 31879
       },
       {
         "id": "Tracking",
@@ -27,7 +27,7 @@
         "nonempty_lines": 134850,
         "unique_nonempty_lines": 134850,
         "duplicate_nonempty_lines": 0,
-        "dns_domain_count": 134840
+        "dns_domain_count": 134839
       }
     ],
     "quality_metrics": {
@@ -35,16 +35,16 @@
       "total_nonempty_source_lines": 166742,
       "total_duplicate_source_lines": 0,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 166722,
-        "aggregate_unique_domains": 166722,
+        "sum_of_source_domain_counts": 166718,
+        "aggregate_unique_domains": 166718,
         "overlap_occurrences": 0,
         "unique_domains_by_source": {
-          "Ads": 31882,
-          "Tracking": 134840
+          "Ads": 31879,
+          "Tracking": 134839
         },
         "domains_unique_to_one_source": {
-          "Ads": 31882,
-          "Tracking": 134840
+          "Ads": 31879,
+          "Tracking": 134839
         },
         "top_overlapping_source_pairs": []
       }
@@ -59,16 +59,16 @@
     "total_nonempty_source_lines": 166742,
     "total_duplicate_source_lines": 0,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 166722,
-      "aggregate_unique_domains": 166722,
+      "sum_of_source_domain_counts": 166718,
+      "aggregate_unique_domains": 166718,
       "overlap_occurrences": 0,
       "unique_domains_by_source": {
-        "Ads": 31882,
-        "Tracking": 134840
+        "Ads": 31879,
+        "Tracking": 134839
       },
       "domains_unique_to_one_source": {
-        "Ads": 31882,
-        "Tracking": 134840
+        "Ads": 31879,
+        "Tracking": 134839
       },
       "top_overlapping_source_pairs": []
     }
@@ -77,23 +77,23 @@
     "txt_parity": {
       "status": "exact",
       "source_count": 2,
-      "excluded_push_lines": 10
+      "excluded_push_lines": 14
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 166722,
-      "actual_domains": 166722
+      "expected_domains": 166718,
+      "actual_domains": 166718
     },
     "outputs": [
       {
         "path": "rules/shadowwhisperer.txt",
-        "bytes": 3453077,
-        "sha256": "caed9e1d9c9aff1d8b9d0e8f91514c608aa8fa2347fb935e7015e896530b439f"
+        "bytes": 3453035,
+        "sha256": "a536465097d80a059e425071d6a6c2c97e98016f87d4461f02c9491b5a920c4c"
       },
       {
         "path": "rules/shadowwhisperer.srs",
-        "bytes": 1564976,
-        "sha256": "887615b79adafd9d9ee24d74bd65ac552ac82a2acc1d1565bf808b823e2ee162"
+        "bytes": 1565039,
+        "sha256": "6c2d5c631c92c0015fe6c0e924d66e59e223c5024a35c8c9e691cd5b2b5a7a86"
       }
     ]
   }
