@@ -83,14 +83,14 @@ All source lists remain attributed to their respective upstream projects and lic
 
 ## Mobile Adblock
 
-Eleven mobile-focused upstream sources are merged into two generated outputs:
+Thirteen mobile-focused upstream sources are merged into two generated outputs:
 
 - `rules/mobile-adblock.txt` — source-attributed collection retaining native hosts, plain-domain and ABP filter syntax.
 - `rules/mobile-adblock.srs` — binary sing-box Rule Set containing the DNS-convertible domains.
 
-Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, and Perflyst Android Tracking. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
+Sources include AdAway, SanderGit, both iOSAdblockList hosts/domain lists, AdGuard Mobile Ads, the YouTube Pi-hole list, four Spotify-focused lists, Perflyst Android Tracking, X-O-R-R-O Mobile Ads, and AWAvenue Ads Rule. The former CaptainHook Spotify source is intentionally excluded because it is an allowlist of domains that must remain reachable, not a blocklist. The source URLs are maintained in `config/sources/mobile-adblock.yaml`.
 
-The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Mobile push-delivery endpoints are retained in both outputs; this list does not apply notification-domain exclusions. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
+The TXT preserves each fetched source's native rules, including URL/path, regex, wildcard, cosmetic and option-dependent filters that cannot be represented in DNS SRS. The SRS parser accepts hosts-file mappings, plain domains and supported exact host-wide ABP rules. Existing mobile sources retain their established notification rules. For the two aggregated sources X-O-R-R-O Mobile Ads and AWAvenue Ads Rule only, known mobile push-delivery endpoints and parent-domain rules that could block them are excluded from both TXT and SRS. These source-scoped exclusions include FCM, APNs, WNS, Xiaomi/OPPO/vivo/Huawei push, OneSignal, Pushwoosh, JPush, Umeng, TPNS, and selected MIUI notification hosts; they cannot guarantee compatibility with every app-specific notification provider. A source with no DNS-convertible rules is still retained in TXT; if the aggregate has no DNS rules, the previous SRS is left untouched rather than replaced with an empty file. GitHub Actions checks upstream sources every two hours and supports manual runs through **Actions → Sync Mobile Adblock → Run workflow**.
 
 
 
