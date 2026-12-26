@@ -43,6 +43,15 @@ def normalize_domain(candidate: str) -> str | None:
         return None
     if any(not _LABEL_RE.fullmatch(label) for label in labels):
         return None
+    for label in labels:
+        if label.startswith("xn--"):
+            try:
+                unicode_label = label[4:].encode("ascii").decode("punycode")
+                round_trip = unicode_label.encode("idna").decode("ascii").lower()
+            except (UnicodeError, ValueError):
+                return None
+            if round_trip != label:
+                return None
     if not _TLD_RE.fullmatch(labels[-1]):
         return None
     return ascii_domain
