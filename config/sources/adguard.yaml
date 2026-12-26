@@ -1,4 +1,5 @@
 name: AdGuard
+# Refresh AdGuard DNS source after the live upstream drift audit (2026-12-26).
 output:
   txt: rules/adguard.txt
   srs: rules/adguard.srs
