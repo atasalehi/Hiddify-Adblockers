@@ -1,6 +1,6 @@
 name: Mobile Adblock
 # Recheck upstream drift detected by live audit (2026-12-26 15:43 UTC).
-# Trigger live upstream refresh after detected source drift (2026-12-26).
+# Keep the embedded EasyList source URL identical to config/sources/easylist.yaml.
 output:
   srs: rules/mobile-adblock.srs
   txt: rules/mobile-adblock.txt
@@ -29,7 +29,7 @@ sources:
   - id: spotify-x0uid
     url: https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt
   - id: easylist
-    url: https://easylist-downloads.adblockplus.org/easylist.txt
+    url: https://easylist.to/easylist/easylist.txt
   - id: abp-anti-circumvention
     url: https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt
   - id: ultimate-ad-filter
