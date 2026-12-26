@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T15:22:56.445672+00:00",
+  "generated_at": "2026-12-26T15:25:03.118699+00:00",
   "upstream": {
     "sources": [
       {
@@ -27,7 +27,7 @@
         "kind": "repository_artifact",
         "path": "rules/hagezi.txt",
         "bytes": 13532943,
-        "sha256": "5c278d626b18de9cc6c6ea6280a33b4ef12adc16f8ad7dae76718140d092f693"
+        "sha256": "b2cf226293edc668a89263802ee4349db5a76586f6c2e06a109de04f7235c624"
       },
       {
         "id": "mobile-adblock",
@@ -47,8 +47,8 @@
         "id": "ublockorigin",
         "kind": "repository_artifact",
         "path": "rules/ublockorigin.txt",
-        "bytes": 4427999,
-        "sha256": "815b3aa5774a4887c49687cd3cbdea303544866db27ae63587b5b41332fe4040"
+        "bytes": 4409155,
+        "sha256": "15c825267c9ff1b0e2e54f5752941690f58d3059fccc387518c293a626fe8371"
       },
       {
         "id": "goodbyeads",
@@ -81,8 +81,8 @@
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74155514,
-        "sha256": "328ba7a320af62dd97f846ddeaad7012a9d78ac61c22560690260bcd6f7265ee"
+        "bytes": 74136670,
+        "sha256": "9f3ae7a71348931161f6e8f841e69afe6844b3ea1eeac50fae33f5100cf552cc"
       },
       {
         "path": "rules/all.srs",
