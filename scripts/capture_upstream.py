@@ -178,7 +178,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         sections = []
         removed_total = 0
         for (source_id, url), content in zip(pairs, contents):
-            preserved = content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n"
+            preserved, _excluded_push = module.preserve_source_for_txt(content, source_id)
             sections.append(
                 f"! ===== Mobile Adblock upstream: {source_id} =====\n"
                 f"! Source: {url}\n{preserved}"
@@ -274,8 +274,8 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
             if not module.blocks_push_service_domain(domain)
         }
     elif builder_name == "build_mobile_adblock.py":
-        for content in contents:
-            domains, _ignored = module.parse(content)
+        for (source_id, _url), content in zip(module.SOURCES, contents):
+            domains, _ignored = module.parse_source(content, source_id)
             expected.update(domains)
     elif builder_name == "build_shadowwhisperer.py":
         for category, content in zip(module.CATEGORIES, contents):
