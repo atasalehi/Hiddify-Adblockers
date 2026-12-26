@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T18:22:47.045921+00:00",
+  "generated_at": "2026-12-26T20:32:51.723912+00:00",
   "upstream": {
     "sources": [
       {
@@ -61,8 +61,8 @@
         "id": "oisd-big",
         "kind": "upstream",
         "url": "https://big.oisd.nl",
-        "bytes": 4913519,
-        "sha256": "cf6986d55a2648d1f5e62ae8b7f7ca90ff7c3f6a0a5235b196f8f45a86c7c635"
+        "bytes": 4914757,
+        "sha256": "1df596015d3b3df1257d073548489d4ae0f7efb64fda6b6b91db85ad31d4d9f2"
       }
     ]
   },
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990045,
-    "srs_parsed_rule_count": 989327,
+    "dns_candidate_lines": 990060,
+    "srs_parsed_rule_count": 989342,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74144907,
-        "sha256": "b0a553c9559ac63f5f7a680b4bd8752c60be6c8a141986b758212d0927c5d833"
+        "bytes": 74146145,
+        "sha256": "68334becfbb81ad7ef6bf9e4505c04d485420f1192c26e3cb617eb1fc4898a7b"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418676,
-        "sha256": "753eba2a41335c02655524b45058ace76225ecfeada110989688c7f3cd968867"
+        "bytes": 7419207,
+        "sha256": "f703c453754781a666e553c417a4cd36db6b23af0be83159e136cb7ae6f39a34"
       }
     ]
   }
