@@ -18,6 +18,7 @@ from source_config import read_sources
 SOURCE_URL = read_sources(CONFIG)[0][1]
 FINAL_SRS_OUT = ROOT / "rules/easylist.srs"
 FINAL_TXT_OUT = ROOT / "rules/easylist.txt"
+RAW_OUT = ROOT / "rules/easylist-upstream.txt"
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".easylist-stage-", dir=ROOT / "rules")
 STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 SRS_OUT = STAGE_DIR / "easylist.srs"
@@ -109,6 +110,8 @@ def main() -> None:
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     txt_content, removed_push_rules = preserve_source_for_txt(content)
     TXT_OUT.write_text(txt_content, encoding="utf-8", newline="")
+    # Keep the exact decoded upstream snapshot for Mobile Adblock to reuse.
+    RAW_OUT.write_text(content, encoding="utf-8", newline="")
     # EasyList is a general browser ABP subscription, not an AdGuard DNS
     # Filter. Keep SRS conservative: only exact host-wide blocking rules can
     # be represented without request/resource context. The full source remains
@@ -126,7 +129,7 @@ def main() -> None:
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList SRS output is missing or empty")
-    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}
+    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT, RAW_OUT: RAW_OUT}
 
     if not TXT_OUT.is_file() or TXT_OUT.stat().st_size == 0:
         raise RuntimeError("EasyList TXT output is missing or empty")
