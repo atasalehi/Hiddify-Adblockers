@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612262224
+! Version: 202612262303
 ! Title: EasyList
-! Last modified: 26 Dec 2026 22:24 UTC
+! Last modified: 26 Dec 2026 23:03 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 9bddaf3ac17d2d6032d5fdd55bd451173b831fc9
+! Commit: 5dad5a98b3b31c35dd1a6c70a00179c111ec02f9
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -17682,6 +17682,7 @@ browsershots.org#@#.advert_area
 ||affflow.com^
 ||affforce.com^
 ||affidavitheadfirstonward.com^
+||affileonerier.com^
 ||affili.st^
 ||affiliate-robot.com^
 ||affiliate-wg.com^
@@ -20296,6 +20297,7 @@ browsershots.org#@#.advert_area
 ||beginsrainbowcamomile.com^
 ||beglideanvil.rest^
 ||begloomrefiled.com^
+||begluctahua.com^
 ||begolbatan.com^
 ||begonaoidausek.com^
 ||begony.xyz^
@@ -21416,6 +21418,7 @@ browsershots.org#@#.advert_area
 ||bowingsphymata.cyou^
 ||bowlingprosperhalfbrother.com^
 ||bowlsharp.com^
+||bowlyahsan.com^
 ||bowooaoydmbvo.site^
 ||bowsecacana.shop^
 ||bowwortunmerge.click^
@@ -25833,6 +25836,7 @@ browsershots.org#@#.advert_area
 ||dgafgadsgkjg.top^
 ||dgcckgqobcgda.online^
 ||dgdcpypunnrnm.site^
+||dgdjbwuukjqrg.website^
 ||dgemzi.com^
 ||dgfhbrymojswl.website^
 ||dgfrklvgglqkg.site^
@@ -36569,6 +36573,7 @@ browsershots.org#@#.advert_area
 ||jfrthphciuxjk.website^
 ||jfrtopxglnetf.online^
 ||jftormmxpbeyn.website^
+||jfueprllzhnox.com^
 ||jfuxevakslazy.site^
 ||jfvcvxdljdqxw.website^
 ||jfvitjjsqxegmc.com^
@@ -37819,6 +37824,7 @@ browsershots.org#@#.advert_area
 ||kerryfluence.com^
 ||kerrygumma.cyou^
 ||kertzmann.com^
+||kerygmaaveny.com^
 ||kesevitamus.com^
 ||kesfktgsfpdqx.site^
 ||kessemerodusdictery.qpon^
@@ -40450,6 +40456,7 @@ browsershots.org#@#.advert_area
 ||lxlznetagqyrv.space^
 ||lxndpxudyrqyy.online^
 ||lxovrggqvtgxs.com^
+||lxpljxyijikgd.space^
 ||lxrhymhpiycum.online^
 ||lxsfjcgoemuqq.space^
 ||lxstat.com^
@@ -43401,6 +43408,7 @@ browsershots.org#@#.advert_area
 ||nn125.com^
 ||nnacfikowpsjw.online^
 ||nnakbqdeqeqyv.site^
+||nnapdvgvjbdmz.website^
 ||nnblgilknrkjh.website^
 ||nnblhywxxvofw.space^
 ||nndauituswshm.space^
@@ -44541,6 +44549,7 @@ browsershots.org#@#.advert_area
 ||ogvaktqu.in^
 ||ogvnfdtunhiwf.space^
 ||ogvxkccnmltkz.online^
+||ogwczjcuwpihk.space^
 ||ogwsktwhfwlky.space^
 ||ogxrnlidijwxg.website^
 ||ogyegeugvwybx.online^
@@ -45719,6 +45728,7 @@ browsershots.org#@#.advert_area
 ||oyqxdtshsivhl.online^
 ||oyrsdqzzdfmjy.website^
 ||oyshsqsoyrexh.site^
+||oysteremim.com^
 ||oysterspottery.com^
 ||oyswfrgkhzeuh.space^
 ||oytbhgkolkhdo.space^
@@ -52394,6 +52404,7 @@ browsershots.org#@#.advert_area
 ||shakysummonedtriumph.com^
 ||shalakorevered.com^
 ||shaledpyrexicchayote.cyou^
+||shallaldaviely.com^
 ||shallonparriedgolfed.qpon^
 ||shallowconsumeconstrain.com^
 ||shamimtanguin.com^
@@ -55465,6 +55476,7 @@ browsershots.org#@#.advert_area
 ||tiarasshawwal.cfd^
 ||tiatmuadwuhwy.online^
 ||tibacta.com^
+||tibetanvichies.com^
 ||tibicencoelect.click^
 ||tiburontubules.com^
 ||tickcabinrender.com^
@@ -61441,6 +61453,7 @@ browsershots.org#@#.advert_area
 ||xcuaxkknloypd.site^
 ||xcuvjyvdo.com^
 ||xcvunchflllgp.online^
+||xcxehubpivlje.website^
 ||xcxmpiysijwjr.website^
 ||xcz8w7fyk83nbk5obv1.cfd^
 ||xdagsmdgyoomi.online^
@@ -66753,8 +66766,10 @@ browsershots.org#@#.advert_area
 ||naturalotter.me^
 ||naturalstorm.info^
 ||naturaltoast.com^
+||neatbasket.info^
 ||neatbread.com^
 ||neatcosmos.com^
+||neatjacket.com^
 ||neatpiano.com^
 ||neatpine.com^
 ||neatwheel.com^
