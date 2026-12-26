@@ -31,7 +31,7 @@ class CaptureUpstreamTests(unittest.TestCase):
                 )
             self.assertEqual(result["status"], "exact")
             self.assertEqual(result["source_count"], 1)
-            self.assertEqual(result["excluded_push_entries"], 0)
+            self.assertNotIn("excluded_push_entries", result)
 
     def test_archives_exact_response_and_returns_same_bytes(self):
         class FakeResponse:
