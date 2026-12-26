@@ -5,7 +5,7 @@
     "name": "sing-box official AdGuard converter",
     "version": "v1.14.11"
   },
-  "generated_at": "2026-12-26T17:54:23.515435+00:00",
+  "generated_at": "2026-12-26T17:56:12.580949+00:00",
   "upstream": {
     "sources": [
       {
@@ -19,15 +19,15 @@
         "id": "easylist",
         "kind": "repository_artifact",
         "path": "rules/easylist.txt",
-        "bytes": 2242242,
-        "sha256": "5b183614bb556b139487fc43482b99f0930a62af90b0affc40b626d50b52a8f6"
+        "bytes": 2242284,
+        "sha256": "c06bf807a000c4d3e830c59ad8f3643c65cc0dcdd18abd497717ebde45ce8c34"
       },
       {
         "id": "hagezi",
         "kind": "repository_artifact",
         "path": "rules/hagezi.txt",
         "bytes": 13532943,
-        "sha256": "725741a3eeebc5742bb864a23e817645f4b3481d5b340580717dd39cf6cfe9f8"
+        "sha256": "d2b6621d67247c8e12221d8a77180b01190e7930eccb941de82379135021dae5"
       },
       {
         "id": "mobile-adblock",
@@ -76,18 +76,18 @@
   },
   "validation": {
     "txt_source_sections": 8,
-    "dns_candidate_lines": 990032,
-    "srs_parsed_rule_count": 989314,
+    "dns_candidate_lines": 990034,
+    "srs_parsed_rule_count": 989316,
     "outputs": [
       {
         "path": "rules/all.txt",
-        "bytes": 74142935,
-        "sha256": "3159a131bf680a077d052ad89a4f3adb79d4b876045e92f35e05151c2a95241a"
+        "bytes": 74142977,
+        "sha256": "32b9400c1df2e037cdadbd7a70e2c67d763ce88a071dcba090375b1396131ce4"
       },
       {
         "path": "rules/all.srs",
-        "bytes": 7418929,
-        "sha256": "8effa80d717fd935560acff77f2053e29965f76a8a18afbb106184a4fe5ded3a"
+        "bytes": 7418537,
+        "sha256": "6c09f09d9ac9f237363e153403366e8b2fcca7b80e2d77a6b85d2b95130d68c2"
       }
     ]
   }
