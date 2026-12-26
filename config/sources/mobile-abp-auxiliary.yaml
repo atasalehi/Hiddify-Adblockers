@@ -1,4 +1,5 @@
 name: Mobile ABP Auxiliary
+# Trigger live upstream refresh after detected source drift (2026-12-26).
 output:
   txt: rules/mobile-abp-auxiliary.txt
 format: adblock-plus
