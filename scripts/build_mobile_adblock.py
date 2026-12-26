@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge mobile hosts/domain lists into TXT and a sing-box SRS rule-set."""
+"""Merge mobile hosts/domain lists verbatim into TXT and DNS rules into SRS."""
 from __future__ import annotations
 
 import datetime as dt
