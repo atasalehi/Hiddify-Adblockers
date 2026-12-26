@@ -69779,10 +69779,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: VwTlfzntQqkmzvr/D/cJBg
-! Version: 202612260222
+! Checksum: s+fVQHNPvsJGy6JFk11nwQ
+! Version: 202612260232
 ! Title: EasyList
-! Last modified: 26 Dec 2026 02:22 UTC
+! Last modified: 26 Dec 2026 02:32 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -95774,6 +95774,7 @@ browsershots.org#@#.advert_area
 ||directyp.org^
 ||direeyesightstray.com^
 ||dirgycroiik.cfd^
+||dirhamrewelds.cyou^
 ||dirianmyriare.com^
 ||dirtdonzllykp.online^
 ||dirty.games^
@@ -114020,6 +114021,7 @@ browsershots.org#@#.advert_area
 ||oeulxyw.com^
 ||oeuvreswetbirdcynism.cfd^
 ||oevonguevfhps.online^
+||oextplipifchm.online^
 ||oeyqfwftrbzvh.space^
 ||of-bo.com^
 ||of-results.com^
@@ -120189,6 +120191,7 @@ browsershots.org#@#.advert_area
 ||rjfxxciv.com^
 ||rjgfvejdujegg.site^
 ||rjiabaqzpzndn.website^
+||rjkfbhtughbox.site^
 ||rjlfacjephuqy.website^
 ||rjlknereytnuz.website^
 ||rjqwkmcvxsouz.space^
