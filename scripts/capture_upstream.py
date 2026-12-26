@@ -515,7 +515,7 @@ def manifest_filename(builder_name: str) -> str:
     }
     return names.get(
         builder_name,
-        builder_name.removeprefix("build_").removesuffix(".py") + ".json",
+        builder_name.removeprefix("build_").removesuffix(".py").replace("_", "-") + ".json",
     )
 
 

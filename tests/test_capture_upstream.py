@@ -184,6 +184,7 @@ class CaptureUpstreamTests(unittest.TestCase):
 
     def test_manifest_filenames_are_stable_and_kebab_case(self):
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_adblock.py"), "mobile-adblock.json")
+        self.assertEqual(capture_upstream.manifest_filename("build_mobile_abp_auxiliary.py"), "mobile-abp-auxiliary.json")
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_allowlist.py"), "mobile-allowlist.json")
         self.assertEqual(capture_upstream.manifest_filename("build_oisd_big.py"), "oisd-big.json")
 
