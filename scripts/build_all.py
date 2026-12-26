@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the project-wide TXT collection and DNS-compatible sing-box SRS."""
+"""Build the project-wide TXT collection and DNS-compatible sing-box SRS.
+
+Refresh the aggregate from current upstream snapshots on every build.
+"""
 from __future__ import annotations
 
 import datetime as dt
