@@ -187,11 +187,11 @@ class MobileAdblockTests(unittest.TestCase):
     def test_aggregated_mobile_sources_exclude_push_from_txt_and_srs(self):
         source_id = "xorro-mobile-ads"
         source = (
-            "ads.example.com\\n"
-            "0ce3c-1fd43.api.pushwoosh.com\\n"
-            "register.xmpush.xiaomi.com\\n"
-            "||fcm.googleapis.com^\\n"
-            "||ads.example.org^\\n"
+            "ads.example.com\n"
+            "0ce3c-1fd43.api.pushwoosh.com\n"
+            "register.xmpush.xiaomi.com\n"
+            "||fcm.googleapis.com^\n"
+            "||ads.example.org^\n"
         )
         domains, _ = mobile.parse_source(source, source_id)
         self.assertEqual(domains, {"ads.example.com", "ads.example.org"})
@@ -203,7 +203,7 @@ class MobileAdblockTests(unittest.TestCase):
             self.assertNotIn(blocked, preserved)
 
     def test_existing_mobile_sources_keep_original_notification_rules(self):
-        source = "fcm.googleapis.com\\n||push.apple.com^\\n"
+        source = "fcm.googleapis.com\n||push.apple.com^\n"
         domains, _ = mobile.parse_source(source, "adaway")
         preserved, removed = mobile.preserve_source_for_txt(source, "adaway")
         self.assertIn("fcm.googleapis.com", domains)
