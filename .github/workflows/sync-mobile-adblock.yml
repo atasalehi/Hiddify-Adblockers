@@ -1,4 +1,5 @@
 name: Sync Mobile Adblock
+# Trigger a fresh upstream snapshot and rebuild after the EasyList drift audit.
 
 on:
   workflow_dispatch:
