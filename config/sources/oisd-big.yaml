@@ -1,4 +1,5 @@
 name: OISD Big
+# Trigger a fresh OISD Big snapshot after the live drift audit (2026-12-26).
 output:
   srs: rules/oisd-big.srs
 format: adguard
