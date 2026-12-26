@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "builder": "build_oisd_big.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "oisd-big",
+        "url": "https://big.oisd.nl",
+        "bytes": 4912403,
+        "sha256": "16677571d31bc0df3313d60bdbabce086d03746ed146b4edc150f0a6fcf82348",
+        "line_count": 218272,
+        "nonempty_lines": 218271,
+        "unique_nonempty_lines": 218271,
+        "duplicate_nonempty_lines": 0
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 1,
+      "total_nonempty_source_lines": 218271,
+      "total_duplicate_source_lines": 0,
+      "dns_overlap": {
+        "status": "not_applicable",
+        "reason": "The AdGuard converter output does not expose source-level domain decomposition."
+      }
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 1,
+    "total_nonempty_source_lines": 218271,
+    "total_duplicate_source_lines": 0,
+    "dns_overlap": {
+      "status": "not_applicable",
+      "reason": "The AdGuard converter output does not expose source-level domain decomposition."
+    }
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "not_applicable",
+      "reason": "source is published as SRS only"
+    },
+    "srs_domain_parity": {
+      "status": "exact_reproducible_binary",
+      "parsed_rule_count": 218260,
+      "bytes": 1688692,
+      "sha256": "f1555c3905a3f89a117734457ff0d4cffc948df658f4cc9bcdbf819e8b617a9a"
+    },
+    "outputs": [
+      {
+        "path": "rules/oisd-big.srs",
+        "bytes": 1688692,
+        "sha256": "f1555c3905a3f89a117734457ff0d4cffc948df658f4cc9bcdbf819e8b617a9a"
+      }
+    ]
+  }
+}
