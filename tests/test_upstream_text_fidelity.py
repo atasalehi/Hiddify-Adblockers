@@ -45,6 +45,19 @@ class UpstreamTextFidelityTests(unittest.TestCase):
         self.assertEqual(removed, 1)
         self.assertEqual(preserved, "ads.example.com  \r\n\r\n")
 
+    def test_mobile_push_filter_removes_single_label_parent_suffix_only_in_designated_sources(self):
+        source = "com\\nads.example.com\\n"
+        preserved, removed = build_mobile_adblock.preserve_source_for_txt(
+            source, "justvanbloom-appads"
+        )
+        self.assertEqual(removed, 1)
+        self.assertEqual(preserved, "ads.example.com\\n")
+        unchanged, unchanged_removed = build_mobile_adblock.preserve_source_for_txt(
+            source, "adaway"
+        )
+        self.assertEqual(unchanged, source)
+        self.assertEqual(unchanged_removed, 0)
+
     def test_mobile_abp_auxiliary_keeps_original_source_text(self):
         source = "\r\n||ads.example.com^  \r\n\r\n"
         rendered = build_mobile_abp_auxiliary.render_txt(
