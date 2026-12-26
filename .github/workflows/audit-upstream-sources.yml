@@ -30,6 +30,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Audit all manifest-pinned upstream sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/audit_upstream_sources.py
       - name: Upload audit report
         if: always()
