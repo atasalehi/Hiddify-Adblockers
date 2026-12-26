@@ -10,13 +10,13 @@
       {
         "id": "adguard-dns-filter",
         "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
-        "bytes": 5104270,
-        "sha256": "4639a07fbf0741402aebc99d9eca21f11912590c5d9892bbe7e579f56eba0cfe",
-        "line_count": 210799,
-        "nonempty_lines": 210799,
-        "unique_nonempty_lines": 210119,
+        "bytes": 5105315,
+        "sha256": "098770230cc9bd20dafbe5c97bbcb74886c6445accd1c080a0dd53c5d6d32255",
+        "line_count": 210846,
+        "nonempty_lines": 210846,
+        "unique_nonempty_lines": 210166,
         "duplicate_nonempty_lines": 680,
-        "dns_domain_count": 208147
+        "dns_domain_count": 208194
       },
       {
         "id": "adguard-firstparty-tracking",
@@ -54,20 +54,20 @@
     ],
     "quality_metrics": {
       "source_count": 4,
-      "total_nonempty_source_lines": 222593,
+      "total_nonempty_source_lines": 222640,
       "total_duplicate_source_lines": 754,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 219096,
-        "aggregate_unique_domains": 208330,
+        "sum_of_source_domain_counts": 219143,
+        "aggregate_unique_domains": 208377,
         "overlap_occurrences": 10766,
         "unique_domains_by_source": {
-          "adguard-dns-filter": 208147,
+          "adguard-dns-filter": 208194,
           "adguard-firstparty-tracking": 9734,
           "adguard-firstparty-adservers": 318,
           "adguard-adservers": 897
         },
         "domains_unique_to_one_source": {
-          "adguard-dns-filter": 197382,
+          "adguard-dns-filter": 197429,
           "adguard-firstparty-tracking": 131,
           "adguard-firstparty-adservers": 16,
           "adguard-adservers": 35
@@ -103,20 +103,20 @@
   },
   "quality_metrics": {
     "source_count": 4,
-    "total_nonempty_source_lines": 222593,
+    "total_nonempty_source_lines": 222640,
     "total_duplicate_source_lines": 754,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 219096,
-      "aggregate_unique_domains": 208330,
+      "sum_of_source_domain_counts": 219143,
+      "aggregate_unique_domains": 208377,
       "overlap_occurrences": 10766,
       "unique_domains_by_source": {
-        "adguard-dns-filter": 208147,
+        "adguard-dns-filter": 208194,
         "adguard-firstparty-tracking": 9734,
         "adguard-firstparty-adservers": 318,
         "adguard-adservers": 897
       },
       "domains_unique_to_one_source": {
-        "adguard-dns-filter": 197382,
+        "adguard-dns-filter": 197429,
         "adguard-firstparty-tracking": 131,
         "adguard-firstparty-adservers": 16,
         "adguard-adservers": 35
@@ -149,24 +149,24 @@
     "txt_parity": {
       "status": "exact_source_content",
       "source_count": 4,
-      "source_rule_lines": 220718
+      "source_rule_lines": 220765
     },
     "srs_domain_parity": {
       "status": "exact_reproducible_binary",
-      "parsed_rule_count": 219962,
-      "bytes": 1846098,
-      "sha256": "b51e54322f0937b50adb5a4962310e136a7e3fd88122ae4405d3607afa2ebae7"
+      "parsed_rule_count": 220009,
+      "bytes": 1846788,
+      "sha256": "d293526471a68c19273becbaaee355455ab10af269c1907f43a8619f1bcc4512"
     },
     "outputs": [
       {
         "path": "rules/adguard.txt",
-        "bytes": 5398787,
-        "sha256": "1d3425b04e8052248a4d8661d649b689081232689094e5634dfa395696167f0c"
+        "bytes": 5399832,
+        "sha256": "c93af130fcd98cccf32f2b90236a79da4ce51d81e0e168a37712c7976e42e932"
       },
       {
         "path": "rules/adguard.srs",
-        "bytes": 1846098,
-        "sha256": "b51e54322f0937b50adb5a4962310e136a7e3fd88122ae4405d3607afa2ebae7"
+        "bytes": 1846788,
+        "sha256": "d293526471a68c19273becbaaee355455ab10af269c1907f43a8619f1bcc4512"
       }
     ]
   }
