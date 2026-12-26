@@ -11,6 +11,7 @@ on:
       - "scripts/capture_upstream.py"
       - "tests/test_output_publish.py"
       - "tests/test_capture_upstream.py"
+      - "tests/test_fail_closed_builders.py"
       - "tests/test_mobile_adblock.py"
       - "tests/test_adguard_convert.py"
       - "scripts/adguard_convert.py"
