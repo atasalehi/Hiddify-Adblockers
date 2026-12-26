@@ -9,8 +9,8 @@ import re
 from typing import Any
 
 
-EXPECTED_ARTIFACTS = {"txt": 7, "srs": 8}
-EXPECTED_MANIFESTS = 9
+EXPECTED_ARTIFACTS = {"txt": 8, "srs": 9}
+EXPECTED_MANIFESTS = 10
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SEMVER_TAG_RE = re.compile(
     r"^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
