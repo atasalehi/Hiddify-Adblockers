@@ -3,6 +3,10 @@ name: Sync Mobile Adblock
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Sync EasyList
+    types: [completed]
   push:
     paths:
       - "config/sources/mobile-adblock.yaml"
@@ -29,6 +33,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
