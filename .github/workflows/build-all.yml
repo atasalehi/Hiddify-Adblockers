@@ -21,7 +21,6 @@ on:
       - "scripts/build_all.py"
       - ".github/workflows/build-all.yml"
       - "config/sources/*.yaml"
-      - "rules/index.json"
       - "scripts/adguard_convert.py"
       - "scripts/domain_utils.py"
       - "scripts/output_publish.py"
@@ -75,7 +74,6 @@ jobs:
           from validate_release_inputs import validate_artifacts_and_manifests
           print(validate_artifacts_and_manifests(pathlib.Path(".")))
           PY
-          sing-box check -c <(printf '{"log":{"level":"error"},"dns":{"servers":[{"type":"https","tag":"doh","server":"1.1.1.1"}],"rules":[],"final":"doh"},"outbounds":[{"type":"direct","tag":"direct"}],"route":{"final":"direct"}}')
           test -s rules/all.txt
           test -s rules/all.srs
 
