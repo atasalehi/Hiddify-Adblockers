@@ -52,9 +52,9 @@ class MobileAdblockTests(unittest.TestCase):
             "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         )
         domains, ignored = mobile.parse(
-            "@@||allowed.example^\n||blocked.example^\n"
+            "@@||allowed.example.org^\n||blocked.example.org^\n"
         )
-        self.assertEqual(domains, {"blocked.example"})
+        self.assertEqual(domains, {"blocked.example.org"})
         self.assertGreaterEqual(ignored, 1)
 
     def test_acceptable_ads_source_is_not_part_of_mobile_blocklist(self):
