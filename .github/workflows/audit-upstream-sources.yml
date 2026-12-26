@@ -1,6 +1,6 @@
 name: Audit live upstream sources
 # Full repository audit: wait for mirror publication, then verify live upstream hashes.
-# Re-run after the December 26 drift refresh wave.
+# Final parity audit after all refreshed mirrors and aggregate publication (2026-12-26).
 on:
   workflow_dispatch:
   push:
