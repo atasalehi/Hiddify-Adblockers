@@ -65,3 +65,5 @@ jobs:
           path: reports/upstream-audit/
           if-no-files-found: warn
           retention-days: 90
+
+# Final post-refresh audit after EasyList and Mobile ABP syncs (2026-12-26 18:12 UTC).
