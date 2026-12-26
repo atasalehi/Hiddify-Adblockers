@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "builder": "build_all.py",
+  "converter": {
+    "name": "sing-box official AdGuard converter",
+    "version": "v1.14.11"
+  },
+  "generated_at": "2026-12-26T15:22:56.445672+00:00",
+  "upstream": {
+    "sources": [
+      {
+        "id": "adguard",
+        "kind": "repository_artifact",
+        "path": "rules/adguard.txt",
+        "bytes": 5398175,
+        "sha256": "ebac59cee0f345563fb75b19cbf7f0c6416d056166106d27657799d43f15b2f3"
+      },
+      {
+        "id": "easylist",
+        "kind": "repository_artifact",
+        "path": "rules/easylist.txt",
+        "bytes": 2241130,
+        "sha256": "39f984f304a6408cc961324f1b914a60592b334d19af2c7363eca3812f56fc9a"
+      },
+      {
+        "id": "hagezi",
+        "kind": "repository_artifact",
+        "path": "rules/hagezi.txt",
+        "bytes": 13532943,
+        "sha256": "5c278d626b18de9cc6c6ea6280a33b4ef12adc16f8ad7dae76718140d092f693"
+      },
+      {
+        "id": "mobile-adblock",
+        "kind": "repository_artifact",
+        "path": "rules/mobile-adblock.txt",
+        "bytes": 31102684,
+        "sha256": "0205ea0780ace50f300474a281da0349324f541357428665cd97994c5d02ce2b"
+      },
+      {
+        "id": "shadowwhisperer",
+        "kind": "repository_artifact",
+        "path": "rules/shadowwhisperer.txt",
+        "bytes": 3453035,
+        "sha256": "a536465097d80a059e425071d6a6c2c97e98016f87d4461f02c9491b5a920c4c"
+      },
+      {
+        "id": "ublockorigin",
+        "kind": "repository_artifact",
+        "path": "rules/ublockorigin.txt",
+        "bytes": 4427999,
+        "sha256": "815b3aa5774a4887c49687cd3cbdea303544866db27ae63587b5b41332fe4040"
+      },
+      {
+        "id": "goodbyeads",
+        "kind": "upstream",
+        "url": "https://cdn.jsdelivr.net/gh/jerryn70/GoodbyeAds@master/Hosts/GoodbyeAds.txt",
+        "bytes": 9086748,
+        "sha256": "3ece2c35d8cb86f21c66baf1d6e9077403c8efdc11791dcb1bc47f399689f53f"
+      },
+      {
+        "id": "oisd-big",
+        "kind": "upstream",
+        "url": "https://big.oisd.nl",
+        "bytes": 4912218,
+        "sha256": "2e135b1c6ca2ec91020ced43cb94d6716aef2b588c6954078205fb2a773286ba"
+      }
+    ]
+  },
+  "scope": {
+    "txt": "All six published DNS/blocking TXT collections plus raw GoodbyeAds and OISD Big upstream content.",
+    "srs": "DNS-convertible blocking candidates from those collections; exception and cosmetic/browser-only rules are excluded.",
+    "excluded": [
+      "rules/mobile-abp-auxiliary.txt"
+    ],
+    "goodbyeads_dns_domains_added": 277742
+  },
+  "validation": {
+    "txt_source_sections": 8,
+    "dns_candidate_lines": 989963,
+    "srs_parsed_rule_count": 989245,
+    "outputs": [
+      {
+        "path": "rules/all.txt",
+        "bytes": 74155514,
+        "sha256": "328ba7a320af62dd97f846ddeaad7012a9d78ac61c22560690260bcd6f7265ee"
+      },
+      {
+        "path": "rules/all.srs",
+        "bytes": 7417518,
+        "sha256": "9996952c54329b20b96f6c011ceb9b638d52049deb24a666a9d883c893d4aaab"
+      }
+    ]
+  }
+}

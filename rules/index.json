@@ -124,6 +124,20 @@
       "source_count_policy": "All recursively discovered upstream TXT files under filters/",
       "source_config": "config/sources/ublockorigin.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.srs"
+    },
+    {
+      "path": "rules/all.txt",
+      "format": "txt",
+      "description": "Combined source-attributed project blocking TXT collection plus raw GoodbyeAds and OISD Big sources",
+      "source_count": 8,
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/all.txt"
+    },
+    {
+      "path": "rules/all.srs",
+      "format": "srs",
+      "description": "Combined sing-box binary DNS blocking rule-set from DNS-convertible project sources",
+      "source_count": 8,
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/all.srs"
     }
   ]
 }
