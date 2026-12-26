@@ -1,14 +1,31 @@
+import json
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from audit_upstream_sources import compare_ublock_inventory
+from audit_upstream_sources import compare_ublock_inventory, fetch_ublock_tree
 
 
 class UBlockInventoryAuditTests(unittest.TestCase):
+    def test_inventory_request_uses_available_github_token(self):
+        response = mock.MagicMock()
+        response.__enter__.return_value = response
+        response.__exit__.return_value = False
+        response.read.return_value = json.dumps({
+            "truncated": False,
+            "tree": [{"type": "blob", "path": "filters/core.txt"}],
+        }).encode("utf-8")
+        with mock.patch.dict("os.environ", {"GITHUB_TOKEN": "test-token"}), \
+             mock.patch("audit_upstream_sources.urllib.request.urlopen", return_value=response) as urlopen:
+            tree = fetch_ublock_tree("uBlockOrigin/uAssets", "master")
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
+        self.assertEqual(tree[0]["path"], "filters/core.txt")
+
     def test_exact_recursive_txt_inventory_matches(self):
         expected = {"core.txt", "annoyances/cookies.txt"}
         tree = [
