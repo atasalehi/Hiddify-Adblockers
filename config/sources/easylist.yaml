@@ -1,4 +1,5 @@
 name: EasyList
+# Trigger live upstream refresh after detected source drift (2026-12-26).
 output:
   srs: rules/easylist.srs
   txt: rules/easylist.txt
