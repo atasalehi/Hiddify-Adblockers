@@ -43,6 +43,7 @@ on:
       - "scripts/build_oisd_big.py"
       - "config/sources/*.yaml"
       - ".github/workflows/test-output-publish.yml"
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: read
