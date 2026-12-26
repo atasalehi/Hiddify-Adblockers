@@ -130,7 +130,7 @@
       },
       {
         "id": "easylist",
-        "url": "https://easylist.to/easylist/easylist.txt",
+        "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt",
         "bytes": 2242092,
         "sha256": "14a68d390ac4fc34afecb9e9084a8e16258d27ca3614765b50a8533719bf9961",
         "line_count": 85924,
@@ -598,8 +598,8 @@
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31105705,
-        "sha256": "1997e4734fad45f3c87fdc1a49d59e017cb0bd24d262c7e95853996b0754e528"
+        "bytes": 31105759,
+        "sha256": "27ad47546f60c573ac591fe594266fc7049b023065cec7d2844e57264657e51d"
       },
       {
         "path": "rules/mobile-adblock.srs",

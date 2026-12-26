@@ -69774,7 +69774,7 @@ z.moatads.com
 
 
 ! ===== Mobile Adblock upstream: easylist =====
-! Source: https://easylist.to/easylist/easylist.txt
+! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
 [Adblock Plus 2.0]
 ! Version: 202612261740
 ! Title: EasyList
