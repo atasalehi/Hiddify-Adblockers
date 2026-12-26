@@ -54,22 +54,45 @@ class ReleaseInputValidationTests(unittest.TestCase):
         (rules / "index.json").write_text(
             json.dumps({"artifacts": artifacts}), encoding="utf-8"
         )
-        for index, outputs in enumerate(outputs_by_manifest):
-            (manifests_dir / f"source-{index}.json").write_text(
-                json.dumps({"validation": {"outputs": outputs}}),
+        manifest_specs = [
+            ("adguard.json", "adguard", ["fixture"]),
+            ("easylist.json", "easylist", ["fixture"]),
+            ("goodbyeads.json", "goodbyeads", ["fixture"]),
+            ("hagezi.json", "hagezi", ["fixture"]),
+            ("mobile-adblock.json", "mobile-adblock", ["fixture"]),
+            ("mobile-abp-auxiliary.json", "mobile-abp-auxiliary", ["fixture"]),
+            ("oisd-big.json", "oisd-big", ["fixture"]),
+            ("shadowwhisperer.json", "shadowwhisperer", ["Ads", "Tracking"]),
+            ("ublockorigin.json", "ublockorigin", ["one.txt", "two.txt"]),
+        ]
+        for index, (filename, _collection, source_ids) in enumerate(manifest_specs):
+            (manifests_dir / filename).write_text(
+                json.dumps({
+                    "upstream": {"sources": [{"id": source_id} for source_id in source_ids]},
+                    "validation": {"outputs": outputs_by_manifest[index]},
+                }),
                 encoding="utf-8",
             )
+        license_specs = [
+            ("adguard", "fixture"), ("easylist", "fixture"),
+            ("goodbyeads", "fixture"), ("hagezi", "fixture"),
+            ("mobile-adblock", "fixture"), ("mobile-abp-auxiliary", "fixture"),
+            ("oisd-big", "fixture"), ("shadowwhisperer", "Ads"),
+            ("shadowwhisperer", "Tracking"),
+            ("ublockorigin", "uassets-filters-recursive"),
+        ]
+        license_sources = [{
+            "id": source_id,
+            "collection": collection,
+            "url": "https://example.com/list.txt",
+            "review_status": "verified",
+            "spdx": "MIT",
+            "license_url": "https://example.com/LICENSE",
+        } for collection, source_id in license_specs]
         licenses = {
-            "verified_count": 1,
+            "verified_count": len(license_sources),
             "review_required_count": 0,
-            "sources": [{
-                "id": "fixture",
-                "collection": "fixture",
-                "url": "https://example.com/list.txt",
-                "review_status": "verified",
-                "spdx": "MIT",
-                "license_url": "https://example.com/LICENSE",
-            }],
+            "sources": license_sources,
         }
         docs = self.root / "docs"
         docs.mkdir()
@@ -87,7 +110,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_valid_license_inventory_passes(self):
         summary = validate_source_licenses(self.root)
-        self.assertEqual(summary, {"license_sources": 1, "verified_licenses": 1})
+        self.assertEqual(summary, {"license_sources": 10, "verified_licenses": 10})
 
     def test_hash_mismatch_is_rejected(self):
         manifest = self.root / "rules/manifests/source-0.json"
@@ -121,7 +144,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
     def test_unreviewed_license_blocks_release(self):
         path = self.root / "docs/license-review.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["verified_count"] = 0
+        data["verified_count"] = 9
         data["review_required_count"] = 1
         data["sources"][0]["review_status"] = "review_required"
         data["sources"][0].pop("spdx")

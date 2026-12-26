@@ -158,6 +158,48 @@ def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
         raise RuntimeError("License inventory verified_count is inconsistent")
     if inventory.get("review_required_count") != len(pending):
         raise RuntimeError("License inventory review_required_count is inconsistent")
+
+    # Keep the license inventory synchronized with the exact upstream IDs in
+    # every checked-in source manifest. uBlock Origin is handled at repository
+    # level because its builder recursively discovers 25 TXT files in uAssets.
+    manifest_collection_by_name = {
+        "adguard.json": "adguard",
+        "easylist.json": "easylist",
+        "goodbyeads.json": "goodbyeads",
+        "hagezi.json": "hagezi",
+        "mobile-adblock.json": "mobile-adblock",
+        "mobile-abp-auxiliary.json": "mobile-abp-auxiliary",
+        "oisd-big.json": "oisd-big",
+        "shadowwhisperer.json": "shadowwhisperer",
+        "ublockorigin.json": "ublockorigin",
+    }
+    expected_keys: set[tuple[str, str]] = set()
+    manifest_dir = pathlib.Path(root) / "rules/manifests"
+    manifest_paths = sorted(manifest_dir.glob("*.json"))
+    if {path.name for path in manifest_paths} != set(manifest_collection_by_name):
+        raise RuntimeError("Source manifest set does not match the license inventory schema")
+    for manifest_path in manifest_paths:
+        collection = manifest_collection_by_name[manifest_path.name]
+        manifest = _read_json(manifest_path)
+        upstream = manifest.get("upstream")
+        upstream_sources = upstream.get("sources") if isinstance(upstream, dict) else None
+        if not isinstance(upstream_sources, list) or not upstream_sources:
+            raise RuntimeError(f"Manifest has no upstream source IDs: {manifest_path.name}")
+        if collection == "ublockorigin":
+            expected_keys.add((collection, "uassets-filters-recursive"))
+            continue
+        for source in upstream_sources:
+            source_id = source.get("id") if isinstance(source, dict) else None
+            if not isinstance(source_id, str) or not source_id:
+                raise RuntimeError(f"Invalid upstream source ID in {manifest_path.name}")
+            expected_keys.add((collection, source_id))
+    if seen != expected_keys:
+        missing = sorted(expected_keys - seen)
+        extra = sorted(seen - expected_keys)
+        raise RuntimeError(
+            f"License inventory/source manifest mismatch; missing={missing}, extra={extra}"
+        )
+
     if pending:
         examples = ", ".join(
             f"{item['collection']}/{item['id']}" for item in pending[:12]

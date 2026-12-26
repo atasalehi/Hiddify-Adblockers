@@ -267,7 +267,7 @@
       "notes": ""
     },
     {
-      "id": "abp-acceptable-ads",
+      "id": "abp-exceptionrules",
       "collection": "mobile-abp-auxiliary",
       "upstream": "EasyList exceptionrules",
       "url": "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
