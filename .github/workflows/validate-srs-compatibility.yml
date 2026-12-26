@@ -20,6 +20,7 @@ on:
       - "config/sources/*.yaml"
       - "requirements.txt"
       - ".github/workflows/validate-srs-compatibility.yml"
+      - ".github/workflows/audit-upstream-sources.yml"
       - ".github/workflows/sync-*.yml"
 
 concurrency:
