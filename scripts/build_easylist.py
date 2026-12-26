@@ -75,21 +75,23 @@ def parse_domains(content: str) -> tuple[list[str], int]:
 
 
 def preserve_source_for_txt(content: str) -> tuple[str, int]:
-    """Return the published EasyList TXT and count of excluded push rules."""
+    """Preserve original source lines; remove only notification-breaking rules."""
     preserved_lines: list[str] = []
     removed_push_rules = 0
-    for raw_line in content.splitlines():
-        match = ABP_NETWORK_RULE_PREFIX.match(raw_line.strip())
+    for raw_line in content.splitlines(keepends=True):
+        rule_line = raw_line.rstrip("\r\n").strip()
+        match = ABP_NETWORK_RULE_PREFIX.match(rule_line)
         if match and blocks_push_service_domain(match.group(1)):
             removed_push_rules += 1
             continue
-        # Preserve source whitespace and blank lines; only explicitly unsafe
-        # mobile-push network rules are omitted from the published TXT.
         preserved_lines.append(raw_line)
+    source_content = "".join(preserved_lines)
+    if source_content and not source_content.endswith(("\n", "\r")):
+        source_content += "\n"
     output = (
         "! Hiddify-Adblockers: combined EasyList source\n"
         "! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.\n"
-        + "\n".join(preserved_lines).rstrip() + "\n"
+        + source_content
     )
     return output, removed_push_rules
 
