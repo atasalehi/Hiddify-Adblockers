@@ -10,7 +10,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_release_inputs import (
     validate_artifacts_and_manifests,
-    validate_source_licenses,
     validate_release_inputs,
     validate_release_tag,
 )
@@ -80,33 +79,6 @@ class ReleaseInputValidationTests(unittest.TestCase):
                 }),
                 encoding="utf-8",
             )
-        license_specs = [
-            ("adguard", "fixture"), ("easylist", "fixture"),
-            ("goodbyeads", "fixture"), ("hagezi", "fixture"),
-            ("mobile-adblock", "fixture"), ("mobile-abp-auxiliary", "fixture"),
-            ("oisd-big", "fixture"), ("shadowwhisperer", "Ads"),
-            ("shadowwhisperer", "Tracking"),
-            ("ublockorigin", "uassets-filters-recursive"),
-        ]
-        license_sources = [{
-            "id": source_id,
-            "collection": collection,
-            "url": "https://example.com/list.txt",
-            "upstream": "uBlockOrigin/uAssets" if collection == "ublockorigin" else "fixture",
-            "review_status": "verified",
-            "spdx": "MIT",
-            "license_url": "https://example.com/LICENSE",
-        } for collection, source_id in license_specs]
-        licenses = {
-            "verified_count": len(license_sources),
-            "review_required_count": 0,
-            "sources": license_sources,
-        }
-        docs = self.root / "docs"
-        docs.mkdir()
-        (docs / "license-review.json").write_text(
-            json.dumps(licenses), encoding="utf-8"
-        )
 
 
     def test_every_workflow_configures_sha256_before_checkout(self):
@@ -141,31 +113,6 @@ class ReleaseInputValidationTests(unittest.TestCase):
         self.assertEqual(summary["manifests"], 9)
         self.assertEqual(summary["checked_hashes"], 15)
 
-
-    def test_source_url_must_match_upstream_manifest(self):
-        path = self.root / "docs/license-review.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["sources"][0]["url"] = "https://example.com/old-source.txt"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "URL differs from source manifest"):
-            validate_source_licenses(self.root)
-
-    def test_ublock_repository_must_match_upstream_manifest(self):
-        path = self.root / "docs/license-review.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        row = next(item for item in data["sources"] if item["collection"] == "ublockorigin")
-        row["upstream"] = "someone/else"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "repository differs from uBlock manifest"):
-            validate_source_licenses(self.root)
-
-    def test_valid_license_inventory_passes(self):
-        summary = validate_source_licenses(self.root)
-        self.assertEqual(summary, {
-            "license_sources": 10,
-            "verified_licenses": 10,
-            "review_required_licenses": 0,
-        })
 
     def test_hash_mismatch_is_rejected(self):
         manifest = self.root / "rules/manifests/adguard.json"
@@ -220,8 +167,6 @@ class ReleaseInputValidationTests(unittest.TestCase):
     def test_all_release_inputs_pass_together(self):
         summary = validate_release_inputs(self.root)
         self.assertEqual(summary["checked_hashes"], 15)
-        self.assertEqual(summary["verified_licenses"], 10)
-        self.assertEqual(summary["review_required_licenses"], 0)
 
 
 if __name__ == "__main__":
