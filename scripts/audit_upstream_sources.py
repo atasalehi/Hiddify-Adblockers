@@ -143,7 +143,7 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
                     not isinstance(source_id, str)
                     or not source_id
                     or "\\" in source_id
-                    or "\\x00" in source_id
+                    or "\x00" in source_id
                     or pathlib.PurePosixPath(source_id).is_absolute()
                     or ".." in pathlib.PurePosixPath(source_id).parts
                     or not source_id.endswith(".txt")
