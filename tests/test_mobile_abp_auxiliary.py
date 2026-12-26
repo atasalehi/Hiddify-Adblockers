@@ -11,6 +11,12 @@ class MobileABPAuxiliaryTests(unittest.TestCase):
     def test_network_and_exception_rules_are_accepted(self):
         self.assertEqual(auxiliary.validate_filter_subscription("! title\n@@||allowed.example^\n||blocked.example^\n"), 2)
 
+    def test_wildcard_network_filters_are_accepted(self):
+        self.assertEqual(
+            auxiliary.validate_filter_subscription("*$document\\n*://example.com/ads/*\\n"),
+            2,
+        )
+
     def test_cosmetic_filters_and_exceptions_are_accepted(self):
         source = "reddit.com##.promotedvideolink\nabbreviations.com,definitions.net#@#.adunit\n#@#.generic-ad-placeholder\n"
         self.assertEqual(auxiliary.validate_filter_subscription(source), 3)
