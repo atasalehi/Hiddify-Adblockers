@@ -14,13 +14,13 @@ class CaptureUpstreamTests(unittest.TestCase):
             snapshot = root / "snapshot"
             snapshot.mkdir()
             (root / "rules").mkdir()
-            content = "fcm.googleapis.com\\nads.example.com  \\n"
+            content = "fcm.googleapis.com\nads.example.com  \n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
             expected = (
-                "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
-                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\\n"
-                "! ===== Mobile Adblock upstream: fixture =====\\n"
-                "! Source: https://example.test/list\\n"
+                "! Hiddify-Adblockers: Mobile Adblock source collection\n"
+                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+                "! ===== Mobile Adblock upstream: fixture =====\n"
+                "! Source: https://example.test/list\n"
                 + content
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
