@@ -1,13 +1,10 @@
 name: Validate SRS compatibility
 
 # Validate the committed SRS files at the event revision across supported engines.
-# This matrix validates every committed SRS output, including the project-wide aggregate.
+# This matrix validates every committed source SRS output.
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [Build All Aggregate]
-    types: [completed]
   pull_request:
   schedule:
     - cron: "20 1-23/2 * * *"
@@ -42,7 +39,6 @@ permissions:
 
 jobs:
   compatibility:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     strategy:
@@ -141,7 +137,6 @@ jobs:
           mkdir -p srs-decompiled
           files=(
             rules/adguard.srs
-            rules/all.srs
             rules/easylist.srs
             rules/goodbyeads.srs
             rules/hagezi.srs
@@ -150,7 +145,7 @@ jobs:
             rules/shadowwhisperer.srs
             rules/ublockorigin.srs
           )
-          test "${#files[@]}" -eq 9
+          test "${#files[@]}" -eq 8
           for file in "${files[@]}"; do
             test -s "$file"
             config="$(mktemp --suffix=.json)"
@@ -171,7 +166,7 @@ jobs:
           PY
             sing-box check -c "$config"
             case "$file" in
-              rules/adguard.srs|rules/all.srs|rules/hagezi.srs|rules/oisd-big.srs)
+              rules/adguard.srs|rules/hagezi.srs|rules/oisd-big.srs)
                 echo "$file: loaded successfully (AdGuard-converted binary format)"
                 ;;
               *)
