@@ -36,7 +36,7 @@ def fetch() -> str:
     separator = "&" if "?" in SOURCE_URL else "?"
     request_url = f"{SOURCE_URL}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
     request = urllib.request.Request(
-        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.0"}
+        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.1"}
     )
     with urllib.request.urlopen(request, timeout=180) as response:
         if response.status != 200:
