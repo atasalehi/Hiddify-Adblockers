@@ -39,6 +39,23 @@ jobs:
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
+      - name: Wait for source mirrors and publication to settle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 70); do
+            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
+            if [[ "$active" == "[]" ]]; then
+              echo "All source mirrors and output-publication workflows are idle."
+              exit 0
+            fi
+            echo "Attempt $attempt/70: waiting for active source/publication workflows:"
+            echo "$active"
+            if [[ "$attempt" -lt 70 ]]; then sleep 30; fi
+          done
+          echo "Timed out waiting for source mirrors/publication; refusing to build a potentially inconsistent aggregate."
+          exit 1
 
       - name: Checkout latest main
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
