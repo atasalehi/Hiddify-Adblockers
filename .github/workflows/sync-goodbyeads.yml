@@ -8,6 +8,7 @@ on:
       - "scripts/build_goodbyeads.py"
       - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
+      - "scripts/domain_utils.py"
       - "requirements.txt"
       - "scripts/output_publish.py"
       - ".github/workflows/sync-goodbyeads.yml"
