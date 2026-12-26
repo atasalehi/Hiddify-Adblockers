@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -189,11 +190,15 @@ def main() -> None:
         }
         staged_manifest = temp / "all.json"
         staged_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        publish_outputs({
-            staged_txt: TXT_OUT,
-            staged_srs: SRS_OUT,
-            staged_manifest: MANIFEST_OUT,
-        }, minimum_size=1)
+        # TXT and SRS share a directory and are published as one recoverable transaction.
+        publish_outputs({staged_txt: TXT_OUT, staged_srs: SRS_OUT}, minimum_size=1)
+        # Publish the manifest last so it never advertises hashes for outputs not yet installed.
+        MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
+        manifest_temp = MANIFEST_OUT.with_name(".all-manifest.tmp")
+        manifest_temp.write_text(staged_manifest.read_text(encoding="utf-8"), encoding="utf-8")
+        with manifest_temp.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(manifest_temp, MANIFEST_OUT)
 
     print(f"Published all.txt ({TXT_OUT.stat().st_size} bytes), all.srs ({SRS_OUT.stat().st_size} bytes); "
           f"{len(source_records)} source inputs, {len(goodbye_domains)} GoodbyeAds domains, "
