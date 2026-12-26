@@ -20,7 +20,6 @@ on:
     paths:
       - "scripts/build_all.py"
       - ".github/workflows/build-all.yml"
-      - "config/sources/*.yaml"
       - "scripts/adguard_convert.py"
       - "scripts/domain_utils.py"
       - "scripts/output_publish.py"
@@ -35,6 +34,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
