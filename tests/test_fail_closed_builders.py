@@ -19,7 +19,6 @@ class FailClosedSrsBuildTests(unittest.TestCase):
         final = temp / "final"
         stage.mkdir()
         final.mkdir()
-        return [
         publish = mock.Mock()
         return [
             mock.patch.object(module, "SRS_OUT", stage / f"{stem}.srs"),
