@@ -73,7 +73,7 @@ The workflows reject failed downloads, HTML/error responses, and missing or empt
 
 ## Upstream attribution
 
-All source lists remain attributed to their respective upstream projects. Source URLs and license evidence are documented in [`docs/SOURCE_ATTRIBUTION.md`](docs/SOURCE_ATTRIBUTION.md) and the machine-readable [`docs/license-review.json`](docs/license-review.json). A public URL or repository listing is not, by itself, evidence of redistribution permission. The Release workflow blocks publication while any configured upstream remains marked `review_required`; repository-level licenses do not automatically clear embedded third-party material.
+All source lists remain attributed to their respective upstream projects. Source URLs and license evidence are documented in [`docs/SOURCE_ATTRIBUTION.md`](docs/SOURCE_ATTRIBUTION.md) and the machine-readable [`docs/license-review.json`](docs/license-review.json). A public URL or repository listing is not, by itself, evidence of redistribution permission. The release workflow validates the license inventory's consistency with configured upstreams but does not block technical publication solely because a source is marked `review_required`. That status is not redistribution permission; repository-level licenses do not automatically clear embedded third-party material.
 
 - HaGeZi: https://github.com/hagezi/dns-blocklists
 - HaGeZi license: https://github.com/hagezi/dns-blocklists/blob/main/LICENSE
