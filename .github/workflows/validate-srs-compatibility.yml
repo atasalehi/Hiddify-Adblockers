@@ -88,6 +88,7 @@ jobs:
           repository: hiddify/hiddify-sing-box
           ref: v5
           fetch-depth: 0
+          submodules: recursive
           path: hiddify-sing-box
           persist-credentials: false
 
