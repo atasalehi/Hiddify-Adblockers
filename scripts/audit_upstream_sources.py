@@ -20,7 +20,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "rules" / "manifests"
 REPORT_DIR = ROOT / "reports" / "upstream-audit"
-USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.3"
+USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.4"
 MAX_BYTES = 150 * 1024 * 1024
 MAX_WORKERS = 8
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
