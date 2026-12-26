@@ -1,4 +1,5 @@
 name: EasyList
+# Refresh final live source snapshots after latest audit (2026-12-27 01:00).
 # Refresh latest live upstream after final audit drift (2026-12-27 00:40).
 # Refresh changed live subscription snapshot after main-branch audit (2026-12-27 00:20).
 # Refresh upstream snapshot after live audit drift (2026-12-27).
