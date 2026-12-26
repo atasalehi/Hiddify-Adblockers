@@ -491,6 +491,34 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
     print("Snapshot validation passed: " + json.dumps(report, ensure_ascii=False))
 
 
+def source_pairs_for_builder(builder_name: str, module) -> list[tuple[str, str]]:
+    """Resolve source IDs/URLs without accidentally calling an imported YAML reader."""
+    if hasattr(module, "SOURCES"):
+        return list(module.SOURCES)
+    if hasattr(module, "SOURCE_URL"):
+        source_id = builder_name.removeprefix("build_").removesuffix(".py").replace("_", "-")
+        return [(source_id, module.SOURCE_URL)]
+    if hasattr(module, "read_sources"):
+        return list(module.read_sources())
+    if hasattr(module, "CATEGORIES"):
+        base_url = getattr(module, "BASE_URL", "").rstrip("/")
+        return [(category, f"{base_url}/{category}") for category in module.CATEGORIES]
+    return []
+
+
+def manifest_filename(builder_name: str) -> str:
+    """Use stable, public kebab-case names for durable source manifests."""
+    names = {
+        "build_mobile_adblock.py": "mobile-adblock.json",
+        "build_mobile_allowlist.py": "mobile-allowlist.json",
+        "build_oisd_big.py": "oisd-big.json",
+    }
+    return names.get(
+        builder_name,
+        builder_name.removeprefix("build_").removesuffix(".py") + ".json",
+    )
+
+
 def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
                            records: list[dict]) -> dict:
     """Build durable source hashes, line metrics, DNS contribution and overlap data."""
@@ -515,14 +543,7 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
                 "nonempty_lines": sum(bool(line.strip()) for line in content.splitlines()),
             })
     else:
-        if hasattr(module, "SOURCES"):
-            source_pairs = module.SOURCES
-        elif hasattr(module, "read_sources"):
-            source_pairs = module.read_sources()
-        elif hasattr(module, "CATEGORIES"):
-            source_pairs = [(category, f"{module.BASE_URL}/{category}") for category in module.CATEGORIES]
-        elif hasattr(module, "SOURCE_URL"):
-            source_pairs = [(builder_name.removeprefix("build_").removesuffix(".py"), module.SOURCE_URL)]
+        source_pairs = source_pairs_for_builder(builder_name, module)
         if len(source_pairs) != len(records):
             raise RuntimeError(f"{builder_name}: source metrics count does not match captured upstream responses")
         contents = [
@@ -545,6 +566,10 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
         for source_id, content in contents:
             domains, _ignored = module.parse_source(content, source_id)
             domain_sets.append((source_id, set(domains)))
+    elif builder_name == "build_adguard.py":
+        for source_id, content in contents:
+            domains, _ignored = module.collect_domains([(source_id, content)])
+            domain_sets.append((source_id, set(domains)))
     elif builder_name == "build_shadowwhisperer.py":
         for category, (_name, content) in zip(module.CATEGORIES, contents):
             domains, _ignored = module.parse_category(category, content)
@@ -562,7 +587,16 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
             domains, _ignored = module.collect_domains([(filename, content)])
             domain_sets.append((filename, set(domains)))
 
-    overlap = {}
+    overlap = {
+        "status": "not_applicable",
+        "reason": (
+            "ABP exception rules are not DNS block rules."
+            if builder_name == "build_mobile_allowlist.py"
+            else "The AdGuard converter output does not expose source-level domain decomposition."
+            if builder_name in {"build_hagezi.py", "build_oisd_big.py"}
+            else "No source-level DNS parser is configured for this builder."
+        ),
+    }
     if domain_sets:
         union = set().union(*(domains for _, domains in domain_sets))
         total = sum(len(domains) for _, domains in domain_sets)
@@ -624,7 +658,7 @@ def write_durable_manifest(builder_name: str, snapshot_dir: pathlib.Path,
     }
     directory = root / "rules" / "manifests"
     directory.mkdir(parents=True, exist_ok=True)
-    name = builder_name.removeprefix("build_").removesuffix(".py") + ".json"
+    name = manifest_filename(builder_name)
     path = directory / name
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path

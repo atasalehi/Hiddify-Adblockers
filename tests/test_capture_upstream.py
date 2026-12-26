@@ -158,5 +158,35 @@ class CaptureUpstreamTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             capture_upstream._require_exact_text("header\\nsource A\\n", expected, "fixture")
 
+    def test_source_url_is_used_before_an_imported_read_sources_helper(self):
+        class Builder:
+            SOURCE_URL = "https://example.org/easylist.txt"
+
+            @staticmethod
+            def read_sources(path):
+                raise AssertionError("the imported YAML reader must not be called here")
+
+        self.assertEqual(
+            capture_upstream.source_pairs_for_builder("build_easylist.py", Builder),
+            [("easylist", "https://example.org/easylist.txt")],
+        )
+
+    def test_zero_argument_builder_source_reader_is_supported(self):
+        class Builder:
+            @staticmethod
+            def read_sources():
+                return [("pro-plus", "https://example.org/pro-plus.txt")]
+
+        self.assertEqual(
+            capture_upstream.source_pairs_for_builder("build_hagezi.py", Builder),
+            [("pro-plus", "https://example.org/pro-plus.txt")],
+        )
+
+    def test_manifest_filenames_are_stable_and_kebab_case(self):
+        self.assertEqual(capture_upstream.manifest_filename("build_mobile_adblock.py"), "mobile-adblock.json")
+        self.assertEqual(capture_upstream.manifest_filename("build_mobile_allowlist.py"), "mobile-allowlist.json")
+        self.assertEqual(capture_upstream.manifest_filename("build_oisd_big.py"), "oisd-big.json")
+
 
 if __name__=="__main__": unittest.main()
+
