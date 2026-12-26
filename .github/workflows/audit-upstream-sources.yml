@@ -1,4 +1,5 @@
 name: Audit live upstream sources
+# Recheck all live sources after the latest targeted EasyList and Mobile refreshes.
 
 on:
   workflow_dispatch:
