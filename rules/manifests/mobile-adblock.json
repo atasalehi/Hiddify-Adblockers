@@ -131,13 +131,13 @@
       {
         "id": "easylist",
         "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt",
-        "bytes": 2243049,
-        "sha256": "2ffc6bc48dc2c901ae3dd6790aa07c58b9ee329b4bd9a8e61dd4dec1adf78f29",
-        "line_count": 85966,
-        "nonempty_lines": 85966,
-        "unique_nonempty_lines": 85939,
+        "bytes": 2243096,
+        "sha256": "4e2c98d49ed37a489afe8afd700aaa0c3d25e63a710f6ef20923c69ad587a052",
+        "line_count": 85968,
+        "nonempty_lines": 85968,
+        "unique_nonempty_lines": 85941,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 51770
+        "dns_domain_count": 51772
       },
       {
         "id": "abp-anti-circumvention",
@@ -154,7 +154,7 @@
         "id": "ultimate-ad-filter",
         "url": "https://filters.adavoid.org/ultimate-ad-filter.txt",
         "bytes": 6317639,
-        "sha256": "896b35edb05813a9898d4ec901fa3e48fa7141b995dc5fe89c19c07120d05a05",
+        "sha256": "5660134e08b297ba6616a10da512ce4bb9c050d3a8bed247015d82938f9cfadf",
         "line_count": 145837,
         "nonempty_lines": 145836,
         "unique_nonempty_lines": 144944,
@@ -296,11 +296,11 @@
     ],
     "quality_metrics": {
       "source_count": 26,
-      "total_nonempty_source_lines": 915412,
+      "total_nonempty_source_lines": 915414,
       "total_duplicate_source_lines": 1475,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 437290,
-        "aggregate_unique_domains": 233950,
+        "sum_of_source_domain_counts": 437292,
+        "aggregate_unique_domains": 233952,
         "overlap_occurrences": 203340,
         "unique_domains_by_source": {
           "adaway": 6538,
@@ -314,7 +314,7 @@
           "spotify-opus-x": 622,
           "android-tracking": 80,
           "spotify-x0uid": 3778,
-          "easylist": 51770,
+          "easylist": 51772,
           "abp-anti-circumvention": 1441,
           "ultimate-ad-filter": 66101,
           "ultimate-privacy-filter": 120833,
@@ -342,7 +342,7 @@
           "spotify-opus-x": 5,
           "android-tracking": 15,
           "spotify-x0uid": 3085,
-          "easylist": 36,
+          "easylist": 38,
           "abp-anti-circumvention": 489,
           "ultimate-ad-filter": 13525,
           "ultimate-privacy-filter": 2954,
@@ -444,11 +444,11 @@
   },
   "quality_metrics": {
     "source_count": 26,
-    "total_nonempty_source_lines": 915412,
+    "total_nonempty_source_lines": 915414,
     "total_duplicate_source_lines": 1475,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 437290,
-      "aggregate_unique_domains": 233950,
+      "sum_of_source_domain_counts": 437292,
+      "aggregate_unique_domains": 233952,
       "overlap_occurrences": 203340,
       "unique_domains_by_source": {
         "adaway": 6538,
@@ -462,7 +462,7 @@
         "spotify-opus-x": 622,
         "android-tracking": 80,
         "spotify-x0uid": 3778,
-        "easylist": 51770,
+        "easylist": 51772,
         "abp-anti-circumvention": 1441,
         "ultimate-ad-filter": 66101,
         "ultimate-privacy-filter": 120833,
@@ -490,7 +490,7 @@
         "spotify-opus-x": 5,
         "android-tracking": 15,
         "spotify-x0uid": 3085,
-        "easylist": 36,
+        "easylist": 38,
         "abp-anti-circumvention": 489,
         "ultimate-ad-filter": 13525,
         "ultimate-privacy-filter": 2954,
@@ -592,19 +592,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 233950,
-      "actual_domains": 233950
+      "expected_domains": 233952,
+      "actual_domains": 233952
     },
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 31108120,
-        "sha256": "e8242fff68700a1061027e6c409d7132253fc8006ac919913d8115b58c057c25"
+        "bytes": 31108167,
+        "sha256": "54187a92d052ee0cc0a3e393e76a0288499850dcfeda00624c438e94b0d6ba69"
       },
       {
         "path": "rules/mobile-adblock.srs",
-        "bytes": 2063979,
-        "sha256": "4da6b2dfebaa407765c84bca8e3544f7b94138f4ca49e77af12baf36f32f3cdd"
+        "bytes": 2063718,
+        "sha256": "b364292ae855d4db08e9edc58368a9e5fc7a6fd5785b63977570e5859579f677"
       }
     ]
   }
