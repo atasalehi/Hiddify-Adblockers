@@ -20,7 +20,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "rules" / "manifests"
 REPORT_DIR = ROOT / "reports" / "upstream-audit"
-USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.1"
+USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.2"
 MAX_BYTES = 150 * 1024 * 1024
 MAX_WORKERS = 8
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -56,6 +56,62 @@ def download(url: str) -> tuple[str, int, str]:
     raise RuntimeError(str(last_error))
 
 
+def fetch_ublock_tree(repository: str, ref: str) -> list[dict]:
+    """Fetch the recursive Git tree so additions/removals cannot go unnoticed."""
+    api_url = (
+        f"https://api.github.com/repos/{repository}/git/trees/"
+        f"{quote(ref, safe='')}?recursive=1"
+    )
+    request = urllib.request.Request(
+        api_url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+    )
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"GitHub tree API HTTP {response.status}")
+                payload = json.loads(response.read().decode("utf-8"))
+            if payload.get("truncated"):
+                raise RuntimeError("GitHub returned a truncated uBlock Origin tree")
+            tree = payload.get("tree")
+            if not isinstance(tree, list):
+                raise RuntimeError("GitHub tree API returned an invalid tree")
+            return tree
+        except (OSError, urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as exc:
+            last_error = exc
+            if attempt < 3:
+                time.sleep(attempt * 3)
+    raise RuntimeError(str(last_error))
+
+
+def compare_ublock_inventory(expected_ids: set[str], tree: list[dict]) -> dict:
+    """Compare all recursive filters/**/*.txt paths with the pinned inventory."""
+    live_ids = set()
+    for item in tree:
+        if (
+            isinstance(item, dict)
+            and item.get("type") == "blob"
+            and isinstance(item.get("path"), str)
+        ):
+            path = item["path"]
+            if path.startswith("filters/") and path.endswith(".txt"):
+                live_ids.add(path[len("filters/"):])
+    added = sorted(live_ids - expected_ids)
+    removed = sorted(expected_ids - live_ids)
+    return {
+        "status": "MATCH" if not added and not removed else "CHANGED",
+        "live_file_count": len(live_ids),
+        "added_paths": added,
+        "removed_paths": removed,
+    }
+
+
 def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
     manifest_files = sorted(MANIFEST_DIR.glob("*.json"))
     if not manifest_files:
@@ -79,11 +135,15 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
             ref = upstream.get("git_ref")
             if not repository or not ref:
                 raise RuntimeError("uBlock Origin manifest lacks git_repository/git_ref")
+            expected_ids = set()
             for source in sources:
-                source_id = source.get("id")
-                expected = source.get("sha256")
+                source_id = source.get("id") if isinstance(source, dict) else None
+                expected = source.get("sha256") if isinstance(source, dict) else None
                 if (
                     not isinstance(source_id, str)
+                    or not source_id
+                    or "\\" in source_id
+                    or "\\x00" in source_id
                     or pathlib.PurePosixPath(source_id).is_absolute()
                     or ".." in pathlib.PurePosixPath(source_id).parts
                     or not source_id.endswith(".txt")
@@ -95,6 +155,7 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
                         "error": "invalid uBlock Origin relative TXT path",
                     })
                     continue
+                expected_ids.add(source_id)
                 url = (
                     f"https://raw.githubusercontent.com/{repository}/"
                     f"{quote(ref, safe='')}/filters/{quote(source_id, safe='/')}"
@@ -102,6 +163,28 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
                 records.append({
                     "manifest": path.name, "source_id": source_id,
                     "url": url, "expected_sha256": expected,
+                })
+            try:
+                inventory = compare_ublock_inventory(
+                    expected_ids, fetch_ublock_tree(repository, ref)
+                )
+                records.append({
+                    "manifest": path.name,
+                    "source_id": "__recursive_txt_inventory__",
+                    "record_type": "inventory",
+                    "url": f"https://api.github.com/repos/{repository}/git/trees/{quote(ref, safe='')}?recursive=1",
+                    "expected_sha256": None,
+                    **inventory,
+                })
+            except Exception as exc:
+                records.append({
+                    "manifest": path.name,
+                    "source_id": "__recursive_txt_inventory__",
+                    "record_type": "inventory",
+                    "url": f"https://api.github.com/repos/{repository}/git/trees/{quote(ref, safe='')}?recursive=1",
+                    "expected_sha256": None,
+                    "status": "UNAVAILABLE",
+                    "error": f"{type(exc).__name__}: {exc}",
                 })
             continue
 
@@ -124,6 +207,8 @@ def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
 
 def audit_one(item: dict) -> dict:
     result = dict(item)
+    if result.get("status"):
+        return result
     url = result.get("url")
     expected = result.get("expected_sha256")
     if not isinstance(url, str) or not url.startswith("https://"):
@@ -168,17 +253,21 @@ def main() -> int:
         key: sum(row["status"] == key for row in completed)
         for key in ("MATCH", "CHANGED", "UNAVAILABLE", "INVALID_MANIFEST")
     }
+    source_file_count = sum(row.get("record_type") != "inventory" for row in completed)
     report = {
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "manifest_count": len(manifest_files),
-        "source_count": len(completed),
+        "source_count": source_file_count,
+        "audit_record_count": len(completed),
+        "inventory_check_count": sum(row.get("record_type") == "inventory" for row in completed),
         "counts": counts,
         "sources": completed,
         "interpretation": (
             "MATCH means live bytes equal the manifest SHA-256 snapshot. CHANGED means "
             "the upstream bytes differ and published output must not be described as current "
             "until rebuilt and revalidated. UNAVAILABLE means freshness could not be established. "
-            "uBlock Origin files are checked individually at the current configured Git ref."
+            "uBlock Origin files are checked individually and the recursive filters/**/*.txt inventory "
+            "is compared with the manifest, so additions and removals are detected."
         ),
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
