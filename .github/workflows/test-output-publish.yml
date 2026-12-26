@@ -66,7 +66,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
       # Keep generated-artifact integrity checks independent from unit-test execution.
-      - name: Validate final refreshed artifacts and manifest hashes
+      - name: Validate latest synchronized artifacts and manifest hashes
         run: |
           python3 - <<'PY'
           import pathlib
