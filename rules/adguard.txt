@@ -1,5 +1,5 @@
 ! Hiddify-Adblockers: combined AdGuard source collection
-! Generated automatically; source rules are preserved where possible.
+! Generated automatically; upstream filter content is retained.
 
 ! ===== adguard-dns-filter =====
 
@@ -139955,6 +139955,56 @@ dlsdk.appsflyer.com^
 ||cdn.warna-cloudinary.org^
 ||surpassjaypiet.com^
 !
+! Source name: AdblockID adservers
+! Source: https://cdn.jsdelivr.net/gh/realodix/AdBlockID@master/dist/adblockid.adfl.txt
+!
+-ad123-
+-ads1.
+-ads2.
+-banner-ads.
+-banner728x90.
+-iklan-gif-
+-iklan1.
+-iklan2.
+-iklan789-
+-ikln.
+-1080x140-
+-1080x140.
+-1080x180-
+-1300-x-200-
+-720x90-
+-728-x-90-
+-728-x-90.
+-728x90a.
+-970x90-
+.1080.x.90.
+||colorfulculture.click^
+||dooods.pro^
+||ads.gmbr.pro^
+||apiguinee.org^
+||asukabeh.my.id^
+||badnessgimmickposted.com^
+||battueskink.com^
+||buffermotivatorsuffice.com^
+||eccentricsterilizevastness.com^
+||rfesgftfefdesrfewsterwtfgewtfe.store^
+||shopnoit.com^
+||team-168.com^
+||tokoviral.online^
+||getandplay.web.id^
+||simplepaste.site^
+||cek.to^
+||klik.best^
+||klik.top^
+||klik.zeus.fun^
+||nawala.my^
+-bandarkiu.
+-cina777.
+-indo666.
+-pentaslot.
+-tototix.gif
+@@/\.(gif|jpe?g|png|webp)#(\/?.+)?(\/(ad)s?\/|\/ad-)/
+!
 ! Source name: EasyList ad servers
 ! Source: https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_adservers.txt
 !
@@ -222325,3 +222375,4 @@ ad.broadstreetads.com
 !
 ! NOTE: CNAME disguised advertisin networks end ⬆️
 ! !SECTION: CNAME disguised advertising networks
+

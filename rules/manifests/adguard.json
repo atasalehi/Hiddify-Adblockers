@@ -147,26 +147,26 @@
   },
   "validation": {
     "txt_parity": {
-      "status": "exact",
+      "status": "exact_source_content",
       "source_count": 4,
-      "nonempty_source_lines": 222313
+      "source_rule_lines": 220488
     },
     "srs_domain_parity": {
       "status": "exact_reproducible_binary",
-      "parsed_rule_count": 219695,
-      "bytes": 1844410,
-      "sha256": "4f0896e09dc20dc4925eb34d4869057d2dc539024dfd46ea7d27887c77877bb9"
+      "parsed_rule_count": 219732,
+      "bytes": 1844529,
+      "sha256": "547ce4e29d14a8859341c840225b0b28b58f65b6b3cc4b390c01bc567ec718c6"
     },
     "outputs": [
       {
         "path": "rules/adguard.txt",
-        "bytes": 5392771,
-        "sha256": "eeb845eacdbc044f4ec989ecca3063692b8dc6635c3ab3f829c8eacbec7c7369"
+        "bytes": 5393609,
+        "sha256": "46f9108b8fcf9bb44c60056b335da2c4d68a9e77bfb2a3bc0243bd47679ba6e3"
       },
       {
         "path": "rules/adguard.srs",
-        "bytes": 1844410,
-        "sha256": "4f0896e09dc20dc4925eb34d4869057d2dc539024dfd46ea7d27887c77877bb9"
+        "bytes": 1844529,
+        "sha256": "547ce4e29d14a8859341c840225b0b28b58f65b6b3cc4b390c01bc567ec718c6"
       }
     ]
   }
