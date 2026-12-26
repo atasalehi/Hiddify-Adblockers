@@ -69776,11 +69776,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist.to/easylist/easylist.txt
 [Adblock Plus 2.0]
-! Version: 202612262303
+! Version: 202612262331
 ! Title: EasyList
-! Last modified: 26 Dec 2026 23:03 UTC
+! Last modified: 26 Dec 2026 23:31 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 5dad5a98b3b31c35dd1a6c70a00179c111ec02f9
+! Commit: acf9410e2ab08afeb791692498bd6fe9933c5ddf
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -87841,6 +87841,7 @@ browsershots.org#@#.advert_area
 ||ajjgakza.in^
 ||ajklhtxmbqoyn.site^
 ||ajkpmapimhptz.site^
+||ajkzpgzmdfklp.site^
 ||ajloscnhbswow.website^
 ||ajlrzxtyorumf.space^
 ||ajltkobaxtt.in^
@@ -97622,6 +97623,7 @@ browsershots.org#@#.advert_area
 ||efbkuemaoscnc.space^
 ||efclqcsealqvh.online^
 ||efcmdpfbepeba.site^
+||efdtyyshzrhan.online^
 ||eff8a530f3.com^
 ||effacerelapseissued.com^
 ||effectivecpmcontent.com^
@@ -98039,6 +98041,7 @@ browsershots.org#@#.advert_area
 ||emdeajanirzet.website^
 ||emdnriustcngd.website^
 ||emediate.dk^
+||emendsipsinhame.cfd^
 ||emergencyadditions.com^
 ||emergencyidiomjokingly.com^
 ||emergencystopped.com^
@@ -118594,6 +118597,7 @@ browsershots.org#@#.advert_area
 ||qlvobmtnqrocw.online^
 ||qlwzyqlwowzpu.online^
 ||qlyvinhfifdwv.site^
+||qlzorcjacbyhr.online^
 ||qm26htyni5ytyutyxjz6oj63j3y.cfd^
 ||qmaetxaxtapqa.online^
 ||qmaixqtbcbapj.site^
@@ -120818,6 +120822,7 @@ browsershots.org#@#.advert_area
 ||rqvhqqluqhfjd.online^
 ||rqwel.com^
 ||rqxvfhoiigmow.space^
+||rqyqrzyyeaidl.site^
 ||rqzcuqeexmjgh.site^
 ||rrbiaxpbtmuou.online^
 ||rrbqvmoordsye.space^
@@ -130869,6 +130874,7 @@ browsershots.org#@#.advert_area
 ||wtujwmquvreuf.website^
 ||wtuwgbjrkj.com^
 ||wtwfocbffqqzdz.com^
+||wtwgatdrlisdx.online^
 ||wtwqoyfdsdekg.website^
 ||wtxtnklhhshhl.site^
 ||wtxvpmusxtsvr.online^
@@ -132993,6 +132999,7 @@ browsershots.org#@#.advert_area
 ||yvbvzqvdnohgg.com^
 ||yvdfmcmebhove.website^
 ||yvdpeegczsurf.online^
+||yveblrzlonqcs.online^
 ||yveelrodaemod.online^
 ||yveldihvltien.site^
 ||yvercbjclvafn.site^
@@ -159815,9 +159822,9 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612262301
+! Version: 202612262309
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 26 Dec 2026 23:01 UTC
+! Last modified: 26 Dec 2026 23:09 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
