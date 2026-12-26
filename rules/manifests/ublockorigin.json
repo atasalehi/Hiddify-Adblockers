@@ -413,8 +413,8 @@
     "outputs": [
       {
         "path": "rules/ublockorigin.txt",
-        "bytes": 4427035,
-        "sha256": "6dd7b358ce6d127ad244b63ee4a2de6104174bba5f1a7e08d517d7f66df7c35d"
+        "bytes": 4427034,
+        "sha256": "c745e6be90bbb326d31b31782d954dd8d7996ebc415595714d6c034bcccdc3af"
       },
       {
         "path": "rules/ublockorigin.srs",
