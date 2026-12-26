@@ -39,11 +39,11 @@ class CaptureUpstreamTests(unittest.TestCase):
             snapshot = root / "snapshot"
             (root / "rules").mkdir(parents=True)
             snapshot.mkdir()
-            content = "||ads.example.com^\\n"
+            content = "||ads.example.com^\n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
             (root / "rules/easylist-upstream.txt").write_text(content, encoding="utf-8", newline="")
-            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
-            (root / "rules/easylist.txt").write_text("header\\n" + content, encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\n" + value, 0))
+            (root / "rules/easylist.txt").write_text("header\n" + content, encoding="utf-8", newline="")
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_easylist.py", snapshot, [{"file": "001.txt"}], root=root
@@ -56,10 +56,10 @@ class CaptureUpstreamTests(unittest.TestCase):
             snapshot = root / "snapshot"
             (root / "rules").mkdir(parents=True)
             snapshot.mkdir()
-            (snapshot / "001.txt").write_text("||ads.example.com^\\n", encoding="utf-8", newline="")
-            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\\n", encoding="utf-8", newline="")
-            (root / "rules/easylist.txt").write_text("header\\n", encoding="utf-8", newline="")
-            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
+            (snapshot / "001.txt").write_text("||ads.example.com^\n", encoding="utf-8", newline="")
+            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\n", encoding="utf-8", newline="")
+            (root / "rules/easylist.txt").write_text("header\n", encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\n" + value, 0))
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 with self.assertRaises(RuntimeError):
                     capture_upstream.audit_txt_parity(
@@ -115,7 +115,7 @@ class CaptureUpstreamTests(unittest.TestCase):
     def test_accepts_complete_source_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
-            data = b"source rules\\n"
+            data = b"source rules\n"
             (root / "001.bin").write_bytes(data)
             record = {
                 "http_status": 200, "file": "001.bin", "bytes": len(data),
@@ -126,7 +126,7 @@ class CaptureUpstreamTests(unittest.TestCase):
     def test_rejects_unexpected_extra_source_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
-            data = b"source rules\\n"
+            data = b"source rules\n"
             (root / "001.bin").write_bytes(data)
             record = {
                 "http_status": 200, "file": "001.bin", "bytes": len(data),
@@ -142,11 +142,11 @@ class CaptureUpstreamTests(unittest.TestCase):
             rules = root / "rules"
             snapshot.mkdir()
             rules.mkdir()
-            (rules / "adguard.txt").write_text("upstream rules\\n", encoding="utf-8")
+            (rules / "adguard.txt").write_text("upstream rules\n", encoding="utf-8")
             (rules / "adguard.srs").write_bytes(b"same-binary")
 
             def fake_converter(source, output):
-                self.assertEqual(source.read_text(encoding="utf-8"), "upstream rules\\n")
+                self.assertEqual(source.read_text(encoding="utf-8"), "upstream rules\n")
                 output.write_bytes(b"same-binary")
                 return 12
 
@@ -163,7 +163,7 @@ class CaptureUpstreamTests(unittest.TestCase):
             rules = root / "rules"
             snapshot.mkdir()
             rules.mkdir()
-            (rules / "adguard.txt").write_text("upstream rules\\n", encoding="utf-8")
+            (rules / "adguard.txt").write_text("upstream rules\n", encoding="utf-8")
             (rules / "adguard.srs").write_bytes(b"old-binary")
 
             def fake_converter(source, output):
@@ -182,7 +182,7 @@ class CaptureUpstreamTests(unittest.TestCase):
             rules = root / "rules"
             snapshot.mkdir()
             rules.mkdir()
-            source_bytes = b"||ads.example.com^\\n"
+            source_bytes = b"||ads.example.com^\n"
             source_file = snapshot / "001-source.bin"
             source_file.write_bytes(source_bytes)
             record = {
@@ -194,7 +194,7 @@ class CaptureUpstreamTests(unittest.TestCase):
             (rules / "oisd-big.srs").write_bytes(b"oisd-binary")
 
             def fake_converter(source, output):
-                self.assertEqual(source.read_text(encoding="utf-8"), "||ads.example.com^\\n")
+                self.assertEqual(source.read_text(encoding="utf-8"), "||ads.example.com^\n")
                 output.write_bytes(b"oisd-binary")
                 return 99
 
@@ -205,18 +205,18 @@ class CaptureUpstreamTests(unittest.TestCase):
             self.assertEqual(report["parsed_rule_count"], 99)
 
     def test_exact_txt_audit_accepts_matching_source_reconstruction(self):
-        capture_upstream._require_exact_text("source\\n", "source\\n", "fixture")
+        capture_upstream._require_exact_text("source\n", "source\n", "fixture")
 
     def test_exact_txt_audit_rejects_missing_source_line(self):
         with self.assertRaises(RuntimeError):
-            capture_upstream._require_exact_text("source\\n", "source\\nextra\\n", "fixture")
+            capture_upstream._require_exact_text("source\n", "source\nextra\n", "fixture")
 
     def test_exact_txt_audit_rejects_extra_prefix_and_missing_section(self):
-        expected = "header\\nsource A\\nsource B\\n"
+        expected = "header\nsource A\nsource B\n"
         with self.assertRaises(RuntimeError):
-            capture_upstream._require_exact_text("unexpected\\n" + expected, expected, "fixture")
+            capture_upstream._require_exact_text("unexpected\n" + expected, expected, "fixture")
         with self.assertRaises(RuntimeError):
-            capture_upstream._require_exact_text("header\\nsource A\\n", expected, "fixture")
+            capture_upstream._require_exact_text("header\nsource A\n", expected, "fixture")
 
     def test_source_url_is_used_before_an_imported_read_sources_helper(self):
         class Builder:
