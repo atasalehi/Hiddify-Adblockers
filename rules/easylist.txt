@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612262032
+! Version: 202612262047
 ! Title: EasyList
-! Last modified: 26 Dec 2026 20:32 UTC
+! Last modified: 26 Dec 2026 20:47 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 992607be2e478fed09e9426d5e495d1e0b74ea0a
+! Commit: 4f361eab4fa91d9574d9e3b7317f6add6fd78fb1
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -17256,6 +17256,7 @@ browsershots.org#@#.advert_area
 ||adiquity.com^
 ||aditms.me^
 ||aditsafeweb.com^
+||adiwstxtxgvci.space^
 ||adjacenthairshag.com^
 ||adjkulzooirq.com^
 ||adjs.media^
@@ -39805,6 +39806,7 @@ browsershots.org#@#.advert_area
 ||llwijqardtsim.online^
 ||llxemmopmuitk.space^
 ||llxhgmptlnuxe.space^
+||llxohhxtlxryg.website^
 ||llxuggnaaghgg.space^
 ||llyjwpmbhzuwe.website^
 ||lm1668.com^
@@ -62534,6 +62536,7 @@ browsershots.org#@#.advert_area
 ||yesrgknlkyshd.online^
 ||yesterdaydefinitelycorrespondence.com^
 ||yeszrgtanxjup.website^
+||yetairride.com^
 ||yetherbeware.cfd^
 ||yethumiliation.com^
 ||yetlotmiracle.com^
