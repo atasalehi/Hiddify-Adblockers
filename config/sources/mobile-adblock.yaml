@@ -34,7 +34,7 @@ sources:
   - id: spotify-x0uid
     url: https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt
   - id: easylist
-    url: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
+    url: https://easylist.to/easylist/easylist.txt
   - id: abp-anti-circumvention
     url: https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt
   - id: ultimate-ad-filter
