@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
 import json
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -28,53 +26,9 @@ STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 SRS_OUT = STAGE_DIR / "shadowwhisperer.srs"
 TXT_OUT = STAGE_DIR / "shadowwhisperer.txt"
 from output_publish import publish_outputs
+from domain_utils import normalize_domain
+from push_services import blocks_push_service_domain
 CATEGORIES = read_list(CONFIG, "categories", "upstream")
-
-# Keep native mobile push transports out of this blocklist. These are narrow
-# service hostnames, not broad vendor domains, to avoid disabling unrelated
-# ad/tracker filtering across Google, Apple, Microsoft, and device vendors.
-PUSH_SERVICE_SUFFIXES = {
-    # Google Firebase Cloud Messaging (Android)
-    "fcm.googleapis.com",
-    "fcmtoken.googleapis.com",
-    "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com",
-    "firebaseinstallations.googleapis.com",
-    "mtalk.google.com",
-    "android.googleapis.com",
-    # Apple Push Notification service (iOS/iPadOS)
-    "push.apple.com",
-    "courier-push-apple.com.akadns.net",
-    "courier-sandbox-push-apple.com.akadns.net",
-    # Windows Push Notification Services
-    "wns.windows.com",
-    "notify.windows.com",
-    # Huawei, Xiaomi, Samsung, OPPO/realme, and vivo push services
-    "push.hicloud.com",
-    "push-api.cloud.huawei.com",
-    "push.samsungosp.com",
-    "api.xmpush.xiaomi.com",
-    "vip-api.xmpush.xiaomi.com",
-    "xmpush.xiaomi.com",
-    "push.heytapmobi.com",
-    "push.vivo.com.cn",
-    # OneSignal mobile push delivery
-    "onesignal.com",
-}
-
-
-def blocks_push_service_domain(domain: str) -> bool:
-    """True when this domain entry could block a mobile push service host."""
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
-
 
 def fetch_category(category: str) -> str:
     url = f"{BASE_URL}/{category}"
@@ -113,23 +67,18 @@ def parse_category(category: str, content: str) -> tuple[set[str], int]:
     domains: set[str] = set()
     ignored = 0
     for raw_line in content.splitlines():
-        line = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
+        line = raw_line.split("#", 1)[0].strip()
         if not line:
             continue
         # RAW files are domain-per-line; reject hosts-file/IP and URL syntax.
         if any(ch.isspace() for ch in line) or "://" in line or "/" in line:
             ignored += 1
             continue
-        try:
-            ipaddress.ip_address(line)
+        domain = normalize_domain(line)
+        if not domain:
             ignored += 1
             continue
-        except ValueError:
-            pass
-        if not DOMAIN_RE.fullmatch(line):
-            ignored += 1
-            continue
-        domains.add(line)
+        domains.add(domain)
     # Validate the merged output, not each category independently: a category
     # can be temporarily empty or use entries outside this DNS-only format.
     return domains, ignored
@@ -140,8 +89,9 @@ def preserve_category_for_txt(category: str, content: str) -> tuple[str, int]:
     kept_lines: list[str] = []
     removed = 0
     for raw_line in content.splitlines():
-        candidate = raw_line.split("#", 1)[0].strip().lower().rstrip(".")
-        if candidate and DOMAIN_RE.fullmatch(candidate) and blocks_push_service_domain(candidate):
+        candidate = raw_line.split("#", 1)[0].strip()
+        domain = normalize_domain(candidate)
+        if domain and blocks_push_service_domain(domain):
             removed += 1
             continue
         kept_lines.append(raw_line.rstrip())

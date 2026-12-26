@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
 import json
 import pathlib
 import re
@@ -24,50 +23,13 @@ STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 SRS_OUT = STAGE_DIR / "easylist.srs"
 TXT_OUT = STAGE_DIR / "easylist.txt"
 from output_publish import publish_outputs
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
+from domain_utils import normalize_domain
+from push_services import blocks_push_service_domain
 # Only plain, host-wide ABP network blocking rules are safe to map to
 # sing-box domain_suffix rules without changing resource/party semantics.
-ABP_DOMAIN_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
-ABP_NETWORK_RULE_PREFIX = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
+ABP_DOMAIN_RULE = re.compile(r"^\|\|([^\s^$*]+)\^$", re.IGNORECASE)
+ABP_NETWORK_RULE_PREFIX = re.compile(r"^\|\|([^\s^$*]+)\^", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
-
-# Preserve mobile push delivery endpoints, matching the ShadowWhisperer safeguard.
-# Keep these narrowly scoped; do not exempt entire vendor domains.
-PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com",
-    "fcmtoken.googleapis.com",
-    "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com",
-    "firebaseinstallations.googleapis.com",
-    "mtalk.google.com",
-    "android.googleapis.com",
-    "push.apple.com",
-    "courier-push-apple.com.akadns.net",
-    "courier-sandbox-push-apple.com.akadns.net",
-    "wns.windows.com",
-    "notify.windows.com",
-    "push.hicloud.com",
-    "push-api.cloud.huawei.com",
-    "push.samsungosp.com",
-    "api.xmpush.xiaomi.com",
-    "vip-api.xmpush.xiaomi.com",
-    "xmpush.xiaomi.com",
-    "push.heytapmobi.com",
-    "push.vivo.com.cn",
-    "onesignal.com",
-}
-
-
-def blocks_push_service_domain(domain: str) -> bool:
-    """True when a domain-suffix blocking rule would match a mobile push host."""
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
 
 
 def fetch() -> str:
@@ -103,17 +65,8 @@ def parse_domains(content: str) -> tuple[list[str], int]:
         if not match:
             ignored += 1
             continue
-        domain = match.group(1).rstrip(".").lower()
-        if domain.endswith(LOCAL_SUFFIXES):
-            ignored += 1
-            continue
-        try:
-            ipaddress.ip_address(domain)
-            ignored += 1
-            continue
-        except ValueError:
-            pass
-        if not DOMAIN_RE.fullmatch(domain):
+        domain = normalize_domain(match.group(1))
+        if not domain or domain.endswith(LOCAL_SUFFIXES):
             ignored += 1
             continue
         domains.add(domain)

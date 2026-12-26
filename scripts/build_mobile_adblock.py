@@ -25,37 +25,13 @@ from output_publish import publish_outputs
 CONFIG = ROOT / "config/sources/mobile-adblock.yaml"
 from source_config import read_sources
 SOURCES = read_sources(CONFIG)
-DOMAIN_RE = re.compile(
-    r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z",
-    re.IGNORECASE,
-)
-ABP_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^((?:\$important)?)$", re.IGNORECASE)
+from domain_utils import normalize_domain
+from push_services import blocks_push_service_domain
+
+ABP_RE = re.compile(r"^\|\|([^\s^$*]+)\^((?:\$important)?)$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
-
-# Keep known mobile notification transports out of the three designated app-ad lists.
-# These exclusions are deliberately source-scoped; the existing mobile sources
-# retain their established behavior.
-PUSH_SERVICE_SUFFIXES = {
-    "fcm.googleapis.com", "fcmtoken.googleapis.com", "fcm-xmpp.googleapis.com",
-    "fcmregistrations.googleapis.com", "firebaseinstallations.googleapis.com",
-    "mtalk.google.com", "android.googleapis.com", "push.apple.com",
-    "courier-push-apple.com.akadns.net", "courier-sandbox-push-apple.com.akadns.net",
-    "wns.windows.com", "notify.windows.com", "push.hicloud.com",
-    "push-api.cloud.huawei.com", "push.samsungosp.com", "api.xmpush.xiaomi.com",
-    "vip-api.xmpush.xiaomi.com", "xmpush.xiaomi.com", "push.heytapmobi.com",
-    "push.vivo.com.cn", "onesignal.com", "pushwoosh.com", "jpush.cn", "jpush.io",
-    "umeng.com", "tpns.tencent.com", "firebaseperusertopics.googleapis.com",
-    "notify.sec.miui.com",
-}
 PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule", "justvanbloom-appads"}
-ABP_NETWORK_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
-
-def blocks_push_service_domain(domain: str) -> bool:
-    domain = domain.lower().rstrip(".")
-    return any(
-        domain == suffix or domain.endswith("." + suffix) or suffix.endswith("." + domain)
-        for suffix in PUSH_SERVICE_SUFFIXES
-    )
+ABP_NETWORK_RULE = re.compile(r"^\|\|([^\s^$*]+)\^", re.IGNORECASE)
 
 def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
     if source_id not in PUSH_FILTERED_SOURCE_IDS:
@@ -125,15 +101,8 @@ def fetch(name: str, url: str) -> str:
 
 
 def valid_domain(candidate: str) -> str | None:
-    domain = candidate.strip().lower().rstrip(".")
+    domain = normalize_domain(candidate)
     if not domain or domain.endswith(LOCAL_SUFFIXES):
-        return None
-    try:
-        ipaddress.ip_address(domain)
-        return None
-    except ValueError:
-        pass
-    if not DOMAIN_RE.fullmatch(domain):
         return None
     return domain
 
