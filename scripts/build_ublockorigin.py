@@ -89,24 +89,25 @@ def collect_domains(contents: list[tuple[str, str]]) -> tuple[list[str], int]:
 
 def write_txt(contents: list[tuple[str, str]], output_path: pathlib.Path) -> int:
     output = [
-        "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory",
-        f"! Upstream ref: {UPSTREAM_REF}.",
-        "! All files in upstream filters/ are included; source lines and duplicates are retained.",
-        "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.",
-        "",
+        "! Hiddify-Adblockers: combined uBlock Origin uAssets filters directory\n",
+        f"! Upstream ref: {UPSTREAM_REF}.\n",
+        "! All files in upstream filters/ are included; source lines and duplicates are retained.\n",
+        "! Cosmetic, procedural, scriptlet, exception and other non-DNS rules remain in TXT.\n",
+        "\n",
     ]
     unique_rules = 0
     for filename, content in contents:
-        output.extend([f"! ===== uAssets/filters/{filename} =====", ""])
+        output.append(f"! ===== uAssets/filters/{filename} =====\n\n")
         for raw_line in content.splitlines():
-            line = raw_line
-            stripped = line.strip()
+            stripped = raw_line.strip()
             if stripped and not stripped.startswith(("!", "#", "[")):
                 unique_rules += 1
-            output.append(line)
-        output.append("")
+        output.append(content)
+        if content and not content.endswith(("\n", "\r")):
+            output.append("\n")
+        output.append("\n")
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
+    output_path.write_text("".join(output), encoding="utf-8", newline="")
     if output_path.stat().st_size == 0:
         raise RuntimeError("uBlock Origin TXT output is missing or empty")
     return unique_rules
