@@ -193,7 +193,8 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("vip-api.xmpush.xiaomi.com", preserved)
         self.assertNotIn("courier-push-apple.com.akadns.net", preserved)
         self.assertNotIn("courier-sandbox-push-apple.com.akadns.net", preserved)
-        self.assertEqual(removed, 10)
+        self.assertNotIn("com", preserved.splitlines())
+        self.assertEqual(removed, 11)
 
     def test_shadow_txt_keeps_invalid_upstream_entries_and_excludes_only_push(self):
         source = (
