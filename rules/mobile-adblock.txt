@@ -69779,10 +69779,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: BBzDlwqn4Av33GcrTM6BXQ
-! Version: 202612252122
+! Checksum: b1onTjqI0s5Qannq/7Ehag
+! Version: 202612260022
 ! Title: EasyList
-! Last modified: 25 Dec 2026 21:22 UTC
+! Last modified: 26 Dec 2026 00:22 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -85714,6 +85714,7 @@ browsershots.org#@#.advert_area
 ||33p3v9fte86o99kl9gqf7wnb7eu3v85u.cfd^
 ||344d12bc9b.com^
 ||349329f8bd.com^
+||34aa29a634.com^
 ||34b8e42f54.com^
 ||34c7655983.com^
 ||34d04ccb2e.com^
@@ -85906,6 +85907,7 @@ browsershots.org#@#.advert_area
 ||4strokemedia.com^
 ||4tdmwljd.xyz^
 ||4ugw49cyw2jmix.cfd^
+||4un184l6rnntecy8lenryql84h.rest^
 ||4v1wyy9r5z8xb9u.cfd^
 ||4v9oc84lv4p8lpt.cfd^
 ||4whm8f3bi69yu38np9tpwpg.rest^
@@ -86861,6 +86863,7 @@ browsershots.org#@#.advert_area
 ||acyloxylawson.cfd^
 ||acylsheaths.com^
 ||acylsowsen.cyou^
+||acyquwpcnehed.site^
 ||acyrbscgr.com^
 ||acyxssqjdvfaj.space^
 ||aczhuwlna.com^
@@ -88821,6 +88824,7 @@ browsershots.org#@#.advert_area
 ||asaumpimlqysg.site^
 ||asaunmavgitw.com^
 ||asayfwihbwkii.space^
+||asbestcaboblarvae.cfd^
 ||asbfala.com^
 ||asbopngeznotl.space^
 ||asccdn.com^
@@ -90121,6 +90125,7 @@ browsershots.org#@#.advert_area
 ||bendaysroit.com^
 ||bendtherapistgrandson.com^
 ||beneficial-shape.com^
+||benefitbonier.cfd^
 ||beneluxcrappy.cyou^
 ||benevolencecompromisefaint.com^
 ||bengaldoppio.cfd^
@@ -93712,6 +93717,7 @@ browsershots.org#@#.advert_area
 ||connectoritineraryswimming.com^
 ||connecttoday.eu^
 ||connextra.com^
+||conningawlskumara.cyou^
 ||connsdipnoid.com^
 ||conoret.com^
 ||conredsottise.com^
@@ -93824,6 +93830,7 @@ browsershots.org#@#.advert_area
 ||coqaahrmahfko.online^
 ||cor8ni3shwerex.com^
 ||coraclesubhall.qpon^
+||corahtuatera.com^
 ||coralcanarydepend.com^
 ||coralcrumbdazzler.cyou^
 ||coralrimed.cfd^
@@ -94161,6 +94168,7 @@ browsershots.org#@#.advert_area
 ||cresfpho2ntesepapillo3.com^
 ||cresseddawdles.cfd^
 ||cretgate.com^
+||crewelsmelting.com^
 ||crewfebruary.com^
 ||crfbkwawmogvt.online^
 ||crflqvwbmhhaqm.com^
@@ -94697,6 +94705,7 @@ browsershots.org#@#.advert_area
 ||cystalonychia.cyou^
 ||cytitisaffords.com^
 ||cytomachatons.cyou^
+||cytose.xyz^
 ||cyutuwsoxyjju.online^
 ||cyxbmqbsncgll.site^
 ||cyxexdscsaphd.space^
@@ -97140,6 +97149,7 @@ browsershots.org#@#.advert_area
 ||dyfitkemuvewh.space^
 ||dygtrbrfakhei.online^
 ||dygudhixkfwew.online^
+||dyhotyivpqthf.space^
 ||dyimtqeyetofl.site^
 ||dyingsixth.com^
 ||dyjiypdozpycz.online^
@@ -97898,6 +97908,7 @@ browsershots.org#@#.advert_area
 ||eludingkabikis.rest^
 ||elufkewrfzcmk.space^
 ||eluqvijxickdj.space^
+||elusionfliers.cfd^
 ||elusionsmatter.cfd^
 ||elutemasculy.com^
 ||elutessheavednude.cyou^
@@ -100041,6 +100052,7 @@ browsershots.org#@#.advert_area
 ||foderfoliums.cfd^
 ||foebkbamdomol.space^
 ||foehnscopens.cyou^
+||foembsgkefkrr.website^
 ||foeowuevgzenq.online^
 ||foetail.com^
 ||fofauctddfpfo.website^
@@ -100107,6 +100119,7 @@ browsershots.org#@#.advert_area
 ||foqtqtpkyy.com^
 ||for96tweeezo7gcfb6i.cfd^
 ||foramrussian.cyou^
+||foramsmicron.rest^
 ||forbarfleetly.cfd^
 ||forbearfungoid.cyou^
 ||forbearphysics.com^
@@ -102364,6 +102377,7 @@ browsershots.org#@#.advert_area
 ||gusfioner.live^
 ||gushedbewares.cfd^
 ||gusherlongly.cyou^
+||gushettayrona.click^
 ||gushrowport.com^
 ||gussame.com^
 ||gussbkpr.website^
@@ -103407,6 +103421,7 @@ browsershots.org#@#.advert_area
 ||hjlqivzfrrsgg.website^
 ||hjmbkrodjkiuf.space^
 ||hjmlygfip83pvvq.cfd^
+||hjqdmkvnjxqco.site^
 ||hjstvtllzyzrn.website^
 ||hjsxrangddsmi.site^
 ||hjtgolgpsbskl.site^
@@ -103709,6 +103724,7 @@ browsershots.org#@#.advert_area
 ||hordinginfidel.rest^
 ||horizontallypolluteembroider.com^
 ||horizontallyresearchpolar.com^
+||horkeydeepish.click^
 ||hormosprevide.cfd^
 ||horndestructnosebleed.com^
 ||hornetywestersaloysia.cyou^
@@ -104322,6 +104338,7 @@ browsershots.org#@#.advert_area
 ||ialeompoqcypg.site^
 ||ialspzngbyzrg.space^
 ||ialyfitnisscn.site^
+||iambicenrut.click^
 ||ianoubcdoavip.website^
 ||iaonzioiystot.site^
 ||iaoonfojwtujn.online^
@@ -104689,6 +104706,7 @@ browsershots.org#@#.advert_area
 ||ijryyfexcfknw.online^
 ||ijucmzrifdaba.online^
 ||ijuhznhaxauyi.site^
+||ijuidrfilrplp.space^
 ||ijumekarzvzpp.online^
 ||ijutpkixrburi.space^
 ||ijvpzsijsvwih.online^
@@ -105887,6 +105905,7 @@ browsershots.org#@#.advert_area
 ||jalousedoglesswejack.cfd^
 ||jalrlgochsjoe.space^
 ||jalyjuvgyhowd.website^
+||jambosafattish.com^
 ||jambosapeteca.rest^
 ||jameltipoazul.study^
 ||jamesamas.com^
@@ -106567,6 +106586,7 @@ browsershots.org#@#.advert_area
 ||joshedlieder.com^
 ||jotanngycjvxw.online^
 ||jothupdftjxhv.site^
+||jotisierotemeanion.cfd^
 ||jottingfayence.rest^
 ||jottyashkoko.qpon^
 ||joualsfelafelheroine.cyou^
@@ -107260,6 +107280,7 @@ browsershots.org#@#.advert_area
 ||kbjgwaixnlrel.online^
 ||kbjoznjiucsqg.space^
 ||kbjuqbdplwpjm.online^
+||kbkjfoqgvgbxp.space^
 ||kbkkvtmfvkozb.online^
 ||kbkucftgxkqyy.online^
 ||kblcxsoxssgds.online^
@@ -107627,6 +107648,7 @@ browsershots.org#@#.advert_area
 ||kingdompoongee.com^
 ||kinggonifbunn.qpon^
 ||kingtrck1.com^
+||kinlesshokeembelif.cyou^
 ||kinley.com^
 ||kinlmqqbnzuwj.website^
 ||kinoneeloign.com^
@@ -108026,6 +108048,7 @@ browsershots.org#@#.advert_area
 ||kqbgqbylklejl.online^
 ||kqbxjkzsyuygg.site^
 ||kqdzzzaqvbgot.site^
+||kqepbiifedpok.space^
 ||kqezisqnvieqr.site^
 ||kqftc.com^
 ||kqgjlaunyqwrk.online^
@@ -108074,6 +108097,7 @@ browsershots.org#@#.advert_area
 ||krhleyjnkgeiw.online^
 ||krillsguna.com^
 ||krisydark.com^
+||krivufugued.com^
 ||krjxhubmrumxk.online^
 ||krjxhvyyzp.com^
 ||krjyiwbdhujke.space^
@@ -108156,6 +108180,7 @@ browsershots.org#@#.advert_area
 ||ktntdbxqjmbqp.com^
 ||ktnvonvmnzsl.com^
 ||ktocmwvtlivyq.site^
+||ktodhynaq.in^
 ||ktpzzvnffdttj.site^
 ||ktqbrsclutjkj.website^
 ||ktqihtrrmslbx.site^
@@ -110559,6 +110584,7 @@ browsershots.org#@#.advert_area
 ||mcnuzaallztck.website^
 ||mcnxsrpgxzwem.online^
 ||mcobtobfooqc.in^
+||mcoletmcadloh.online^
 ||mcppsh.com^
 ||mcpuwpsh.com^
 ||mcr5m226p1ykjb1nlfkgyf8mnl.cfd^
@@ -111118,6 +111144,7 @@ browsershots.org#@#.advert_area
 ||mistindue.click^
 ||mistrysurgedcocomat.cyou^
 ||mistryyawnedmorros.cyou^
+||misturekreese.cfd^
 ||misty-president.com^
 ||mistylond.rest^
 ||mistypechirred.com^
@@ -111933,6 +111960,7 @@ browsershots.org#@#.advert_area
 ||muxaxclatoqb.in^
 ||muxzipacympze.website^
 ||muzarabeponym.website^
+||muzhikswhoop.rest^
 ||muzikguide.com^
 ||mvasuhdpfivqh.online^
 ||mvbcsloqebjfv.site^
@@ -112021,6 +112049,7 @@ browsershots.org#@#.advert_area
 ||mxizjfeqmnmzc.site^
 ||mxjvsovvqnwew.online^
 ||mxjxinpidvsih.site^
+||mxksbflpkztqf.site^
 ||mxlozseyvrocs.website^
 ||mxlqgplenjdrc.site^
 ||mxlun.com^
@@ -113031,6 +113060,7 @@ browsershots.org#@#.advert_area
 ||nojnhtpmmdthl.online^
 ||nojoxonlxcmyg.online^
 ||noknqfkkltuft.online^
+||nokom85nk5oqv4qgrnrifp.cfd^
 ||nokymhnsljner.space^
 ||noldephetae.rest^
 ||nolgueizkgcug.site^
@@ -113639,6 +113669,7 @@ browsershots.org#@#.advert_area
 ||nzrfwzqdeqtci.site^
 ||nztnnohrkcyrc.space^
 ||nzuekqn.com^
+||nzvtbuppawibe.website^
 ||nzwecadkryhup.site^
 ||nzxepbrvqtmwn.online^
 ||nzzfyleqhrrby.website^
@@ -114774,6 +114805,7 @@ browsershots.org#@#.advert_area
 ||orpcmlekqqujdx.com^
 ||orphanrudimentary.com^
 ||orphicnoop.click^
+||orpinssugared.com^
 ||orpinstrigged.com^
 ||orqaqwxc.in^
 ||orqbvhkyufnxk.space^
@@ -116058,6 +116090,7 @@ browsershots.org#@#.advert_area
 ||pffbvnlvgcxwi.com^
 ||pffmpgvrc.com^
 ||pffpntfwtewji.website^
+||pfgutxljprkxq.website^
 ||pfhnrxinmndvx.site^
 ||pfivvdqcuvmig.space^
 ||pfivwhdsliscy.online^
@@ -117070,6 +117103,7 @@ browsershots.org#@#.advert_area
 ||pqudfrhrve.com^
 ||pqudnqrlwleqr.site^
 ||pqvkgjvxmpgtj.site^
+||pqyqkidckyxen.website^
 ||pqzwpychl.com^
 ||prabhustrail.com^
 ||practicablepancakevisual.com^
@@ -117784,6 +117818,7 @@ browsershots.org#@#.advert_area
 ||pvcnhlmuvgrcc.space^
 ||pvcqfwptomufy.online^
 ||pvdbkr.com^
+||pvdchrclpdxhd.online^
 ||pvdnugjwyrkad.website^
 ||pvdovioxxfhkm.site^
 ||pvdsnjynikbno.website^
@@ -120924,6 +120959,7 @@ browsershots.org#@#.advert_area
 ||rxwjetugafkwt.online^
 ||rxyicljgqjtyk.space^
 ||rxzcheqbhtxdw.com^
+||rxzscxxovngpu.website^
 ||ryajoacyyymej.site^
 ||ryapalta.com^
 ||ryaxmvvpzxvyn.site^
@@ -120962,6 +120998,7 @@ browsershots.org#@#.advert_area
 ||ryxpsssrmbhzl.site^
 ||ryytqnbvuclhd.com^
 ||rzavocaonqdjj.space^
+||rzayyzjnrynph.space^
 ||rzbbqovsrrugf.space^
 ||rzddqkezzgplk.space^
 ||rzdvkklscofjy.site^
@@ -121478,6 +121515,7 @@ browsershots.org#@#.advert_area
 ||sdfpeexfuflgb.site^
 ||sdfsdvc.com^
 ||sdg.desihamster.pro^
+||sdgasfkamemwr.space^
 ||sdgbwlnhxpyyy.online^
 ||sdhfbvd.com^
 ||sdhgvevmmaxxy.website^
@@ -123262,6 +123300,7 @@ browsershots.org#@#.advert_area
 ||ssafzpcia.com^
 ||ssbpnfksjic.com^
 ||sscfksiwpjxxu.website^
+||ssckesxbewswr.online^
 ||sscwuvwpchnhs.site^
 ||sseadlhhrusrj.website^
 ||ssedcrimble.com^
@@ -127416,6 +127455,7 @@ browsershots.org#@#.advert_area
 ||urzpapzx.com^
 ||usablebear.pro^
 ||usablecashoos.cyou^
+||usablelispund.cyou^
 ||usaday.biz^
 ||usagecoincident.com^
 ||usavmhnwphcmm.online^
@@ -127768,6 +127808,7 @@ browsershots.org#@#.advert_area
 ||v2006.com^
 ||v26onz7p25v88hju.cfd^
 ||v2cigs.com^
+||v48lg7pj9bt4c5kknjz6p9kyqp4.rest^
 ||v4w6xvx8eh5elzgi3.rest^
 ||v57ujb9puiy3mcg7y48etyk9c.rest^
 ||v5mtuln578i8c2lir91754i77z.cfd^
@@ -128704,6 +128745,7 @@ browsershots.org#@#.advert_area
 ||vpvtuudixdilp.online^
 ||vpvyiarljvpbu.space^
 ||vpwdfzhcczwye.space^
+||vpybgqjmttikj.online^
 ||vpynfxjszamas.space^
 ||vqbrvsizdcxzv.space^
 ||vqdqbloehwafw.online^
@@ -128919,6 +128961,7 @@ browsershots.org#@#.advert_area
 ||vvwoecwtugszl.online^
 ||vvwrajbckvfng.website^
 ||vvxzbmwfztkdl.online^
+||vvzytfoymyunb.space^
 ||vwalfezmil.in^
 ||vwatrqyjlxtod.website^
 ||vwbjalrunlqrl.site^
@@ -130173,6 +130216,7 @@ browsershots.org#@#.advert_area
 ||wolfersnudate.com^
 ||wolframpriapic.com^
 ||wollycanoing.com^
+||wolnocrqaxgtf.website^
 ||wolsretet.net^
 ||wolve.pro^
 ||wolversmistful.rest^
@@ -130684,6 +130728,7 @@ browsershots.org#@#.advert_area
 ||wyobfuaxwpicb.site^
 ||wyojunmhapedc.site^
 ||wyprvtlugifle.site^
+||wyqgahzwqtwzc.website^
 ||wyrkxpdolvfeh.online^
 ||wytingpuffingfattily.cyou^
 ||wyuaxwofqyyzd.space^
@@ -131880,6 +131925,7 @@ browsershots.org#@#.advert_area
 ||ychzstwtofebq.space^
 ||yckdlkkejbcus.website^
 ||yckzwrlrapwbk.site^
+||yclcqxjqswkld.site^
 ||ycmdbhvwupgkt.space^
 ||ycmkdxtgkbigq.space^
 ||ycnr91cg7cottpwqcug.rest^
@@ -131948,6 +131994,7 @@ browsershots.org#@#.advert_area
 ||yefhhuanqlbky.site^
 ||yefkrtrbqqtsf.space^
 ||yefweczqnlqoo.online^
+||yegdwwodmcpwe.space^
 ||yegtaizxtftpo.online^
 ||yegvjrkcasiwf.space^
 ||yehcharpoy.qpon^
@@ -132611,6 +132658,7 @@ browsershots.org#@#.advert_area
 ||yvbomganitwrn.site^
 ||yvbvzqvdnohgg.com^
 ||yvdfmcmebhove.website^
+||yvdpeegczsurf.online^
 ||yveelrodaemod.online^
 ||yveldihvltien.site^
 ||yvercbjclvafn.site^
@@ -132852,6 +132900,7 @@ browsershots.org#@#.advert_area
 ||zbnmyrdxthmbl.site^
 ||zborqhpkcjsao.site^
 ||zbpedfvcsdchd.space^
+||zbptrvuuxeddp.website^
 ||zbqzsgtqyzmid.website^
 ||zbrcjcdwsofu.com^
 ||zbriwdxuvdzqu.website^
@@ -135802,6 +135851,7 @@ browsershots.org#@#.advert_area
 ||classictoast.com^
 ||cleankettle.com^
 ||cleargarden.me^
+||clearkayak.me^
 ||clearparcel.info^
 ||clearparcel.pro^
 ||clearrobin.com^
@@ -135857,6 +135907,7 @@ browsershots.org#@#.advert_area
 ||daffodilalder.com^
 ||daffodilforest.me^
 ||daffodilfrost.mobi^
+||daffodilheath.org^
 ||daffodilrock.mobi^
 ||daintilyrare.com^
 ||dawnaspen.biz^
@@ -135927,6 +135978,7 @@ browsershots.org#@#.advert_area
 ||fancyaster.mobi^
 ||fancyotter.info^
 ||fancyotter.me^
+||fancyriver.me^
 ||fernheath.me^
 ||fernthunder.com^
 ||fernzenith.com^
@@ -144200,6 +144252,7 @@ colourlovers.com###ga-below-header
 gaiaonline.com###gaiaonline_leaderboard_atf
 gameguardfaq.nprotect.com###gall_bg
 cheatcodes.com###game_details_ad
+gamesdb.launchbox-app.com###gamesdb-game-overview
 birdsandblooms.com,familyhandyman.com,rd.com,tasteofhome.com,thehealthy.com###gch-prearticle-container
 geekwire.com###geekwork
 investing.com###generalOverlay
@@ -144860,7 +144913,6 @@ the-star.co.ke###teasers
 eetimes.com###techpaperSliderContainer
 tecmint.com###tecmint_incontent
 tecmint.com###tecmint_leaderboard_article_top
-cnx-software.com###text-10
 worldtribune.com###text-101
 geeky-gadgets.com###text-105335641
 godisageek.com###text-11
@@ -144878,8 +144930,8 @@ populist.press###text-2
 freecourseweb.com###text-20
 9to5linux.com###text-21
 net-load.com###text-25
-cnx-software.com,cryptoreporter.info,net-load.com###text-26
-cnx-software.com,cryptoreporter.info###text-27
+cryptoreporter.info,net-load.com###text-26
+cryptoreporter.info###text-27
 flipline.com,westseattleblog.com###text-3
 needsomefun.net###text-36
 conversanttraveller.com###text-39
@@ -147213,7 +147265,7 @@ snowbrains.com##.fuse-slot-dynamic
 psypost.org##.fuse-slot-mini-scroller
 stylecraze.com##.fx-flying-carpet
 fxstreet.com##.fxs_leaderboard
-aframnews.com,afro.com,animationmagazine.net,aurn.com,aviacionline.com,blackvoicenews.com,borneobulletin.com.bn,brewmasterly.com,businessofapps.com,carstopia.net,channelnews.com.au,chargedevs.com,chicagodefender.com,chimpreports.com,cnx-software.com,coinweek.com,collive.com,coralspringstalk.com,dailynews.co.zw,dailysport.co.uk,dallasvoice.com,defence-industry.eu,dieworkwear.com,draxe.com,gadgetbuzz.net,gatewaynews.co.za,gayexpress.co.nz,gematsu.com,hamodia.com,illustrationmaster.com,islandecho.co.uk,jacksonvillefreepress.com,kbla1580.com,lynnwoodtimes.com,marionmugshots.com,marshallradio.net,mediaplaynews.com,moviemaker.com,newpittsburghcourier.com,nondoc.com,placenorthwest.co.uk,postnewsgroup.com,richmondshiretoday.co.uk,sammobile.com,savannahtribune.com,spaceref.com,swling.com,talkers.com,techcentral.ie,thegolfnewsnet.com,travelandtourworld.com,utdmercury.com,virtualrealitieshub.com,waamradio.com,webpokie.com,womensagenda.com.au##.g
+aframnews.com,afro.com,animationmagazine.net,aurn.com,aviacionline.com,blackvoicenews.com,borneobulletin.com.bn,brewmasterly.com,businessofapps.com,carstopia.net,channelnews.com.au,chargedevs.com,chicagodefender.com,chimpreports.com,coinweek.com,collive.com,coralspringstalk.com,dailynews.co.zw,dailysport.co.uk,dallasvoice.com,defence-industry.eu,dieworkwear.com,draxe.com,gadgetbuzz.net,gatewaynews.co.za,gayexpress.co.nz,gematsu.com,hamodia.com,illustrationmaster.com,islandecho.co.uk,jacksonvillefreepress.com,kbla1580.com,lynnwoodtimes.com,marionmugshots.com,marshallradio.net,mediaplaynews.com,moviemaker.com,newpittsburghcourier.com,nondoc.com,placenorthwest.co.uk,postnewsgroup.com,richmondshiretoday.co.uk,sammobile.com,savannahtribune.com,spaceref.com,swling.com,talkers.com,techcentral.ie,thegolfnewsnet.com,travelandtourworld.com,utdmercury.com,virtualrealitieshub.com,waamradio.com,webpokie.com,womensagenda.com.au##.g
 coinweek.com##.g-389
 dailyjournalonline.com##.g-dyn
 nytimes.com##.g-paid
@@ -147342,7 +147394,6 @@ issuu.com##.grid-layout__ad-in-shelf
 groovypost.com##.groov-adlabel
 leetcode.com##.group\/ads
 issuu.com##.grtzHH
-cnx-software.com##.gsonoff
 gulftoday.ae##.gt-ad-center
 gulf-times.com##.gt-horizontal-ad
 gulf-times.com##.gt-square-desktop-ad
@@ -147454,7 +147505,7 @@ nationalheraldindia.com##.header-m__ad-top__36Hpg
 outlooktraveller.com##.header-m__widget__C5AUP
 thenewspaper.gr##.header-promo
 times.co.zm##.header-pub
-cnx-software.com,newtimes.co.rw,sammobile.com##.header-top
+newtimes.co.rw,sammobile.com##.header-top
 kollywoodtoday.net##.header-top-right
 maketecheasier.com##.header-widget
 hd-trailers.net##.header-win
@@ -148306,6 +148357,7 @@ afterdawn.com##.ni_box
 bizasialive.com##.nipl-sticky-footer-banner
 bizasialive.com##.nipl-top-sony-banr
 bizasialive.com##.nipl_add_banners_inner
+gamesdb.launchbox-app.com##.nitro-ad-placement
 canadiantire.ca##.nl-product__content[id^="ad"]
 quipmag.com##.nlg-sidebar-inner > .widget_text
 newsmax.com##.nmsponsorlink
@@ -150321,13 +150373,10 @@ gamecopyworld.com,gamecopyworld.eu##[href*="@"]
 cnx-software.com##[href*="aliexpress.com/item/"]
 steroid.com##[href*="anabolics.com"]
 hackster.io##[href*="attendee.gotowebinar.com"]
-cnx-software.com##[href*="banner"]
-9jaflaver.com,alaskapublic.org,allkeyshop.com,analyticsinsight.net,ancient-origins.net,animeidhentai.com,arabtimesonline.com,biblestudytools.com,bitcoinworld.co.in,christianity.com,cnx-software.com,coingolive.com,csstats.gg,digitallydownloaded.net,digitbin.com,domaingang.com,downturk.net,flickeringmyth.com,fresherslive.com,gizmochina.com,glitched.online,glodls.to,guidedhacking.com,hackernoon.com,indishare.org,khmertimeskh.com,litecoin-faucet.com,mbauniverse.com,mediaite.com,mgnetu.com,myreadingmanga.info,newsfirst.lk,owaahh.com,parkablogs.com,premiumtimesng.com,railcolornews.com,resultuniraj.co.in,ripplesnigeria.com,rtvonline.com,ryuugames.com,sashares.co.za,sofascore.com,totemtattoo.com,trancentral.tv,unboxdiaries.com,vumafm.co.za,yugatech.com,zmescience.com##[href*="bit.ly/"]
+9jaflaver.com,alaskapublic.org,allkeyshop.com,analyticsinsight.net,ancient-origins.net,animeidhentai.com,arabtimesonline.com,biblestudytools.com,bitcoinworld.co.in,christianity.com,coingolive.com,csstats.gg,digitallydownloaded.net,digitbin.com,domaingang.com,downturk.net,flickeringmyth.com,fresherslive.com,gizmochina.com,glitched.online,glodls.to,guidedhacking.com,hackernoon.com,indishare.org,khmertimeskh.com,litecoin-faucet.com,mbauniverse.com,mediaite.com,mgnetu.com,myreadingmanga.info,newsfirst.lk,owaahh.com,parkablogs.com,premiumtimesng.com,railcolornews.com,resultuniraj.co.in,ripplesnigeria.com,rtvonline.com,ryuugames.com,sashares.co.za,sofascore.com,totemtattoo.com,trancentral.tv,unboxdiaries.com,vumafm.co.za,yugatech.com,zmescience.com##[href*="bit.ly/"]
 lightnovelpub.org##[href*="heave.gg"]
 beforeitsnews.com,in5d.com##[href*="hop.clickbank.net"]
 businessaccountingbasics.co.uk##[href*="partnerlinks.io/"] > img
-cnx-software.com##[href*="url2.cnx-software.com/"]
-cnx-software.com##[href*="url3.cnx-software.com/"]
 linuxlookup.com##[href="/advertising"]
 audiobookbay.is##[href="/ddeaatr"]
 linuxcareers.com##[href="/jobs/alert/"]
@@ -150368,7 +150417,6 @@ thetimes.com.au##[href="https://www.oracle.com/anz/database/"]
 10minutemail.com##[href="https://www.remove-metadata.com"]
 sythe.org##[href="https://www.runewager.com/r/SytheBottom"]
 jagoroniya.com##[href="https://www.virtuanic.com/"]
-cnx-software.com##[href="https://www.youyeetoo.com/"]
 watch.spencerdevs.xyz##[href="https://zaccounts.io/"]
 wplocker.com##[href^="//namecheap.pxf.io/"]
 mediafire.com##[href^="//static.mediafire.com/dynamic/af_link.php"]
@@ -150434,14 +150482,13 @@ tlidb.com##[href^="https://torchlight.xd."] > img
 tripsonabbeyroad.com##[href^="https://tp.media/"]
 cnx-software.com##[href^="https://ugoos.com/"]
 minidl.org##[href^="https://uploadgig.com/premium/index/"]
-cnx-software.com##[href^="https://url4.cnx-software.com/"]
+cnx-software.com##[href^="https://url5.cnx-software.com/"]
 allkeyshop.com##[href^="https://vaks.re/"]
 wikifeet.com##[href^="https://vip.stakeclick.com/"]
 bleepingcomputer.com##[href^="https://www.adaptivesecurity.com/"]
 artificialintelligence-news.com##[href^="https://www.ai-expo.net/"]
 cnx-software.com##[href^="https://www.aliexpress.com/"]
 spectator.org,thespoken.cc##[href^="https://www.amazon.com/"]
-cnx-software.com##[href^="https://www.armdesigner.com/"]
 artificialintelligence-news.com##[href^="https://www.artificialintelligence-news.com/go/"]
 bleepingcomputer.com##[href^="https://www.bleepingcomputer.com/go/"]
 work.ink##[href^="https://www.buff.game/buff-download/"]
@@ -150452,7 +150499,6 @@ seganerds.com##[href^="https://www.ewinracing.com/"]
 gamecopyworld.com,gamecopyworld.eu##[href^="https://www.kinguin.net/"]
 tecmint.com##[href^="https://www.manageengine.com/vulnerability-management/"]
 defenseworld.net##[href^="https://www.marketbeat.com/scripts/redirect.aspx"]
-cnx-software.com##[href^="https://www.mekotronics.com/"]
 how2electronics.com##[href^="https://www.nextpcb.com/"]
 ownedcore.com##[href^="https://www.ownedcore.com/forums/cb.php"]
 how2electronics.com##[href^="https://www.pcbway.com/"]
@@ -150767,7 +150813,6 @@ metager.org##a[href^="https://r.search.yahoo.com/"]
 disasterscans.com##a[href^="https://recall-email.onelink.me/"]
 modyolo.com##a[href^="https://referencemen.net/"]
 narkive.com##a[href^="https://rfnm.io/?"]
-cnx-software.com##a[href^="https://rock.sh/"]
 emalm.com,linkdecode.com,up-4ever.net##a[href^="https://s.click.aliexpress.com/"]
 http.dog##a[href^="https://searchbrothers.com/"]
 997wpro.com##a[href^="https://seascapeinc.com/"]
@@ -151257,6 +151302,7 @@ imgburn.com##font[face="Arial"][size="1"]
 realitytvworld.com##font[size="1"][color="gray"]
 dailydot.com##footer
 gamedev.net#?#.dark\:border-gray-700:has-text(Advertisement)
+gamesdb.launchbox-app.com#?#.text-dark-200.text-center:has-text(Advert)
 law.com,topcultured.com##h3
 kazwire.com##h3.tracking-widest
 drive.com.au##hr
@@ -151771,7 +151817,6 @@ thedailyjagran.com##.w-full:has(> .container > .webAds)
 neonheightsservers.com##.well:has(ins.adsbygoogle)
 igorslab.de##.widget_custom_html:has(> .widget-title + .textwidget:empty)
 evreporter.com##.widget_media_image:not(:has(a[href^="https://evreporter.com/"]))
-cnx-software.com##.widget_text.widget:has([href*="?utm"])
 navyamedia.com##.widget_text:has(> .textwidget .adsbygoogle)
 linuxhaxor.net##.widget_text:has(a[href^="https://www.linuxhaxor.net/go"])
 trip.com##.with-decorator-wrap-v8:has(span.ad_tag)
@@ -155677,6 +155722,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||cleankettle.com^
 ||cleargarden.me^
 ||clearjersey.com^
+||clearkayak.me^
 ||clearparcel.info^
 ||clearparcel.me^
 ||clearparcel.pro^
@@ -155764,6 +155810,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||daffodilalder.com^
 ||daffodilforest.me^
 ||daffodilfrost.mobi^
+||daffodilheath.org^
 ||daffodilrock.mobi^
 ||dailysubsidy.com^
 ||daintilyrare.com^
@@ -159351,7 +159398,7 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612252122
+! Version: 202612260022
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
@@ -176087,9 +176134,9 @@ kleinanzeigen.de#@##btf-billboard
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612252104
+! Version: 202612260004
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 25 Dec 2026 21:04 UTC
+! Last modified: 26 Dec 2026 00:04 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
@@ -231724,7 +231771,7 @@ kliuki.bg###container > div[style="float:left;"] > div[style]
 ://ad-api-
 ://ad1.
 ://adn.*/zone/$subdocument
-://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
+://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.n2l.com|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
 ://ads2.
 ://adsbb.
 ://adserving.
@@ -246971,6 +247018,7 @@ browsershots.org#@#.advert_area
 ||4strokemedia.com^
 ||4tdmwljd.xyz^
 ||4ugw49cyw2jmix.cfd^
+||4un184l6rnntecy8lenryql84h.rest^
 ||4v1wyy9r5z8xb9u.cfd^
 ||4v9oc84lv4p8lpt.cfd^
 ||4whm8f3bi69yu38np9tpwpg.rest^
@@ -249886,6 +249934,7 @@ browsershots.org#@#.advert_area
 ||asaumpimlqysg.site^
 ||asaunmavgitw.com^
 ||asayfwihbwkii.space^
+||asbestcaboblarvae.cfd^
 ||asbfala.com^
 ||asbopngeznotl.space^
 ||asccdn.com^
@@ -250916,6 +250965,7 @@ browsershots.org#@#.advert_area
 ||bbtvpnqyvdzmq.website^
 ||bbtzmolquyfhe.website^
 ||bbunieesjwuiz.space^
+||bbuqyfjpqcukz.site^
 ||bbuydpkkokdzsn.com^
 ||bbvsfhmdpkyrf.online^
 ||bbxkqbbqwzojv.space^
@@ -251185,6 +251235,7 @@ browsershots.org#@#.advert_area
 ||bendaysroit.com^
 ||bendtherapistgrandson.com^
 ||beneficial-shape.com^
+||benefitbonier.cfd^
 ||beneluxcrappy.cyou^
 ||benevolencecompromisefaint.com^
 ||bengaldoppio.cfd^
@@ -252550,6 +252601,7 @@ browsershots.org#@#.advert_area
 ||bsmyaurgljhae.online^
 ||bsnddbvtacupt.website^
 ||bsngbnoaqvgns.space^
+||bspsqqnnampfr.space^
 ||bsptcqnovtxdq.site^
 ||bspyoibtwrrc.com^
 ||bsqhqpzlidgjj.site^
@@ -253158,6 +253210,7 @@ browsershots.org#@#.advert_area
 ||can-get-some.in^
 ||canabaelulls.com^
 ||canalavages.rest^
+||canapesunfast.com^
 ||canceltrustingunderuse.com^
 ||candellume.shop^
 ||candid-dress.com^
@@ -253194,6 +253247,7 @@ browsershots.org#@#.advert_area
 ||cansoopaloid.com^
 ||canstrm.com^
 ||cantabsteroid.cfd^
+||canthallupanar.com^
 ||cantletlanific.com^
 ||cantorspaver.com^
 ||cantrapcuit.click^
@@ -257272,6 +257326,7 @@ browsershots.org#@#.advert_area
 ||doomna.com^
 ||doomsarchaic.com^
 ||dooncorvee.cyou^
+||doorbarytastow.cyou^
 ||dooredinfecthart.cfd^
 ||doorgablesnousel.cyou^
 ||doorknockset.com^
@@ -258958,6 +259013,7 @@ browsershots.org#@#.advert_area
 ||eludingkabikis.rest^
 ||elufkewrfzcmk.space^
 ||eluqvijxickdj.space^
+||elusionfliers.cfd^
 ||elusionsmatter.cfd^
 ||elutemasculy.com^
 ||elutessheavednude.cyou^
@@ -261005,6 +261061,7 @@ browsershots.org#@#.advert_area
 ||flzlnnvjmdmwz.space^
 ||flzrsrikaaymy.online^
 ||fmaiyleoxlfbm.online^
+||fmaozqwrpnzkt.website^
 ||fmazwqtzwcfym.website^
 ||fmbvrfalmzayi.online^
 ||fmbzhectns.com^
@@ -261040,6 +261097,7 @@ browsershots.org#@#.advert_area
 ||fmpub.net^
 ||fmpyblulujqff.online^
 ||fmqppppgvltit.site^
+||fmqucppsqrzdy.space^
 ||fmrdwywbvqusa.website^
 ||fmsads.com^
 ||fmumtbonosene.space^
@@ -261088,6 +261146,7 @@ browsershots.org#@#.advert_area
 ||fnzidpnvumkrm.site^
 ||foamierazotin.cfd^
 ||foamilyreif.com^
+||foavyfbidcctu.space^
 ||focallysufism.com^
 ||focfyjxyjijnq.site^
 ||focipalaeic.com^
@@ -261098,6 +261157,7 @@ browsershots.org#@#.advert_area
 ||foderfoliums.cfd^
 ||foebkbamdomol.space^
 ||foehnscopens.cyou^
+||foembsgkefkrr.website^
 ||foeowuevgzenq.online^
 ||foetail.com^
 ||fofauctddfpfo.website^
@@ -261164,6 +261224,7 @@ browsershots.org#@#.advert_area
 ||foqtqtpkyy.com^
 ||for96tweeezo7gcfb6i.cfd^
 ||foramrussian.cyou^
+||foramsmicron.rest^
 ||forbarfleetly.cfd^
 ||forbearfungoid.cyou^
 ||forbearphysics.com^
@@ -261723,6 +261784,7 @@ browsershots.org#@#.advert_area
 ||fvwhouxoaytpi.online^
 ||fvxawkckcdbux.website^
 ||fvxdgwxvghjfu.online^
+||fvywfhjjakgpd.space^
 ||fwahajqf.in^
 ||fwauojntpykwy.online^
 ||fwbntw.com^
@@ -262206,6 +262268,7 @@ browsershots.org#@#.advert_area
 ||gelor.xyz^
 ||geloxptsfekia.website^
 ||gelscrower.com^
+||gelslzpotmida.site^
 ||gelvvcdvxbaan.space^
 ||gemanwnnxezww.website^
 ||gemcandock.com^
@@ -263419,6 +263482,7 @@ browsershots.org#@#.advert_area
 ||gusfioner.live^
 ||gushedbewares.cfd^
 ||gusherlongly.cyou^
+||gushettayrona.click^
 ||gushrowport.com^
 ||gussame.com^
 ||gussbkpr.website^
@@ -264462,6 +264526,7 @@ browsershots.org#@#.advert_area
 ||hjlqivzfrrsgg.website^
 ||hjmbkrodjkiuf.space^
 ||hjmlygfip83pvvq.cfd^
+||hjqdmkvnjxqco.site^
 ||hjstvtllzyzrn.website^
 ||hjsxrangddsmi.site^
 ||hjtgolgpsbskl.site^
@@ -264764,6 +264829,7 @@ browsershots.org#@#.advert_area
 ||hordinginfidel.rest^
 ||horizontallypolluteembroider.com^
 ||horizontallyresearchpolar.com^
+||horkeydeepish.click^
 ||hormosprevide.cfd^
 ||horndestructnosebleed.com^
 ||hornetywestersaloysia.cyou^
@@ -265377,6 +265443,7 @@ browsershots.org#@#.advert_area
 ||ialeompoqcypg.site^
 ||ialspzngbyzrg.space^
 ||ialyfitnisscn.site^
+||iambicenrut.click^
 ||ianoubcdoavip.website^
 ||iaonzioiystot.site^
 ||iaoonfojwtujn.online^
@@ -266412,6 +266479,7 @@ browsershots.org#@#.advert_area
 ||ipctwefbgpiqk.online^
 ||ipcywg.com^
 ||ipdfqnxlimfcr.site^
+||ipdfwswjxhqvr.website^
 ||ipdqegogqbgwa.space^
 ||ipdwhvsrnrjfb.space^
 ||ipebzusuwuxwl.site^
@@ -268580,6 +268648,7 @@ browsershots.org#@#.advert_area
 ||kguvnnjbznanx.online^
 ||kgvhlxcevwbsb.space^
 ||kgvuhnihhxiyf.site^
+||kgvvdvmsshnmx.website^
 ||kgzfmbpkbydoj.online^
 ||kgzgeumedxbit.website^
 ||kh4iuliqqwxztgty1f9mfxpx.cfd^
@@ -268986,6 +269055,7 @@ browsershots.org#@#.advert_area
 ||kokmwwsshmhup.online^
 ||kokokbttinjuf.space^
 ||kokrabirddom.qpon^
+||kokvhodstlbdk.website^
 ||kolacalpac.cfd^
 ||kolackyrunrighagein.cyou^
 ||koleyo.xyz^
@@ -271309,6 +271379,7 @@ browsershots.org#@#.advert_area
 ||malletthingluxury.com^
 ||mallumvolupte.com^
 ||malmziodpkto.in^
+||maltedcrotonssooreyn.cyou^
 ||malthahooye.com^
 ||mamluksslappy.com^
 ||mamminfinfish.com^
@@ -272800,6 +272871,7 @@ browsershots.org#@#.advert_area
 ||msgpbwbfradny.website^
 ||mshago.com^
 ||msikkkxbjcxyw.website^
+||msjumnyjcuwwh.online^
 ||msjyzcuvitsht.site^
 ||mskdipevntnhj.online^
 ||mslimofdbkqsr.space^
@@ -272983,6 +273055,7 @@ browsershots.org#@#.advert_area
 ||muxaxclatoqb.in^
 ||muxzipacympze.website^
 ||muzarabeponym.website^
+||muzhikswhoop.rest^
 ||muzikguide.com^
 ||mvasuhdpfivqh.online^
 ||mvbcsloqebjfv.site^
@@ -274755,6 +274828,7 @@ browsershots.org#@#.advert_area
 ||obduratefizzylament.com^
 ||obdurateinevitablewisdom.com^
 ||obedientbirthday.pro^
+||obekyipolomfr.site^
 ||obepiiyefn.com^
 ||obepsnuyruuou.website^
 ||obese-pin.com^
@@ -275376,6 +275450,7 @@ browsershots.org#@#.advert_area
 ||olmiweb.com^
 ||olmqggqwmh.com^
 ||olmranzgvyfoy.site^
+||olnnwsojloddq.online^
 ||olntyyszaelkp.online^
 ||olonetsposted.cyou^
 ||olopisotmvkug.site^
@@ -277660,6 +277735,7 @@ browsershots.org#@#.advert_area
 ||plqrvnpy.com^
 ||plrjs.org^
 ||plrohetmanyfj.space^
+||plrrztnyxaiam.site^
 ||plsridyyxwpcz.website^
 ||plsrp.com^
 ||plsrsvpgciwex.online^
@@ -278833,6 +278909,7 @@ browsershots.org#@#.advert_area
 ||pvdbkr.com^
 ||pvdnugjwyrkad.website^
 ||pvdovioxxfhkm.site^
+||pvdsnjynikbno.website^
 ||pveldvvjrvgru.site^
 ||pvfhocrbuquxs.space^
 ||pvgbwckgrfmic.site^
@@ -279357,6 +279434,7 @@ browsershots.org#@#.advert_area
 ||qlhjhftuamztl.site^
 ||qlhthxhmhgjkk.site^
 ||qlihcdthteggq.site^
+||qlindbpmdbhkk.website^
 ||qliqxaxsajpls.space^
 ||qliwncicprtay.site^
 ||qljbncscqxlez.online^
@@ -281896,6 +281974,7 @@ browsershots.org#@#.advert_area
 ||rvuwllnabfxoh.online^
 ||rvwcdvpihzfqx.online^
 ||rvxdfinwfunyj.site^
+||rvxnwfzwyibhk.website^
 ||rvzzlpmsg.com^
 ||rw360x.com^
 ||rwaddzdgiwsbu.site^
@@ -281968,6 +282047,7 @@ browsershots.org#@#.advert_area
 ||rxwjetugafkwt.online^
 ||rxyicljgqjtyk.space^
 ||rxzcheqbhtxdw.com^
+||rxzscxxovngpu.website^
 ||ryajoacyyymej.site^
 ||ryapalta.com^
 ||ryaxmvvpzxvyn.site^
@@ -288142,6 +288222,7 @@ browsershots.org#@#.advert_area
 ||unroomyrangoon.com^
 ||unropegaud.com^
 ||unrotedsatan.cfd^
+||unroutlegging.click^
 ||unrovenochreae.com^
 ||unrowbelgassaccos.cyou^
 ||unrqlxtncdpsd.site^
@@ -288459,6 +288540,7 @@ browsershots.org#@#.advert_area
 ||urzpapzx.com^
 ||usablebear.pro^
 ||usablecashoos.cyou^
+||usablelispund.cyou^
 ||usaday.biz^
 ||usagecoincident.com^
 ||usavmhnwphcmm.online^
@@ -291216,6 +291298,7 @@ browsershots.org#@#.advert_area
 ||wolfersnudate.com^
 ||wolframpriapic.com^
 ||wollycanoing.com^
+||wolnocrqaxgtf.website^
 ||wolsretet.net^
 ||wolve.pro^
 ||wolversmistful.rest^
@@ -291545,6 +291628,7 @@ browsershots.org#@#.advert_area
 ||wtroovmmh.com^
 ||wtsbmtpmcsxvd.website^
 ||wtshkjtmmrvvi.online^
+||wtuarrlwe.de^
 ||wtufqkijiqssw.site^
 ||wtuwgbjrkj.com^
 ||wtwfocbffqqzdz.com^
@@ -291831,6 +291915,7 @@ browsershots.org#@#.advert_area
 ||xaytmgqquplhx.website^
 ||xayywzcbeudmh.website^
 ||xazafvbmicmi.com^
+||xbalamxxugrxh.site^
 ||xbbnshajxovxo.space^
 ||xbbuafyizlkov.space^
 ||xbbznszm.com^
@@ -292299,6 +292384,7 @@ browsershots.org#@#.advert_area
 ||xnbbhxsnvxook.online^
 ||xnboo8l32flmyyzo.cfd^
 ||xncilrhkqmvrd.site^
+||xncqqwzejdyiy.site^
 ||xnfbhzbvsyepf.online^
 ||xnfjictwvrnuz.site^
 ||xngbmsgvckcqi.space^
@@ -292657,6 +292743,7 @@ browsershots.org#@#.advert_area
 ||xwzbpkku-i.site^
 ||xwzscawifwkeg.online^
 ||xwzyijhjcoijr.space^
+||xx3buh4ynyotu8kk3kb396bgb97lbhzb627e.cfd^
 ||xxaqqsdsafmre.online^
 ||xxbifrkzadx.com^
 ||xxdlfjdtazsju.website^
@@ -293354,6 +293441,7 @@ browsershots.org#@#.advert_area
 ||ynwsxvtfm.com^
 ||ynxkrnzsgnrfd.online^
 ||ynylicdrkzbtp.space^
+||ynzyiiglyaqrs.online^
 ||ynzziedpiyeyy.space^
 ||yoads.net^
 ||yoahwdxspvxwq.online^
@@ -297361,6 +297449,7 @@ browsershots.org#@#.advert_area
 ||splendidwave.com^
 ||spruceplant.biz^
 ||staregrownup.com^
+||steadyavenue.me^
 ||steadycoast.biz^
 ||steadycrayon.com^
 ||steadygarden.pro^
@@ -306375,7 +306464,7 @@ thisiscolossal.com##.ad-code-block
 npr.org##.ad-config
 freecodecamp.org##.ad-connector
 valetmag.com##.ad-constrained-container
-12news.com,8gwifi.org,9news.com,9to5google.com,9to5mac.com,aad.org,advfn.com,all3dp.com,allaboutcookies.org,allnovel.net,amny.com,athleticbusiness.com,audiokarma.org,beeradvocate.com,beliefnet.com,bizjournals.com,bolavip.com,bonappetit.com,breakingac.com,britishheritage.com,businessday.ng,businessinsider.com,capemaynjdaily.com,cbs8.com,cc.com,ccjdigital.com,centralbucksnews.com,cybo.com,dailytrust.com,delish.com,downbeach.com,dutchnews.nl,ecr.co.za,electrek.co,engineeringnews.co.za,equipmentworld.com,euromaidanpress.com,fastcompany.com,fishermap.org,footyheadlines.com,fox10phoenix.com,fox13news.com,fox26houston.com,fox29.com,fox2detroit.com,fox32chicago.com,fox35orlando.com,fox4news.com,fox5atlanta.com,fox5dc.com,fox5ny.com,fox7austin.com,fox9.com,foxbusiness.com,foxla.com,foxnews.com,funkidslive.com,gfinityesports.com,globalspec.com,gmanetwork.com,grammarbook.com,greatbritishchefs.com,greatitalianchefs.com,hbr.org,highdefdigest.com,historynet.com,horshamnow.com,howstuffworks.com,huffpost.com,ibtimes.sg,inc.com,insidehook.com,intouchweekly.com,irishcentral.com,karanpc.com,khou.com,koat.com,ktvu.com,lifeandstylemag.com,longislandpress.com,macstories.net,mail.com,memuplay.com,metro.us,metrophiladelphia.com,minecraftforum.net,miningweekly.com,mixed-news.com,mobilesyrup.com,modernhealthcare.com,namemc.com,nbcnews.com,newrepublic.com,northpennnow.com,nzherald.co.nz,ocnjdaily.com,oneesports.gg,opb.org,outkick.com,papermag.com,perkvalleynow.com,phillydaily.com,physiology.org,pixiv.net,podcastaddict.com,punchng.com,qns.com,realsport101.com,reason.com,refinery29.com,ringsidenews.com,roadandtrack.com,runguides.com,scroll.in,seaislenews.com,seattletimes.com,songkick.com,sportskeeda.com,storyboard18.com,techrepublic.com,the-decoder.com,thelocal.at,thelocal.ch,thelocal.de,thelocal.dk,thelocal.es,thelocal.fr,thelocal.it,thelocal.no,thelocal.se,thenationonlineng.net,thenewstack.io,thepost.co.nz,thetimes.com,tmz.com,toofab.com,tuasaude.com,uploadvr.com,usmagazine.com,vanguardngr.com,wildtangent.com,willowgrovenow.com,wired.com,wogx.com,worldsoccertalk.com,wral.com,yahoo.com##.ad-container
+12news.com,2ip.io,8gwifi.org,9news.com,9to5google.com,9to5mac.com,aad.org,advfn.com,all3dp.com,allaboutcookies.org,allnovel.net,amny.com,athleticbusiness.com,audiokarma.org,beeradvocate.com,beliefnet.com,bizjournals.com,bolavip.com,bonappetit.com,breakingac.com,britishheritage.com,businessday.ng,businessinsider.com,capemaynjdaily.com,cbs8.com,cc.com,ccjdigital.com,centralbucksnews.com,cybo.com,dailytrust.com,delish.com,downbeach.com,dutchnews.nl,ecr.co.za,electrek.co,engineeringnews.co.za,equipmentworld.com,euromaidanpress.com,fastcompany.com,fishermap.org,footyheadlines.com,fox10phoenix.com,fox13news.com,fox26houston.com,fox29.com,fox2detroit.com,fox32chicago.com,fox35orlando.com,fox4news.com,fox5atlanta.com,fox5dc.com,fox5ny.com,fox7austin.com,fox9.com,foxbusiness.com,foxla.com,foxnews.com,funkidslive.com,gfinityesports.com,globalspec.com,gmanetwork.com,grammarbook.com,greatbritishchefs.com,greatitalianchefs.com,hbr.org,highdefdigest.com,historynet.com,horshamnow.com,howstuffworks.com,huffpost.com,ibtimes.sg,inc.com,insidehook.com,intouchweekly.com,irishcentral.com,karanpc.com,khou.com,koat.com,ktvu.com,lifeandstylemag.com,longislandpress.com,macstories.net,mail.com,memuplay.com,metro.us,metrophiladelphia.com,minecraftforum.net,miningweekly.com,mixed-news.com,mobilesyrup.com,modernhealthcare.com,namemc.com,nbcnews.com,newrepublic.com,northpennnow.com,nzherald.co.nz,ocnjdaily.com,oneesports.gg,opb.org,outkick.com,papermag.com,perkvalleynow.com,phillydaily.com,physiology.org,pixiv.net,podcastaddict.com,punchng.com,qns.com,realsport101.com,reason.com,refinery29.com,ringsidenews.com,roadandtrack.com,runguides.com,scroll.in,seaislenews.com,seattletimes.com,songkick.com,sportskeeda.com,storyboard18.com,techrepublic.com,the-decoder.com,thelocal.at,thelocal.ch,thelocal.de,thelocal.dk,thelocal.es,thelocal.fr,thelocal.it,thelocal.no,thelocal.se,thenationonlineng.net,thenewstack.io,thepost.co.nz,thetimes.com,tmz.com,toofab.com,tuasaude.com,uploadvr.com,usmagazine.com,vanguardngr.com,wildtangent.com,willowgrovenow.com,wired.com,wogx.com,worldsoccertalk.com,wral.com,yahoo.com##.ad-container
 huffpost.com##.ad-container--1
 24timezones.com##.ad-container-diff
 24timezones.com##.ad-container-top-index
@@ -309965,6 +310054,7 @@ ascopost.com##.section--full-width-ad
 finextra.com##.section--minitextad
 finextra.com##.section--mpu
 wbur.org##.section--takeover
+mybrowseraddon.com##.section-a
 morningstar.com.au##.section-adzone
 morningstar.com.au##.section-container--ads__2
 morningstar.com.au##.section-container--ads__3
@@ -311495,6 +311585,7 @@ linuxtopia.org##[src^="/includes/index.php/?img="]
 academictorrents.com##[src^="/pic/sponsors/"]
 exportfromnigeria.info##[src^="http://storage.proboards.com/"]
 exportfromnigeria.info##[src^="http://storage2.proboards.com/"]
+2ip.io##[src^="https://static.2ip.io/banners/"]
 exportfromnigeria.info##[src^="https://storage.proboards.com/"]
 exportfromnigeria.info##[src^="https://storage2.proboards.com/"]
 buzzly.art##[src^="https://submissions.buzzly.art/CANDY/"]
@@ -311597,6 +311688,7 @@ kingmods.net##[x-data="nativeAd"]
 presearch.com##[x-show="showBanner"]
 mobiforge.com##a > img[alt="Ad"]
 eztv.tf,eztv.yt##a > img[alt="Anonymous Download"]
+freenote.biz,pornpassword.xyz##a > img[src^="https://i.postimg.cc/"]
 designtaxi.com##a.a-click[target="_blank"]
 cript.to##a.btn[target="_blank"][href^="https://cript.to/"]
 infowars.com##a.css-1yw960t
@@ -312239,7 +312331,6 @@ majorgeeks.com##img[alt="tip"] + b
 lastampausa.com##img[alt^="Static banner"]
 pasty.info##img[aria-label="Aliexpress partner network affiliate Link"]
 pasty.info##img[aria-label="Ebay partner network affiliate Link"]
-inkbotdesign.com##img[decoding="async"]
 cloutgist.com,codesnse.com##img[fetchpriority]
 nepallivetoday.com,wjr.com##img[height="100"]
 thomhartmann.com##img[height="200"]
@@ -793530,3 +793621,2369 @@ msm-wroclaw.pl#%#//scriptlet('ubo-noeval-if', '_0x')
 ||saltercapital.com.au^$document
 #?#div[style="text-align:center;"]:has(> a[href="#"][onclick^="var t=document.getElementById('installCode');"], > a[href="#"][onclick^="var t=document.getElementById('crackCode');"])
 ||tenies-online.uno^$document
+
+! ===== Mobile Adblock upstream: runaque-google-ads-mobile =====
+! Source: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/google-ads-mobile-blocklist.txt
+! Title: Google Ads & Mobile App Tracking Blocklist
+! Description: Blocks Google ad delivery, Google/Firebase analytics and crash
+!              reporting in apps. Apple endpoints live in
+!              ios-ads-tracking-blocklist.txt.
+!              Compiled for freemium app ad blocking.
+! Format: Adblock-style (||domain^ also blocks all subdomains). Pi-hole v6 compatible.
+! Last updated: 2026-10-30
+!
+! Side effects:
+!  - Clicks on sponsored Google Search/Shopping results won't open.
+!  - Google Analytics / Tag Manager / Google Ads dashboards won't load.
+!  - A few websites may hang on their cookie-consent wall (fundingchoices).
+
+! ---------------------------------------------------------------
+! Google ad delivery (AdMob, Ad Manager, AdSense, DoubleClick)
+! ---------------------------------------------------------------
+||doubleclick.net^
+||doubleclick-cn.net^
+||googlesyndication.com^
+||googlesyndication-cn.com^
+||googleadservices.com^
+||googletagservices.com^
+||2mdn.net^
+||admob.com^
+||adservice.google.com^
+||mail-ads.google.com^
+||clickserve.dartsearch.net^
+! CNAME targets of Google ad hosts (caught via Pi-hole's CNAME inspection)
+||gstaticadssl.l.google.com^
+||googleadapis.l.google.com^
+||pagead-googlehosted.l.google.com^
+
+! ---------------------------------------------------------------
+! Google consent popups (Funding Choices)
+! ---------------------------------------------------------------
+||fundingchoices.google.com^
+||fundingchoicesmessages.google.com^
+
+! ---------------------------------------------------------------
+! Google Ads / Commerce advertiser platforms
+! ---------------------------------------------------------------
+||adwords.google.com^
+||adwords.google.sk^
+||googlecommerce.com^
+
+! ---------------------------------------------------------------
+! Google Analytics and Tag Manager
+! ---------------------------------------------------------------
+||google-analytics.com^
+||ssl-google-analytics.l.google.com^
+||www-google-analytics.l.google.com^
+||analytics.google.com^
+||googletagmanager.com^
+||tagmanager.google.com^
+||urchin.com^
+
+! ---------------------------------------------------------------
+! Firebase analytics, logging and Crashlytics
+! (firebaseinstallations.googleapis.com is deliberately NOT blocked:
+!  apps need it to register for push notifications)
+! ---------------------------------------------------------------
+||app-measurement.com^
+||app-measurement-cn.com^
+||crashlytics.com^
+||firebaselogging.googleapis.com^
+||firebaselogging-pa.googleapis.com^
+||firebaseperusertopics.googleapis.com^
+||gmossp-sp-analytics.googleapis.com^
+
+! ===== Mobile Adblock upstream: runaque-ios-ads-tracking =====
+! Source: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/ios-ads-tracking-blocklist.txt
+! Title: iOS Ads & App Tracking Blocklist
+! Description: Blocks Apple's own ad and analytics endpoints, plus the
+!              attribution and analytics SDKs built into many iPhone/iPad apps
+!              (AppsFlyer, Adjust, Branch, Kochava, Singular, Mixpanel, ...).
+! Format: Adblock-style (||domain^ also blocks all subdomains). Pi-hole v6 compatible.
+! Last updated: 2026-10-30
+!
+! USE TOGETHER WITH
+!  - google-ads-mobile-blocklist.txt  -> AdMob, DoubleClick, Firebase (in iOS apps too)
+!  - android-game-ads-blocklist.txt   -> Unity Ads, AppLovin, ironSource, etc.
+!    Despite the name, games on iOS use the same ad networks, so that list
+!    works for iPhone/iPad games as well.
+!
+! DELIBERATELY NOT BLOCKED (needed for updates, App Store and purchases):
+!   mesu.apple.com, gs.apple.com, inappcheck.itunes.apple.com, xp.apple.com
+!
+! IPHONE SETTINGS THAT BYPASS PI-HOLE
+!  - iCloud Private Relay: Pi-hole v6 blocks it by default
+!    (dns.specialDomains.iCloudPrivateRelay = true), so iPhones fall back to
+!    your Pi-hole on your network. Leave that setting on.
+!  - "Limit IP Address Tracking" (Settings > Wi-Fi > your network) can route
+!    known tracker traffic around Pi-hole. Turn it off on your home Wi-Fi.
+!  - Also turn on Settings > Privacy & Security > Tracking > "Allow Apps to
+!    Request to Track" = off. It's free and stops cross-app tracking at the source.
+
+! ---------------------------------------------------------------
+! Apple ads (App Store / Apple News Search Ads) and ad attribution
+! ---------------------------------------------------------------
+||api-adservices.apple.com^
+||iadsdk.apple.com^
+! Advertiser dashboard - only affects people who run Apple Search Ads campaigns
+||searchads.apple.com^
+! Legacy iAd hosts (service discontinued in 2016, kept for older devices)
+||iad.apple.com^
+||iadcontent.apple.com^
+||iadworkbench.apple.com^
+
+! ---------------------------------------------------------------
+! Apple analytics
+! ---------------------------------------------------------------
+||books-analytics-events.apple.com^
+||metrics.icloud.com^
+||metrics.mzstatic.com^
+
+! ---------------------------------------------------------------
+! Mobile attribution SDKs - track which ad made you install an app
+! and follow you across apps.
+! Side effect: some marketing links in emails and ads (adj.st, app.adjust.com,
+! onelink.me, app.link) redirect through these and will stop opening.
+! ---------------------------------------------------------------
+! AppsFlyer
+||appsflyer.com^
+||appsflyersdk.com^
+! Adjust
+||adjust.com^
+||adjust.io^
+! Branch
+||branch.io^
+! Kochava
+||kochava.com^
+! Singular
+||singular.net^
+! Tenjin
+||tenjin.com^
+
+! ---------------------------------------------------------------
+! In-app analytics SDKs - usage tracking, not needed for apps to work
+! ---------------------------------------------------------------
+! Mixpanel
+||api.mixpanel.com^
+||api-js.mixpanel.com^
+! Amplitude
+||api.amplitude.com^
+||api2.amplitude.com^
+! Segment
+||api.segment.io^
+! Flurry (Yahoo)
+||data.flurry.com^
+
+! ===== Mobile Adblock upstream: runaque-android-game-ads =====
+! Source: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/android-game-ads-blocklist.txt
+! Title: Android Game Ads Blocklist
+! Description: Blocks the third-party ad networks and mediation SDKs used by
+!              mobile games: the networks AdMob/LevelPlay/MAX mediate to
+!              (Unity Ads, AppLovin, ironSource, Liftoff/Vungle, Mintegral,
+!              Pangle, InMobi, Meta Audience Network, Chartboost, and others).
+! Format: Adblock-style (||domain^ also blocks all subdomains). Pi-hole v6 compatible.
+! Last updated: 2026-10-25
+!
+! WHAT TO EXPECT
+!  - Banner and interstitial ads stop loading in most games.
+!  - "Watch an ad for a reward" buttons will fail or disappear.
+!  - A few games refuse to start or hang on loading when their ad SDK can't
+!    initialise. Fix: allowlist that network's domain for the game's device,
+!    or put kids' tablets/phones in a Pi-hole group that uses this list.
+!  - Ads served from the game's own servers can't be blocked by DNS.
+!
+! Google AdMob is NOT in this list: use google-ads-mobile-blocklist.txt
+! alongside it, which covers AdMob, DoubleClick and Firebase analytics.
+
+! ---------------------------------------------------------------
+! Unity Ads (only the ads hosts - NOT unity3d.com as a whole,
+! which would break Unity games' own services)
+! ---------------------------------------------------------------
+||unityads.unity3d.com^
+
+! ---------------------------------------------------------------
+! AppLovin (incl. MAX mediation)
+! ---------------------------------------------------------------
+||applovin.com^
+||applvn.com^
+
+! ---------------------------------------------------------------
+! ironSource / Unity LevelPlay ad delivery
+! ---------------------------------------------------------------
+||supersonicads.com^
+
+! ---------------------------------------------------------------
+! Liftoff Monetize (formerly Vungle)
+! ---------------------------------------------------------------
+||vungle.com^
+
+! ---------------------------------------------------------------
+! Mintegral
+! ---------------------------------------------------------------
+||rayjump.com^
+||mintegral.com^
+
+! ---------------------------------------------------------------
+! Pangle (ByteDance / TikTok ad network)
+! ---------------------------------------------------------------
+||pangle.io^
+
+! ---------------------------------------------------------------
+! Other networks commonly mediated in games
+! ---------------------------------------------------------------
+! InMobi
+||inmobi.com^
+! Meta Audience Network (only the ad host - graph.facebook.com is left
+! alone so Facebook login in games keeps working)
+||an.facebook.com^
+! Chartboost
+||chartboost.com^
+! AdColony / Digital Turbine
+||adcolony.com^
+! Fyber / DT Exchange ad server
+||inner-active.mobi^
+! Tapjoy (offerwalls)
+||tapjoy.com^
+
+! ===== Mobile Adblock upstream: runaque-xiaomi =====
+! Source: https://raw.githubusercontent.com/Runaque/PiHole-Blocklists/main/xiaomi-blocklist.txt
+! Title: Xiaomi Blocklist
+! Description: Blocks Xiaomi ads (MSA / MIUI System Ads), analytics and tracking
+!              on Xiaomi phones (MIUI / HyperOS) and Xiaomi Mi Box / Mi TV devices.
+!              Account, Find Device, MIUI updates and Mi Home are NOT blocked.
+! Format: Adblock-style (||domain^ also blocks all subdomains). Pi-hole v6 compatible.
+! Last updated: 2026-10-25
+!
+! Deliberately NOT blocked (needed for account, updates and device control).
+! If another list blocks them, add them to your Pi-hole allowlist:
+!   account.xiaomi.com, update.miui.com, update.intl.miui.com,
+!   global.market.xiaomi.com, find.api.micloud.xiaomi.net, api.io.mi.com
+!
+! Xiaomi uses region-specific tracking hosts (tracking.<region>.miui.com) and
+! adds new regions over time. For full coverage, also add this REGEX deny rule
+! in Pi-hole (Domains > Regex filter), since adlists cannot hold regex:
+!   ^tracking\..+\.miui\.com$
+!
+! Mi Box / Android TV note: home-screen "sponsored" rows come from Google's
+! Android TV launcher, not Xiaomi. See the Android TV section at the bottom.
+
+! ---------------------------------------------------------------
+! Xiaomi ad platform (MSA / MIUI System Ads) - global and intl
+! ---------------------------------------------------------------
+||ad.xiaomi.com^
+||ad.intl.xiaomi.com^
+||ad.mi.com^
+||adv.sec.miui.com^
+||adv.sec.intl.miui.com^
+
+! ---------------------------------------------------------------
+! Analytics / statistics (mistat)
+! ---------------------------------------------------------------
+||mistat.xiaomi.com^
+||mistat.intl.xiaomi.com^
+
+! ---------------------------------------------------------------
+! Tracking - known regional hosts (use the regex above for the rest)
+! ---------------------------------------------------------------
+||tracking.miui.com^
+||tracking.intl.miui.com^
+||tracking.eu.miui.com^
+||tracking.fr.miui.com^
+||tracking.gb.miui.com^
+||tracking.rus.miui.com^
+||tracking.india.miui.com^
+
+! ===============================================================
+! Android TV launcher ads (Mi Box, Mi TV Stick and other Android TV boxes)
+! EXPERIMENTAL - verify in your Pi-hole log before relying on it.
+! The most reliable fix is on the device: Settings > Apps > System apps >
+! "Android TV Core Services" (and/or "Android TV Home") > Uninstall updates,
+! then disable auto-update for it in the Play Store.
+! ===============================================================
+||androidtvchannels-pa.googleapis.com^
+
+! ===== Mobile Adblock upstream: ray-adguard-mobile-spyware =====
+! Source: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileSpyware.txt
+# AdguardMobileSpyware
+#
+# Converted from - https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt
+# Last converted - Sat, 19 Dec 2026 05:01:45 +0000
+#
+
+0.0.0.0 adeventtracker.spotify.com
+0.0.0.0 do-not-tracker.org
+0.0.0.0 eviltracker.net
+0.0.0.0 trackersimulator.org
+0.0.0.0 matk.temu.com
+0.0.0.0 ads-api.x.com
+0.0.0.0 ads-api.twitter.com
+0.0.0.0 ntracker-collector.naver.com
+0.0.0.0 ace.naver.com
+0.0.0.0 fxltsbl.com
+0.0.0.0 authbe.sec.intl.miui.com
+0.0.0.0 flash.sec.intl.miui.com
+0.0.0.0 api.setting.intl.miui.com
+0.0.0.0 data.sec.intl.miui.com
+0.0.0.0 log.avlyun.sec.intl.miui.com
+0.0.0.0 metok.sys.miui.com
+0.0.0.0 mazu.sec.miui.com
+0.0.0.0 auth.be.sec.miui.com
+0.0.0.0 adv.sec.miui.com
+0.0.0.0 api.sec.miui.com
+0.0.0.0 data.sec.miui.com
+0.0.0.0 logupdate.avlyun.sec.miui.com
+0.0.0.0 r.browser.miui.com
+0.0.0.0 tracking.miui.com
+0.0.0.0 data.mistat.intl.xiaomi.com
+0.0.0.0 storeconfig.mistat.intl.xiaomi.com
+0.0.0.0 api.ad.intl.xiaomi.com
+0.0.0.0 sdkconfig.ad.intl.xiaomi.com
+0.0.0.0 api.miui.security.xiaomi.com
+0.0.0.0 globalapi.ad.xiaomi.com
+0.0.0.0 api.ad.xiaomi.com
+0.0.0.0 abtest.mistat.xiaomi.com
+0.0.0.0 o2o.api.xiaomi.com
+0.0.0.0 data.mistat.india.xiaomi.com
+0.0.0.0 data.mistat.rus.xiaomi.com
+0.0.0.0 data.mistat.xiaomi.com
+0.0.0.0 sdkconfig.ad.xiaomi.com
+0.0.0.0 app-analytics-ru.huami.com
+0.0.0.0 metrics.spbtv.com
+0.0.0.0 android-stat.acestream.net
+0.0.0.0 privatestats.whatsapp.net
+0.0.0.0 usage.influxdata.com
+0.0.0.0 stats.grafana.org
+0.0.0.0 rumstat.cdnvideo.ru
+0.0.0.0 telemetry.api.swiftkey.com
+0.0.0.0 analytics.qoqa.ninja
+0.0.0.0 analytics-sprint.qoqa.com
+0.0.0.0 analytics.qoqa.ch
+0.0.0.0 analytics.qoqa.com
+0.0.0.0 tfpodf.ars.appsflyersdk.com
+0.0.0.0 inapps.appsflyersdk.com
+0.0.0.0 skadsdk.appsflyersdk.com
+0.0.0.0 attr.appsflyersdk.com
+0.0.0.0 dynamic-report-api.appsflyersdk.com
+0.0.0.0 privacy-sandbox.appsflyersdk.com
+0.0.0.0 gcdsdk.appsflyersdk.com
+0.0.0.0 dlsdk.appsflyersdk.com
+0.0.0.0 adrevenue.appsflyer.com
+0.0.0.0 api.appsflyer.com
+0.0.0.0 api2.appsflyer.com
+0.0.0.0 app.appsflyer.com
+0.0.0.0 appsflyer-report.honkaiimpact3.com
+0.0.0.0 attr.appsflyer.com
+0.0.0.0 banner.appsflyer.com
+0.0.0.0 cdnappicons.appsflyer.com
+0.0.0.0 dls2s.appsflyer.com
+0.0.0.0 dlsdk.appsflyer.com
+0.0.0.0 events.appsflyer.com
+0.0.0.0 fvalid.appsflyer.com
+0.0.0.0 gcd-s2s.appsflyer.com
+0.0.0.0 gcdsdk.appsflyer.com
+0.0.0.0 hq1.appsflyer.com
+0.0.0.0 impression.appsflyer.com
+0.0.0.0 inapps.appsflyer.com
+0.0.0.0 launches.appsflyer.com
+0.0.0.0 onelink.appsflyer.com
+0.0.0.0 register.appsflyer.com
+0.0.0.0 sdk-services.appsflyer.com
+0.0.0.0 sdk.appsflyer.com
+0.0.0.0 stats.appsflyer.com
+0.0.0.0 t.appsflyer.com
+0.0.0.0 track.appsflyer.com
+0.0.0.0 validate.appsflyer.com
+0.0.0.0 wa.appsflyer.com
+0.0.0.0 websdk.appsflyer.com
+0.0.0.0 mtrace.qq.com
+0.0.0.0 sngmta.qq.com
+0.0.0.0 adstats.tencentmusic.com
+0.0.0.0 monitor.music.qq.com
+0.0.0.0 stat.y.qq.com
+0.0.0.0 relap.io
+0.0.0.0 adj.st
+0.0.0.0 co.akisinn.info
+0.0.0.0 co.dewrain.life
+0.0.0.0 co.vaicore.site
+0.0.0.0 co.vaicore.xyz
+0.0.0.0 int.akisinn.info
+0.0.0.0 int.akisinn.site
+0.0.0.0 int.dewrain.life
+0.0.0.0 int.dewrain.site
+0.0.0.0 int.dewrain.world
+0.0.0.0 int.vaicore.site
+0.0.0.0 int.vaicore.store
+0.0.0.0 int.vaicore.xyz
+0.0.0.0 int.vlancaa.fun
+0.0.0.0 tok.vaicore.xyz
+0.0.0.0 hermes-api.learnings.ai
+0.0.0.0 log.elementagames.com
+0.0.0.0 dp-collect.elementagames.com
+0.0.0.0 evt.red-conversion.com
+0.0.0.0 classify-app-in.allawnos.com
+0.0.0.0 logging.zozo.com
+0.0.0.0 model-api.learnings.ai
+0.0.0.0 appmetrica.sovcombank.ru
+0.0.0.0 pp3-sdkdata-v2.profilepassport.jp
+0.0.0.0 lw-c-log.lastwarapp.net
+0.0.0.0 mkt.supercell.com
+0.0.0.0 collector.snowplow.supercell.com
+0.0.0.0 api-abtest-cdn.learnings.ai
+0.0.0.0 mobile-telemetry.multiball.forzafootball.net
+0.0.0.0 gpskeeper.popinfo.jp
+0.0.0.0 api-sdk-tracking.beaconbank.jp
+0.0.0.0 api-sdk.beaconbank.jp
+0.0.0.0 stream-log.profilepassport.jp
+0.0.0.0 nt-stream-log.profilepassport.jp
+0.0.0.0 pp3-sdk-api.profilepassport.jp
+0.0.0.0 pp3-sdkdata-v2-ut.profilepassport.jp
+0.0.0.0 metrics.li
+0.0.0.0 bid.ctv.house
+0.0.0.0 log.calomeal.com
+0.0.0.0 visit-server.inmobi-choice.io
+0.0.0.0 adashx.m.taobao.com
+0.0.0.0 logs.profi.ru
+0.0.0.0 w.inmobi.com
+0.0.0.0 pbs.inmobi.com
+0.0.0.0 stats-sdk.tange365.com
+0.0.0.0 dc.oppomobile.com
+0.0.0.0 aki-gb-sdklog.kurogames.net
+0.0.0.0 log1.pwsdk.com
+0.0.0.0 log2.pwsdk.com
+0.0.0.0 cxlog.shinhansec.com
+0.0.0.0 sensors.dito.ph
+0.0.0.0 mon11-misc-lq.fqnovel.com
+0.0.0.0 tnc3-alisc1.bytedance.com
+0.0.0.0 upc.zztfly.com
+0.0.0.0 tracker.tianmu.mobi
+0.0.0.0 id6.me
+0.0.0.0 mobileconfig.sascdn.com
+0.0.0.0 cirrus-full-snapshots-track-csv-v1-0-na-prod.s3.amazonaws.com
+0.0.0.0 analytics.pocketfm.com
+0.0.0.0 otel-collector.reliability.smartnews.net
+0.0.0.0 report-edge.rtesvc.com
+0.0.0.0 rakam-api.aptoide.com
+0.0.0.0 diagnostics.rakam.io
+0.0.0.0 tracker.a11.vega.aurion11.io
+0.0.0.0 aptoide-rtb.aptoide.com
+0.0.0.0 qbk1.com
+0.0.0.0 collector.gamechanger.io
+0.0.0.0 log.documentreaderapp.com
+0.0.0.0 datasink.sensorsjourney.com
+0.0.0.0 apm-native.redbascket.com
+0.0.0.0 apm-fe.rnote.com
+0.0.0.0 lng.xiaohongshu.com
+0.0.0.0 t2.xiaohongshu.com
+0.0.0.0 log.qrscanner.live
+0.0.0.0 stats.sdk.banuba.net
+0.0.0.0 report.duetapp.net
+0.0.0.0 logretrieve.duetapp.net
+0.0.0.0 metrics.taimi.com
+0.0.0.0 detaillog-global-dual.coolccloud.com
+0.0.0.0 analytics.prod.tophat.withbuddies.com
+0.0.0.0 beacon.ztgame.com
+0.0.0.0 api-log-upload.wenext.technology
+0.0.0.0 events-noneu.truecaller.com
+0.0.0.0 profiler-collector.dalyfeds.com
+0.0.0.0 reporttk.com
+0.0.0.0 track.hily.com
+0.0.0.0 ntus.bidease.com
+0.0.0.0 global-receiver-ta.thinkingdata.cn
+0.0.0.0 mixpanel-proxy-ivbdkvonca-uc.a.run.app
+0.0.0.0 tc.zxcvbnml.com
+0.0.0.0 fpconfig.net
+0.0.0.0 ingest.databuckets.com
+0.0.0.0 report.tantanapp.com
+0.0.0.0 pco-sm-log.tantanapp.com
+0.0.0.0 app-log-lab.immomo.com
+0.0.0.0 aqueduct-collector-prod.alar.my
+0.0.0.0 mp-gb-sdklog.kurogames.net
+0.0.0.0 telemetry.split.io
+0.0.0.0 events.split.io
+0.0.0.0 prod-ue1-metrics.hingeprod.net
+0.0.0.0 api.event.appstack.tech
+0.0.0.0 detailroi.com
+0.0.0.0 detaillog-global-dual.coolgcloud.com
+0.0.0.0 logapi.bodyevey.com
+0.0.0.0 ingest.skarb.work
+0.0.0.0 sensor.photogrid.app
+0.0.0.0 sensor.aqhg.online
+0.0.0.0 log-nontt.bytegsdk.com
+0.0.0.0 gpm-mon-va.bytegsdk.com
+0.0.0.0 gplog-sg.byteoversea.com
+0.0.0.0 gsdk-quic-gcp-va.bytegsdk.com
+0.0.0.0 gsdk19-va.bytegsdk.com
+0.0.0.0 gsdk-va.bytegsdk.com
+0.0.0.0 global-report.ml.youngjoygame.com
+0.0.0.0 bdtelemetry.amazon
+0.0.0.0 rum.us-east-1.amazonaws.com
+0.0.0.0 log.sweepycleanplus.com
+0.0.0.0 log.photorecoverypicturerecovery.com
+0.0.0.0 log.scanqrcodedesign.live
+0.0.0.0 log.cleanerwish.live
+0.0.0.0 tracking.twelveapp.sh
+0.0.0.0 trkcliq.com
+0.0.0.0 stats.norton.com
+0.0.0.0 log1.cmpassport.com
+0.0.0.0 bi-report.maxnapps.com
+0.0.0.0 events.production.us1.pgw-pci.klarna.net
+0.0.0.0 event-gateway.data.karrotmarket.com
+0.0.0.0 h-adashx4id.ut.taobao.com
+0.0.0.0 ip.xindong.com
+0.0.0.0 openlog.tapapis.com
+0.0.0.0 logc-sg.tsd.xindong.com
+0.0.0.0 e.tapdb.ap-sg.tapapis.com
+0.0.0.0 track.onef.pro
+0.0.0.0 log.weathertrip.net
+0.0.0.0 log.clearcleanerpro.live
+0.0.0.0 client-telemetry-preauth.hingeprod.net
+0.0.0.0 event-log-api-data-platform-data-lake-prod.gryphline.com
+0.0.0.0 event-log-api-ipv6.gryphline.com
+0.0.0.0 eventlog.gryphline.com
+0.0.0.0 native-log-collect.gryphline.com
+0.0.0.0 fp-sa-it.fengkongcloud.com
+0.0.0.0 api-fp-retry-sa.fengkongcloud.com
+0.0.0.0 ir-sdk.guardease.com
+0.0.0.0 verifysession.uxcam.com
+0.0.0.0 analytics.wachanga.app
+0.0.0.0 usage.digitalconcerthall.com
+0.0.0.0 report.starshort.online
+0.0.0.0 clarity.ms
+0.0.0.0 engagelab.cc
+0.0.0.0 global-sis.engagelab.com
+0.0.0.0 app.siteperformancetest.net
+0.0.0.0 events-stream-svc.cordial.io
+0.0.0.0 events.gonative.io
+0.0.0.0 matomo.podslink.net
+0.0.0.0 mab-mob2.websearchapp.com
+0.0.0.0 news-events.apple.com
+0.0.0.0 news-app-events.apple.com
+0.0.0.0 news-sports-events.apple.com
+0.0.0.0 track.applicaster.com
+0.0.0.0 hb-mob2.optiword.com
+0.0.0.0 telemetry.doxo.com
+0.0.0.0 sensorsdata-datasink.stardust-tv.com
+0.0.0.0 event-api-cs.stardust-tv.com
+0.0.0.0 mebed.dm-event.net
+0.0.0.0 bstream.kzhi.tech
+0.0.0.0 mob2.welltastic-app.com
+0.0.0.0 amplitude.thepure.app
+0.0.0.0 amplilab.thepure.app
+0.0.0.0 logger.radiatetheworld.com
+0.0.0.0 client-events.gurushots.com
+0.0.0.0 stats-api.skylum.com
+0.0.0.0 aet.spotify.com
+0.0.0.0 tc.weszxdrf.com
+0.0.0.0 log.hotweathers.live
+0.0.0.0 log.eufylife.com
+0.0.0.0 dts-log.anker.com
+0.0.0.0 perf.bblmw.com
+0.0.0.0 event.bblmw.com
+0.0.0.0 vsn-analytics.aparentmedia.com
+0.0.0.0 ihmonitor.luckincoffee.us
+0.0.0.0 telemetry.sdk.inmobi.com
+0.0.0.0 unisdk.proxima.nie.easebar.com
+0.0.0.0 ingest.m2catalyst.com
+0.0.0.0 tnc-v2-boot.capcutapi.com
+0.0.0.0 onegg.site
+0.0.0.0 log.smartclearpro.com
+0.0.0.0 analytics.artworkout.net
+0.0.0.0 event.mwm-bs.com
+0.0.0.0 events.backtrace.io
+0.0.0.0 logs.classdojo.com
+0.0.0.0 api.arity.com
+0.0.0.0 mob2.bpt.apprevork.com
+0.0.0.0 cpatrk.net
+0.0.0.0 live.ravelin.click
+0.0.0.0 perseus-productanalytics.deliveryhero.net
+0.0.0.0 iguazu.doordash.com
+0.0.0.0 otel-mobile.doordash.com
+0.0.0.0 event.bigkeyboardeasyphone.com
+0.0.0.0 events-api.lyrebirdstudio.net
+0.0.0.0 log.pdfbookeditor.live
+0.0.0.0 mob2.cactus-bp.com
+0.0.0.0 log.cleansweepplu.com
+0.0.0.0 tc.vbnmhjlp.com
+0.0.0.0 logrcv.adseyeservice.com
+0.0.0.0 stats.cn.ronghub.com
+0.0.0.0 statistic.live.126.net
+0.0.0.0 report.1-1.io
+0.0.0.0 sensor.emolm.com
+0.0.0.0 detaillog-global-dual.coolbcloud.com
+0.0.0.0 wslog-global-dual.coolccloud.com
+0.0.0.0 logreport-global-dual.coolbcloud.com
+0.0.0.0 dualstack-collection.rong-edge.com
+0.0.0.0 logdata.hatspotlight.asia
+0.0.0.0 datarangers-event.myrightone.com
+0.0.0.0 stats.rong-edge.com
+0.0.0.0 config.toto.zipoapps.com
+0.0.0.0 tracking.ksztone.com
+0.0.0.0 log.stickflow.xyz
+0.0.0.0 stats.us-light-edge.com
+0.0.0.0 log2.ihubgo.info
+0.0.0.0 logreport-global-dual.coolhcloud.com
+0.0.0.0 detaillog-global-dual.coolhcloud.com
+0.0.0.0 stat.dp.vocalbeats.com
+0.0.0.0 tycollectproxy.tiyalive.com
+0.0.0.0 logz.tekiusa.com
+0.0.0.0 log.lnk.events
+0.0.0.0 app-log-oversea.immomo.com
+0.0.0.0 app-monitor.spacecape.com
+0.0.0.0 hlog.hiido.com
+0.0.0.0 logcollection.ronghub.com
+0.0.0.0 log.wigoliv.work
+0.0.0.0 tracking.affattr.com
+0.0.0.0 infinario.com
+0.0.0.0 log.phonefreshfix.live
+0.0.0.0 log-mediation.easemobi.net
+0.0.0.0 trkapi.impact.com
+0.0.0.0 lw-c-log.lastwarapp.com
+0.0.0.0 bi-tracker-global.rivergame.net
+0.0.0.0 federatedcompute-pa.googleapis.com
+0.0.0.0 fcm-collect-api.alyac.com
+0.0.0.0 service-api.flarelane.com
+0.0.0.0 mossturbo.com
+0.0.0.0 collect.wehearfm.com
+0.0.0.0 itracking.ikameglobal.com
+0.0.0.0 client-events-ingress.bookbub.com
+0.0.0.0 sdk.out.usbla.net
+0.0.0.0 xz.fbcdn.net
+0.0.0.0 xy.fbcdn.net
+0.0.0.0 data.eu.pendo.io
+0.0.0.0 client-log.box.com
+0.0.0.0 pendo-data-prod.box.com
+0.0.0.0 blink.fra-01.braze.eu
+0.0.0.0 api.monedata.io
+0.0.0.0 tnc16-normal-us-ttp.capcutapi.us
+0.0.0.0 mcs16-normal-us-ttp.capcutapi.us
+0.0.0.0 appcpi.net
+0.0.0.0 event.aimailhome.io
+0.0.0.0 mon.capcutapi.us
+0.0.0.0 mssdk.capcutapi.us
+0.0.0.0 mon16-normal-us-ttp.capcutapi.us
+0.0.0.0 log16-normal-us-ttp.capcutapi.us
+0.0.0.0 jdlog.uu.cc
+0.0.0.0 gid.tapapis.cn
+0.0.0.0 dlog-config.uu.cc
+0.0.0.0 ms-report.uu.cc
+0.0.0.0 log.hiapkdownload.com
+0.0.0.0 experiment.pixverse.ai
+0.0.0.0 capture.pixverse.ai
+0.0.0.0 report.pixverse.ai
+0.0.0.0 dxp.baidu.com
+0.0.0.0 nsclickvideo.xiaodutv.com
+0.0.0.0 api-access.pangolin-sdk-toutiao1.com
+0.0.0.0 xda.xiaodutv.com
+0.0.0.0 analytics-ccu.qpyou.cn
+0.0.0.0 analytics-log.withhive.com
+0.0.0.0 prebid-server-canary.ifunny.co
+0.0.0.0 track.taimi.com
+0.0.0.0 gem-log.sloegem.com
+0.0.0.0 log.oceanzz.xyz
+0.0.0.0 stats.sg-light-edge.com
+0.0.0.0 apptics.zoho.in
+0.0.0.0 analytics.oliveapp.net
+0.0.0.0 rplogs.itpub.cc
+0.0.0.0 mcs.tiktokv.us
+0.0.0.0 trace.free-reels.com
+0.0.0.0 event-portal.dailyinnovation.biz
+0.0.0.0 api.learnings.ai
+0.0.0.0 dtcollect.newsbang.com
+0.0.0.0 census-app.scorecardresearch.com
+0.0.0.0 mob2.musicgostudio.com
+0.0.0.0 tc.mnbvcxzq.com
+0.0.0.0 dc.di.atlas.samsung.com
+0.0.0.0 dc.dqa.samsung.com
+0.0.0.0 dev-apigw.samsungdmroute.com
+0.0.0.0 diagmon-serviceapi.samsungdm.com
+0.0.0.0 dls-ddc.dqa.samsung.com
+0.0.0.0 moai-dev-samsung.com
+0.0.0.0 qmds-dev-samsung.com
+0.0.0.0 regi.di.atlas.samsung.com
+0.0.0.0 stg-apigw.samsungdmroute.com
+0.0.0.0 log-pub-hk.aoshitang.com
+0.0.0.0 logs.dradis.netflix.com
+0.0.0.0 analytics-stg.samsungknox.com
+0.0.0.0 event.flareflow.tv
+0.0.0.0 api.deeplink.dev
+0.0.0.0 beacons.ads.fubo.tv
+0.0.0.0 s3-ca-liveops.easybrain.com
+0.0.0.0 trackers.fubo.tv
+0.0.0.0 beacons-prod.fubo.tv
+0.0.0.0 events.fubo.tv
+0.0.0.0 adash-emas.cn-hangzhou.aliyuncs.com
+0.0.0.0 dfe.mic.mob.com
+0.0.0.0 dutils.com
+0.0.0.0 openlog.tapapis.cn
+0.0.0.0 log.aliyuncs.com
+0.0.0.0 analytics.nianticspatial.com
+0.0.0.0 statistical-report.djiservice.org
+0.0.0.0 qcloud-sg-datareceiver.kurogame.xyz
+0.0.0.0 statistic-overseas.yunxinfw.com
+0.0.0.0 perfsight.wetest.net
+0.0.0.0 pangolin-sdk-toutiao.com
+0.0.0.0 stat.tpns.sgp.tencent.com
+0.0.0.0 guid.tpns.sgp.tencent.com
+0.0.0.0 xgdata.xoyo.games
+0.0.0.0 tr6.snapchat.com
+0.0.0.0 usstat.icocofun.com
+0.0.0.0 usdiagnosis.icocofun.com
+0.0.0.0 eats-ads-event-capture.coupang.com
+0.0.0.0 clientlog.perfectworldgames.com
+0.0.0.0 log1.perfectworldgames.com
+0.0.0.0 log2.perfectworldgames.com
+0.0.0.0 dlog.perfectworldgames.com
+0.0.0.0 ads-img-al.xhscdn.com
+0.0.0.0 ads-img-bak.xhscdn.com
+0.0.0.0 apm-native.xiaohongshu.com
+0.0.0.0 apm-fe.xiaohongshu.com
+0.0.0.0 apm-track.xiaohongshu.com
+0.0.0.0 edith-seb.xiaohongshu.com
+0.0.0.0 rtc-logger.bytevcloud.com
+0.0.0.0 gpm-mon-va.byteoversea.com
+0.0.0.0 logs-sg.rebxgame.com
+0.0.0.0 talog-eu.rebxgame.com
+0.0.0.0 data-detect.nie.easebar.com
+0.0.0.0 hz-telemetry.adobe.io
+0.0.0.0 smartcard.apps.coloros.com
+0.0.0.0 fp-it.fengkongcloud.com
+0.0.0.0 api-fp-retry-bj.fengkongcloud.com
+0.0.0.0 app-tracking.hlogo.de
+0.0.0.0 px.wpk.quark.cn
+0.0.0.0 applog.lc.quark.cn
+0.0.0.0 track.lc.quark.cn
+0.0.0.0 log.m.sm.cn
+0.0.0.0 track.adflow-prod.minionplatform.com
+0.0.0.0 t-odx.op-mobile.opera.com
+0.0.0.0 stat-analytics.mediavitrina.ru
+0.0.0.0 mob2.mymusic2025.com
+0.0.0.0 mosspf.net
+0.0.0.0 event-us.ssp.taxssp.com
+0.0.0.0 event.meloshort.com
+0.0.0.0 hb-af-us-central1.outfit7.com
+0.0.0.0 at-af.outfit7.com
+0.0.0.0 bidder.dsp.outfit7.com
+0.0.0.0 hb-failover-stpceyl2ua-uw.a.run.app
+0.0.0.0 adashx4id.ut.taobao.com
+0.0.0.0 analytics.us.tiktok.com
+0.0.0.0 ads-privacy-api.prd.mz.internal.unity3d.com
+0.0.0.0 eventsv2balanced.malpagames.com
+0.0.0.0 pls.prd.mz.internal.unity3d.com
+0.0.0.0 apishowstats.babybus.com
+0.0.0.0 tjinit-event.babybus.com
+0.0.0.0 tjinit-global-register.babybus.com
+0.0.0.0 metrics-us.cometchat.io
+0.0.0.0 clog.weverse.io
+0.0.0.0 report-edge.agora.io
+0.0.0.0 pangolin-sdk-toutiao-b.com
+0.0.0.0 ulog-sdk.gifshow.com
+0.0.0.0 logapi-and.zhipin.com
+0.0.0.0 hilton.data.adobedc.net
+0.0.0.0 asanalytics.booking.com
+0.0.0.0 counters.booking.com
+0.0.0.0 nr.bidderstack.com
+0.0.0.0 stbid.ru
+0.0.0.0 stat.nsc-lab.io
+0.0.0.0 cnlogs.umengcloud.com
+0.0.0.0 logservice.dbankcloud.cn
+0.0.0.0 logs.nebulahoroscope.com
+0.0.0.0 braveglobal.tv
+0.0.0.0 collect.ureca-lab.com
+0.0.0.0 api.abcsinsights.com
+0.0.0.0 tracking.carbonatixaudio.com
+0.0.0.0 adashx.ut.alibaba.com
+0.0.0.0 h-adashx.ut.alibaba.com
+0.0.0.0 stats.calldorado.com
+0.0.0.0 traffic.calldorado.com
+0.0.0.0 track.aieic.com
+0.0.0.0 tracker.str-nrg.com
+0.0.0.0 ced-ns.sascdn.com
+0.0.0.0 pixel.magentamarketing.com
+0.0.0.0 bisrtb.vidazoo.com
+0.0.0.0 aws.userlogsanalytics.com
+0.0.0.0 atb-stats-api.imolive.tv
+0.0.0.0 i.mxplayer.j2inter.com
+0.0.0.0 stat.weamvideo.com
+0.0.0.0 log.ultimatecleaner.pro
+0.0.0.0 impression.link
+0.0.0.0 rm.aarki.net
+0.0.0.0 use-cr.svr-algorix.com
+0.0.0.0 log.jackpotmasterslots.com
+0.0.0.0 jpush.io
+0.0.0.0 datacollector-drru.dt.dbankcloud.ru
+0.0.0.0 spider-tracker.xiaohongshu.com
+0.0.0.0 tp2p.kg.qq.com
+0.0.0.0 twns.p2ptun.qq.com
+0.0.0.0 data.kuiniuca.com
+0.0.0.0 clientlogsf.music.163.com
+0.0.0.0 ye.dun.163yun.com
+0.0.0.0 netapm.music.163.com
+0.0.0.0 clientlogdep.music.163.com
+0.0.0.0 clientlog3.music.163.com
+0.0.0.0 collect.4gtv.tv
+0.0.0.0 uaid.vtwenty.com
+0.0.0.0 telemetry.codefusion.technology
+0.0.0.0 events.watchtower.imdbtv.amazon.dev
+0.0.0.0 mobile-production.content-square.net
+0.0.0.0 sf16-static.i18n-pglstatp.com
+0.0.0.0 log.pullcenter.live
+0.0.0.0 log.documentmanagerpdfdocxlssale.live
+0.0.0.0 stats.samsungpass.com
+0.0.0.0 log.pdfviewerscannerstore.live
+0.0.0.0 log-sg.capcutapi.com
+0.0.0.0 mon-sg.capcutapi.com
+0.0.0.0 tnc-sg.capcutapi.com
+0.0.0.0 tnc-boot.capcutapi.com
+0.0.0.0 metrics-prod.suno.com
+0.0.0.0 logs-ingress.svc.vinted.com
+0.0.0.0 analytics.baliusuperapp.xyz
+0.0.0.0 analytics.hardlightgames.com
+0.0.0.0 plankton-gtm.a.autoscout24.com
+0.0.0.0 pangle-b.io
+0.0.0.0 receiver.habby.mobi
+0.0.0.0 traces.sr.roku.com
+0.0.0.0 analytics.kidoz.net
+0.0.0.0 track.tenjin.com
+0.0.0.0 tracker.mtrtb.com
+0.0.0.0 tracking.ws.eurosport.com
+0.0.0.0 analysis.polarisoffice.com
+0.0.0.0 fraudmetrix.cn
+0.0.0.0 analysys.cn
+0.0.0.0 logs.supersonic.com
+0.0.0.0 mssdk-va.byteoversea.com
+0.0.0.0 events.bsky.app
+0.0.0.0 caerulus.io
+0.0.0.0 log.heartratepros.com
+0.0.0.0 tatrack.thinkyeah.com
+0.0.0.0 vcs.zijieapi.com
+0.0.0.0 monsetting.toutiao.com
+0.0.0.0 atsod.launch.liveramp.com
+0.0.0.0 ads-image.production-public.tubi.io
+0.0.0.0 user-signals.production-public.tubi.io
+0.0.0.0 insights-categorizer-noneu.truecaller.com
+0.0.0.0 event-dot-learning-piano.appspot.com
+0.0.0.0 log.cleanertoolboxonline.live
+0.0.0.0 amplitude.life360.com
+0.0.0.0 events.swiftlycontent.net
+0.0.0.0 mob2.healthapplines.com
+0.0.0.0 client-telemetry.hingeprod.net
+0.0.0.0 events-api.towneers.prod.data.krmt.io
+0.0.0.0 event.karrotmarket.com
+0.0.0.0 iot-in-logser.realme.com
+0.0.0.0 rabbit.meitustat.com
+0.0.0.0 mediation.mwmadnetworks.com
+0.0.0.0 meitustat.com
+0.0.0.0 analysis.vesync.com
+0.0.0.0 insights.zennioptical.com
+0.0.0.0 proxy.telemetry.us-ashburn-1.oci.oraclecloud.com
+0.0.0.0 stats.rustore.ru
+0.0.0.0 vk-analytics.ru
+0.0.0.0 tracking.iwhop.cn
+0.0.0.0 push-api.topaz-analytics.com
+0.0.0.0 analytics.wildlifestudios.com
+0.0.0.0 opentelemetry-collector.shared-services.us-east-1.general.prod.wildlife.io
+0.0.0.0 log-verify.mob.com
+0.0.0.0 app-analytics-services.com
+0.0.0.0 events.funnelish.com
+0.0.0.0 analytics.app.funnelish.com
+0.0.0.0 analytics.starmakerstudios.com
+0.0.0.0 track.starmakerstudios.com
+0.0.0.0 volceapplog.com
+0.0.0.0 toblog.tobsnssdk.com
+0.0.0.0 tobapplog.tobsnssdk.com
+0.0.0.0 log.talkie-ai.com
+0.0.0.0 log.goodreels.com
+0.0.0.0 log.dramaboxdb.com
+0.0.0.0 log.51changdu.com
+0.0.0.0 autotrack.studyquicks.com
+0.0.0.0 stats.studyquicks.com
+0.0.0.0 fm-analytics-api.pocketfm.com
+0.0.0.0 reportwest-midas.codmwest.com
+0.0.0.0 events.character.ai
+0.0.0.0 sb.scorecard.research.com
+0.0.0.0 zml-apm-prd.dbv4.noncd.db.de
+0.0.0.0 api.bytebrew.io
+0.0.0.0 lg-release-tracking-8080.gcld-line.com
+0.0.0.0 iemiq.com
+0.0.0.0 yun-hl.3g.qq.com
+0.0.0.0 up-hl.3g.qq.com
+0.0.0.0 prod.report.nacustomerexperience.citi.com
+0.0.0.0 mon.byteoversea.com
+0.0.0.0 fraud.adjoe.zone
+0.0.0.0 sdk-monitoring.ogury.co
+0.0.0.0 tracker.srta.spectrum.com
+0.0.0.0 event-collector.moviesanywhere.com
+0.0.0.0 us-east-1.paa-reporting-advertising.amazon
+0.0.0.0 analytics.nianticlabs.com
+0.0.0.0 gamestats.easybrain.com
+0.0.0.0 am.yahoo.co.jp
+0.0.0.0 b99.yahoo.co.jp
+0.0.0.0 logs13.xiti.com
+0.0.0.0 tracing-collector.strava.com
+0.0.0.0 cgicol.amap.com
+0.0.0.0 dualstack-cgicol.amap.com
+0.0.0.0 ad-api-log.colopl.jp
+0.0.0.0 metrics.macys.com
+0.0.0.0 track.ktplay.com
+0.0.0.0 preview-collector.scopely.io
+0.0.0.0 collector.scopely.io
+0.0.0.0 events.swishapps.ai
+0.0.0.0 telemetry.canva.com
+0.0.0.0 analytics.picsart.com
+0.0.0.0 payload.adadapted.com
+0.0.0.0 ec.adadapted.com
+0.0.0.0 tracking.viewlift.com
+0.0.0.0 events.prd.api.discomax.com
+0.0.0.0 events.betterhelp.com
+0.0.0.0 analytics-gateway.delta.dp.lightricks.com
+0.0.0.0 logservice1.dbankcloud.cn
+0.0.0.0 open.oneplus.net
+0.0.0.0 analytics-api.samsunghealthcn.com
+0.0.0.0 log.espn.com
+0.0.0.0 sia.internet.apps.samsung.com
+0.0.0.0 r.apkpure.net
+0.0.0.0 analytics.zg-api.com
+0.0.0.0 track-resource.bidease.com
+0.0.0.0 track-us.bidease.com
+0.0.0.0 mintegral.net
+0.0.0.0 innovads-server.poster.appsinnova.com
+0.0.0.0 adtrack.xiaojukeji.com
+0.0.0.0 rtag.farmers.com
+0.0.0.0 s.pixsrvcs.com
+0.0.0.0 cws-hulu.conviva.com
+0.0.0.0 vik-analytics.moonactive.net
+0.0.0.0 report.apkpure.net
+0.0.0.0 grs.hicloud.com
+0.0.0.0 logbak.hicloud.com
+0.0.0.0 iot-eu-logser.realme.com
+0.0.0.0 iot-logser.realme.com
+0.0.0.0 tracking.purchasely.io
+0.0.0.0 ts.line-apps.com
+0.0.0.0 log-music-data.line-apps.com
+0.0.0.0 events-api.soundcloud.com
+0.0.0.0 profiler-collector.wshareit.com
+0.0.0.0 receiver-metis.infeng.site
+0.0.0.0 dt.beyla.site
+0.0.0.0 collect.analytics.unity3d.com
+0.0.0.0 accscdn.m.taobao.com
+0.0.0.0 apsrgeo.amap.com
+0.0.0.0 confe.dc.oppomobile.com
+0.0.0.0 conff.dc.oppomobile.com
+0.0.0.0 dragate.dc.oppomobile.com
+0.0.0.0 esa-reg-eup.myoppo.com
+0.0.0.0 obus-conf-in.heytapmobile.com
+0.0.0.0 obus-in.dc.heytapmobile.com
+0.0.0.0 adx-in.ads.heytapmobile.com
+0.0.0.0 dragate-in-dc.heytapmobile.com
+0.0.0.0 omes-sec.heytapmobile.com
+0.0.0.0 moa-upload-online.coloros.com
+0.0.0.0 stat-in.dc.oppomobile.com
+0.0.0.0 prod-analytics.royal.drmgms.com
+0.0.0.0 trckr.contextualadv.com
+0.0.0.0 logservice1.hicloud.com
+0.0.0.0 logservice.hicloud.com
+0.0.0.0 logger.growstarry.com
+0.0.0.0 beacon-api.aliyuncs.com
+0.0.0.0 adash.man.aliyuncs.com
+0.0.0.0 adashx4ae.ut.taobao.com
+0.0.0.0 h-adashx4ae.ut.taobao.com
+0.0.0.0 audid-api.taobao.com
+0.0.0.0 analytics.ff.avast.com
+0.0.0.0 wsmetrics.batch.com
+0.0.0.0 log.isnssdk.com
+0.0.0.0 log-tb.isnssdk.com
+0.0.0.0 rtlog.isnssdk.com
+0.0.0.0 mon.isnssdk.com
+0.0.0.0 event.togothermany.com
+0.0.0.0 oldevent.togothermany.com
+0.0.0.0 logs.ironsrc.mobi
+0.0.0.0 events.mz.unity3d.com
+0.0.0.0 r-log.dable.io
+0.0.0.0 mobile-events.eservice.emarsys.net
+0.0.0.0 stat.gspaceteam.com
+0.0.0.0 alexa-mobile-analytics-configuration-prod.s3.amazonaws.com
+0.0.0.0 ets.easybrain.com
+0.0.0.0 tracking-widget.fillr.com
+0.0.0.0 api.data-analytics.pokemon.com
+0.0.0.0 arcspire.io
+0.0.0.0 t.adx.opera.com
+0.0.0.0 sensors.snaptube.app
+0.0.0.0 analytics.kongregate.io
+0.0.0.0 logs.gshopper.com
+0.0.0.0 airlytics.airlock.twcmobile.weather.com
+0.0.0.0 track.midway.run
+0.0.0.0 d.reddit.com
+0.0.0.0 clog.mirrativ.com
+0.0.0.0 teleport.soom.la
+0.0.0.0 logs1407.xiti.com
+0.0.0.0 log1.apkomega.com
+0.0.0.0 log.pngindir.com
+0.0.0.0 log.happyapkdown.com
+0.0.0.0 log-v4-insight.kaizenplatform.net
+0.0.0.0 tracker.neodatagroup.com
+0.0.0.0 stats.sxp.smartclip.net
+0.0.0.0 static.fengkongcloud.com
+0.0.0.0 cloudconf.fengkongcloud.com
+0.0.0.0 tracker.fengkongcloud.com
+0.0.0.0 dm.pstatp.com
+0.0.0.0 log.game.qcplay.com
+0.0.0.0 report-stats.ad.jiguang.cn
+0.0.0.0 config.jpush.cn
+0.0.0.0 ab.servogram.io
+0.0.0.0 webmetrics.mayoclinic.org
+0.0.0.0 tagdelivery.mayoclinic.org
+0.0.0.0 tagdelivery.mayoclinic.org.pc-mc.greylabeldelivery.com
+0.0.0.0 events-stream-svc.cordial.com
+0.0.0.0 events-stream-svc.usw2.cordial.com
+0.0.0.0 message-hub-svc.usw2.cordial.com
+0.0.0.0 stats.fifthstarlabs.io
+0.0.0.0 events.iap.unity3d.com
+0.0.0.0 mobilelog.ws.pho.to
+0.0.0.0 etl.tindersparks.com
+0.0.0.0 tags.creditkarma.com
+0.0.0.0 track.extra.app
+0.0.0.0 vgs-collect-keeper.apps.verygood.systems
+0.0.0.0 g.analytics.versa-ai.com
+0.0.0.0 analytics.rayjump.com
+0.0.0.0 analytics-ios-tcp.rayjump.com
+0.0.0.0 events.ifunny.co
+0.0.0.0 telemetry.navigatorapp.net
+0.0.0.0 pathfinder.analytics.komoot.net
+0.0.0.0 evt.mxplay.com
+0.0.0.0 log.geetest.com
+0.0.0.0 prod-clientlog.fastly.newssuite.sinfony.ne.jp
+0.0.0.0 track.hk01.com
+0.0.0.0 analytics.kaltura.com
+0.0.0.0 eventgw.twilio.com
+0.0.0.0 log.estand.jp
+0.0.0.0 event-search.jorte.com
+0.0.0.0 sdk-log-upload-os.hoyoverse.com
+0.0.0.0 ad-log-upload-os.hoyoverse.com
+0.0.0.0 apm-log-upload-os.hoyoverse.com
+0.0.0.0 devlog-upload-os.hoyoverse.com
+0.0.0.0 hkrpg-log-upload-os.hoyoverse.com
+0.0.0.0 log-upload-os.hoyoverse.com
+0.0.0.0 overseauspider.yuanshen.com
+0.0.0.0 sentry.eks.hoyoverse.com
+0.0.0.0 sg-public-data-api.hoyoverse.com
+0.0.0.0 ys-log-upload-os.hoyoverse.com
+0.0.0.0 analytics.studiodesignapp.com
+0.0.0.0 misc.api.snaptube.app
+0.0.0.0 trusted-collector-bk.tmocce.com
+0.0.0.0 collect.babybus.com
+0.0.0.0 log.apkomega.com
+0.0.0.0 log.yougameover.com
+0.0.0.0 log.make50.com
+0.0.0.0 log.easy39.com
+0.0.0.0 log.appbundledownload.com
+0.0.0.0 log.down61.com
+0.0.0.0 trackersdk.bdash-cloud.com
+0.0.0.0 hit.gemius.pl
+0.0.0.0 click.oneplus.com
+0.0.0.0 click.oneplus.cn
+0.0.0.0 events.api.red.wemesh.ca
+0.0.0.0 piano_log.kingsoft.jp
+0.0.0.0 logend.cookpad.com
+0.0.0.0 viva.api.xiaoying.co
+0.0.0.0 ub-xjp.vvbrd.com
+0.0.0.0 nelo2-col.linecorp.com
+0.0.0.0 msga.cupid.iqiyi.com
+0.0.0.0 ndct-data.video.iqiyi.com
+0.0.0.0 ibd-as-api.iq.com
+0.0.0.0 statclick.nate.com
+0.0.0.0 aff-report.lbesecapi.com
+0.0.0.0 aff-policy.lbesecapi.com
+0.0.0.0 psi.lbesecapi.com
+0.0.0.0 report-ps.meettech.net
+0.0.0.0 msg.umengcloud.com
+0.0.0.0 ulogs.umengcloud.com
+0.0.0.0 analytics.liveact-vault.com
+0.0.0.0 dex50.deteql.net
+0.0.0.0 analytics.300624.com
+0.0.0.0 toblog.ctobsnssdk.com
+0.0.0.0 tobapplog.ctobsnssdk.com
+0.0.0.0 t.castle.io
+0.0.0.0 bs.nakanohito.jp
+0.0.0.0 log.pvpgang.com
+0.0.0.0 crs-event.line.me
+0.0.0.0 crs-hometab-event.line.me
+0.0.0.0 munchkin.marketo.net
+0.0.0.0 tr.gunosy.com
+0.0.0.0 tr.line.me
+0.0.0.0 gd-stats.jpush.cn
+0.0.0.0 analytics.enjoymobiserver.com
+0.0.0.0 api.reproio.com
+0.0.0.0 log5.interactive-circle.jp
+0.0.0.0 b94.yahoo.co.jp
+0.0.0.0 hibiki-track.logica.bz
+0.0.0.0 log.mmstat.com
+0.0.0.0 msg-intl.qy.net
+0.0.0.0 log.mgtv.com
+0.0.0.0 dflow.log.hunantv.com
+0.0.0.0 ali-stats.jpush.cn
+0.0.0.0 msg.simeji.me
+0.0.0.0 msg.simeji.baidu.jp
+0.0.0.0 post-log.pushwoosh.com
+0.0.0.0 line1-log.biligame.net
+0.0.0.0 log-upload-eur.mihoyo.com
+0.0.0.0 log-upload.mihoyo.com
+0.0.0.0 log-upload-os.mihoyo.com
+0.0.0.0 s3-analytics-events.easybrain.com
+0.0.0.0 mgs123.com
+0.0.0.0 metrics.sp0n.io
+0.0.0.0 adtracker.jpchd.veraxen.com
+0.0.0.0 adtracker.oilpainting.colorbynumber.veraxen.com
+0.0.0.0 adtracker.mkjigsaw.com
+0.0.0.0 stats.oilpainting.colorbynumber.veraxen.com
+0.0.0.0 qa-events-schema.viacom.tech
+0.0.0.0 dns-clientinfo.cbsivideo.com
+0.0.0.0 trace.qq.com
+0.0.0.0 events.tvtime.com
+0.0.0.0 smetrics.discover.com
+0.0.0.0 geico.com.ssl.sc.omtrdc.net
+0.0.0.0 sadobeanalytics.geico.com
+0.0.0.0 dit.whatsapp.net
+0.0.0.0 analytics.redbubble.com
+0.0.0.0 stats-sg.ganymede.eu
+0.0.0.0 eventcollectorv2-1131000179.us-east-1.elb.amazonaws.com
+0.0.0.0 stats-proto.pandora.com
+0.0.0.0 collector.vhx.tv
+0.0.0.0 analytics-server.gimbal.com
+0.0.0.0 log-tb.sgsnssdk.com
+0.0.0.0 rtlog.byteoversea.com
+0.0.0.0 xlog.byteoversea.com
+0.0.0.0 ug-sg.byteoversea.com
+0.0.0.0 tracking.aldi-international.com
+0.0.0.0 direct-collect.dy-api.com
+0.0.0.0 direct-collect.dy-api.eu
+0.0.0.0 api.telemetry.watchabc.go.com
+0.0.0.0 analytics.rover.io
+0.0.0.0 events-collector-api.viacom.tech
+0.0.0.0 log.snow.me
+0.0.0.0 events.textme-app.com
+0.0.0.0 stocks-analytics-events.apple.com
+0.0.0.0 stocks-analytics-events.news.apple-dns.net
+0.0.0.0 books-analytics-events.apple.com
+0.0.0.0 books-analytics-events.news.apple-dns.net
+0.0.0.0 us04logfiles.zoom.us
+0.0.0.0 costco-adbutler.com
+0.0.0.0 adbutler.costco.com
+0.0.0.0 wompanalytics.azurewebsites.net
+0.0.0.0 analytics.seekxr.com
+0.0.0.0 analytics.robinhood.com
+0.0.0.0 tracking-config-service.glority.com
+0.0.0.0 tracking-service.glority.com
+0.0.0.0 analytics-ingestion.production-public.tubi.io
+0.0.0.0 pingtas.qq.com
+0.0.0.0 tenant-content.apm.appfolio-analytics.com
+0.0.0.0 log.avlyun.com
+0.0.0.0 api-analytics.prod.birdapp.com
+0.0.0.0 umengjmacs.m.taobao.com
+0.0.0.0 umengacs.m.taobao.com
+0.0.0.0 sdk-api-v1.singular.net
+0.0.0.0 analytics-api.liveapp.com
+0.0.0.0 telemetry.voxeet.com
+0.0.0.0 usertrack.appcpi.net
+0.0.0.0 conversions.appsflyer.com
+0.0.0.0 collect.serious.li
+0.0.0.0 analytics.jodelapis.com
+0.0.0.0 analytics.mobilegamestats.com
+0.0.0.0 p.statp.com
+0.0.0.0 events.claspws.tv
+0.0.0.0 tracking-receiver.prod-general.stocard-backend.com
+0.0.0.0 metrics.happycolor.app
+0.0.0.0 ad-creative.projectcarmen.com
+0.0.0.0 analytics.projectcarmen.com
+0.0.0.0 monitoring-sdk.experimentation.intuit.com
+0.0.0.0 logging.api.intuit.com
+0.0.0.0 analytics.prod.mybuddy.ai
+0.0.0.0 dualstack-logs.amap.com
+0.0.0.0 logs.amap.com
+0.0.0.0 edmanalytics.pandahall.com
+0.0.0.0 applogs.pixelfederation.com
+0.0.0.0 applogs-v2.pixelfederation.com
+0.0.0.0 analytics.dns-shop.ru
+0.0.0.0 trk2.pinterest.com
+0.0.0.0 mobiletelemetry.ebay.com
+0.0.0.0 us-tracking.nextdoor.com
+0.0.0.0 us-events.api.iheart.com
+0.0.0.0 notes-analytics-events.apple.com
+0.0.0.0 notes-analytics-events.news.apple-dns.net
+0.0.0.0 weather-analytics-events.apple.com
+0.0.0.0 weather-analytics-events.news.apple-dns.net
+0.0.0.0 v-collector.dp.aws.charter.com
+0.0.0.0 smetrics.cnn.com
+0.0.0.0 metrics.claspws.tv
+0.0.0.0 sdk-log-inter.youdao.com
+0.0.0.0 sensors.snappea.com
+0.0.0.0 analytics.snaptube.app
+0.0.0.0 adtima-static.zadn.vn
+0.0.0.0 ztevents.zaloapp.com
+0.0.0.0 log.adtimaserver.vn
+0.0.0.0 tunion-api.m.taobao.com
+0.0.0.0 nbsdk-baichuan.taobao.com
+0.0.0.0 amdc.m.taobao.com
+0.0.0.0 amdcopen.m.taobao.com
+0.0.0.0 logsink.zedge.net
+0.0.0.0 consent-manager-events.ogury.io
+0.0.0.0 api.share.mob.com
+0.0.0.0 bi.manhuaren.com
+0.0.0.0 analytics.datasavannah.com
+0.0.0.0 sq.requestads.com
+0.0.0.0 stat.meitudata.com
+0.0.0.0 collect.media.jio.com
+0.0.0.0 log.apk.v-mate.mobi
+0.0.0.0 track.mobshark.net
+0.0.0.0 dsp-adcreative.mobshark.net
+0.0.0.0 dsptrack.mobshark.net
+0.0.0.0 analytics.metrix.ir
+0.0.0.0 hwstats.unity3d.com
+0.0.0.0 installtracker.unityads.unity3d.com
+0.0.0.0 mediation-tracking.prd.mz.internal.unity3d.com
+0.0.0.0 tracking.prd.mz.internal.unity3d.com
+0.0.0.0 publisher-event.ads.prd.ie.internal.unity3d.com
+0.0.0.0 publisher-event.unityads.unity3d.com
+0.0.0.0 userreporting.cloud.unity3d.com
+0.0.0.0 analytics.cloud.unity3d.com
+0.0.0.0 cdn-adn.rayjump.com
+0.0.0.0 sg01.rayjump.com
+0.0.0.0 cafe-log.myshoplus.com
+0.0.0.0 de01.rayjump.com
+0.0.0.0 c.sayhi.360.cn
+0.0.0.0 log.tpns.tencent.com
+0.0.0.0 stat.m.360.cn
+0.0.0.0 stats-a.maxthon.com
+0.0.0.0 pgapi.ksmobile.com
+0.0.0.0 gcm.ksmobile.net
+0.0.0.0 adsaccount.appcpi.net
+0.0.0.0 adtrack.appcpi.net
+0.0.0.0 remain.appcpi.net
+0.0.0.0 appmetr.com
+0.0.0.0 track.tenjin.io
+0.0.0.0 stats.abbi.io
+0.0.0.0 tr.snapchat.com
+0.0.0.0 tracking.aatkit.com
+0.0.0.0 reporting.aatkit.com
+0.0.0.0 geo.go2s.co
+0.0.0.0 batsavcdn.ksmobile.net
+0.0.0.0 cfg.cml.ksmobile.com
+0.0.0.0 tealand.cmcm.com
+0.0.0.0 geoinfo.i2w.io
+0.0.0.0 tracking.i2w.io
+0.0.0.0 detect.rayjump.com
+0.0.0.0 a.appbaqend.com
+0.0.0.0 ue.flipboard.com
+0.0.0.0 mobileapptracking.com
+0.0.0.0 ilyonanalytics.herokuapp.com
+0.0.0.0 gcm.ksmobile.com
+0.0.0.0 ninja.onap.io
+0.0.0.0 config.safedk.com
+0.0.0.0 imp.startappservice.com
+0.0.0.0 ploy.batmobi.net
+0.0.0.0 an.batmobi.net
+0.0.0.0 analytics.any.do
+0.0.0.0 m.vpadn.com
+0.0.0.0 sts.batmobi.net
+0.0.0.0 pps-log.op-mobile.opera.com
+0.0.0.0 tktracker.aotter.net
+0.0.0.0 tkrecorder.aotter.net
+0.0.0.0 android.bugly.qq.com
+0.0.0.0 astat.bugly.qq.com
+0.0.0.0 ios.bugly.qq.com
+0.0.0.0 tracking.trnox.com
+0.0.0.0 rts.mobula.sdk.duapps.com
+0.0.0.0 aftonbladetnya.sc.omtrdc.net
+0.0.0.0 omni-ads.omni.news
+0.0.0.0 wzrkt.com
+0.0.0.0 analytics-events.inshorts.com
+0.0.0.0 e-ssl.apsalar.com
+0.0.0.0 track.adform.net
+0.0.0.0 sync.adotmob.com
+0.0.0.0 logger.cloudmobi.net
+0.0.0.0 tracker.adotmob.com
+0.0.0.0 analytics-tracker.thescore.com
+0.0.0.0 rosenberg.appmetrica.webvisor.com
+0.0.0.0 d.applvn.com
+0.0.0.0 rt.applvn.com
+0.0.0.0 rt.applovin.com
+0.0.0.0 patriot.cs.pp.cn
+0.0.0.0 sdk-orion.appboy.com
+0.0.0.0 loadus.exelator.com
+0.0.0.0 api.mixpanel.com
+0.0.0.0 decide.mixpanel.com
+0.0.0.0 api.segment.io
+0.0.0.0 tracking.directservices.it
+0.0.0.0 metrics.timewarnercable.com
+0.0.0.0 amptrack-dailymail-co-uk.cdn.ampproject.org
+0.0.0.0 metrics-cbslocal-com.cdn.ampproject.org
+0.0.0.0 tracking-server-prod-1.zenmxapps.com
+0.0.0.0 config.uca.cloud.unity3d.com
+0.0.0.0 api.uca.cloud.unity3d.com
+0.0.0.0 resolver.gslb.mi-idc.com
+0.0.0.0 geoip.ifunny.co
+0.0.0.0 alogs.umengcloud.com
+0.0.0.0 4seeresults.com
+0.0.0.0 adash.m.taobao.com
+0.0.0.0 adfuture.cn
+0.0.0.0 adserver.snapads.com
+0.0.0.0 adsunflower.com
+0.0.0.0 advmob.cn
+0.0.0.0 alog.umengcloud.com
+0.0.0.0 amp-error-reporting.appspot.com
+0.0.0.0 analytics.ad.daum.net
+0.0.0.0 analytics.liftoff.io
+0.0.0.0 analytics.mobile.yandex.net
+0.0.0.0 analytics.query.yahoo.com
+0.0.0.0 andmlb.kshwtj.com
+0.0.0.0 api.amplitude.com
+0.0.0.0 api.analytics.omgpop.com
+0.0.0.0 api.apptentive.com
+0.0.0.0 api.branch.io
+0.0.0.0 api2.branch.io
+0.0.0.0 api3.branch.io
+0.0.0.0 api.gameanalytics.com
+0.0.0.0 api.gimbal.com
+0.0.0.0 appmetrica.yandex.net
+0.0.0.0 appmetrica.yandex.com
+0.0.0.0 beacon.carfax.com
+0.0.0.0 beacon.qq.com
+0.0.0.0 beacon.shazam.com
+0.0.0.0 beha.ksmobile.com
+0.0.0.0 bidder.mdspinc.com
+0.0.0.0 brahe.apptimize.com
+0.0.0.0 c.bigmir.net
+0.0.0.0 carfax.sc.omtrdc.net
+0.0.0.0 cedexis-radar.net
+0.0.0.0 clientmetrics-augmentum.kik.com
+0.0.0.0 clientmetrics.kik.com
+0.0.0.0 collector.brandify.com
+0.0.0.0 config2.mparticle.com
+0.0.0.0 crasheye.cn
+0.0.0.0 dsg.sc.omtrdc.net
+0.0.0.0 etl.xlmc.sandai.net
+0.0.0.0 events.lbesecapi.com
+0.0.0.0 geoip.fotoable.net
+0.0.0.0 googleadapis.l.google.com
+0.0.0.0 iam-agof-app.irquest.com
+0.0.0.0 installtracker.com
+0.0.0.0 lepodownload.mediatek.com
+0.0.0.0 log.umsns.com
+0.0.0.0 metrics.adflake.com
+0.0.0.0 metrics.sdkbox.com
+0.0.0.0 mlb.did.ijinshan.com
+0.0.0.0 mobile-collector.newrelic.com
+0.0.0.0 mobilelog.upqzfile.com
+0.0.0.0 ms.cmcm.com
+0.0.0.0 nativesdks.mparticle.com
+0.0.0.0 nrc.tapas.net
+0.0.0.0 online-metrix.net
+0.0.0.0 pingma.qq.com
+0.0.0.0 prugskh.com
+0.0.0.0 prugskh.net
+0.0.0.0 rc.dxsvr.com
+0.0.0.0 rlog-api.under9.co
+0.0.0.0 rlog.9gag.com
+0.0.0.0 sc-analytics.appspot.com
+0.0.0.0 ssl-google-analytics.l.google.com
+0.0.0.0 stat.duokanbox.com
+0.0.0.0 stats.popcap.com
+0.0.0.0 taurus.iad.appboy.com
+0.0.0.0 tknet.rayjump.com
+0.0.0.0 tns.simba.taobao.com
+0.0.0.0 track.pingstart.com
+0.0.0.0 tracker-api.my.com
+0.0.0.0 tracking.lenzmx.com
+0.0.0.0 trk.pinterest.com
+0.0.0.0 tunein.adswizz.com
+0.0.0.0 ups.ksmobile.net
+0.0.0.0 ws.ksmobile.net
+0.0.0.0 www-google-analytics.l.google.com
+0.0.0.0 ymtracking.com
+0.0.0.0 csplog.kwai-pro.com
+0.0.0.0 log-sdk.ksapisrv.com
+0.0.0.0 logsdk.kwai-pro.com
+0.0.0.0 ulog.ksapisrv.com
+0.0.0.0 ulog.kwai-pro.com
+0.0.0.0 ulog.kwaipros.com
+0.0.0.0 ulog1-us.kwai-pro.com
+0.0.0.0 ulog2-us.kwaipros.com
+0.0.0.0 ulogjs.ksapisrv.com
+0.0.0.0 ulogs1.ksapisrv.com
+0.0.0.0 ulogs2.ksapisrv.com
+0.0.0.0 wlog.ksapisrv.com
+0.0.0.0 log-va.tiktokv.com
+0.0.0.0 mcs.tiktokw.us
+0.0.0.0 sf16-telemetry-proxy-oci.tiktokcdn-us.com
+0.0.0.0 log.tiktokv.com
+0.0.0.0 rtc-logger-va.tiktokv.com
+0.0.0.0 rtlog.tiktokv.com
+0.0.0.0 mon.us.tiktokv.com
+0.0.0.0 mon.tiktokv.com
+0.0.0.0 xlog.tiktokv.com
+0.0.0.0 xlog-va.tiktokv.com
+0.0.0.0 mcs-va.tiktokv.com
+0.0.0.0 analytics.tiktok.com
+0.0.0.0 woodpecker.uc.cn
+0.0.0.0 applog.uc.cn
+0.0.0.0 dispatcher.upmc.uc.cn
+0.0.0.0 gjapplog.uc.cn
+0.0.0.0 track.uc.cn
+0.0.0.0 uc9.ucweb.com
+0.0.0.0 ucus.ucweb.com
+0.0.0.0 logssug.ucweb.com
+0.0.0.0 gjtrack.ucweb.com
+0.0.0.0 px.ucweb.com
+0.0.0.0 insight.ucweb.com
+0.0.0.0 gjapplog.ucweb.com
+0.0.0.0 uc.ucweb.com
+0.0.0.0 puds.ucweb.com
+0.0.0.0 bts-la.ucweb.com
+0.0.0.0 intlsucus.ucweb.com
+0.0.0.0 adtrack-intl.ucweb.com
+0.0.0.0 mum.alibabachengdun.com
+0.0.0.0 upoll.umengcloud.com
+0.0.0.0 utop.umengcloud.com
+0.0.0.0 analy.qq.com
+
+! ===== Mobile Adblock upstream: ray-adguard-tracking =====
+! Source: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt
+# AdguardTracking
+#
+# Converted from - https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_3_Spyware/filter.txt
+# Last converted - Fri, 25 Dec 2026 05:53:08 +0000
+#
+
+! ===== Mobile Adblock upstream: ray-adguard-mobile-ads =====
+! Source: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt
+# AdguardMobileAds
+#
+# Converted from - https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_11_Mobile/filter.txt
+# Last converted - Thu, 24 Dec 2026 05:57:24 +0000
+#
+
+0.0.0.0 adx-open-service.youku.com
+0.0.0.0 ad.youku.com
+0.0.0.0 ykad-data.youku.com
+0.0.0.0 cad.youku.com
+0.0.0.0 dad-api.dcard.tw
+0.0.0.0 ad-splash-tracking.hktvmall.com
+0.0.0.0 ad-splash.hktvmall.com
+0.0.0.0 advil.waze.com
+0.0.0.0 s-adx.op-mobile.opera.com
+0.0.0.0 ketchapp.org
+0.0.0.0 cdn-ketchapp.akamaized.net
+0.0.0.0 sspapi-prd.samsungrs.com
+0.0.0.0 admin.appnext.com
+0.0.0.0 global.appnext.com
+0.0.0.0 cdn.appnext.com
+0.0.0.0 api.appnxt.net
+0.0.0.0 apis.appnxt.net
+0.0.0.0 banners-slb.mobile.yandex.net
+0.0.0.0 banners.mobile.yandex.net
+0.0.0.0 a.line.me
+0.0.0.0 app.ssp.yahoo.com
+0.0.0.0 mimicromax.com
+0.0.0.0 bi.yeshen.com
+0.0.0.0 launcher.us.yeshen.com
+0.0.0.0 search.adcaffe.com
+0.0.0.0 monitor.adcaffe.com
+0.0.0.0 ad-api.ehawk.com
+0.0.0.0 gwrtdp-tn690bfadt.tclclouds.com
+0.0.0.0 mobotoolpush.moboapps.io
+0.0.0.0 ssp.mediation.trnox.com
+0.0.0.0 bu1.duba.com
+0.0.0.0 behacdn.ksmobile.net
+0.0.0.0 p-behacdn.ksmobile.net
+0.0.0.0 crosspromotion.weplayer.cc
+0.0.0.0 ad.weplayer.cc
+0.0.0.0 mobile-campaigns.avast.com
+0.0.0.0 adpush.goforandroid.com
+0.0.0.0 dzpu6za66svjl.cloudfront.net
+0.0.0.0 ad.flipboard.com
+0.0.0.0 adserver.shadow.snapads.com
+0.0.0.0 ads-chunks.prod.ihrhls.com
+0.0.0.0 api.ads.watchabc.go.com
+0.0.0.0 socdm.com
+0.0.0.0 criteo.com
+0.0.0.0 criteo.net
+0.0.0.0 appodeal.com
+0.0.0.0 appbaqend.com
+0.0.0.0 rayjump.com
+0.0.0.0 sdkc.vervegroupinc.net
+0.0.0.0 static.terratraf.com
+0.0.0.0 cdn-rtb.sape.ru
+0.0.0.0 aatkit.com
+0.0.0.0 gallerieshub.com
+0.0.0.0 pic-stash.com
+0.0.0.0 ad.buzzvil.com
+0.0.0.0 screen.buzzvil.com
+0.0.0.0 adstrategy.biz.weibo.com
+0.0.0.0 ad.weibo.com
+0.0.0.0 geoloc.yospace.com
+0.0.0.0 banner.hpmdnetwork.ru
+0.0.0.0 hybrid.ai
+0.0.0.0 px.adhigh.net
+0.0.0.0 mblapi.ssl2.duapps.com
+0.0.0.0 api.mobula.ds.duapps.com
+0.0.0.0 noxagile.duapp.com
+0.0.0.0 common.duapps.com
+0.0.0.0 pasta.esfile.duapps.com
+0.0.0.0 api.mobula.sdk.duapps.com
+0.0.0.0 ad.duapps.com
+0.0.0.0 xdrig.com
+0.0.0.0 usp1.baidu.com
+0.0.0.0 54.222.186.106
+0.0.0.0 plugin.mobopay.baidu.com
+0.0.0.0 mo.freeindoapp.com
+0.0.0.0 vod-mplayer.sooplive.com
+0.0.0.0 reqde.sooplive.com
+0.0.0.0 adballoon.sooplive.com
+0.0.0.0 deapi.sooplive.com
+0.0.0.0 startup.mobile.yandex.net
+0.0.0.0 startup.mobile.webvisor.com
+0.0.0.0 startup-mobile.ap.yandex-net.ru
+0.0.0.0 ads-sams.roocdn.com
+0.0.0.0 ontontors.com
+0.0.0.0 pavirobe.run
+0.0.0.0 nvskydaro.run
+0.0.0.0 sober.hely.tech
+0.0.0.0 api.fanzz.tech
+0.0.0.0 nuyila-nvp.maraz.tech
+0.0.0.0 manartrol.online
+0.0.0.0 res.xmoky.tech
+0.0.0.0 bridge.beteen.tech
+0.0.0.0 meta.rtb.hurelax.com
+0.0.0.0 api.haobird.site
+0.0.0.0 promo.psvgamestudio.com
+0.0.0.0 otidapi.com
+0.0.0.0 advertising.amazon.dev
+0.0.0.0 asttoxa.ru
+0.0.0.0 inapps.af-sdk.com
+0.0.0.0 cdn-settings.af-sdk.com
+0.0.0.0 da.flvcdn.net
+0.0.0.0 rtb.nefta.app
+0.0.0.0 ads-proxy-aka.prod.bo.canal.canalplustech.pro
+0.0.0.0 acdn.newshuntads.com
+0.0.0.0 app.bxapi.de
+0.0.0.0 yodo1.com
+0.0.0.0 banner.bet365partners.com
+0.0.0.0 playwire.com
+0.0.0.0 fingerhi.net
+0.0.0.0 palateonce.com
+0.0.0.0 ad2.fivecdm.com
+0.0.0.0 ads-m.rustore.ru
+0.0.0.0 appgw.inmobi.com
+0.0.0.0 adhub.porcino-kinoko.workers.dev
+0.0.0.0 uibjh29vqc.com
+0.0.0.0 ads.heytapmobi.com
+0.0.0.0 adsfs.heytapimage.com
+0.0.0.0 shiyifacaisalzc.com
+0.0.0.0 kw0xlh4wig.com
+0.0.0.0 h-adashx.ut.taobao.com
+0.0.0.0 p3-ad-sign.byteimg.com
+0.0.0.0 p3-ad-sign.byteimg.com.queniusy.com
+0.0.0.0 goads2023.com
+0.0.0.0 wcp.taobao.com
+0.0.0.0 yfanads.com
+0.0.0.0 mobads-pre-config.cdn.bcebos.com
+0.0.0.0 mobads-logs.bcebos.com
+0.0.0.0 prismriotads.com
+0.0.0.0 bidder.a11.vega.aurion11.io
+0.0.0.0 ad-api.revoaidapp.com
+0.0.0.0 mmp-api.itpub.cloud
+0.0.0.0 mt-api.itpub.cloud
+0.0.0.0 pullcf.com
+0.0.0.0 fnyfeds.com
+0.0.0.0 api2.wshareit.com
+0.0.0.0 mcds.dalyfeds.com
+0.0.0.0 api-v2.shareitgames.com
+0.0.0.0 catsonictp.com
+0.0.0.0 multiww.com
+0.0.0.0 geegad.com
+0.0.0.0 ad.bestools.group
+0.0.0.0 ad.zankhana.ltd
+0.0.0.0 afs.googlesyndication.com
+0.0.0.0 pob-mob2.websearchbrowser.com
+0.0.0.0 ucads.ucweb.com
+0.0.0.0 ad-api.maxnapps.com
+0.0.0.0 d3vgkjyuhp91nc.cloudfront.net
+0.0.0.0 rainmaker4.production-public.tubi.io
+0.0.0.0 x3m.biz
+0.0.0.0 d1tru86qrby720.cloudfront.net
+0.0.0.0 ads.phonepe.com
+0.0.0.0 ads-static.phonepe.com
+0.0.0.0 bstream.channelcom.tech
+0.0.0.0 ggbond.peaksite.tech
+0.0.0.0 mediation.goog
+0.0.0.0 axon.ai
+0.0.0.0 ogads-pa.clients6.google.com
+0.0.0.0 ad.mojisead.co.kr
+0.0.0.0 openglass.tv
+0.0.0.0 octillion.tv
+0.0.0.0 ctv-ads.api.leiniao.com
+0.0.0.0 sonicsads.com
+0.0.0.0 nextacdn.top
+0.0.0.0 se.rfvtgbyhn.com
+0.0.0.0 tc.qzwxrtyk.com
+0.0.0.0 bstgms4y.com
+0.0.0.0 reward-api.csjplatform.com
+0.0.0.0 tbiwtech.com
+0.0.0.0 impbid.com
+0.0.0.0 bidsms.com
+0.0.0.0 zxphiz.tech
+0.0.0.0 zoly.tech
+0.0.0.0 adeeply.ru
+0.0.0.0 datafinder-beacon.starii-rover.com
+0.0.0.0 ads-bridge.pixocial.com
+0.0.0.0 freewheel-jitt.sanoma.fi
+0.0.0.0 parrot-flow.com
+0.0.0.0 robin-flow.com
+0.0.0.0 app-ads-services.com
+0.0.0.0 adtmonetize.com
+0.0.0.0 rugfrfji.win
+0.0.0.0 ads-cdn.hopper.com
+0.0.0.0 23.224.199.96
+0.0.0.0 23.224.199.74
+0.0.0.0 cross-promo-provider.easybrain.com
+0.0.0.0 consent.easybrain.com
+0.0.0.0 beijingzhongnanhai.com
+0.0.0.0 ads-segment-profile-noneu.truecaller.com
+0.0.0.0 ad.intools.dev
+0.0.0.0 afafb.com
+0.0.0.0 zmqdez.ru
+0.0.0.0 tr.acobt.tech
+0.0.0.0 promotion.xmeye.net
+0.0.0.0 promotion-en.xmeye.net
+0.0.0.0 promotion-quicker.jftechsoft.com
+0.0.0.0 api.adaether.com
+0.0.0.0 rainmaker.production-public.tubi.io
+0.0.0.0 configure.rayjump.com
+0.0.0.0 v.kidoz.net
+0.0.0.0 sdk-api.kidoz.net
+0.0.0.0 gadsme.com
+0.0.0.0 maticooads.com
+0.0.0.0 apishow.babybus.com
+0.0.0.0 apppromoteapi.babybus.com
+0.0.0.0 tiktokpangle.us
+0.0.0.0 lf-static.tiktokpangle-cdn-us.com
+0.0.0.0 crossadsapi.ecomobileapp.com
+0.0.0.0 service-ad-image-ga.prd.pluto.tv
+0.0.0.0 pavoshare.com
+0.0.0.0 global-staticplat.cdn.bcebos.com
+0.0.0.0 datk.bridgeoos.com
+0.0.0.0 ads.appbundledownload.com
+0.0.0.0 san.myadssupport.com
+0.0.0.0 api.youngle.tech
+0.0.0.0 api.myadsget.com
+0.0.0.0 api.sve.cc
+0.0.0.0 adx-sg-req.bridgeoos.com
+0.0.0.0 adx-os.bridgeoos.com
+0.0.0.0 api.kickoffo.site
+0.0.0.0 api.bridgeoos.com
+0.0.0.0 r0.mail.ru
+0.0.0.0 r0.mradx.net
+0.0.0.0 serveraddr.service.kugou.com
+0.0.0.0 d.kugou.com
+0.0.0.0 nbcollect.kugou.com
+0.0.0.0 nbcollectretry.kugou.com
+0.0.0.0 dl-adx.op-mobile.opera.com
+0.0.0.0 ads.smrtbid.com
+0.0.0.0 bidjora.com
+0.0.0.0 aomsitf.com
+0.0.0.0 richlifeads.ru
+0.0.0.0 tapulsads.ru
+0.0.0.0 httpdns.bilivideo.com
+0.0.0.0 dataflow.biliapi.com
+0.0.0.0 ads.adinmotech.com
+0.0.0.0 kvaedit.site
+0.0.0.0 ads-ap-venues.yinzcam.com
+0.0.0.0 ads-delivery.gunosy.com
+0.0.0.0 ads-config-engine-noneu.truecaller.com
+0.0.0.0 ad.inston.ltd
+0.0.0.0 ad.deepthought.industries
+0.0.0.0 ads.cocomobi.com
+0.0.0.0 inmense.site
+0.0.0.0 dollphoin.site
+0.0.0.0 news-img.site
+0.0.0.0 news-cdn.site
+0.0.0.0 mossru.com
+0.0.0.0 jjpp.lmtjapi.com
+0.0.0.0 frontier100-toutiao-lf.fqnovel.com
+0.0.0.0 ad.snaptube.app
+0.0.0.0 ad.mobiuspace.net
+0.0.0.0 api-ad-callback.falconnet.app
+0.0.0.0 adnami.io
+0.0.0.0 ads-router-noneu.truecaller.com
+0.0.0.0 playgap.b-cdn.net
+0.0.0.0 ahoy-internal-ads-hv.b-cdn.net
+0.0.0.0 downloadshi.b-cdn.net
+0.0.0.0 ad.iwhop.cn
+0.0.0.0 s-odx.oleads.com
+0.0.0.0 mediation.unity3d.com
+0.0.0.0 cdn-ad.wtzw.com
+0.0.0.0 appsrv.display.io
+0.0.0.0 ad.line-scdn.net
+0.0.0.0 splash-ad.classting.com
+0.0.0.0 ad-files.classting.com
+0.0.0.0 v16-ad.byteoversea.com
+0.0.0.0 psvpromo.psvgamestudio.com
+0.0.0.0 static.timetreeads.com
+0.0.0.0 zgzxs.weathercn.com
+0.0.0.0 ads.rmbl.ws
+0.0.0.0 adsassets-ipv6.waze.com
+0.0.0.0 iads.unity3d.com
+0.0.0.0 togothermany.com
+0.0.0.0 rtblab.net
+0.0.0.0 lacunads.com
+0.0.0.0 prod.adjoe.zone
+0.0.0.0 mads.amazon.com
+0.0.0.0 p16-ad.byteoversea.com
+0.0.0.0 mtgglobals.com
+0.0.0.0 pgdt.gtimg.cn
+0.0.0.0 cmshow.gtimg.cn
+0.0.0.0 projecta-common-1258344701.file.myqcloud.com
+0.0.0.0 ads-sdk.nianticlabs.com
+0.0.0.0 ad.mediamixer.co.kr
+0.0.0.0 adfork.co.kr
+0.0.0.0 ad.zijieapi.com
+0.0.0.0 pglstatp-toutiao.com
+0.0.0.0 open.e.kuaishou.cn
+0.0.0.0 open.e.kuaishou.com
+0.0.0.0 open.kuaishouzt.com
+0.0.0.0 open.kwaizt.com
+0.0.0.0 ali-ad.a.yximgs.com
+0.0.0.0 tx-ad.a.yximgs.com
+0.0.0.0 tx-kmpaudio.pull.yximgs.com
+0.0.0.0 hw-ot-ad.a.yximgs.com
+0.0.0.0 adkwai.com
+0.0.0.0 marketing.mangacopy.com
+0.0.0.0 gdfp.gifshow.com
+0.0.0.0 p1-lm.adukwai.com
+0.0.0.0 audiomob.com
+0.0.0.0 ads-api.kidsnote.com
+0.0.0.0 stream.spongead.com
+0.0.0.0 naverpa-phinf.pstatic.net
+0.0.0.0 tivan.naver.com
+0.0.0.0 veta.naver.com
+0.0.0.0 pangolin16.sgsnssdk.com
+0.0.0.0 ads.adadapted.com
+0.0.0.0 mtag.mman.kr
+0.0.0.0 hybird.rayjump.com
+0.0.0.0 anythinktech.com
+0.0.0.0 d3hdbjtb1686tn.cloudfront.net
+0.0.0.0 s.hisp.in
+0.0.0.0 toponadss.com
+0.0.0.0 adcs.myappsget.com
+0.0.0.0 adsassets.waze.com
+0.0.0.0 ads-resources.waze.com
+0.0.0.0 ad.simpledesign.ltd
+0.0.0.0 ads-sdk.mattel163.com
+0.0.0.0 bdapi-ads.realmemobile.com
+0.0.0.0 ads.oppomobile.com
+0.0.0.0 adsfs.oppomobile.com
+0.0.0.0 offerwall.yandex.net
+0.0.0.0 adsmrapi.imbc.com
+0.0.0.0 ads.imbc.com
+0.0.0.0 skt-asum.com
+0.0.0.0 bdapi-in-ads.realmemobile.com
+0.0.0.0 bjads.bejbej.ca
+0.0.0.0 hellay.net
+0.0.0.0 rqmob.com
+0.0.0.0 ads-server.mxplay.com
+0.0.0.0 mxaserver.mxplay.com
+0.0.0.0 contextualadv.com
+0.0.0.0 tk0x1.com
+0.0.0.0 displayio.cloud
+0.0.0.0 sdkv2.imaginationunwired.com
+0.0.0.0 api-ad-adapter.wps.com
+0.0.0.0 nasimobi.com
+0.0.0.0 im.ov.yahoo.co.jp
+0.0.0.0 thecatmachine.com
+0.0.0.0 blueduckredapple.com
+0.0.0.0 mobilefuse.com
+0.0.0.0 api-ad-callback.mobiuspace.net
+0.0.0.0 hb.rayjump.com
+0.0.0.0 gdl.i9dhjx.ru
+0.0.0.0 mobidriven.com
+0.0.0.0 liftoff-creatives.io
+0.0.0.0 everestop.io
+0.0.0.0 mmp001.scalemonk.com
+0.0.0.0 promotionad.nvcam.net
+0.0.0.0 ad.nvdvr.cn
+0.0.0.0 erg.ihclam.cn
+0.0.0.0 ob.leap.app
+0.0.0.0 qist.me
+0.0.0.0 ads-gdl.imovideo.ru
+0.0.0.0 ads.imovideo.ru
+0.0.0.0 adsbynimbus.com
+0.0.0.0 adsgard.aprod.scopely.io
+0.0.0.0 ads-interfaces.sc-cdn.net
+0.0.0.0 adsapi.snapchat.com
+0.0.0.0 adx-dre.op.hicloud.com
+0.0.0.0 amanad.adtdp.com
+0.0.0.0 ad.sxp.smartclip.net
+0.0.0.0 api.itpub.cloud
+0.0.0.0 adv-front.devpnd.com
+0.0.0.0 mintegral.com
+0.0.0.0 skadsdk.appsflyer.com
+0.0.0.0 alt-ad.mail.ru
+0.0.0.0 chavoads.com
+0.0.0.0 r2d2.aotter.net
+0.0.0.0 tkcatrun.aotter.net
+0.0.0.0 cdn.jampp.com
+0.0.0.0 imgx.jampp.com
+0.0.0.0 static.jampp.com
+0.0.0.0 adx-tk.rayjump.com
+0.0.0.0 dspunion.com
+0.0.0.0 rossoad.com
+0.0.0.0 athena.api.kwalee.com
+0.0.0.0 mobondhrd.appspot.com
+0.0.0.0 api.ads.newsdigest.jp
+0.0.0.0 mobi.yanosik.pl
+0.0.0.0 mobileadvertiser.yanosik.pl
+0.0.0.0 videoads-cloud.rovio.com
+0.0.0.0 vmap.v.ad-generation.jp
+0.0.0.0 iyes.youku.com
+0.0.0.0 adg.kajicam.com
+0.0.0.0 exelbid.com
+0.0.0.0 ssp-ad.momento.dev
+0.0.0.0 adpies.com
+0.0.0.0 cs02-pps-drcn.dbankcdn.com
+0.0.0.0 an.facebook.com
+0.0.0.0 live.hyprmx.com
+0.0.0.0 static.hyprmx.com
+0.0.0.0 prod.cm.publishers.advertising.a2z.com
+0.0.0.0 dm.isnssdk.com
+0.0.0.0 h5.isnssdk.com
+0.0.0.0 hotapi-va.isnssdk.com
+0.0.0.0 i.isnssdk.com
+0.0.0.0 i16-tb.isnssdk.com
+0.0.0.0 ichannel.isnssdk.com
+0.0.0.0 imapi-sg.isnssdk.com
+0.0.0.0 open.isnssdk.com
+0.0.0.0 pangolin16.isnssdk.com
+0.0.0.0 tnc16-alisg.isnssdk.com
+0.0.0.0 tnc16-useast1a.isnssdk.com
+0.0.0.0 app.adjust.world
+0.0.0.0 app.adjust.net.in
+0.0.0.0 ads.feelingtouch.com
+0.0.0.0 ad.tencentmusic.com
+0.0.0.0 ads.iosappsworld.com
+0.0.0.0 ads-cloud.rovio.com
+0.0.0.0 aag.yahooapis.jp
+0.0.0.0 goshare-fleet-ads.s3.ap-southeast-1.amazonaws.com
+0.0.0.0 adcel.co
+0.0.0.0 offerwall-adnative.com
+0.0.0.0 ads.edadeal.ru
+0.0.0.0 pr.comet.yahoo.com
+0.0.0.0 tapjoy.com
+0.0.0.0 tapjoy.net
+0.0.0.0 tradplusad.com
+0.0.0.0 ad-channel.wikawika.xyz
+0.0.0.0 cads.scalemonk.com
+0.0.0.0 adspot.tfgapps.com
+0.0.0.0 analytics.scalemonk.com
+0.0.0.0 adpopcorn.com
+0.0.0.0 pangle.io
+0.0.0.0 pubnative.info
+0.0.0.0 ad.leap.app
+0.0.0.0 cl-ad.x-flow.app
+0.0.0.0 soundcloud-pax.pandora.com
+0.0.0.0 promoted.sndcdn.com
+0.0.0.0 adservice.tohsoft.com
+0.0.0.0 delivery-cdn-cf.adswizz.com
+0.0.0.0 appboy-images.com
+0.0.0.0 ad.particlenews.com
+0.0.0.0 ad.wynk.in
+0.0.0.0 pushad.metajoy.services
+0.0.0.0 ad.snappea.com
+0.0.0.0 adtimaserver.vn
+0.0.0.0 api.mediation.amberweather.com
+0.0.0.0 aqi.wd.amberweather.com
+0.0.0.0 adslog.apexinnotech.com
+0.0.0.0 matrix.dailyinnovation.biz
+0.0.0.0 powerlinks.com
+0.0.0.0 dotomi.com
+0.0.0.0 adentifi.com
+0.0.0.0 springserve.com
+0.0.0.0 aniview.com
+0.0.0.0 addata.mediacategory.com
+0.0.0.0 dm.toutiao.com
+0.0.0.0 ads-leaseweb.appsgeyser.com
+0.0.0.0 ads.appsgeyser.com
+0.0.0.0 adtorque.in
+0.0.0.0 configuration.ttpsdk.info
+0.0.0.0 gateway.ttpsdk.info
+0.0.0.0 promo-images.ttpsdk.info
+0.0.0.0 s3.ttpsdk.info
+0.0.0.0 api.applovefrom.com
+0.0.0.0 iam.datasavannah.com
+0.0.0.0 yovoads.com
+0.0.0.0 restartad.com
+0.0.0.0 appgiftwall.oss-us-west-1.aliyuncs.com
+0.0.0.0 appgift.sinaapp.com
+0.0.0.0 servedby.o2.co.uk
+0.0.0.0 amillionads.com
+0.0.0.0 mcoreads.com
+0.0.0.0 onlineapi.youappi.com
+0.0.0.0 ssp.otm-r.com
+0.0.0.0 networksdk.ssacdn.com
+0.0.0.0 tapsell.ir
+0.0.0.0 jioads.akamaized.net
+0.0.0.0 ajdivotdelbloab24.jio.com
+0.0.0.0 adxcorp.kr
+0.0.0.0 tw-api.vpon.com
+0.0.0.0 imrworldwide.com
+0.0.0.0 tccbanner.com
+0.0.0.0 ads-game-configuration-master.ads.prd.ie.internal.unity3d.com
+0.0.0.0 cdp.cloud.unity3d.com
+0.0.0.0 data-optout-service.uca.cloud.unity3d.com
+0.0.0.0 thind-gke-euw.prd.data.corp.unity3d.com
+0.0.0.0 unityads.unity3d.com
+0.0.0.0 nkis.nikkei.com
+0.0.0.0 gameanalysis.appcpi.net
+0.0.0.0 ads.bulldogcpi.com
+0.0.0.0 other.appcpi.net
+0.0.0.0 d19xf4taj229i8.cloudfront.net
+0.0.0.0 cafe-latte.myshoplus.com
+0.0.0.0 luckyforworlds.com
+0.0.0.0 cdn-adn.rayjump.com
+0.0.0.0 buysellads.com
+0.0.0.0 casino-ad-mediation.me2zengame.com
+0.0.0.0 promoted.soundcloud.com
+0.0.0.0 activity.browser.intl.miui.com
+0.0.0.0 api.brs.intl.miui.com
+0.0.0.0 api.newsfeed.intl.miui.com
+0.0.0.0 adv.sec.intl.miui.com
+0.0.0.0 adsrvr.io
+0.0.0.0 data2.doodlemobile.com
+0.0.0.0 d239g0z67jcted.cloudfront.net
+0.0.0.0 newfeatureview.perfectionholic.com
+0.0.0.0 featured.perfectionholic.com
+0.0.0.0 crosspromo.voodoo.io
+0.0.0.0 abtest.mistat.xiaomi.com
+0.0.0.0 liftoff.io
+0.0.0.0 tapdaq-adverts.global.ssl.fastly.net
+0.0.0.0 rtb.appbid.com
+0.0.0.0 rtapi.abbi.io
+0.0.0.0 look.kfiopkln.com
+0.0.0.0 tveta.naver.net
+0.0.0.0 deliveryengine.adswizz.com
+0.0.0.0 sitemaji.com
+0.0.0.0 adsapi.manhuaren.com
+0.0.0.0 euadsapi.manhuaren.com
+0.0.0.0 msg.ettoday.net
+0.0.0.0 ad-ettoday.cdn.hinet.net
+0.0.0.0 adv-ettoday.cdn.hinet.net
+0.0.0.0 adv.ettoday.net
+0.0.0.0 startappservice.com
+0.0.0.0 tkcatwalk.aotter.net
+0.0.0.0 tkmedia.aotter.net
+0.0.0.0 tkmedia-cache.aotter.net
+0.0.0.0 tkportal.aotter.net
+0.0.0.0 client.midosoo.com
+0.0.0.0 sc.smardroid.com
+0.0.0.0 pssvc.iqzone.com
+0.0.0.0 cdn-cf.postitial.com
+0.0.0.0 opt8.co
+0.0.0.0 ads-bidder-api.twitter.com
+0.0.0.0 speee-ad.akamaized.net
+0.0.0.0 ads.jianchiapp.com
+0.0.0.0 abroad-ad.kingsoft-office-service.com
+0.0.0.0 agent.tamedia.com.tw
+0.0.0.0 www.adbert.com.tw
+0.0.0.0 tw.api.vpon.com
+0.0.0.0 sdk.adtiming.com
+0.0.0.0 adsmogo.net
+0.0.0.0 adsmogo.mobi
+0.0.0.0 chartboosts.com
+0.0.0.0 mobpowertech.com
+0.0.0.0 ap.smardroid.com
+0.0.0.0 splicky.com
+0.0.0.0 cdn.batmobi.net
+0.0.0.0 adn.insight.ucweb.com
+0.0.0.0 tkmftc.aotter.net
+0.0.0.0 d32z5ni8t5127x.cloudfront.net
+0.0.0.0 sumatoad.com
+0.0.0.0 gdn.bigfishgames.com
+0.0.0.0 883.engine.mobileapptracking.com
+0.0.0.0 ad.daum.net
+0.0.0.0 nickhel.com
+0.0.0.0 redtram.com
+0.0.0.0 oconner.biz
+0.0.0.0 et-code.ru
+0.0.0.0 api.ad-locus.com
+0.0.0.0 023hysj.com
+0.0.0.0 lxqcgj.com
+0.0.0.0 betsonsport.ru
+0.0.0.0 holder.com.ua
+0.0.0.0 crosspromotion-us.avosapps.us
+0.0.0.0 ad.period-calendar.com
+0.0.0.0 cpactions.com
+0.0.0.0 native.cli.bz
+0.0.0.0 adplatform.vrtcal.com
+0.0.0.0 appodealx.com
+0.0.0.0 go.vrvm.com
+0.0.0.0 c.vrvm.com
+0.0.0.0 cls.vrvm.com
+0.0.0.0 nycp-hlb.dvgtm.akadns.net
+0.0.0.0 abbott.vo.llnwd.net
+0.0.0.0 behance.vo.llnwd.net
+0.0.0.0 synthes.vo.llnwd.net
+0.0.0.0 teachscape.vo.llnwd.net
+0.0.0.0 tmz.vo.llnwd.net
+0.0.0.0 videoplus.vo.llnwd.net
+0.0.0.0 wdig.vo.llnwd.net
+0.0.0.0 appnext.hs.llnwd.net
+0.0.0.0 adsdk.vrvm.com
+0.0.0.0 moatads.com.edgekey.net
+0.0.0.0 a.applvn.com
+0.0.0.0 adslot.uc.cn
+0.0.0.0 disqusads.com
+0.0.0.0 api.cloudmobi.net
+0.0.0.0 polymorphicads.jp
+0.0.0.0 cdns.lodeo.io
+0.0.0.0 ingamesads.gameloft.com
+0.0.0.0 i2ad.jp
+0.0.0.0 mxvp-ad-config-prod-1.zenmxapps.com
+0.0.0.0 mxvp-feature-toggle-prod-1.zenmxapps.com
+0.0.0.0 zzhengre.com
+0.0.0.0 go.admost.com
+0.0.0.0 med-api.admost.com
+0.0.0.0 cdn-api.admost.com
+0.0.0.0 bidsopt.com
+0.0.0.0 tpbid.com
+0.0.0.0 exe.bid
+0.0.0.0 hyperadx.com
+0.0.0.0 admarvel.com
+0.0.0.0 mopub-win-us-east.bksn.se
+0.0.0.0 nativead.s3.amazonaws.com
+0.0.0.0 c2i.startappnetwork.com
+0.0.0.0 c2s.startappnetwork.com
+0.0.0.0 apptornado.com
+0.0.0.0 api.pingstart.com
+0.0.0.0 setting.rayjump.com
+0.0.0.0 net.rayjump.com
+0.0.0.0 ad.cauly.co.kr
+0.0.0.0 config.appjolt.com
+0.0.0.0 adflake.com
+0.0.0.0 ads.aitype.net
+0.0.0.0 ad-creatives-public.commondatastorage.googleapis.com
+0.0.0.0 1mp.mobi
+0.0.0.0 247realmedia.com
+0.0.0.0 abnad.net
+0.0.0.0 abtest.swrve.com
+0.0.0.0 ad-brix.com
+0.0.0.0 ad-x.co.uk
+0.0.0.0 ad.apps.fm
+0.0.0.0 ad.apsalar.com
+0.0.0.0 ad.jorte.com
+0.0.0.0 ad.leadboltapps.net
+0.0.0.0 ad.ohmyad.co
+0.0.0.0 ad.smaad.jp
+0.0.0.0 ad.vrvm.com
+0.0.0.0 ad6media.fr
+0.0.0.0 adadvisor.net
+0.0.0.0 adblade.com
+0.0.0.0 adcamp.ru
+0.0.0.0 adcel.vrvm.com
+0.0.0.0 adcolony.com
+0.0.0.0 addapptr.com
+0.0.0.0 adforgames.com
+0.0.0.0 adform.com
+0.0.0.0 adfox.ru
+0.0.0.0 adgear.com
+0.0.0.0 adgrx.com
+0.0.0.0 adhitzads.com
+0.0.0.0 adhood.com
+0.0.0.0 adinfo.tango.me
+0.0.0.0 adition.com
+0.0.0.0 adkmob.com
+0.0.0.0 adleads.com
+0.0.0.0 adlibr.com
+0.0.0.0 adman.gr
+0.0.0.0 admarketing.yahoo.net
+0.0.0.0 admarvel.s3.amazonaws.com
+0.0.0.0 admedia.com
+0.0.0.0 admicro1.vcmedia.vn
+0.0.0.0 admixer.co.kr
+0.0.0.0 admulti.com
+0.0.0.0 adonly.com
+0.0.0.0 vm5apis.com
+0.0.0.0 adprotected.com
+0.0.0.0 adproxy.tf1.fr
+0.0.0.0 adpublisher.s3.amazonaws.com
+0.0.0.0 adquota.com
+0.0.0.0 ads.ad2iction.com
+0.0.0.0 ads.aerserv.com
+0.0.0.0 ads.mobilityware.com
+0.0.0.0 ads.mobvertising.net
+0.0.0.0 ads.mopub.com
+0.0.0.0 ads.pdbarea.com
+0.0.0.0 ads.pinger.com
+0.0.0.0 ads.taptapnetworks.com
+0.0.0.0 ads.xlxtra.com
+0.0.0.0 ads.youtube.com
+0.0.0.0 adsee.jp
+0.0.0.0 adserver.goforandroid.com
+0.0.0.0 adserver.kimia.es
+0.0.0.0 adserver.pandora.com
+0.0.0.0 adshost2.com
+0.0.0.0 adsmo.ru
+0.0.0.0 adsmoloco.com
+0.0.0.0 adsniper.ru
+0.0.0.0 adsrvr.org
+0.0.0.0 adtech.de
+0.0.0.0 adtilt.com
+0.0.0.0 adtrack.king.com
+0.0.0.0 adultadworld.com
+0.0.0.0 adv.mxmcdn.net
+0.0.0.0 adversal.com
+0.0.0.0 adverticum.net
+0.0.0.0 advertise.com
+0.0.0.0 advertising.com
+0.0.0.0 advertur.ru
+0.0.0.0 advombat.ru
+0.0.0.0 adz.mobi
+0.0.0.0 adzerk.net
+0.0.0.0 adzmobi.com
+0.0.0.0 amobee.com
+0.0.0.0 api.fusepowered.com
+0.0.0.0 api.usebutton.com
+0.0.0.0 appclick.net
+0.0.0.0 applifier.com
+0.0.0.0 applovin.com
+0.0.0.0 appnext-a.akamaihd.net
+0.0.0.0 appsdt.com
+0.0.0.0 appserver-ap.com
+0.0.0.0 appshelf.ttpsdk.info
+0.0.0.0 appwall.tv2phone.cn
+0.0.0.0 as.adfonic.net
+0.0.0.0 assoc-amazon.com
+0.0.0.0 astrsk.net
+0.0.0.0 atti.com
+0.0.0.0 bannerflow.com
+0.0.0.0 banners.etermax.com
+0.0.0.0 bannersnack.com
+0.0.0.0 bannerwall.herewetest.com
+0.0.0.0 bannerwall.s3.appcnt.com
+0.0.0.0 bayctrk.com
+0.0.0.0 bcfads.com
+0.0.0.0 begun.ru
+0.0.0.0 bepolite.eu
+0.0.0.0 bet365affiliates.com
+0.0.0.0 betrad.com
+0.0.0.0 bigmobileads.com
+0.0.0.0 black6adv.com
+0.0.0.0 blogads.com
+0.0.0.0 boostads.net
+0.0.0.0 brealtime.com
+0.0.0.0 bubblesmedia.ru
+0.0.0.0 burstnet.com
+0.0.0.0 buzzcity.net
+0.0.0.0 buzzonclick.com
+0.0.0.0 c8.net.ua
+0.0.0.0 cashprom.ru
+0.0.0.0 cdn-image.com
+0.0.0.0 celtra.com
+0.0.0.0 cf-ads.pinger.com
+0.0.0.0 chango.com
+0.0.0.0 chartboost.com
+0.0.0.0 clk.taptica.com
+0.0.0.0 comscore.com
+0.0.0.0 config.tremorhub.com
+0.0.0.0 cp.pushwoosh.com
+0.0.0.0 cpmstar.com
+0.0.0.0 crispadvertising.com
+0.0.0.0 crossboardmobile.com
+0.0.0.0 csi.gstatic.com
+0.0.0.0 ctl.buyt.in
+0.0.0.0 d2nrdy2pg3k168.cloudfront.net
+0.0.0.0 d830x8j3o1b2k.cloudfront.net
+0.0.0.0 debojuagug1sf.cloudfront.net
+0.0.0.0 dev.appboy.com
+0.0.0.0 dumedia.ru
+0.0.0.0 e-planning.net
+0.0.0.0 e.apsalar.com
+0.0.0.0 e.qq.com
+0.0.0.0 eltrafiko.com
+0.0.0.0 emediate.eu
+0.0.0.0 epom.com
+0.0.0.0 etargetnet.com
+0.0.0.0 exponential.com
+0.0.0.0 fiksu.com
+0.0.0.0 fluentmobile.com
+0.0.0.0 flurry.cachefly.net
+0.0.0.0 flurry.com
+0.0.0.0 flygo.ru
+0.0.0.0 focas.jp
+0.0.0.0 friendlyduck.com
+0.0.0.0 fyber.com
+0.0.0.0 go.mobstitialtag.com
+0.0.0.0 googleadservices.com
+0.0.0.0 gts-ads.twistbox.com
+0.0.0.0 gumgum.com
+0.0.0.0 ha-api.pushwoosh.com
+0.0.0.0 houseads.ttpsdk.info
+0.0.0.0 httpool.com
+0.0.0.0 huntmad.com
+0.0.0.0 i-vengo.com
+0.0.0.0 i.skimresources.com
+0.0.0.0 iad.appboy.com
+0.0.0.0 iadsdk.apple.com
+0.0.0.0 infolinks.com
+0.0.0.0 ads.inmobi.com
+0.0.0.0 config.inmobi.com
+0.0.0.0 glance.inmobi.com
+0.0.0.0 inmobi.net
+0.0.0.0 inmobi.cn
+0.0.0.0 inmobicdn.net
+0.0.0.0 inmobisdk-a.akamaihd.net
+0.0.0.0 inner-active.com
+0.0.0.0 inner-active.mobi
+0.0.0.0 innovid.com
+0.0.0.0 intermarkets.net
+0.0.0.0 intowow.com
+0.0.0.0 investingchannel.com
+0.0.0.0 justad.mobi
+0.0.0.0 kiosked.com
+0.0.0.0 kochava.com
+0.0.0.0 komoona.com
+0.0.0.0 krutilka.net
+0.0.0.0 l0-secure.videohub.tv
+0.0.0.0 l3op.info
+0.0.0.0 lb.usemaxserver.de
+0.0.0.0 leadboltads.net
+0.0.0.0 leanplum.com
+0.0.0.0 mad.mobisky.pl
+0.0.0.0 madnet.ru
+0.0.0.0 manage.com
+0.0.0.0 mbn.com.ua
+0.0.0.0 medialand.ru
+0.0.0.0 meendocash.com
+0.0.0.0 metamx.com
+0.0.0.0 mgage.com
+0.0.0.0 mi.gdt.qq.com
+0.0.0.0 mixadvert.com
+0.0.0.0 moba8.net
+0.0.0.0 mobads.baidu.com
+0.0.0.0 mobclix.com
+0.0.0.0 mobfox.com
+0.0.0.0 mobiads.ru
+0.0.0.0 mobilecore.com
+0.0.0.0 mobiledl.adboe.com
+0.0.0.0 mofox.com
+0.0.0.0 mtburn.jp
+0.0.0.0 mtrcss.com
+0.0.0.0 mydas.mobi
+0.0.0.0 nanigans.com
+0.0.0.0 nativex.com
+0.0.0.0 nearbyad.com
+0.0.0.0 nend.net
+0.0.0.0 netseer.com
+0.0.0.0 netshelter.net
+0.0.0.0 networld.hk
+0.0.0.0 newsnet.in.ua
+0.0.0.0 nexac.com
+0.0.0.0 novostimira.biz
+0.0.0.0 numbers.md
+0.0.0.0 os.scmpacdn.com
+0.0.0.0 partnerearning.com
+0.0.0.0 perf-events.cloud.unity3d.com
+0.0.0.0 pflexads.com
+0.0.0.0 phluant.com
+0.0.0.0 playhaven.com
+0.0.0.0 pontiflex.com
+0.0.0.0 pub1.co
+0.0.0.0 pubnative.net
+0.0.0.0 questionmarket.com
+0.0.0.0 rotaban.ru
+0.0.0.0 saymedia.com
+0.0.0.0 scorecardresearch.com
+0.0.0.0 sdk.starbolt.io
+0.0.0.0 servebom.com
+0.0.0.0 sessionm.com
+0.0.0.0 shareasale.com
+0.0.0.0 sharethrough.com
+0.0.0.0 silvermob.com
+0.0.0.0 i.singular.net
+0.0.0.0 sdk-api-v1.singular.net
+0.0.0.0 skadnetwork.singular.net
+0.0.0.0 sitescout.com
+0.0.0.0 sonobi.com
+0.0.0.0 splash.appsgeyser.com
+0.0.0.0 sscefsol.com
+0.0.0.0 stat.kika-backend.com
+0.0.0.0 supersonicads-a.akamaihd.net
+0.0.0.0 supersonicads.com
+0.0.0.0 swelen.com
+0.0.0.0 switchadhub.com
+0.0.0.0 syndication.trafficreps.com
+0.0.0.0 tap-nexus.appspot.com
+0.0.0.0 tapad.com
+0.0.0.0 tapit.com
+0.0.0.0 tappx.com
+0.0.0.0 tapsense.com
+0.0.0.0 targetspot.com
+0.0.0.0 thetrafficstat.net
+0.0.0.0 tizerclik.com
+0.0.0.0 tm1.hoiplay.com
+0.0.0.0 tonefuse.com
+0.0.0.0 trackimpression.com
+0.0.0.0 tracking.applift.com
+0.0.0.0 trafmag.com
+0.0.0.0 traktum.com
+0.0.0.0 trc.taboola.com
+0.0.0.0 trk.glispa.com
+0.0.0.0 tubemogul.com
+0.0.0.0 turn.com
+0.0.0.0 u-ad.info
+0.0.0.0 ultraadserver.com
+0.0.0.0 umbel.com
+0.0.0.0 upsight.com
+0.0.0.0 usekahuna.com
+0.0.0.0 velti.com
+0.0.0.0 vserv.mobi
+0.0.0.0 vungle.com
+0.0.0.0 waiads.com
+0.0.0.0 wapstart.ru
+0.0.0.0 west.bidtellect.com
+0.0.0.0 widespace.com
+0.0.0.0 wordego.com
+0.0.0.0 presage.io
+0.0.0.0 ximad.com
+0.0.0.0 yandexadexchange.net
+0.0.0.0 yc-ads.s3.amazonaws.com
+0.0.0.0 yieldkit.com
+0.0.0.0 yieldmo.com
+0.0.0.0 yllix.com
+0.0.0.0 youmi.net
+0.0.0.0 zedo.com
+0.0.0.0 deloton.com
+0.0.0.0 oclasrv.com
+0.0.0.0 n152adserv.com
+0.0.0.0 smilered.com
+0.0.0.0 cloudads-a.akamaihd.net
+0.0.0.0 https-filtering-check.adtidy.org
+0.0.0.0 adimage.bwton.com
+0.0.0.0 adwangmail.com
+0.0.0.0 bid.buluken.com
+0.0.0.0 api.plyair.com
+0.0.0.0 gamaibids.com
+0.0.0.0 gamerplay67.space
+0.0.0.0 imprdom.com
+0.0.0.0 loganmedia.mobi
+0.0.0.0 lqm.io
+0.0.0.0 pn.ybp.yahoo.com
+0.0.0.0 staticcc.com
+0.0.0.0 adcenter-api.cashwalk.co
+0.0.0.0 ads.viber.com
+0.0.0.0 ads-d.viber.com
+0.0.0.0 adcs.rqmob.com
+0.0.0.0 preitem.wshareit.com
+0.0.0.0 api-a.op-mobile.opera.com
+0.0.0.0 promotion.polarisoffice.com
+0.0.0.0 newad.ifeng.com
+0.0.0.0 etl.tindersparks.com
+0.0.0.0 sensors.larkplayerapp.com
+0.0.0.0 log.kajicam.com
