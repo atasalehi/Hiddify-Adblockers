@@ -2,15 +2,6 @@ name: Sync Mobile Allowlist
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "config/sources/mobile-allowlist.yaml"
-      - "scripts/build_mobile_allowlist.py"
-      - "scripts/capture_upstream.py"
-      - "scripts/source_config.py"
-      - "scripts/output_publish.py"
-      - "requirements.txt"
-      - ".github/workflows/sync-mobile-allowlist.yml"
   push:
     paths:
       - "config/sources/mobile-allowlist.yaml"

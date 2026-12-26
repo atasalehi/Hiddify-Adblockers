@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import pathlib
+import re
 import sys
 import tempfile
 import urllib.error
@@ -18,14 +19,43 @@ SOURCES = read_sources(CONFIG)
 FINAL_TXT_OUT = ROOT / "rules/mobile-allowlist.txt"
 
 
+COSMETIC_DOMAIN_RE = re.compile(
+    r"~?(?:\*|(?:[a-z0-9_-]+\.)*[a-z0-9_-]+)\Z",
+    re.IGNORECASE,
+)
+
+
+def _is_abp_cosmetic_exception(line: str) -> bool:
+    """Accept ABP element-hiding exceptions, including domain-scoped exceptions."""
+    if "#@#" not in line:
+        return False
+    domains, selector = line.split("#@#", 1)
+    if not selector.strip():
+        return False
+    if not domains:
+        return True
+    return all(
+        domain and COSMETIC_DOMAIN_RE.fullmatch(domain)
+        for domain in domains.split(",")
+    )
+
+
 def validate_allowlist(content: str) -> int:
-    active = [
-        line.strip() for line in content.splitlines()
-        if line.strip() and not line.lstrip().startswith(("!", "#", "[", ";"))
-    ]
+    active = []
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("!", "[", ";")):
+            continue
+        # "#@#" is an ABP cosmetic exception, not a comment.
+        if line.startswith("#") and not line.startswith("#@#"):
+            continue
+        active.append(line)
     if not active:
         raise RuntimeError("Acceptable Ads source contains no active exception rules")
-    invalid = [line for line in active if not line.startswith("@@")]
+    invalid = [
+        line for line in active
+        if not (line.startswith("@@") or _is_abp_cosmetic_exception(line))
+    ]
     if invalid:
         raise RuntimeError(
             "Allowlist source contains active non-exception rules; refusing to mix "
