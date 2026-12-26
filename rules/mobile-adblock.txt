@@ -48671,7 +48671,6 @@ adguard.info,adguard.com,adguard.app##.hello_from_adguard_mobile
 ! https://forum.adguard.com/index.php?threads/23599/
 ! https://github.com/AdguardTeam/AdguardFilters/issues/5676
 !
-
 ! ===== Mobile Adblock upstream: youtube-ads-pihole =====
 ! Source: https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/refs/heads/master/youtubelist.txt
 11165441.fls.doubleclick.net
@@ -65094,7 +65093,6 @@ www.googletagservices.com
 www.omaze.com
 www.spotify-desktop.com
 z.moatads.com
-
 ! ===== Mobile Adblock upstream: spotify-opus-x =====
 ! Source: https://gist.githubusercontent.com/opus-x/3e673a9d5db2a214df05929a4eee6a57/raw
 ##################################################################################
@@ -65868,7 +65866,6 @@ block # media match
 
 # block zwizz army knife (anonymous)
 0.0.0.0 api.zwizzarmyknife.com
-
 ! ===== Mobile Adblock upstream: android-tracking =====
 ! Source: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt
 # Created with:
@@ -69776,13 +69773,14 @@ zhcn.admob.com
 zlink.app.spotify.com
 z.moatads.com
 
+
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: ISRqQwjUU92cK7EaT3KfEA
-! Version: 202612260321
+! Checksum: qJzErIEL55mkqKJeYLPh5g
+! Version: 202612260332
 ! Title: EasyList
-! Last modified: 26 Dec 2026 03:21 UTC
+! Last modified: 26 Dec 2026 03:32 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -97789,6 +97787,7 @@ browsershots.org#@#.advert_area
 ||ekhsvsp.com^
 ||ekibaxrmvurda.online^
 ||ekiisawyaretz.online^
+||ekisizwjcyuip.site^
 ||ekivqiqnzv.com^
 ||ekmas.com^
 ||eknnygiotrgnb.site^
@@ -128336,6 +128335,7 @@ browsershots.org#@#.advert_area
 ||vhnmfrkruzdqg.space^
 ||vhnuaatydmqeg.site^
 ||vhojdkvcadavb.space^
+||vhoqrutmerpru.website^
 ||vhova.com^
 ||vhpapegsyiea.com^
 ||vhrhkpvgygoegn.com^
@@ -155442,7 +155442,6 @@ gamcore.com##li.d-md-block > a[rel]
 @@://xhamster.$script,~third-party
 @@||milfzr.com^$generichide
 ! *** easylist:easylist_adult/adult_allowlist_popup.txt ***
-
 ! ===== Mobile Adblock upstream: abp-anti-circumvention =====
 ! Source: https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt
 ! #CV-4235
@@ -778400,7 +778399,6 @@ msm-wroclaw.pl#%#//scriptlet('ubo-noeval-if', '_0x')
 0.0.0.0 upoll.umengcloud.com
 0.0.0.0 utop.umengcloud.com
 0.0.0.0 analy.qq.com
-
 ! ===== Mobile Adblock upstream: ray-adguard-tracking =====
 ! Source: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt
 # AdguardTracking
@@ -778408,6 +778406,7 @@ msm-wroclaw.pl#%#//scriptlet('ubo-noeval-if', '_0x')
 # Converted from - https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_3_Spyware/filter.txt
 # Last converted - Fri, 25 Dec 2026 05:53:08 +0000
 #
+
 
 ! ===== Mobile Adblock upstream: ray-adguard-mobile-ads =====
 ! Source: https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt
@@ -779343,7 +779342,6 @@ msm-wroclaw.pl#%#//scriptlet('ubo-noeval-if', '_0x')
 0.0.0.0 etl.tindersparks.com
 0.0.0.0 sensors.larkplayerapp.com
 0.0.0.0 log.kajicam.com
-
 ! ===== Mobile Adblock upstream: xorro-mobile-ads =====
 ! Source: https://raw.githubusercontent.com/x-o-r-r-o/Pi-Hole-Block-Lists/master/mobile-ads.txt
 # Title: Mobile Ads
@@ -788209,7 +788207,6 @@ zucks.co.jp
 zucks.net
 zumobi.com
 zwaar.org
-
 ! ===== Mobile Adblock upstream: awavenue-ads-rule =====
 ! Source: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt
 !Title: AWAvenue Ads Rule
