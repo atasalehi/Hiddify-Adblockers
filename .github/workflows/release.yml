@@ -117,6 +117,34 @@ jobs:
           )
           PY
 
+      - name: Enforce source license review gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import pathlib
+
+          inventory = json.loads(
+              pathlib.Path("docs/license-review.json").read_text(encoding="utf-8")
+          )
+          sources = inventory.get("sources")
+          if not isinstance(sources, list) or not sources:
+              raise SystemExit("License inventory is missing or empty")
+          pending = [
+              item for item in sources
+              if item.get("review_status") != "verified"
+          ]
+          if pending:
+              print("Release blocked: source license review remains open.")
+              for item in pending:
+                  print(f"- {item.get('collection')}/{item.get('id')}: {item.get('notes', 'review required')}")
+              raise SystemExit(
+                  f"{len(pending)} of {len(sources)} sources still require license review."
+              )
+          print(f"All {len(sources)} upstream source licenses are marked verified.")
+          PY
+
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
