@@ -69776,11 +69776,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt
 [Adblock Plus 2.0]
-! Version: 202612261802
+! Version: 202612261809
 ! Title: EasyList
-! Last modified: 26 Dec 2026 18:02 UTC
+! Last modified: 26 Dec 2026 18:09 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 3f10e8181317e192cd3c6f401284038fdabd476c
+! Commit: beba500430a1338be4672aee23d50f34560a9177
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -112422,6 +112422,7 @@ browsershots.org#@#.advert_area
 ||namel.net^
 ||namesakehate.com^
 ||namkxsccdln.com^
+||namnhyokcoc.de^
 ||namol.xyz^
 ||namoxkofxrnyd.website^
 ||nan0cns.com^
@@ -114511,6 +114512,7 @@ browsershots.org#@#.advert_area
 ||oljgevlhefgwi.space^
 ||oljzzc14.xyz^
 ||olkmpeqata.in^
+||olknqoqgamfyp.space^
 ||olliespicula.qpon^
 ||ollksunixlltx.space^
 ||ollockporotic.cfd^
@@ -114718,6 +114720,7 @@ browsershots.org#@#.advert_area
 ||onxfqnzyfbmio.online^
 ||onxgaladrj.in^
 ||onxxvsjukorrb.online^
+||onymkasohqcvt.site^
 ||onyvelamen.click^
 ||ooadrhsqiofhv.space^
 ||oobzrkss.com^
@@ -155873,6 +155876,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||bahpartridge.com^
 ||bahpfftunder.com^
 ||balanceddesert.com^
+||balancedgalaxy.com^
 ||balancedpasta.info^
 ||balancedtrail.pro^
 ||bamboolake.me^
@@ -157016,6 +157020,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||tribegadzooks.com^
 ||trivialblowgun.com^
 ||tulipaspen.com^
+||tulipmaple.com^
 ||tulipstone.biz^
 ||tulipstone.info^
 ||tunahill.com^
