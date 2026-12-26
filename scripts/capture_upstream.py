@@ -677,14 +677,7 @@ def main():
     run_id=os.environ.get("GITHUB_RUN_ID","local")
     snapshot_dir=pathlib.Path(".upstream-snapshots")/f"{safe}-{run_id}"
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
-    local_overrides = {}
-    if builder.name == "build_mobile_adblock.py":
-        canonical_url = "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/easylist-upstream.txt"
-        canonical_file = pathlib.Path(__file__).resolve().parents[1] / "rules/easylist-upstream.txt"
-        if not canonical_file.is_file():
-            raise RuntimeError("Mobile Adblock requires the published canonical EasyList snapshot")
-        local_overrides[canonical_url] = canonical_file.read_bytes()
-    urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records,local_overrides)
+    urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records)
     validated = False
     try:
         sys.argv=[str(builder),*sys.argv[2:]]
