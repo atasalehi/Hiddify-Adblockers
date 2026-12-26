@@ -7,8 +7,8 @@ on:
       - ".github/workflows/audit-upstream-sources.yml"
       - "scripts/audit_upstream_sources.py"
       - "tests/test_upstream_audit.py"
-  # Sync workflows start in even UTC hours; run at :10 in odd hours.
-  # The job also waits for any queued/running mirror and output-publication jobs.
+  # Source mirrors start in even UTC hours; audit at :10 in odd UTC hours.
+  # The job waits for queued/running mirrors and generated-output publication.
   schedule:
     - cron: "10 1-23/2 * * *"
 
@@ -36,14 +36,14 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 70); do
-            active="\$(gh api "repos/\${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/build-all.yml" or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
-            if [[ "\$active" == "[]" ]]; then
+            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/build-all.yml" or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
+            if [[ "$active" == "[]" ]]; then
               echo "All mirror and output-publication workflows are idle."
               exit 0
             fi
-            echo "Attempt \$attempt/70: waiting for active mirror/publication workflows:"
-            echo "\$active"
-            if [[ "\$attempt" -lt 70 ]]; then sleep 30; fi
+            echo "Attempt $attempt/70: waiting for active mirror/publication workflows:"
+            echo "$active"
+            if [[ "$attempt" -lt 70 ]]; then sleep 30; fi
           done
           echo "Timed out waiting for mirror/publication workflows; refusing a potentially inconsistent audit."
           exit 1
