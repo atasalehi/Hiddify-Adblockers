@@ -18,7 +18,7 @@ This repository aggregates third-party filtering data. The files below identify 
 | `spotify-opus-x` | [Source](https://gist.githubusercontent.com/opus-x/3e673a9d5db2a214df05929a4eee6a57/raw) |
 | `android-tracking` | [Source](https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt) |
 | `spotify-x0uid` | [Source](https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt) |
-| `easylist` | [Source](https://easylist-downloads.adblockplus.org/easylist.txt) |
+| `easylist` | [Source](https://easylist.to/easylist/easylist.txt) |
 | `abp-exceptionrules` | [Source](https://easylist-downloads.adblockplus.org/exceptionrules.txt) |
 | `abp-anti-circumvention` | [Source](https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt) |
 | `ultimate-ad-filter` | [Source](https://filters.adavoid.org/ultimate-ad-filter.txt) |
