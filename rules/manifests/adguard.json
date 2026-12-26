@@ -160,8 +160,8 @@
     "outputs": [
       {
         "path": "rules/adguard.txt",
-        "bytes": 5393609,
-        "sha256": "46f9108b8fcf9bb44c60056b335da2c4d68a9e77bfb2a3bc0243bd47679ba6e3"
+        "bytes": 5393608,
+        "sha256": "56a17314d9c21a17671b2b748f6507631cf19001a712dcb7bc8c6bd64211eafc"
       },
       {
         "path": "rules/adguard.srs",
