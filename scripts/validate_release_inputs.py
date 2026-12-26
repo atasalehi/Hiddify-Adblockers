@@ -143,6 +143,7 @@ def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
         raise RuntimeError("docs/license-review.json has no sources")
 
     seen: set[tuple[str, str]] = set()
+    license_items: dict[tuple[str, str], dict[str, Any]] = {}
     pending: list[dict[str, Any]] = []
     verified = 0
     for item in sources:
@@ -156,6 +157,7 @@ def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
         if key in seen:
             raise RuntimeError(f"Duplicate license record: {collection}/{source_id}")
         seen.add(key)
+        license_items[key] = item
         if not isinstance(item.get("url"), str) or not item["url"].startswith(("https://", "http://")):
             raise RuntimeError(f"Missing upstream URL for {collection}/{source_id}")
         if item.get("review_status") == "verified":
@@ -187,6 +189,8 @@ def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
         "ublockorigin.json": "ublockorigin",
     }
     expected_keys: set[tuple[str, str]] = set()
+    expected_urls: dict[tuple[str, str], str] = {}
+    expected_repositories: dict[tuple[str, str], str] = {}
     manifest_dir = pathlib.Path(root) / "rules/manifests"
     manifest_paths = sorted(manifest_dir.glob("*.json"))
     if {path.name for path in manifest_paths} != set(manifest_collection_by_name):
@@ -199,19 +203,44 @@ def validate_source_licenses(root: pathlib.Path) -> dict[str, int]:
         if not isinstance(upstream_sources, list) or not upstream_sources:
             raise RuntimeError(f"Manifest has no upstream source IDs: {manifest_path.name}")
         if collection == "ublockorigin":
-            expected_keys.add((collection, "uassets-filters-recursive"))
+            key = (collection, "uassets-filters-recursive")
+            repository = upstream.get("git_repository")
+            if not isinstance(repository, str) or "/" not in repository:
+                raise RuntimeError("uBlock Origin manifest lacks a valid git_repository")
+            expected_keys.add(key)
+            expected_repositories[key] = repository
             continue
         for source in upstream_sources:
             source_id = source.get("id") if isinstance(source, dict) else None
+            source_url = source.get("url") if isinstance(source, dict) else None
             if not isinstance(source_id, str) or not source_id:
                 raise RuntimeError(f"Invalid upstream source ID in {manifest_path.name}")
-            expected_keys.add((collection, source_id))
+            if not isinstance(source_url, str) or not source_url.startswith(("https://", "http://")):
+                raise RuntimeError(f"Invalid upstream URL for {collection}/{source_id}")
+            key = (collection, source_id)
+            expected_keys.add(key)
+            expected_urls[key] = source_url
     if seen != expected_keys:
         missing = sorted(expected_keys - seen)
         extra = sorted(seen - expected_keys)
         raise RuntimeError(
             f"License inventory/source manifest mismatch; missing={missing}, extra={extra}"
         )
+
+    for key, expected_url in expected_urls.items():
+        actual_url = license_items[key]["url"]
+        if actual_url != expected_url:
+            raise RuntimeError(
+                f"License inventory URL differs from source manifest for {key[0]}/{key[1]}: "
+                f"inventory={actual_url}, manifest={expected_url}"
+            )
+    for key, expected_repository in expected_repositories.items():
+        item = license_items[key]
+        if item.get("upstream") != expected_repository:
+            raise RuntimeError(
+                f"License inventory repository differs from uBlock manifest: "
+                f"inventory={item.get('upstream')}, manifest={expected_repository}"
+            )
 
     if pending:
         examples = ", ".join(

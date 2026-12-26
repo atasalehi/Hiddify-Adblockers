@@ -69,7 +69,13 @@ class ReleaseInputValidationTests(unittest.TestCase):
         for index, (filename, _collection, source_ids) in enumerate(manifest_specs):
             (manifests_dir / filename).write_text(
                 json.dumps({
-                    "upstream": {"sources": [{"id": source_id} for source_id in source_ids]},
+                    "upstream": {
+                        "sources": [
+                            {"id": source_id, "url": "https://example.com/list.txt"}
+                            for source_id in source_ids
+                        ],
+                        **({"git_repository": "uBlockOrigin/uAssets"} if _collection == "ublockorigin" else {}),
+                    },
                     "validation": {"outputs": outputs_by_manifest[index]},
                 }),
                 encoding="utf-8",
@@ -86,6 +92,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
             "id": source_id,
             "collection": collection,
             "url": "https://example.com/list.txt",
+            "upstream": "uBlockOrigin/uAssets" if collection == "ublockorigin" else "fixture",
             "review_status": "verified",
             "spdx": "MIT",
             "license_url": "https://example.com/LICENSE",
@@ -121,6 +128,24 @@ class ReleaseInputValidationTests(unittest.TestCase):
         self.assertEqual(summary["srs_artifacts"], 8)
         self.assertEqual(summary["manifests"], 9)
         self.assertEqual(summary["checked_hashes"], 15)
+
+
+    def test_source_url_must_match_upstream_manifest(self):
+        path = self.root / "docs/license-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["sources"][0]["url"] = "https://example.com/old-source.txt"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "URL differs from source manifest"):
+            validate_source_licenses(self.root)
+
+    def test_ublock_repository_must_match_upstream_manifest(self):
+        path = self.root / "docs/license-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        row = next(item for item in data["sources"] if item["collection"] == "ublockorigin")
+        row["upstream"] = "someone/else"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "repository differs from uBlock manifest"):
+            validate_source_licenses(self.root)
 
     def test_valid_license_inventory_passes(self):
         summary = validate_source_licenses(self.root)
