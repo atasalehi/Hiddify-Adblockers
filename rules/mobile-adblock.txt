@@ -156707,8 +156707,10 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||naturaltoast.com^
 ||nearinasmuch.com^
 ||nearlyfooeyminus.com^
+||neatbasket.info^
 ||neatbread.com^
 ||neatcosmos.com^
+||neatjacket.com^
 ||neatpiano.com^
 ||neatpine.com^
 ||neatwheel.com^
