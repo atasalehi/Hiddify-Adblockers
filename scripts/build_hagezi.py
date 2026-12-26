@@ -94,7 +94,7 @@ def main() -> None:
         f"! Generated at: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
         f"{merged}",
         encoding="utf-8",
-        newline="\n",
+        newline="",
     )
 
     # Use the official converter; preserve the previous SRS if it recognizes
