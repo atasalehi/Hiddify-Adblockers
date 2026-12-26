@@ -8,6 +8,8 @@ on:
       - "scripts/build_ublockorigin.py"
       - "scripts/capture_upstream.py"
       - "scripts/source_config.py"
+      - "scripts/domain_utils.py"
+      - "scripts/push_services.py"
       - "requirements.txt"
       - "scripts/output_publish.py"
       - ".github/workflows/sync-ublockorigin.yml"
