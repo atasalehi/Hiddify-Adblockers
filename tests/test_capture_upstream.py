@@ -33,6 +33,39 @@ class CaptureUpstreamTests(unittest.TestCase):
             self.assertEqual(result["source_count"], 1)
             self.assertNotIn("excluded_push_entries", result)
 
+    def test_easylist_audit_requires_exact_shared_raw_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            (root / "rules").mkdir(parents=True)
+            snapshot.mkdir()
+            content = "||ads.example.com^\\n"
+            (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
+            (root / "rules/easylist-upstream.txt").write_text(content, encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
+            (root / "rules/easylist.txt").write_text("header\\n" + content, encoding="utf-8", newline="")
+            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+                result = capture_upstream.audit_txt_parity(
+                    "build_easylist.py", snapshot, [{"file": "001.txt"}], root=root
+                )
+            self.assertEqual(result["status"], "exact")
+
+    def test_easylist_audit_rejects_different_shared_raw_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            (root / "rules").mkdir(parents=True)
+            snapshot.mkdir()
+            (snapshot / "001.txt").write_text("||ads.example.com^\\n", encoding="utf-8", newline="")
+            (root / "rules/easylist-upstream.txt").write_text("||other.example.com^\\n", encoding="utf-8", newline="")
+            (root / "rules/easylist.txt").write_text("header\\n", encoding="utf-8", newline="")
+            module = SimpleNamespace(preserve_source_for_txt=lambda value: ("header\\n" + value, 0))
+            with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+                with self.assertRaises(RuntimeError):
+                    capture_upstream.audit_txt_parity(
+                        "build_easylist.py", snapshot, [{"file": "001.txt"}], root=root
+                    )
+
     def test_archives_exact_response_and_returns_same_bytes(self):
         class FakeResponse:
             status=200; headers={"Content-Type":"text/plain"}
