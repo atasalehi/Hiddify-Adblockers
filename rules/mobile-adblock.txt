@@ -69779,10 +69779,10 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist-downloads.adblockplus.org/easylist.txt
 [Adblock Plus 2.0]
-! Checksum: C05gIgT4tz/i5o3sCw8LVA
-! Version: 202612260052
+! Checksum: pOI/C4U2vqsAk+C7QnU9fg
+! Version: 202612260102
 ! Title: EasyList
-! Last modified: 26 Dec 2026 00:52 UTC
+! Last modified: 26 Dec 2026 01:02 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -118081,6 +118081,7 @@ browsershots.org#@#.advert_area
 ||qcnljeukwbfdu.online^
 ||qcobvdvhldboz.online^
 ||qcpdhcjt.com^
+||qcplcswcfawqm.online^
 ||qcqntwlipjjjy.site^
 ||qcsjqchatmwpj.space^
 ||qcsvxobneexyu.site^
@@ -128250,6 +128251,7 @@ browsershots.org#@#.advert_area
 ||vgexzbbuusqxf.space^
 ||vgfarjwduljqm.com^
 ||vgfyzxruvnjfr.site^
+||vggrareubvzog.space^
 ||vghxvngafvxtf.space^
 ||vgilpmasmlcc.com^
 ||vgj4rlp9kbqw42.cfd^
@@ -159404,7 +159406,7 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612260052
+! Version: 202612260102
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
