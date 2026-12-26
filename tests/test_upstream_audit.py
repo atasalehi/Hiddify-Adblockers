@@ -21,7 +21,7 @@ class UBlockInventoryAuditTests(unittest.TestCase):
             data = b"source snapshot\\n"
             artifact.write_bytes(data)
             item = {
-                "manifest": "all.json",
+                "manifest": "easylist.json",
                 "source_id": "easylist",
                 "kind": "repository_artifact",
                 "path": "rules/easylist.txt",

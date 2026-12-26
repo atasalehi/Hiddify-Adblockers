@@ -31,15 +31,6 @@ The official OISD Big AdGuard list is passed through sing-box's official AdGuard
 
 No TXT output is published for OISD. The upstream URL is `https://big.oisd.nl`; the official converter handles the AdGuard filter syntax it supports. GitHub Actions checks the upstream every two hours and also supports manual runs through **Actions → Sync OISD Big → Run workflow**.
 
-## All project aggregate
-
-Two additional generated outputs combine the project's DNS/blocking sources:
-
-- `rules/all.txt` — source-attributed collection of the six published DNS/blocking TXT collections, plus the raw upstream GoodbyeAds hosts list and OISD Big AdGuard list.
-- `rules/all.srs` — one sing-box binary rule-set built by the official AdGuard converter from DNS-convertible blocking candidates across those sources. Exception rules and cosmetic/browser-only syntax are excluded from the SRS input.
-
-The Mobile ABP Auxiliary subscription is deliberately excluded because it contains browser-level exception and filter syntax and is not a DNS blocklist. The aggregate builder reads the latest committed source TXT outputs and fetches GoodbyeAds and OISD directly; its manifest records SHA-256 hashes for every input and output. GitHub Actions rebuilds the aggregate after successful completion of any source-sync workflow and also runs on a two-hour schedule. A manual run is available through **Actions → Build All Aggregate → Run workflow**. The aggregate is a union, not a byte-for-byte mirror of any single upstream list; each source section remains attributed.
-
 ## EasyList
 
 The official EasyList Adblock Plus subscription is preserved in TXT, while its safe host-wide blocking subset is compiled into one binary output:

@@ -1,14 +1,14 @@
 name: Audit live upstream sources
-# Audit refreshed ABP exceptionrules and latest aggregate on main (2026-12-27 02:00).
+# Audit refreshed ABP exceptionrules and latest source manifests on main (2026-12-27 02:00).
 # Final live-source audit after refreshing EasyList, ABP exceptions and OISD (2026-12-27 00:50).
-# Verify latest main after shared EasyList snapshot and aggregate parity rebuild (2026-12-27 00:30).
-# Verify the refreshed main-branch manifests after the aggregate rebuild (2026-12-27).
+# Verify latest main after shared EasyList snapshot validation (2026-12-27 00:30).
+# Verify the refreshed main-branch manifests after source mirror publication (2026-12-27).
 # Post-refresh live audit after EasyList, Mobile Adblock and ABP auxiliary sync.
 # Final live upstream audit after canonical EasyList parity validation.
 # Final parity audit after standalone and embedded EasyList were refreshed to one snapshot.
 # Post-refresh verification after the AdGuard mirror update.
 # Full repository audit: wait for mirror publication, then verify live upstream hashes.
-# Final parity audit after all refreshed mirrors and aggregate publication (2026-12-26).
+# Final parity audit after all refreshed mirrors (2026-12-26).
 # Final post-aggregate parity audit (2026-12-26 18:00 UTC).
 on:
   workflow_dispatch:
@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 70); do
-            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/build-all.yml" or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
+            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
             if [[ "$active" == "[]" ]]; then
               echo "All mirror and output-publication workflows are idle."
               exit 0
