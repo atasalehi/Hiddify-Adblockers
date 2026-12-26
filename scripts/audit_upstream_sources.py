@@ -27,8 +27,12 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def download(url: str) -> tuple[str, int, str]:
+    # Match the builders' cache-busting behavior so a stale CDN edge response
+    # is not mistaken for the current upstream revision.
+    separator = "&" if "?" in url else "?"
+    request_url = f"{url}{separator}_sync={int(time.time())}"
     request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
+        request_url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
     )
     last_error = None
     for attempt in range(1, 4):
