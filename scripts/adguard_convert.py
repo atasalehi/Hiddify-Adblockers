@@ -11,12 +11,12 @@ import sys
 PARSED_RULES_RE = re.compile(r"parsed rules:\s*(\d+)\s*/\s*(\d+)", re.IGNORECASE)
 
 
-def convert_adguard(source: pathlib.Path, output: pathlib.Path) -> int | None:
-    """Convert AdGuard input to SRS; return parsed count when the CLI reports it.
+def convert_adguard(source: pathlib.Path, output: pathlib.Path) -> int:
+    """Convert AdGuard input to SRS and require an explicit parsed-rule count.
 
-    A reported zero means the source contained no rules understood by the
-    converter. Callers with a TXT companion may publish TXT while retaining
-    their previous SRS; SRS-only callers should fail safely.
+    Missing converter telemetry is a validation failure, not evidence that a
+    non-empty binary contains valid rules. The staged output is removed so no
+    caller can accidentally publish an unverified SRS.
     """
     output = pathlib.Path(output)
     output.unlink(missing_ok=True)
@@ -36,7 +36,13 @@ def convert_adguard(source: pathlib.Path, output: pathlib.Path) -> int | None:
         print(result.stderr, end="", file=sys.stderr)
 
     match = PARSED_RULES_RE.search(result.stdout + "\n" + result.stderr)
-    parsed_count = int(match.group(1)) if match else None
+    if match is None:
+        output.unlink(missing_ok=True)
+        raise RuntimeError(
+            "sing-box AdGuard converter did not report its parsed-rule count; "
+            "refusing to publish an unverified SRS."
+        )
+    parsed_count = int(match.group(1))
     if parsed_count == 0:
         output.unlink(missing_ok=True)
         return 0
