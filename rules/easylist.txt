@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612261518
+! Version: 202612261526
 ! Title: EasyList
-! Last modified: 26 Dec 2026 15:18 UTC
+! Last modified: 26 Dec 2026 15:26 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 132ed9cd2430e1a219abaf74f5538bd1ba90072b
+! Commit: 49eaeef768cbedc21fa95629ecb43013a28c5e11
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -16359,6 +16359,7 @@ browsershots.org#@#.advert_area
 ||6nzhw9kn5948ztnx2nlju.cfd^
 ||6oozp2z9keti3yoxpw1.cfd^
 ||6opo.com^
+||6ovmh8t2ll7m9bk.rest^
 ||6ped2nd3yp.com^
 ||6qymnpzi.xyz^
 ||6rt8rx5jkthofxb.cfd^
@@ -16451,6 +16452,7 @@ browsershots.org#@#.advert_area
 ||7d6e366acd.com^
 ||7d7eab9082.com^
 ||7de1da816b.com^
+||7e5f5c9pi5y7jo74hz158lil5m.cfd^
 ||7eit28evocng5gjuu.rest^
 ||7f777a77a6.com^
 ||7f853d11fc.com^
@@ -36297,6 +36299,7 @@ browsershots.org#@#.advert_area
 ||jbchzbhwbtvvt.site^
 ||jbcihoawsbpmq.site^
 ||jbcotssmdjetb.site^
+||jbdknfrwhynnl.website^
 ||jbdtnnoeozuek.website^
 ||jbheaolymgnkr.website^
 ||jbkdjuxuymejr.site^
@@ -38240,6 +38243,7 @@ browsershots.org#@#.advert_area
 ||knsveecsvcxxl.online^
 ||kntlfthwgqsbqv.com^
 ||kntuknifvkfmw.space^
+||knubletbabbievimen.cyou^
 ||knucklemonthsedifice.com^
 ||knucqgzjrzyxs.online^
 ||knueqofkktzpk.site^
@@ -63786,6 +63790,7 @@ browsershots.org#@#.advert_area
 ||zmiqtnsxzbthu.online^
 ||zmjlrxckuqcpe.online^
 ||zmjyyrdtjgmlq.online^
+||zmkxrwxeykfgb.website^
 ||zmljotlmpycwm.online^
 ||zmlyltflfjpdn.site^
 ||zmmidkfvtocsp.website^
