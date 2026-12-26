@@ -68,6 +68,13 @@ def validate_artifacts_and_manifests(root: pathlib.Path) -> dict[str, int]:
         fmt = item.get("format")
         if fmt not in format_counts:
             raise RuntimeError(f"Unsupported artifact format for {raw_path}: {fmt}")
+        expected_suffix = {"txt": ".txt", "srs": ".srs"}[fmt]
+        actual_suffix = pathlib.PurePosixPath(raw_path).suffix.lower() if isinstance(raw_path, str) else ""
+        if actual_suffix != expected_suffix:
+            raise RuntimeError(
+                f"Artifact path/format mismatch for {raw_path}: "
+                f"format {fmt!r} requires the {expected_suffix} extension"
+            )
         if raw_path in artifact_paths:
             raise RuntimeError(f"Duplicate indexed artifact path: {raw_path}")
         artifact_paths.add(raw_path)
