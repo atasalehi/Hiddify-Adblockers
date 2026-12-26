@@ -146,6 +146,11 @@ def main() -> None:
     domains, ignored = parse_domains(content)
     push_excluded = {domain for domain in domains if blocks_push_service_domain(domain)}
     domains = [domain for domain in domains if domain not in push_excluded]
+    if not domains:
+        raise RuntimeError(
+            "No DNS-convertible EasyList rules remain after the configured push exclusions; "
+            "refusing to publish TXT while retaining a stale SRS."
+        )
     SRS_OUT.parent.mkdir(parents=True, exist_ok=True)
     txt_content, removed_push_rules = preserve_source_for_txt(content)
     TXT_OUT.write_text(txt_content, encoding="utf-8")

@@ -109,13 +109,16 @@ def main() -> None:
     # Use the official converter; preserve the previous SRS if it recognizes
     # no rules in a future upstream revision, while still publishing source TXT.
     parsed_count = convert_adguard(TXT_OUT, SRS_OUT)
-    outputs = {TXT_OUT: FINAL_TXT_OUT}
     if parsed_count == 0:
-        print("WARNING: the HaGeZi converter found no supported rules; preserving the previous SRS.")
-    else:
-        outputs[SRS_OUT] = FINAL_SRS_OUT
+        raise RuntimeError(
+            "The HaGeZi converter found zero supported rules; refusing to publish TXT "
+            "while retaining a stale SRS."
+        )
 
-    publish_outputs(outputs, minimum_size=1)
+    publish_outputs(
+        {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT},
+        minimum_size=1,
+    )
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes); "
         f"converter parsed-rule count: {parsed_count}; {total_lines} source entries fetched."

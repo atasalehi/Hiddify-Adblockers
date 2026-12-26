@@ -212,6 +212,11 @@ def main() -> None:
         )
 
     domains = sorted(all_domains)
+    if not domains:
+        raise RuntimeError(
+            "No DNS-convertible Mobile Adblock rules remain after source-scoped push exclusions; "
+            "refusing to publish TXT while retaining a stale SRS."
+        )
 
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
     TXT_OUT.write_text(

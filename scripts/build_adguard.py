@@ -152,12 +152,15 @@ def main() -> None:
     # exact ||domain^ rules. This preserves additional AdGuard rule types that
     # the converter can represent in its native binary Rule Set format.
     parsed_count = convert_adguard(TXT_OUT, SRS_OUT)
-    outputs = {TXT_OUT: FINAL_TXT_OUT}
     if parsed_count == 0:
-        print("WARNING: the AdGuard converter found no supported rules; publishing TXT and preserving the previous SRS.")
-    else:
-        outputs[SRS_OUT] = FINAL_SRS_OUT
-    publish_outputs(outputs, minimum_size=1)
+        raise RuntimeError(
+            "The AdGuard converter found zero supported rules; refusing to publish TXT "
+            "while retaining a stale SRS."
+        )
+    publish_outputs(
+        {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT},
+        minimum_size=1,
+    )
     print(
         f"Built {FINAL_TXT_OUT.relative_to(ROOT)} ({FINAL_TXT_OUT.stat().st_size} bytes) with "
         f"{unique_rules} source rule lines (duplicates retained); converter parsed-rule count: {parsed_count}; "

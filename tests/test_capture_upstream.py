@@ -63,7 +63,86 @@ class CaptureUpstreamTests(unittest.TestCase):
             }
             capture_upstream.verify_snapshot_records(root, [record], 1)
 
+    def test_rejects_unexpected_extra_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            data = b"source rules\\n"
+            (root / "001.bin").write_bytes(data)
+            record = {
+                "http_status": 200, "file": "001.bin", "bytes": len(data),
+                "sha256": __import__("hashlib").sha256(data).hexdigest(),
+            }
+            with self.assertRaises(RuntimeError):
+                capture_upstream.verify_snapshot_records(root, [record], 0)
 
+    def test_adguard_srs_audit_checks_exact_rebuilt_binary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            rules = root / "rules"
+            snapshot.mkdir()
+            rules.mkdir()
+            (rules / "adguard.txt").write_text("upstream rules\\n", encoding="utf-8")
+            (rules / "adguard.srs").write_bytes(b"same-binary")
+
+            def fake_converter(source, output):
+                self.assertEqual(source.read_text(encoding="utf-8"), "upstream rules\\n")
+                output.write_bytes(b"same-binary")
+                return 12
+
+            report = capture_upstream.audit_converter_srs_parity(
+                "build_adguard.py", snapshot, [], root=root, converter=fake_converter
+            )
+            self.assertEqual(report["status"], "exact_reproducible_binary")
+            self.assertEqual(report["parsed_rule_count"], 12)
+
+    def test_adguard_srs_audit_rejects_binary_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            rules = root / "rules"
+            snapshot.mkdir()
+            rules.mkdir()
+            (rules / "adguard.txt").write_text("upstream rules\\n", encoding="utf-8")
+            (rules / "adguard.srs").write_bytes(b"old-binary")
+
+            def fake_converter(source, output):
+                output.write_bytes(b"new-binary")
+                return 12
+
+            with self.assertRaises(RuntimeError):
+                capture_upstream.audit_converter_srs_parity(
+                    "build_adguard.py", snapshot, [], root=root, converter=fake_converter
+                )
+
+    def test_oisd_srs_audit_rebuilds_from_exact_captured_response(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "snapshot"
+            rules = root / "rules"
+            snapshot.mkdir()
+            rules.mkdir()
+            source_bytes = b"||ads.example.com^\\n"
+            source_file = snapshot / "001-source.bin"
+            source_file.write_bytes(source_bytes)
+            record = {
+                "file": source_file.name,
+                "bytes": len(source_bytes),
+                "sha256": __import__("hashlib").sha256(source_bytes).hexdigest(),
+                "http_status": 200,
+            }
+            (rules / "oisd-big.srs").write_bytes(b"oisd-binary")
+
+            def fake_converter(source, output):
+                self.assertEqual(source.read_text(encoding="utf-8"), "||ads.example.com^\\n")
+                output.write_bytes(b"oisd-binary")
+                return 99
+
+            report = capture_upstream.audit_converter_srs_parity(
+                "build_oisd_big.py", snapshot, [record], root=root, converter=fake_converter
+            )
+            self.assertEqual(report["status"], "exact_reproducible_binary")
+            self.assertEqual(report["parsed_rule_count"], 99)
 
     def test_exact_txt_audit_accepts_matching_source_reconstruction(self):
         capture_upstream._require_exact_text("source\\n", "source\\n", "fixture")

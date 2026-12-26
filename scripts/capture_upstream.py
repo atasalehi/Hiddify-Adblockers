@@ -42,8 +42,10 @@ def make_capture_urlopen(original_urlopen, snapshot_dir: pathlib.Path, records: 
     return capture
 
 def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], expected_count: int) -> None:
-    if len(records) < expected_count:
-        raise RuntimeError(f"Captured {len(records)} HTTP source responses; expected at least {expected_count}")
+    if len(records) != expected_count:
+        raise RuntimeError(
+            f"Captured {len(records)} HTTP source responses; expected exactly {expected_count}"
+        )
     for record in records:
         if record.get("http_status") != 200:
             raise RuntimeError("A captured upstream response was not HTTP 200")
@@ -243,9 +245,96 @@ def _decompiled_domain_values(value) -> set[str]:
     return found
 
 
+def audit_converter_srs_parity(
+    builder_name: str,
+    snapshot_dir: pathlib.Path,
+    records: list[dict],
+    *,
+    root: pathlib.Path | None = None,
+    converter=None,
+) -> dict:
+    """Rebuild AdGuard-format SRS from the exact validated source input.
+
+    These three outputs use sing-box's AdGuardDomain binary format, which the
+    JSON decompiler cannot export. Recompiling the exact input and comparing
+    the complete binary SHA-256 gives an end-to-end content parity check.
+    """
+    root = pathlib.Path(root) if root is not None else pathlib.Path(__file__).resolve().parents[1]
+    source_txt_paths = {
+        "build_adguard.py": "rules/adguard.txt",
+        "build_hagezi.py": "rules/hagezi.txt",
+    }
+    srs_paths = {
+        "build_adguard.py": "rules/adguard.srs",
+        "build_hagezi.py": "rules/hagezi.srs",
+        "build_oisd_big.py": "rules/oisd-big.srs",
+    }
+    if builder_name not in srs_paths:
+        raise ValueError(f"No AdGuard converter SRS audit configured for {builder_name}")
+
+    if converter is None:
+        scripts_dir = pathlib.Path(__file__).resolve().parents[1] / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        from adguard_convert import convert_adguard
+        converter = convert_adguard
+
+    current_srs = root / srs_paths[builder_name]
+    if not current_srs.is_file() or current_srs.stat().st_size == 0:
+        raise RuntimeError(f"{builder_name}: generated SRS is missing or empty")
+
+    with tempfile.TemporaryDirectory(prefix="converter-srs-audit-", dir=snapshot_dir) as temp:
+        temp_dir = pathlib.Path(temp)
+        rebuilt_srs = temp_dir / "recompiled.srs"
+        if builder_name in source_txt_paths:
+            source_file = root / source_txt_paths[builder_name]
+            if not source_file.is_file() or source_file.stat().st_size == 0:
+                raise RuntimeError(f"{builder_name}: validated TXT input is missing or empty")
+        else:
+            if len(records) != 1:
+                raise RuntimeError(
+                    f"{builder_name}: expected exactly one captured upstream response, got {len(records)}"
+                )
+            source_file = temp_dir / "oisd-big.txt"
+            try:
+                source_text = (snapshot_dir / records[0]["file"]).read_bytes().decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                raise RuntimeError("OISD snapshot is not valid UTF-8 text") from exc
+            source_file.write_text(source_text, encoding="utf-8")
+
+        parsed_count = converter(source_file, rebuilt_srs)
+        if parsed_count == 0:
+            raise RuntimeError(f"{builder_name}: converter found zero supported rules during SRS audit")
+        if not rebuilt_srs.is_file() or rebuilt_srs.stat().st_size == 0:
+            raise RuntimeError(f"{builder_name}: converter audit did not produce a non-empty SRS")
+
+        expected_bytes = rebuilt_srs.read_bytes()
+        actual_bytes = current_srs.read_bytes()
+        expected_hash = hashlib.sha256(expected_bytes).hexdigest()
+        actual_hash = hashlib.sha256(actual_bytes).hexdigest()
+        if expected_hash != actual_hash:
+            raise RuntimeError(
+                f"{builder_name}: SRS binary differs from a fresh conversion of the exact input; "
+                f"expected_sha256={expected_hash}, actual_sha256={actual_hash}"
+            )
+
+    return {
+        "status": "exact_reproducible_binary",
+        "parsed_rule_count": parsed_count,
+        "bytes": len(actual_bytes),
+        "sha256": actual_hash,
+    }
+
+
 def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
                             records: list[dict], git_file_count: int) -> dict:
     root = pathlib.Path(__file__).resolve().parents[1]
+    converter_builders = {
+        "build_adguard.py", "build_hagezi.py", "build_oisd_big.py"
+    }
+    if builder_name in converter_builders:
+        return audit_converter_srs_parity(builder_name, snapshot_dir, records, root=root)
+
     srs_paths = {
         "build_goodbyeads.py": "rules/goodbyeads.srs",
         "build_easylist.py": "rules/easylist.srs",
