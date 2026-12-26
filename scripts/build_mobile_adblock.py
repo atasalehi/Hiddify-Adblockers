@@ -48,7 +48,7 @@ PUSH_SERVICE_SUFFIXES = {
     "notify.sec.miui.com",
 }
 PUSH_FILTERED_SOURCE_IDS = {"xorro-mobile-ads", "awavenue-ads-rule"}
-ABP_NETWORK_RULE = re.compile(r"^\\|\\|([a-z0-9.-]+)\\^", re.IGNORECASE)
+ABP_NETWORK_RULE = re.compile(r"^\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
 
 def blocks_push_service_domain(domain: str) -> bool:
     domain = domain.lower().rstrip(".")
@@ -59,7 +59,7 @@ def blocks_push_service_domain(domain: str) -> bool:
 
 def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
     if source_id not in PUSH_FILTERED_SOURCE_IDS:
-        return content.replace("\\r\\n", "\\n").replace("\\r", "\\n").rstrip() + "\\n", 0
+        return content.replace("\r\n", "\n").replace("\r", "\n").rstrip() + "\n", 0
     kept = []
     removed = 0
     for raw in content.splitlines():
@@ -83,7 +83,7 @@ def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
             removed += 1
             continue
         kept.append(raw)
-    return "\\n".join(kept).rstrip() + "\\n", removed
+    return "\n".join(kept).rstrip() + "\n", removed
 
 def parse_source(content: str, source_id: str) -> tuple[set[str], int]:
     domains, ignored = parse(content)
