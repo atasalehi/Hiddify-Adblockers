@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build combined uBlock Origin uAssets TXT and domain-only sing-box SRS."""
+"""Build recursive uBlock Origin uAssets TXT and domain-only sing-box SRS."""
 from __future__ import annotations
 
 import hashlib
