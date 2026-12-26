@@ -222615,11 +222615,11 @@ ad.broadstreetads.com
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612261735
+! Version: 202612261740
 ! Title: EasyList
-! Last modified: 26 Dec 2026 17:35 UTC
+! Last modified: 26 Dec 2026 17:40 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 3cb488f8c3158232cbf654e67b33e47e48d80a47
+! Commit: a6a71012832582c6527503812c95aad636aa0d89
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -251168,6 +251168,7 @@ browsershots.org#@#.advert_area
 ||epicclicks.net^
 ||epicgameshubham.com^
 ||epiciergrogger.cyou^
+||epicismvauntielid.cyou^
 ||epidemicfaithlesscoats.com^
 ||epidemicoversleeppoet.com^
 ||epidermclearflamens.qpon^
@@ -252034,6 +252035,7 @@ browsershots.org#@#.advert_area
 ||farlquire.qpon^
 ||farmoutuvulas.qpon^
 ||faroffdilling.com^
+||faroukwhute.cfd^
 ||farrierbookdom.com^
 ||farriercategoryidentifier.com^
 ||farsegoalie.cyou^
@@ -261537,6 +261539,7 @@ browsershots.org#@#.advert_area
 ||laougkiqafigu.online^
 ||laovdcnyfhkxr.space^
 ||lapiesniffers.rest^
+||lapinrhyme.cyou^
 ||lapismizzle.cyou^
 ||lapithinswept.cfd^
 ||lappetsjun.rest^
@@ -308540,7 +308543,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Generated automatically. Do not edit manually.
 ! Upstream sources: 6
 ! Non-comment source entries before conversion: 622026
-! Generated at: 2026-12-26T16:44:14.657560+00:00
+! Generated at: 2026-12-26T17:47:05.946229+00:00
 ! ===== HaGeZi upstream: pro-plus =====
 ! Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 [Adblock Plus]
