@@ -105,8 +105,11 @@ def _load_builder_module(builder_name: str):
     return module
 
 
-def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: list[dict]) -> dict:
-    root = pathlib.Path(__file__).resolve().parents[1]
+def audit_txt_parity(
+    builder_name: str, snapshot_dir: pathlib.Path, records: list[dict],
+    root: pathlib.Path | None = None,
+) -> dict:
+    root = pathlib.Path(root) if root is not None else pathlib.Path(__file__).resolve().parents[1]
     txt_paths = {
         "build_adguard.py": "rules/adguard.txt",
         "build_easylist.py": "rules/easylist.txt",
