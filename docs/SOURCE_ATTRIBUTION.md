@@ -1,8 +1,7 @@
-# Upstream source attribution and license review
+# Upstream source attribution
 
 This repository aggregates third-party filtering data. The files below identify each configured upstream source and preserve its URL for attribution and reproducibility.
 
-**License status:** a source-by-source evidence snapshot is maintained in [`license-review.json`](license-review.json). It records the upstream URL, declared SPDX license where confirmed, evidence URL and current review state. The snapshot currently contains 21 sources with a confirmed upstream/repository-level license and 22 sources still requiring review. Public accessibility is not redistribution permission.
 
 ## Mobile Adblock blocklist (26 sources)
 
@@ -75,24 +74,3 @@ These native ABP rules remain in `rules/mobile-abp-auxiliary.txt`. Although the 
 ### uBlock Origin uAssets
 - Repository: https://github.com/uBlockOrigin/uAssets
 - Configured path: all recursive `filters/**/*.txt` files; exact upstream commit and file hashes are captured in the build manifest.
-
-## License review procedure
-
-1. Identify the source's canonical upstream repository, not merely a CDN or mirror.
-2. Inspect the current LICENSE file and any per-directory notices at the source revision used by the build.
-3. Record SPDX identifier, license file URL, revision/commit and any attribution/notice requirements.
-4. Mark sources without a clear license or without permission for redistribution as unresolved; do not infer a license from the repository's public availability.
-5. Review non-GitHub sources (Gists, GitLab, filter CDNs and standalone domains) manually when an API cannot establish repository ownership or licensing.
-
-Source changes are tracked in `config/sources/*.yaml`. The corresponding durable build manifests record source URLs, content hashes and output hashes.
-
-
-## License evidence and release validation
-
-The machine-readable inventory at [`docs/license-review.json`](license-review.json) records source-level license evidence and review status. Release validation checks that this inventory remains structurally consistent with configured upstream sources and build manifests, but an unresolved `review_required` status no longer blocks the technical release workflow. Unresolved status is not permission to redistribute: verify applicable upstream terms and preserve required notices before distributing third-party content.
-
-Confirmed examples include: AdAway's `hosts.txt` explicitly states CC BY 3.0; the AdGuard DNS and AdGuard Filters repositories declare GPL-3.0; EasyList's official license page states dual licensing under GPLv3-or-later or CC BY-SA 3.0-or-later for covered repository content; GoodbyeAds declares MIT; OISD's maintainer FAQ states GPLv3; ShadowWhisperer declares Unlicense; and uBlock Origin uAssets declares GPL-3.0. These are upstream/repository-level findings, not a blanket legal opinion about every embedded third-party rule. For composite lists (notably AdGuard DNS, HaGeZi and uAssets), each underlying source's notices and attribution conditions must also be checked before the review can be marked complete.
-
-Sources marked `review_required` have not been assigned a guessed license. They include sources with no clearly located license notice, a standalone Gist/CDN or auxiliary subscription whose own terms were not independently confirmed, and composite upstreams whose included third-party material still needs review. The archived Sophos XG repository also requires examination of its license file and confirmation that it covers the specific Spotify list.
-
-A `verified` status means that a clear upstream license notice or file was located for the identified source. It does not replace legal advice and does not grant rights beyond that upstream license.
