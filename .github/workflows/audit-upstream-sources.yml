@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           for status in queued in_progress; do
-            active="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs?status=${status}&per_page=100" --jq '[.workflow_runs[] | select((.path // "") | startswith(".github/workflows/sync-")) | {name, status, html_url}]')"
+            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?status=${status}&per_page=100" --jq '[.workflow_runs[] | select((.path // "") | startswith(".github/workflows/sync-")) | {name, status, html_url}]')"
             if [[ "$active" != "[]" ]]; then
               echo "Refusing to audit while mirror workflows are ${status}:"
               echo "$active"
