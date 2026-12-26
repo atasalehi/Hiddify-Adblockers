@@ -46,7 +46,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
             content = f"srs fixture {index}".encode()
             (self.root / relative).write_bytes(content)
             artifacts.append({"path": relative, "format": "srs"})
-            outputs_by_manifest[index % 9].append({
+            outputs_by_manifest[(index + 7) % 9].append({
                 "path": relative,
                 "sha256": hashlib.sha256(content).hexdigest(),
             })
