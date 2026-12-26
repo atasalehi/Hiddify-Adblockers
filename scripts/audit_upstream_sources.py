@@ -9,6 +9,7 @@ import concurrent.futures
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -66,14 +67,15 @@ def fetch_ublock_tree(repository: str, ref: str) -> list[dict]:
         f"https://api.github.com/repos/{repository}/git/trees/"
         f"{quote(ref, safe='')}?recursive=1"
     )
-    request = urllib.request.Request(
-        api_url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(api_url, headers=headers)
     last_error = None
     for attempt in range(1, 4):
         try:
