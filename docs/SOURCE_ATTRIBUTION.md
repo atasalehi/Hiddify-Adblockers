@@ -2,7 +2,7 @@
 
 This repository aggregates third-party filtering data. The files below identify each configured upstream source and preserve its URL for attribution and reproducibility.
 
-**License status:** this inventory does not assume that publicly accessible data is freely relicensable. Individual SPDX licenses and redistribution conditions have not yet been verified for every source. Treat each source as **license review required** until its upstream repository's current LICENSE file or explicit terms have been checked. This document is attribution, not a legal conclusion.
+**License status:** a source-by-source evidence snapshot is maintained in [`license-review.json`](license-review.json). It records the upstream URL, declared SPDX license where confirmed, evidence URL and current review state. The snapshot currently contains 22 sources with a confirmed upstream/repository-level license and 21 sources still requiring review. Public accessibility is not redistribution permission.
 
 ## Mobile Adblock blocklist (26 sources)
 
@@ -85,3 +85,14 @@ These native ABP rules remain in `rules/mobile-abp-auxiliary.txt`. Although the 
 5. Review non-GitHub sources (Gists, GitLab, filter CDNs and standalone domains) manually when an API cannot establish repository ownership or licensing.
 
 Source changes are tracked in `config/sources/*.yaml`. The corresponding durable build manifests record source URLs, content hashes and output hashes.
+
+
+## License evidence and release gate
+
+The machine-readable inventory at [`docs/license-review.json`](license-review.json) is authoritative for the release gate. The workflow refuses to publish a GitHub Release while any source is marked `review_required`. That gate does not delete or alter existing generated files; it prevents a new tagged release from bundling sources whose redistribution basis is not yet documented.
+
+Confirmed examples include: AdAway's `hosts.txt` explicitly states CC BY 3.0; the AdGuard DNS and AdGuard Filters repositories declare GPL-3.0; EasyList's official license page states dual licensing under GPLv3-or-later or CC BY-SA 3.0-or-later for covered repository content; GoodbyeAds declares MIT; OISD's maintainer FAQ states GPLv3; ShadowWhisperer declares Unlicense; and uBlock Origin uAssets declares GPL-3.0. These are upstream/repository-level findings, not a blanket legal opinion about every embedded third-party rule. For composite lists (notably AdGuard DNS, HaGeZi and uAssets), each underlying source's notices and attribution conditions must also be checked before the review can be marked complete.
+
+Sources marked `review_required` have not been assigned a guessed license. They include sources with no clearly located license notice, a standalone Gist/CDN or auxiliary subscription whose own terms were not independently confirmed, and composite upstreams whose included third-party material still needs review. The archived Sophos XG repository also requires examination of its license file and confirmation that it covers the specific Spotify list.
+
+A `verified` status means that a clear upstream license notice or file was located for the identified source. It does not replace legal advice and does not grant rights beyond that upstream license.
