@@ -8192,6 +8192,9 @@ neoseeker.com##+js(rmnt, script, raptiveAdblockDetected)
 ! https://moviekhhd.biz/watch?id=10229
 abyssplayer.com,mobomark2021.com##.vjs-adblock-note, .vjs-adpart-note
 
+! https://github.com/uBlockOrigin/uAssets/issues/35917
+||tools.realgm.com/*.js|$script,1p
+
 ! ================================================== END: Anti-adblock ==================================================================================
 
 ! https://github.com/uBlockOrigin/uAssets/issues/933
@@ -23171,6 +23174,7 @@ tio.ch##+js(aeld, error)
 tio.ch##+js(ra, href, a[href*="/ads.php"][target="_blank"])
 @@||tio.ch^$ghide
 tio.ch##.ad
+tio.ch##+js(set, app.m.config.layoutGuard, false)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/8042
 javfull.net##+js(nosiif, _0x)
@@ -27400,6 +27404,8 @@ calculator-online.net##.related_box:has(.adds):style(height: 1px !important;)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/10421
 onionplay.*###clickfkplayer[href]:remove-attr(href)
+! https://github.com/uBlockOrigin/uAssets/issues/32693
+onionplay.*##+js(json-edit, ..playCode, matches, playCode)
 
 ! afScript popups
 iguarras.com,iputitas.net##+js(aopr, afScript)
@@ -47088,6 +47094,10 @@ vidhigh-play.com,vidhigh-player.com,vidhigh-embed.com,vidhigh-stream.com##+js(js
 ! https://github.com/uBlockOrigin/uAssets/issues/36045
 ||exopanda.com/js/antiadblock.js
 ||exopanda.com/js/ads.js
+
+! https://github.com/uBlockOrigin/uAssets/issues/36043
+icy-veins.com##+js(set-local-storage-item, fs.cdi, 0)
+
 
 ! ===== uAssets/filters/filters-general.txt =====
 
@@ -69991,8 +70001,8 @@ x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})
 x.com##+js(no-xhr-if, viewer_context.json)
 x.com##+js(no-fetch-if, viewer_context.json)
-x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:POST)
-x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:/POST/i)
+x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:/POST/i)
 ||x.com/i/api/1.1/graphql/viewer_context.json$ping
 
 ! https://github.com/uBlockOrigin/uAssets/issues/12635#issuecomment-4982050273
