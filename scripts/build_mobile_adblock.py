@@ -74,7 +74,7 @@ def preserve_source_for_txt(content: str, source_id: str) -> tuple[str, int]:
                     )
                 continue
 
-        if len(fields) == 1 and valid_domain(fields[0]) and blocks_push_service_domain(fields[0]):
+        if len(fields) == 1 and blocks_push_service_domain(fields[0]):
             removed += 1
             continue
         kept.append(raw_line)
