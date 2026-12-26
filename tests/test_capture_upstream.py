@@ -151,9 +151,12 @@ class CaptureUpstreamTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             capture_upstream._require_exact_text("source\\n", "source\\nextra\\n", "fixture")
 
-    def test_section_txt_audit_rejects_missing_upstream_section(self):
+    def test_exact_txt_audit_rejects_extra_prefix_and_missing_section(self):
+        expected = "header\\nsource A\\nsource B\\n"
         with self.assertRaises(RuntimeError):
-            capture_upstream._require_suffix("header\\nsource A\\n", "source A\\nsource B\\n", "fixture")
+            capture_upstream._require_exact_text("unexpected\\n" + expected, expected, "fixture")
+        with self.assertRaises(RuntimeError):
+            capture_upstream._require_exact_text("header\\nsource A\\n", expected, "fixture")
 
 
 if __name__=="__main__": unittest.main()

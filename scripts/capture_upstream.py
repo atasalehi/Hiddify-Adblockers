@@ -371,6 +371,8 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
         "build_shadowwhisperer.py": "rules/shadowwhisperer.srs",
         "build_ublockorigin.py": "rules/ublockorigin.srs",
     }
+    if builder_name == "build_mobile_allowlist.py":
+        return {"status": "not_applicable", "reason": "allowlist is intentionally TXT-only; no SRS is generated"}
     if builder_name not in srs_paths:
         return {"status": "not_decompilable", "reason": "AdGuard-converted SRS format"}
 
@@ -532,7 +534,6 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
             lines = [line.strip() for line in content.splitlines() if line.strip()]
             source_records.append({
                 "id": source_id, "url": url,
-                "request_url": record["request_url"], "final_url": record["final_url"],
                 "bytes": record["bytes"], "sha256": record["sha256"],
                 "line_count": len(content.splitlines()), "nonempty_lines": len(lines),
                 "unique_nonempty_lines": len(set(lines)),
@@ -612,8 +613,6 @@ def write_durable_manifest(builder_name: str, snapshot_dir: pathlib.Path,
     payload = {
         "schema_version": 1,
         "builder": builder_name,
-        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "pipeline_commit": os.environ.get("GITHUB_SHA"),
         "converter": {"name": "sing-box", "version": os.environ.get("SING_BOX_VERSION", "not-recorded")},
         "upstream": upstream,
         "quality_metrics": upstream["quality_metrics"],
