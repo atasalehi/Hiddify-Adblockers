@@ -9,6 +9,7 @@ on:
       - ".github/workflows/audit-upstream-sources.yml"
       - "scripts/audit_upstream_sources.py"
       - "tests/test_upstream_audit.py"
+      - "rules/manifests/*.json"
   # Source mirrors start in even UTC hours; audit at :10 in odd UTC hours.
   # The job waits for queued/running mirrors and generated-output publication.
   schedule:
@@ -30,8 +31,6 @@ jobs:
       # This repository uses Git's SHA-256 object format. Configure it before checkout.
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
-      - name: Checkout
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Wait for mirrors and generated-output publication to settle
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,6 +48,8 @@ jobs:
           done
           echo "Timed out waiting for mirror/publication workflows; refusing a potentially inconsistent audit."
           exit 1
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Audit all manifest-pinned upstream sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
