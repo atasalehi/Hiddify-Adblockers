@@ -206,7 +206,7 @@ def audit_txt_parity(
             + "\n".join(sections)
         )
         _require_exact_text(actual, expected, "Mobile Adblock")
-        return {"status": "exact", "source_count": len(contents), "excluded_push_entries": 0}
+        return {"status": "exact", "source_count": len(contents)}
 
     if builder_name == "build_shadowwhisperer.py":
         categories = module.CATEGORIES
