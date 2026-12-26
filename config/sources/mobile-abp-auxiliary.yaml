@@ -1,6 +1,6 @@
 name: Mobile ABP Auxiliary
 # Recheck upstream drift detected by live audit (2026-12-26 15:43 UTC).
-# Trigger live upstream refresh after detected source drift (2026-12-26).
+# Refresh the exceptionrules mirror after the live upstream drift audit.
 output:
   txt: rules/mobile-abp-auxiliary.txt
 format: adblock-plus
