@@ -11,6 +11,8 @@ on:
       - "scripts/build_*.py"
       - "scripts/adguard_convert.py"
       - "scripts/source_config.py"
+      - "scripts/domain_utils.py"
+      - "scripts/push_services.py"
       - "config/sources/*.yaml"
       - "requirements.txt"
       - ".github/workflows/validate-srs-compatibility.yml"
@@ -100,7 +102,7 @@ jobs:
       - name: Build Hiddify sing-box fork CLI
         if: matrix.engine == 'hiddify'
         working-directory: hiddify-sing-box
-        run: go build -trimpath -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
+        run: go build -mod=mod -trimpath -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
 
       - name: Add upstream engine to PATH
         if: matrix.engine == 'upstream'
