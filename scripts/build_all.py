@@ -209,7 +209,7 @@ def main() -> None:
             if item["path"] not in indexed:
                 index.setdefault("artifacts", []).append(item)
         index_temp = index_path.with_name(".index-all.tmp")
-        index_temp.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        index_temp.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         with index_temp.open("rb") as stream:
             os.fsync(stream.fileno())
         os.replace(index_temp, index_path)
