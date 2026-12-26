@@ -1,0 +1,36 @@
+name: Audit live upstream sources
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
+  push:
+    paths:
+      - "rules/manifests/**"
+      - "scripts/audit_upstream_sources.py"
+      - ".github/workflows/audit-upstream-sources.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-live-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Audit all manifest-pinned upstream sources
+        run: python3 scripts/audit_upstream_sources.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-upstream-audit
+          path: reports/upstream-audit/
+          if-no-files-found: error
+          retention-days: 90
