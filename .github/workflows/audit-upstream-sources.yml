@@ -3,6 +3,9 @@ name: Audit live upstream sources
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/audit-upstream-sources.yml"
   # Source mirrors run in even UTC hours (latest starts at :55). Audit at :00
   # in the following odd hour, leaving 60 minutes before the next mirror wave.
   # A preflight check fails closed if any sync workflow is still queued/running.
