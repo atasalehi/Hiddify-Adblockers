@@ -1,40 +1,54 @@
 #!/usr/bin/env python3
-"""Compare every manifest-pinned upstream source with its current live bytes.
+"""Compare manifest-pinned upstream files with their current live bytes.
 
-This is an integrity/freshness audit only: it never rewrites published rules.
+The audit is read-only: it never rewrites generated TXT/SRS outputs.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import datetime as dt
 import hashlib
 import json
 import pathlib
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "rules" / "manifests"
 REPORT_DIR = ROOT / "reports" / "upstream-audit"
-USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.0"
+USER_AGENT = "Hiddify-Adblockers-Upstream-Audit/1.1"
 MAX_BYTES = 150 * 1024 * 1024
+MAX_WORKERS = 8
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
-def download(url: str) -> tuple[bytes, str]:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+def download(url: str) -> tuple[str, int, str]:
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
+    )
     last_error = None
     for attempt in range(1, 4):
         try:
+            digest = hashlib.sha256()
+            total = 0
             with urllib.request.urlopen(request, timeout=120) as response:
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}")
-                data = response.read(MAX_BYTES + 1)
-                if len(data) > MAX_BYTES:
-                    raise RuntimeError(f"response exceeds {MAX_BYTES} bytes")
-                if not data:
+                while True:
+                    chunk = response.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > MAX_BYTES:
+                        raise RuntimeError(f"response exceeds {MAX_BYTES} bytes")
+                    digest.update(chunk)
+                if total == 0:
                     raise RuntimeError("empty response")
-                return data, response.geturl()
+                return digest.hexdigest(), total, response.geturl()
         except (OSError, urllib.error.URLError, TimeoutError, RuntimeError) as exc:
             last_error = exc
             if attempt < 3:
@@ -42,93 +56,180 @@ def download(url: str) -> tuple[bytes, str]:
     raise RuntimeError(str(last_error))
 
 
-def main() -> int:
-    records = []
+def load_sources() -> tuple[list[pathlib.Path], list[dict]]:
     manifest_files = sorted(MANIFEST_DIR.glob("*.json"))
     if not manifest_files:
         raise RuntimeError(f"No manifests found in {MANIFEST_DIR}")
 
+    records = []
     for path in manifest_files:
         manifest = json.loads(path.read_text(encoding="utf-8"))
-        sources = manifest.get("upstream", {}).get("sources", [])
-        for source in sources:
-            url = source.get("url")
-            expected = source.get("sha256")
-            source_id = source.get("id", "unknown")
-            item = {
-                "manifest": path.name,
-                "source_id": source_id,
-                "url": url,
-                "expected_sha256": expected,
-            }
-            if not url or not expected:
-                item.update(status="INVALID_MANIFEST", error="missing source URL or pinned SHA-256")
-            else:
-                try:
-                    data, final_url = download(url)
-                    actual = hashlib.sha256(data).hexdigest()
-                    item.update(
-                        status="MATCH" if actual == expected else "CHANGED",
-                        actual_sha256=actual,
-                        actual_bytes=len(data),
-                        final_url=final_url,
-                    )
-                except Exception as exc:  # record every failure; do not hide unreachable sources
-                    item.update(status="UNAVAILABLE", error=f"{type(exc).__name__}: {exc}")
-            records.append(item)
-            print(f"{item['status']:16} {path.name}:{source_id}", flush=True)
+        upstream = manifest.get("upstream", {})
+        if not isinstance(upstream, dict):
+            raise RuntimeError(f"Invalid upstream metadata in {path.name}")
+        sources = upstream.get("sources", [])
+        if not isinstance(sources, list) or not sources:
+            raise RuntimeError(f"No upstream sources in {path.name}")
 
-    counts = {key: sum(row["status"] == key for row in records)
-              for key in ("MATCH", "CHANGED", "UNAVAILABLE", "INVALID_MANIFEST")}
+        # uBlock Origin is pinned as one Git commit, with per-file SHA-256
+        # records. Compare every recorded file against the current configured
+        # branch rather than incorrectly treating each file as a URL-less source.
+        if path.name == "ublockorigin.json":
+            repository = upstream.get("git_repository")
+            ref = upstream.get("git_ref")
+            if not repository or not ref:
+                raise RuntimeError("uBlock Origin manifest lacks git_repository/git_ref")
+            for source in sources:
+                source_id = source.get("id")
+                expected = source.get("sha256")
+                if (
+                    not isinstance(source_id, str)
+                    or pathlib.PurePosixPath(source_id).is_absolute()
+                    or ".." in pathlib.PurePosixPath(source_id).parts
+                    or not source_id.endswith(".txt")
+                ):
+                    records.append({
+                        "manifest": path.name, "source_id": str(source_id),
+                        "url": None, "expected_sha256": expected,
+                        "status": "INVALID_MANIFEST",
+                        "error": "invalid uBlock Origin relative TXT path",
+                    })
+                    continue
+                url = (
+                    f"https://raw.githubusercontent.com/{repository}/"
+                    f"{quote(ref, safe='')}/filters/{quote(source_id, safe='/')}"
+                )
+                records.append({
+                    "manifest": path.name, "source_id": source_id,
+                    "url": url, "expected_sha256": expected,
+                })
+            continue
+
+        for source in sources:
+            if not isinstance(source, dict):
+                records.append({
+                    "manifest": path.name, "source_id": "unknown",
+                    "url": None, "expected_sha256": None,
+                    "status": "INVALID_MANIFEST", "error": "source record is not an object",
+                })
+                continue
+            records.append({
+                "manifest": path.name,
+                "source_id": source.get("id", "unknown"),
+                "url": source.get("url"),
+                "expected_sha256": source.get("sha256"),
+            })
+    return manifest_files, records
+
+
+def audit_one(item: dict) -> dict:
+    result = dict(item)
+    url = result.get("url")
+    expected = result.get("expected_sha256")
+    if not isinstance(url, str) or not url.startswith("https://"):
+        result.update(status="INVALID_MANIFEST", error="missing or non-HTTPS source URL")
+        return result
+    if not isinstance(expected, str) or not SHA256_RE.fullmatch(expected):
+        result.update(status="INVALID_MANIFEST", error="missing or invalid pinned SHA-256")
+        return result
+    try:
+        actual, size, final_url = download(url)
+        result.update(
+            status="MATCH" if actual == expected else "CHANGED",
+            actual_sha256=actual,
+            actual_bytes=size,
+            final_url=final_url,
+        )
+    except Exception as exc:
+        result.update(status="UNAVAILABLE", error=f"{type(exc).__name__}: {exc}")
+    return result
+
+
+def main() -> int:
+    manifest_files, source_records = load_sources()
+    completed = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = [pool.submit(audit_one, item) for item in source_records]
+        for future in concurrent.futures.as_completed(futures):
+            row = future.result()
+            completed.append(row)
+            print(
+                f"{row['status']:16} {row['manifest']}:{row['source_id']}",
+                flush=True,
+            )
+
+    # Preserve manifest order in the report even though downloads run concurrently.
+    order = {
+        (item["manifest"], str(item["source_id"])): i
+        for i, item in enumerate(source_records)
+    }
+    completed.sort(key=lambda row: order[(row["manifest"], str(row["source_id"]))])
+    counts = {
+        key: sum(row["status"] == key for row in completed)
+        for key in ("MATCH", "CHANGED", "UNAVAILABLE", "INVALID_MANIFEST")
+    }
     report = {
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "manifest_count": len(manifest_files),
-        "source_count": len(records),
+        "source_count": len(completed),
         "counts": counts,
-        "sources": records,
+        "sources": completed,
         "interpretation": (
-            "MATCH means live bytes equal the manifest snapshot. CHANGED means the upstream "
-            "bytes differ and the published output must not be described as current until rebuilt "
-            "and revalidated. UNAVAILABLE means freshness could not be established."
+            "MATCH means live bytes equal the manifest SHA-256 snapshot. CHANGED means "
+            "the upstream bytes differ and published output must not be described as current "
+            "until rebuilt and revalidated. UNAVAILABLE means freshness could not be established. "
+            "uBlock Origin files are checked individually at the current configured Git ref."
         ),
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     json_path = REPORT_DIR / "latest.json"
     md_path = REPORT_DIR / "latest.md"
-    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_path.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     lines = [
         "# Live upstream integrity audit",
         "",
         f"- Checked (UTC): {report['checked_at_utc']}",
         f"- Manifests: {len(manifest_files)}",
-        f"- Upstream sources: {len(records)}",
+        f"- Upstream files checked: {len(completed)}",
         "",
         "| Status | Count |",
         "|---|---:|",
     ]
     lines.extend(f"| {key} | {value} |" for key, value in counts.items())
-    lines += ["", "| Manifest | Source ID | Status | Live bytes | URL |", "|---|---|---|---:|---|"]
-    for row in records:
+    lines += [
+        "",
+        "| Manifest | Source ID | Status | Live bytes | URL |",
+        "|---|---|---|---:|---|",
+    ]
+    for row in completed:
+        url = (row.get("url") or "").replace("|", "%7C")
         lines.append(
             f"| {row['manifest']} | {row['source_id']} | {row['status']} | "
-            f"{row.get('actual_bytes', '')} | {row.get('url', '')} |"
+            f"{row.get('actual_bytes', '')} | {url} |"
         )
         if row.get("error"):
-            lines.append(f"\nError for {row['manifest']} / {row['source_id']}: {row['error']}\n")
+            lines.append(
+                f"\nError for {row['manifest']} / {row['source_id']}: "
+                f"{row['error']}\n"
+            )
     lines += [
         "",
         "## Interpretation",
         "",
         "- MATCH: live bytes equal the SHA-256 snapshot recorded when the current output was built.",
         "- CHANGED: upstream bytes changed; this audit does not rebuild or silently replace outputs.",
-        "- UNAVAILABLE: no freshness conclusion is possible for that source.",
-        "- A successful audit does not prove semantic equivalence of TXT/SRS conversion; the build and parity tests remain separate gates.",
+        "- UNAVAILABLE: no freshness conclusion is possible.",
+        "- uBlock Origin's 25 recorded files are checked individually against its current configured Git ref.",
+        "- This audit does not detect newly added or removed uBlock Origin files; repository inventory parity remains a separate check.",
+        "- A successful audit does not prove semantic equivalence of TXT/SRS conversion; build and parity tests remain separate gates.",
         "",
     ]
     md_path.write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps({"report": str(json_path.relative_to(ROOT)), "counts": counts}, indent=2))
-    return 0 if counts["CHANGED"] == 0 and counts["UNAVAILABLE"] == 0 and counts["INVALID_MANIFEST"] == 0 else 1
+    return 0 if not any(counts[key] for key in ("CHANGED", "UNAVAILABLE", "INVALID_MANIFEST")) else 1
 
 
 if __name__ == "__main__":
