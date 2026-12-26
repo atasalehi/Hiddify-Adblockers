@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "builder": "build_shadowwhisperer.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "Ads",
+        "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Ads",
+        "bytes": 550845,
+        "sha256": "b6caa7e45bb70947d4d68dc472565d62165731039118b20c48def14a8e76b6f3",
+        "line_count": 31892,
+        "nonempty_lines": 31892,
+        "unique_nonempty_lines": 31892,
+        "duplicate_nonempty_lines": 0,
+        "dns_domain_count": 31882
+      },
+      {
+        "id": "Tracking",
+        "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Tracking",
+        "bytes": 2901992,
+        "sha256": "3b4f8e7036b3ba5dd2c152b23983e69e70159b144cf0f8b7fd77caf0ea654263",
+        "line_count": 134850,
+        "nonempty_lines": 134850,
+        "unique_nonempty_lines": 134850,
+        "duplicate_nonempty_lines": 0,
+        "dns_domain_count": 134840
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 2,
+      "total_nonempty_source_lines": 166742,
+      "total_duplicate_source_lines": 0,
+      "dns_overlap": {
+        "sum_of_source_domain_counts": 166722,
+        "aggregate_unique_domains": 166722,
+        "overlap_occurrences": 0,
+        "unique_domains_by_source": {
+          "Ads": 31882,
+          "Tracking": 134840
+        },
+        "domains_unique_to_one_source": {
+          "Ads": 31882,
+          "Tracking": 134840
+        },
+        "top_overlapping_source_pairs": []
+      }
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 2,
+    "total_nonempty_source_lines": 166742,
+    "total_duplicate_source_lines": 0,
+    "dns_overlap": {
+      "sum_of_source_domain_counts": 166722,
+      "aggregate_unique_domains": 166722,
+      "overlap_occurrences": 0,
+      "unique_domains_by_source": {
+        "Ads": 31882,
+        "Tracking": 134840
+      },
+      "domains_unique_to_one_source": {
+        "Ads": 31882,
+        "Tracking": 134840
+      },
+      "top_overlapping_source_pairs": []
+    }
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "exact",
+      "source_count": 2,
+      "excluded_push_lines": 10
+    },
+    "srs_domain_parity": {
+      "status": "exact",
+      "expected_domains": 166722,
+      "actual_domains": 166722
+    },
+    "outputs": [
+      {
+        "path": "rules/shadowwhisperer.txt",
+        "bytes": 3453077,
+        "sha256": "caed9e1d9c9aff1d8b9d0e8f91514c608aa8fa2347fb935e7015e896530b439f"
+      },
+      {
+        "path": "rules/shadowwhisperer.srs",
+        "bytes": 1564976,
+        "sha256": "887615b79adafd9d9ee24d74bd65ac552ac82a2acc1d1565bf808b823e2ee162"
+      }
+    ]
+  }
+}
