@@ -161,6 +161,7 @@ def audit_txt_parity(builder_name: str, snapshot_dir: pathlib.Path, records: lis
         sections = []
         total_lines = 0
         for (source_id, url), content in zip(pairs, contents):
+            content = module.normalize_source_text(content)
             total_lines += sum(
                 1 for line in content.splitlines()
                 if line.strip() and not line.lstrip().startswith(("!", "#"))
