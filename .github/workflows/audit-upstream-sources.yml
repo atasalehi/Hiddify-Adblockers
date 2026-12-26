@@ -3,14 +3,14 @@ name: Audit live upstream sources
 
 on:
   workflow_dispatch:
-  # Source mirrors run in even UTC hours (latest starts at :55). Audit in the
-  # following odd hour: :10 gives 15 minutes for the final mirror to settle and
-  # leaves 50 minutes before the next mirror wave. The 45-minute job timeout
-  # prevents the scheduled audit from overlapping that next wave.
+  # Source mirrors run in even UTC hours (latest starts at :55). Audit at :00
+  # in the following odd hour, leaving 60 minutes before the next mirror wave.
+  # A preflight check fails closed if any sync workflow is still queued/running.
   schedule:
-    - cron: "10 1-23/2 * * *"
+    - cron: "0 1-23/2 * * *"
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -27,6 +27,20 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Verify all mirror workflows have settled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for status in queued in_progress; do
+            active="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs?status=${status}&per_page=100" --jq '[.workflow_runs[] | select((.path // "") | startswith(".github/workflows/sync-")) | {name, status, html_url}]')"
+            if [[ "$active" != "[]" ]]; then
+              echo "Refusing to audit while mirror workflows are ${status}:"
+              echo "$active"
+              exit 1
+            fi
+          done
+          echo "All source mirror workflows are idle."
       - name: Audit all manifest-pinned upstream sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
