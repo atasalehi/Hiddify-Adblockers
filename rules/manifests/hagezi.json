@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "builder": "build_hagezi.py",
+  "converter": {
+    "name": "sing-box",
+    "version": "v1.14.11"
+  },
+  "upstream": {
+    "sources": [
+      {
+        "id": "pro-plus",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt",
+        "bytes": 6168915,
+        "sha256": "71e170be2535af55ef81f61465f9f8cfc7b2afe9f121082a539332deb486070d",
+        "line_count": 271331,
+        "nonempty_lines": 271331,
+        "unique_nonempty_lines": 271331,
+        "duplicate_nonempty_lines": 0
+      },
+      {
+        "id": "popupads",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt",
+        "bytes": 1559468,
+        "sha256": "263fc349b055e3654c2592898745ec37e5c8ccf9e059e87e8d1bd37a5c66a5fe",
+        "line_count": 73027,
+        "nonempty_lines": 73027,
+        "unique_nonempty_lines": 73027,
+        "duplicate_nonempty_lines": 0
+      },
+      {
+        "id": "fake",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt",
+        "bytes": 199815,
+        "sha256": "4c9b9d69ae1ba36852d4c1421d76543d37eba9c566a8af7047befa5f791d6ae9",
+        "line_count": 9675,
+        "nonempty_lines": 9675,
+        "unique_nonempty_lines": 9675,
+        "duplicate_nonempty_lines": 0
+      },
+      {
+        "id": "tif-medium",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt",
+        "bytes": 5625272,
+        "sha256": "da072bc964cb680405e6fb16af2a8e3b23400fed39027e472f224894b7157284",
+        "line_count": 270879,
+        "nonempty_lines": 270879,
+        "unique_nonempty_lines": 270879,
+        "duplicate_nonempty_lines": 0
+      },
+      {
+        "id": "dns-rebind-protection",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adguard/dns-rebind-protection.txt",
+        "bytes": 4507,
+        "sha256": "cb5061ce824957c6aa5cdc40a7753e9105e2272fc2adea83306d0b2ea5b53d8f",
+        "line_count": 178,
+        "nonempty_lines": 178,
+        "unique_nonempty_lines": 162,
+        "duplicate_nonempty_lines": 16
+      },
+      {
+        "id": "native-apple",
+        "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt",
+        "bytes": 3547,
+        "sha256": "cb45c0d2a27e0929ec7aff12affc62702ac0e32d225fa553151ce950b0051a5c",
+        "line_count": 110,
+        "nonempty_lines": 110,
+        "unique_nonempty_lines": 110,
+        "duplicate_nonempty_lines": 0
+      }
+    ],
+    "quality_metrics": {
+      "source_count": 6,
+      "total_nonempty_source_lines": 625200,
+      "total_duplicate_source_lines": 16,
+      "dns_overlap": {}
+    },
+    "git_repository": null,
+    "git_ref": null,
+    "git_commit": null,
+    "git_file_count": 0
+  },
+  "quality_metrics": {
+    "source_count": 6,
+    "total_nonempty_source_lines": 625200,
+    "total_duplicate_source_lines": 16,
+    "dns_overlap": {}
+  },
+  "validation": {
+    "txt_parity": {
+      "status": "exact_except_validated_generation_timestamp",
+      "source_count": 6,
+      "non_comment_source_entries": 625047,
+      "excluded_push_lines": 0
+    },
+    "srs_domain_parity": {
+      "status": "exact_reproducible_binary",
+      "parsed_rule_count": 625034,
+      "bytes": 3660303,
+      "sha256": "6a787e548fe323de8ddbfbdb07a3f8dd9d160b5d8039d09307ac69e2f2d122e1"
+    },
+    "outputs": [
+      {
+        "path": "rules/hagezi.txt",
+        "bytes": 13562502,
+        "sha256": "b00498f772df63e6d91e234fcaa5edcd64a24a8854ada76e49eddda7f2cd3925"
+      },
+      {
+        "path": "rules/hagezi.srs",
+        "bytes": 3660303,
+        "sha256": "6a787e548fe323de8ddbfbdb07a3f8dd9d160b5d8039d09307ac69e2f2d122e1"
+      }
+    ]
+  }
+}
