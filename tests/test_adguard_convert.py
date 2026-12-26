@@ -38,10 +38,11 @@ class AdguardConvertTests(unittest.TestCase):
             self.assertEqual(convert_adguard(self.source, self.output), 0)
         self.assertFalse(self.output.exists())
 
-    def test_nonempty_output_without_count_is_not_assumed_empty(self):
+    def test_nonempty_output_without_count_fails_closed(self):
         with mock.patch("adguard_convert.subprocess.run", side_effect=self._converter_result(stderr="conversion complete\n")):
-            self.assertIsNone(convert_adguard(self.source, self.output))
-        self.assertTrue(self.output.is_file())
+            with self.assertRaisesRegex(RuntimeError, "did not report its parsed-rule count"):
+                convert_adguard(self.source, self.output)
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

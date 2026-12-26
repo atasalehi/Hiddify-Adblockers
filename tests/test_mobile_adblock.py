@@ -9,6 +9,8 @@ import build_shadowwhisperer as shadow
 import build_easylist as easylist
 import build_hagezi as hagezi
 import build_goodbyeads as goodbye
+from domain_utils import normalize_domain
+from push_services import PUSH_SERVICE_SUFFIXES, blocks_push_service_domain
 
 
 class MobileAdblockTests(unittest.TestCase):
@@ -236,6 +238,54 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertIn("ads.example.org", preserved)
         self.assertNotIn("pushwoosh.com", preserved)
         self.assertNotIn("uop.umeng.com", preserved)
+
+
+    def test_idna_domains_are_normalized_consistently(self):
+        expected = "xn--bcher-kva.de"
+        self.assertEqual(normalize_domain("bücher.de"), expected)
+        self.assertEqual(normalize_domain("BÜCHER.DE."), expected)
+        self.assertEqual(mobile.valid_domain("bücher.de"), expected)
+        domains, ignored = easylist.parse_domains("||bücher.de^\n")
+        self.assertEqual(domains, [expected])
+        domains, ignored = goodbye.parse_domains("0.0.0.0 bücher.de\n")
+        self.assertEqual(domains, [expected])
+        self.assertEqual(ignored, 0)
+
+    def test_invalid_idna_and_malformed_domain_labels_are_rejected(self):
+        for candidate in ("xn--.de", "bad..example", "-bad.example", "bad-.example",
+                          "example", "https://example.com", "*.example.com",
+                          "a" * 64 + ".com", "127.0.0.1"):
+            with self.subTest(candidate=candidate):
+                self.assertIsNone(normalize_domain(candidate))
+
+    def test_all_builders_share_push_protection_set(self):
+        self.assertIn("pushwoosh.com", PUSH_SERVICE_SUFFIXES)
+        self.assertIn("jpush.io", PUSH_SERVICE_SUFFIXES)
+        self.assertIn("umeng.com", PUSH_SERVICE_SUFFIXES)
+        for candidate in (
+            "pushwoosh.com", "sub.pushwoosh.com", "jpush.cn",
+            "register.xmpush.xiaomi.com", "googleapis.com",
+            "fcm.googleapis.com", "courier-push-apple.com.akadns.net",
+        ):
+            self.assertTrue(blocks_push_service_domain(candidate), candidate)
+        for candidate in ("ads.example.com", "google.com", "apple.com"):
+            self.assertFalse(blocks_push_service_domain(candidate), candidate)
+
+    def test_easylist_and_shadow_filter_the_full_shared_push_set(self):
+        fixture = (
+            "||ads.example.com^\n"
+            "||pushwoosh.com^\n"
+            "||jpush.io^\n"
+            "||umeng.com^\n"
+            "||tpns.tencent.com^\n"
+        )
+        output, _ = easylist.preserve_source_for_txt(fixture)
+        for domain in ("pushwoosh.com", "jpush.io", "umeng.com", "tpns.tencent.com"):
+            self.assertNotIn(domain, output)
+        source = "ads.example.com\npushwoosh.com\njpush.io\numeng.com\ntpns.tencent.com\n"
+        shadow_output, _ = shadow.preserve_category_for_txt("Ads", source)
+        for domain in ("pushwoosh.com", "jpush.io", "umeng.com", "tpns.tencent.com"):
+            self.assertNotIn(domain, shadow_output)
 
     def test_existing_mobile_sources_keep_original_notification_rules(self):
         source = "fcm.googleapis.com\n||push.apple.com^\n"
