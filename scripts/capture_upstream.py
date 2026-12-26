@@ -206,8 +206,7 @@ def audit_txt_parity(
             + "\n".join(sections)
         )
         _require_exact_text(actual, expected, "Mobile Adblock")
-        return {"status": "exact", "source_count": len(contents),
-                "excluded_push_entries": 0}
+        return {"status": "exact", "source_count": len(contents)}
 
     if builder_name == "build_shadowwhisperer.py":
         categories = module.CATEGORIES
@@ -559,7 +558,7 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
     domain_sets = []
     if builder_name == "build_mobile_adblock.py":
         for source_id, content in contents:
-            domains, _ignored = module.parse_source(content, source_id)
+            domains, _ignored = module.parse(content)
             domain_sets.append((source_id, set(domains)))
     elif builder_name == "build_adguard.py":
         for source_id, content in contents:
