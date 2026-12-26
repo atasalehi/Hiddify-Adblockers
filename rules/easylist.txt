@@ -1,11 +1,11 @@
 ! Hiddify-Adblockers: combined EasyList source
 ! Non-DNS ABP rules are retained in TXT; SRS contains DNS-compatible rules only.
 [Adblock Plus 2.0]
-! Version: 202612262102
+! Version: 202612262116
 ! Title: EasyList
-! Last modified: 26 Dec 2026 21:02 UTC
+! Last modified: 26 Dec 2026 21:16 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 5c2dca336b9d7758339b226acbc0680a8f0496ea
+! Commit: 5dd872e7fff4c56f43949658ce619a016ab6725a
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -21028,6 +21028,7 @@ browsershots.org#@#.advert_area
 ||blotecardthumb.com^
 ||blotternongoulan.cyou^
 ||blottomolassy.cfd^
+||blowflyamalaka.rest^
 ||blowiervialstripl.cyou^
 ||blowingwind.xyz^
 ||blownshortia.com^
@@ -22409,6 +22410,7 @@ browsershots.org#@#.advert_area
 ||cantrapcuit.click^
 ||cantripobliges.com^
 ||canulatusker.qpon^
+||canvassbinder.rest^
 ||canyonconsultation.com^
 ||caobastudio.cyou^
 ||caoitdzcp.com^
@@ -23378,6 +23380,7 @@ browsershots.org#@#.advert_area
 ||ckwcowyajixtb.online^
 ||ckwouavsimupd.space^
 ||ckxvuoexiibcm.online^
+||ckykhkw5yjy2zy9tm.rest^
 ||ckzbkmaajuijf.website^
 ||ckzkucfmuzzif.space^
 ||cl0udh0st1ng.com^
@@ -24751,6 +24754,7 @@ browsershots.org#@#.advert_area
 ||cuneonfzyoudf.website^
 ||cunjahtewly.com^
 ||cunluxgqqhmsx.space^
+||cunnermikveh.cyou^
 ||cunnijouncyterai.cyou^
 ||cuohzhwjjwupd.online^
 ||cuoieadrraxle.space^
@@ -25957,6 +25961,7 @@ browsershots.org#@#.advert_area
 ||diiurvdpkowra.site^
 ||dijtvqgoemjhv.website^
 ||dijuvxuzjhkrb.website^
+||dikageflanch.rest^
 ||dikastruthful.cfd^
 ||dikdikszizia.cfd^
 ||dikocnfqrfmig.online^
@@ -28316,6 +28321,7 @@ browsershots.org#@#.advert_area
 ||emzeljivarsmi.site^
 ||emzlofzshugmc.website^
 ||emzofinpvyqiz.online^
+||en1ywtph915jg2lxuc.cfd^
 ||en46lr1p73iw6l9g6fr.rest^
 ||enablerbuncal.cfd^
 ||enacthokku.cfd^
@@ -41373,6 +41379,7 @@ browsershots.org#@#.advert_area
 ||mifamlfziobx.in^
 ||miffingmargotmatrix.cfd^
 ||migaelqamaefp.online^
+||migalebugeyes.cyou^
 ||mignished-sility.com^
 ||migrationannarequested.com^
 ||migrationoctavian.com^
@@ -42768,6 +42775,7 @@ browsershots.org#@#.advert_area
 ||nbbpkflruqfsn.space^
 ||nbbpynkclbynx.online^
 ||nbbquoefgjyoe.website^
+||nbdfccdjttwje.website^
 ||nbdgqzqexcpvn.online^
 ||nbdysfxadsfji.website^
 ||nbevskgrmcsek.site^
@@ -53684,6 +53692,7 @@ browsershots.org#@#.advert_area
 ||square-smoke.pro^
 ||squattycassidabrett.qpon^
 ||squattymaidly.com^
+||squawlhogans.rest^
 ||squealjoltily.com^
 ||squeamrills.cyou^
 ||squeezeddemoteremainder.com^
@@ -54651,6 +54660,7 @@ browsershots.org#@#.advert_area
 ||szlcgeoxvoqzs.online^
 ||szluwimnygffe.site^
 ||szmthzpepkdee.site^
+||szoaqdhpglbfq.space^
 ||szodaxdaslad.in^
 ||szpyqrgh.xyz^
 ||szpzwvdcpedjl.site^
@@ -57347,6 +57357,7 @@ browsershots.org#@#.advert_area
 ||unashamedinsoluble.com^
 ||unathrowler.com^
 ||unattr.com^
+||unauhottletutties.cfd^
 ||unauthorizedterminal.com^
 ||unavoidablestates.com^
 ||unawaredasheen.com^
@@ -63652,6 +63663,7 @@ browsershots.org#@#.advert_area
 ||zhomsqvldksoy.site^
 ||zhorihsvqdcll.space^
 ||zhoytqwswnmtp.site^
+||zhpeullimqosq.site^
 ||zhppxjstwhjko.online^
 ||zhqpnhfgadjdo.space^
 ||zhqrceorwfmqd.site^
