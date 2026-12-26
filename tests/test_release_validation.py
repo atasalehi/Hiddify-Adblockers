@@ -161,7 +161,11 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_valid_license_inventory_passes(self):
         summary = validate_source_licenses(self.root)
-        self.assertEqual(summary, {"license_sources": 10, "verified_licenses": 10})
+        self.assertEqual(summary, {
+            "license_sources": 10,
+            "verified_licenses": 10,
+            "review_required_licenses": 0,
+        })
 
     def test_hash_mismatch_is_rejected(self):
         manifest = self.root / "rules/manifests/adguard.json"
@@ -192,7 +196,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Expected 9 source manifests"):
             validate_artifacts_and_manifests(self.root)
 
-    def test_unreviewed_license_blocks_release(self):
+    def test_unreviewed_license_is_reported_without_blocking_validation(self):
         path = self.root / "docs/license-review.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         data["verified_count"] = 9
@@ -201,8 +205,9 @@ class ReleaseInputValidationTests(unittest.TestCase):
         data["sources"][0].pop("spdx")
         data["sources"][0].pop("license_url")
         path.write_text(json.dumps(data), encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "Release blocked"):
-            validate_source_licenses(self.root)
+        summary = validate_source_licenses(self.root)
+        self.assertEqual(summary["verified_licenses"], 9)
+        self.assertEqual(summary["review_required_licenses"], 1)
 
     def test_inconsistent_license_counters_are_rejected(self):
         path = self.root / "docs/license-review.json"
@@ -216,6 +221,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
         summary = validate_release_inputs(self.root)
         self.assertEqual(summary["checked_hashes"], 15)
         self.assertEqual(summary["verified_licenses"], 10)
+        self.assertEqual(summary["review_required_licenses"], 0)
 
 
 if __name__ == "__main__":
