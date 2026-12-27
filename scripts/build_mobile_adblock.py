@@ -276,7 +276,7 @@ def main() -> None:
     geaux_parts = split_domains_for_geaux(domains)
     geaux_staged = (STAGE_DIR / "mobile-geaux-1.txt", STAGE_DIR / "mobile-geaux-2.txt")
     for staged_path, part in zip(geaux_staged, geaux_parts):
-        staged_path.write_text("".join(domain + "\\n" for domain in part), encoding="utf-8", newline="")
+        staged_path.write_text("".join(domain + "\n" for domain in part), encoding="utf-8", newline="")
     outputs = {
         TXT_OUT: FINAL_TXT_OUT,
         SRS_OUT: FINAL_SRS_OUT,
