@@ -144,6 +144,30 @@ class CaptureUpstreamTests(unittest.TestCase):
             overrides = capture_upstream.load_shared_snapshot_overrides(root)
             self.assertEqual(overrides, {source_url: data})
 
+    def test_shared_snapshot_loader_ignores_unrelated_duplicate_urls(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            for index, data in enumerate((b"version one", b"version two"), start=1):
+                snapshot = root / f"Sync-All-Sources-builder-{index}"
+                snapshot.mkdir()
+                filename = f"{index:03d}.bin"
+                (snapshot / filename).write_bytes(data)
+                manifest = {
+                    "build_and_validation_passed": True,
+                    "response_count": 1,
+                    "responses": [{
+                        "request_url": "https://example.org/shared-but-not-mobile.txt",
+                        "http_status": 200,
+                        "file": filename,
+                        "bytes": len(data),
+                        "sha256": __import__("hashlib").sha256(data).hexdigest(),
+                    }],
+                }
+                (snapshot / "manifest.json").write_text(
+                    __import__("json").dumps(manifest), encoding="utf-8"
+                )
+            self.assertEqual(capture_upstream.load_shared_snapshot_overrides(root), {})
+
     def test_shared_snapshot_loader_rejects_tampered_bytes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
