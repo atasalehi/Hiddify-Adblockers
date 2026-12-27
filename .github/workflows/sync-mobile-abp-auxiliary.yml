@@ -2,26 +2,14 @@ name: Sync Mobile ABP Auxiliary
 # Refresh upstream snapshot and regenerate the auxiliary TXT plus its pinned manifest.
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows:
       - Sync EasyList
     types: [completed]
     branches: [main]
-  push:
-    branches: [main]
-    paths:
-      - "config/sources/mobile-abp-auxiliary.yaml"
-      - "scripts/build_mobile_abp_auxiliary.py"
-      - "scripts/capture_upstream.py"
-      - "scripts/source_config.py"
-      - "scripts/output_publish.py"
-      - "requirements.txt"
-      - ".github/workflows/sync-mobile-abp-auxiliary.yml"
-  schedule:
-    - cron: "05 */2 * * *"
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -30,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')) }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
@@ -40,6 +28,21 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+
+      - name: Download exact EasyList source snapshot
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: upstream-snapshot-easylist-${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ${{ runner.temp }}/easylist-upstream
+      - name: Restore verified EasyList source snapshot
+        run: |
+          source_dir="${RUNNER_TEMP}/easylist-upstream/.upstream-snapshots"
+          test -d "$source_dir"
+          mkdir -p .upstream-snapshots
+          cp -a "$source_dir/." .upstream-snapshots/
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
