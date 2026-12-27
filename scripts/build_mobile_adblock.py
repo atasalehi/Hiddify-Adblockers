@@ -166,9 +166,8 @@ def parse(content: str) -> tuple[set[str], int]:
             continue
         # Plain domain lists (one domain per line).
         if len(fields) == 1:
-            # A trailing hash starts a comment in plain host lists, but ## and
-            # #@# are ABP cosmetic operators and must never be mistaken for
-            # a plain-domain comment delimiter.
+            # A trailing hash starts a comment in plain host lists. All ABP
+            # cosmetic operators have already been rejected above.
             candidate = fields[0]
             if "##" not in candidate and "#@#" not in candidate:
                 candidate = candidate.split("#", 1)[0].strip()
