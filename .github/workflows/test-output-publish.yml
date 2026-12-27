@@ -40,7 +40,6 @@ on:
       - "scripts/build_mobile_abp_auxiliary.py"
       - "scripts/source_config.py"
       - "requirements.txt"
-      - "scripts/build_easylist.py"
       - "scripts/build_hagezi.py"
       - "scripts/build_goodbyeads.py"
       - "scripts/build_shadowwhisperer.py"
