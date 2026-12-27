@@ -63,6 +63,11 @@ class PostSyncCITests(unittest.TestCase):
         paths = load_workflow("test-output-publish.yml")["on"]["push"]["paths"]
         self.assertIn("tests/test_ci_post_sync.py", paths)
 
+    def test_upstream_audit_push_trigger_is_main_only(self):
+        workflow = load_workflow("audit-upstream-sources.yml")
+        push = workflow["on"]["push"]
+        self.assertEqual(push.get("branches"), ["main"])
+
     def test_upstream_audit_waits_for_all_noncompleted_mirror_runs(self):
         workflow = load_workflow("audit-upstream-sources.yml")
         wait_step = next(
