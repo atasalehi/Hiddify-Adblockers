@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "config/sources/**"
+      - "tests/test_capture_upstream.py"
       - "scripts/**"
       - "requirements.txt"
       - ".github/workflows/sync-*.yml"
