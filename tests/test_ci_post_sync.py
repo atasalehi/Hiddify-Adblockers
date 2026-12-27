@@ -83,6 +83,26 @@ class PostSyncCITests(unittest.TestCase):
                         build_job.get("if", ""),
                     )
 
+
+    def test_mobile_sources_refresh_in_dependency_order(self):
+        auxiliary = load_workflow("sync-mobile-abp-auxiliary.yml")
+        auxiliary_trigger = auxiliary["on"]["workflow_run"]
+        self.assertEqual(auxiliary_trigger.get("workflows"), ["Sync EasyList"])
+        self.assertEqual(auxiliary_trigger.get("types"), ["completed"])
+        self.assertEqual(auxiliary_trigger.get("branches"), ["main"])
+        auxiliary_guard = auxiliary["jobs"]["build"].get("if", "")
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", auxiliary_guard)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'", auxiliary_guard)
+
+        mobile = load_workflow("sync-mobile-adblock.yml")
+        mobile_trigger = mobile["on"]["workflow_run"]
+        self.assertEqual(mobile_trigger.get("workflows"), ["Sync Mobile ABP Auxiliary"])
+        self.assertEqual(mobile_trigger.get("types"), ["completed"])
+        self.assertEqual(mobile_trigger.get("branches"), ["main"])
+        mobile_guard = mobile["jobs"]["build"].get("if", "")
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", mobile_guard)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'", mobile_guard)
+
     def test_srs_compatibility_runs_after_every_srs_producing_sync(self):
         self.assert_post_sync_validation(
             "validate-srs-compatibility.yml",
