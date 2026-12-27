@@ -63,6 +63,32 @@ def fetch(name: str, url: str) -> str:
     return content
 
 
+ABP_COSMETIC_SEPARATORS = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@%#")
+
+
+def validate_abp_filter_subscription(content: str) -> int:
+    """Fail closed if the configured ABP source stops being a filter subscription."""
+    active = []
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("!", "[", ";")):
+            continue
+        if line.startswith("#") and not line.startswith(ABP_COSMETIC_SEPARATORS):
+            continue
+        active.append(line)
+    if not active:
+        raise RuntimeError("ABP exceptionrules source contains no active filter entries")
+    recognized = any(
+        line.startswith(("@@", "||", "|", "*", "$"))
+        or (len(line) > 2 and line.startswith("/") and line.endswith("/"))
+        or any(separator in line for separator in ABP_COSMETIC_SEPARATORS)
+        for line in active
+    )
+    if not recognized:
+        raise RuntimeError("ABP exceptionrules response has no recognizable ABP filter syntax")
+    return len(active)
+
+
 def valid_domain(candidate: str) -> str | None:
     domain = normalize_domain(candidate)
     if not domain or domain.endswith(LOCAL_SUFFIXES):
@@ -195,6 +221,8 @@ def main() -> None:
     removed_push_rules_total = 0
     for name, url in SOURCES:
         content = fetch(name, url)
+        if name == "abp-exceptionrules":
+            validate_abp_filter_subscription(content)
         parsed, ignored = parse(content)
         preserved, removed_push_rules = preserve_source_for_txt(content)
         removed_push_rules_total += removed_push_rules
