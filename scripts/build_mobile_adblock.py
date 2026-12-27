@@ -157,6 +157,12 @@ def parse(content: str) -> tuple[set[str], int]:
                     else:
                         ignored += 1
                 continue
+        # Cosmetic ABP selectors are page-element rules, not DNS blocks.
+        # Reject every supported cosmetic separator before the plain-host parser
+        # so e.g. example.com#?#.ad cannot become a domain-wide SRS block.
+        if any(separator in line for separator in ABP_COSMETIC_SEPARATORS):
+            ignored += 1
+            continue
         # Plain domain lists (one domain per line).
         if len(fields) == 1:
             # A trailing hash starts a comment in plain host lists, but ## and
