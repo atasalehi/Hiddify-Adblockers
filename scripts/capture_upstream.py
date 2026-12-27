@@ -123,28 +123,13 @@ def require_shared_snapshot_sources(
     builder_name: str, overrides: dict[str, bytes]
 ) -> None:
     """Fail closed when a dependent workflow lacks its required parent snapshots."""
-    required_ids = {
-        "build_mobile_abp_auxiliary.py": {"easylist"},
-        "build_mobile_adblock.py": {"easylist", "abp-exceptionrules"},
+    easylist_url = "https://easylist.to/easylist/easylist.txt"
+    abp_exceptionrules_url = "https://easylist-downloads.adblockplus.org/exceptionrules.txt"
+    required_urls = {
+        "build_mobile_abp_auxiliary.py": {easylist_url},
+        "build_mobile_adblock.py": {easylist_url, abp_exceptionrules_url},
     }.get(builder_name, set())
-    if not required_ids:
-        return
-
-    module = _load_builder_module(builder_name)
-    source_pairs = source_pairs_for_builder(builder_name, module)
-    configured = {source_id: url for source_id, url in source_pairs}
-    missing_ids = required_ids - configured.keys()
-    if missing_ids:
-        raise RuntimeError(
-            f"{builder_name}: required shared source IDs are not configured: "
-            + ", ".join(sorted(missing_ids))
-        )
-
-    missing_urls = sorted(
-        configured[source_id].split("?", 1)[0]
-        for source_id in required_ids
-        if configured[source_id].split("?", 1)[0] not in overrides
-    )
+    missing_urls = sorted(required_urls - overrides.keys())
     if missing_urls:
         raise RuntimeError(
             f"{builder_name}: required shared upstream snapshots are missing: "
