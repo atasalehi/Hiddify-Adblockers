@@ -7,7 +7,20 @@ from unittest import mock
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("capture_upstream",ROOT/"scripts"/"capture_upstream.py")
 capture_upstream=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(capture_upstream)
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+UBO_SPEC=importlib.util.spec_from_file_location("build_ublockorigin", ROOT/"scripts"/"build_ublockorigin.py")
+build_ublockorigin=importlib.util.module_from_spec(UBO_SPEC); UBO_SPEC.loader.exec_module(build_ublockorigin)
 class CaptureUpstreamTests(unittest.TestCase):
+
+    def test_ublock_git_snapshot_directory_matches_capture_validator(self):
+        workflow = "Sync All Sources"
+        run_id = "52161703604"
+        expected = capture_upstream.snapshot_directory(
+            workflow, "build_ublockorigin.py", run_id
+        )
+        actual = build_ublockorigin.git_snapshot_directory(workflow, run_id)
+        self.assertEqual(actual.relative_to(ROOT), expected)
 
     def test_mobile_txt_parity_reconstructs_push_exclusions(self):
         with tempfile.TemporaryDirectory() as temp:
