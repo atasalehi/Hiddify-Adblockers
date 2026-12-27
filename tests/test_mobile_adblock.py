@@ -77,6 +77,13 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertNotIn("fcm.googleapis.com", preserved.splitlines()[0])
         self.assertEqual(removed, 3)
 
+    def test_abp_cosmetic_rules_are_not_converted_to_dns_domain_blocks(self):
+        separators = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@%#")
+        source = "".join(f"example.com{separator}.sponsor\\n" for separator in separators)
+        domains, ignored = mobile.parse(source)
+        self.assertEqual(domains, set())
+        self.assertEqual(ignored, len(separators))
+
     def test_acceptable_ads_source_is_not_part_of_mobile_blocklist(self):
         ids = {source_id for source_id, _url in mobile.SOURCES}
         self.assertNotIn("abp-acceptable-ads", ids)
