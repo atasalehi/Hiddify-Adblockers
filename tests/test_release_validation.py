@@ -29,24 +29,24 @@ class ReleaseInputValidationTests(unittest.TestCase):
         manifests_dir = rules / "manifests"
         manifests_dir.mkdir(parents=True)
         artifacts = []
-        outputs_by_manifest = [[] for _ in range(8)]
+        outputs_by_manifest = [[] for _ in range(7)]
 
-        for index in range(6):
+        for index in range(5):
             relative = f"rules/list-{index}.txt"
             content = f"txt fixture {index}\n".encode()
             (self.root / relative).write_bytes(content)
             artifacts.append({"path": relative, "format": "txt"})
-            outputs_by_manifest[index % 8].append({
+            outputs_by_manifest[index % 7].append({
                 "path": relative,
                 "sha256": hashlib.sha256(content).hexdigest(),
             })
 
-        for index in range(8):
+        for index in range(7):
             relative = f"rules/list-{index}.srs"
             content = f"srs fixture {index}".encode()
             (self.root / relative).write_bytes(content)
             artifacts.append({"path": relative, "format": "srs"})
-            outputs_by_manifest[(index + 6) % 8].append({
+            outputs_by_manifest[(index + 5) % 7].append({
                 "path": relative,
                 "sha256": hashlib.sha256(content).hexdigest(),
             })
@@ -56,7 +56,6 @@ class ReleaseInputValidationTests(unittest.TestCase):
         )
         manifest_specs = [
             ("adguard.json", "adguard", ["fixture"]),
-            ("easylist.json", "easylist", ["fixture"]),
             ("goodbyeads.json", "goodbyeads", ["fixture"]),
             ("hagezi.json", "hagezi", ["fixture"]),
             ("mobile-adblock.json", "mobile-adblock", ["fixture"]),
@@ -106,16 +105,16 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_valid_artifact_index_and_manifests_pass(self):
         summary = validate_artifacts_and_manifests(self.root)
-        self.assertEqual(summary["indexed_artifacts"], 14)
-        self.assertEqual(summary["txt_artifacts"], 6)
-        self.assertEqual(summary["srs_artifacts"], 8)
-        self.assertEqual(summary["manifests"], 8)
-        self.assertEqual(summary["checked_hashes"], 14)
+        self.assertEqual(summary["indexed_artifacts"], 12)
+        self.assertEqual(summary["txt_artifacts"], 5)
+        self.assertEqual(summary["srs_artifacts"], 7)
+        self.assertEqual(summary["manifests"], 7)
+        self.assertEqual(summary["checked_hashes"], 12)
 
 
     def test_unindexed_retired_outputs_are_rejected(self):
         rules = self.root / "rules"
-        for filename in ("all.txt", "all.srs", "easylist-upstream.txt"):
+        for filename in ("all.txt", "all.srs", "easylist.txt", "easylist.srs", "easylist-upstream.txt"):
             with self.subTest(filename=filename):
                 extra = rules / filename
                 extra.write_text("retired output must not return", encoding="utf-8")
@@ -157,7 +156,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_missing_manifest_is_rejected(self):
         (self.root / "rules/manifests/adguard.json").unlink()
-        with self.assertRaisesRegex(RuntimeError, "Expected 8 source manifests"):
+        with self.assertRaisesRegex(RuntimeError, "Expected 7 source manifests"):
             validate_artifacts_and_manifests(self.root)
 
     def test_all_release_inputs_pass_together(self):
