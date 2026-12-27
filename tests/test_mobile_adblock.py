@@ -57,6 +57,14 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(domains, {"blocked.example.org"})
         self.assertGreaterEqual(ignored, 1)
 
+    def test_abp_exceptionrules_native_subscription_is_validated_inside_mobile(self):
+        source = "! title\n@@||allowed.example.org^\n||blocked.example.org^\nexample.com##.sponsor\n"
+        self.assertEqual(mobile.validate_abp_filter_subscription(source), 3)
+        with self.assertRaises(RuntimeError):
+            mobile.validate_abp_filter_subscription("0.0.0.0 ads.example.com\n")
+        with self.assertRaises(RuntimeError):
+            mobile.validate_abp_filter_subscription("! header only\n[Adblock Plus 2.0]\n")
+
     def test_mobile_push_services_are_excluded_but_abp_exceptions_are_kept(self):
         source = (
             "0.0.0.0 ads.example.com fcm.googleapis.com\n"
