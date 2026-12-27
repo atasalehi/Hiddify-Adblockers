@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Sync EasyList
+      - Sync Mobile ABP Auxiliary
     types: [completed]
     branches: [main]
   push:
