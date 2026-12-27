@@ -10,28 +10,28 @@
       {
         "id": "easylist",
         "url": "https://easylist.to/easylist/easylist.txt",
-        "bytes": 2251047,
-        "sha256": "932628943f602610c6e1dd0b9917c1512457dc8d2955724498e7da28368e3cfa",
-        "line_count": 86309,
-        "nonempty_lines": 86309,
-        "unique_nonempty_lines": 86282,
+        "bytes": 2252070,
+        "sha256": "ab09979ebeb94ffd84320f2b8d4ede7257adae0d853d2b6049c8d0257718a806",
+        "line_count": 86349,
+        "nonempty_lines": 86349,
+        "unique_nonempty_lines": 86322,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 51992
+        "dns_domain_count": 52028
       }
     ],
     "quality_metrics": {
       "source_count": 1,
-      "total_nonempty_source_lines": 86309,
+      "total_nonempty_source_lines": 86349,
       "total_duplicate_source_lines": 27,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 51992,
-        "aggregate_unique_domains": 51992,
+        "sum_of_source_domain_counts": 52028,
+        "aggregate_unique_domains": 52028,
         "overlap_occurrences": 0,
         "unique_domains_by_source": {
-          "easylist": 51992
+          "easylist": 52028
         },
         "domains_unique_to_one_source": {
-          "easylist": 51992
+          "easylist": 52028
         },
         "top_overlapping_source_pairs": []
       }
@@ -43,17 +43,17 @@
   },
   "quality_metrics": {
     "source_count": 1,
-    "total_nonempty_source_lines": 86309,
+    "total_nonempty_source_lines": 86349,
     "total_duplicate_source_lines": 27,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 51992,
-      "aggregate_unique_domains": 51992,
+      "sum_of_source_domain_counts": 52028,
+      "aggregate_unique_domains": 52028,
       "overlap_occurrences": 0,
       "unique_domains_by_source": {
-        "easylist": 51992
+        "easylist": 52028
       },
       "domains_unique_to_one_source": {
-        "easylist": 51992
+        "easylist": 52028
       },
       "top_overlapping_source_pairs": []
     }
@@ -66,19 +66,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 51992,
-      "actual_domains": 51992
+      "expected_domains": 52028,
+      "actual_domains": 52028
     },
     "outputs": [
       {
         "path": "rules/easylist.txt",
-        "bytes": 2251175,
-        "sha256": "8dbf48ef8bbc16aff5675109c6aa303fda0adddc7280c45c63c82c81c344952a"
+        "bytes": 2252198,
+        "sha256": "2cef07fb8277ee50c942303c8a4b29764b9ba4ad553bfd891a536eb34314eb0d"
       },
       {
         "path": "rules/easylist.srs",
-        "bytes": 431280,
-        "sha256": "5f2cdd6c1e54ea1f89e3630f233c5a19ec7c1b81e32affdff1341e4f22f8b607"
+        "bytes": 431711,
+        "sha256": "cddaeb50fd25f79b5bee6749db3794c42b620d90970cad2013a5d780604358dd"
       }
     ]
   }
