@@ -157,6 +157,13 @@ class PostSyncCITests(unittest.TestCase):
             "compatibility",
         )
 
+    def test_srs_post_sync_validations_use_independent_concurrency_groups(self):
+        workflow = load_workflow("validate-srs-compatibility.yml")
+        group = workflow.get("concurrency", {}).get("group", "")
+        self.assertIn("github.event_name == 'workflow_run'", group)
+        self.assertIn("github.event.workflow_run.id", group)
+        self.assertIn("'manual'", group)
+
 
 if __name__ == "__main__":
     unittest.main()
