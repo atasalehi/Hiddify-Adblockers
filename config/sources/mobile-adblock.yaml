@@ -1,11 +1,4 @@
 name: Mobile Adblock
-# Refresh source after live audit drift (2026-12-27 02:20).
-# Sequential parity refresh after standalone EasyList sync 2026-12-26T17:40Z.
-# Refresh embedded EasyList from the same live snapshot after standalone EasyList sync (2026-12-26).
-# Final synchronized EasyList snapshot refresh (2026-12-26).
-# Trigger a fresh embedded-source refresh after the live drift audit (2026-12-26).
-# Recheck upstream drift detected by live audit (2026-12-26 15:43 UTC).
-# Keep the embedded EasyList source URL identical to config/sources/easylist.yaml.
 output:
   srs: rules/mobile-adblock.srs
   txt: rules/mobile-adblock.txt
