@@ -16,7 +16,6 @@ on:
       - "rules/*.srs"
       - "rules/index.json"
       - "scripts/build_adguard.py"
-      - "scripts/build_easylist.py"
       - "scripts/build_goodbyeads.py"
       - "scripts/build_hagezi.py"
       - "scripts/build_mobile_adblock.py"
@@ -146,7 +145,6 @@ jobs:
           mkdir -p srs-decompiled
           files=(
             rules/adguard.srs
-            rules/easylist.srs
             rules/goodbyeads.srs
             rules/hagezi.srs
             rules/mobile-adblock.srs
@@ -154,7 +152,7 @@ jobs:
             rules/shadowwhisperer.srs
             rules/ublockorigin.srs
           )
-          test "${#files[@]}" -eq 8
+          test "${#files[@]}" -eq 7
           for file in "${files[@]}"; do
             test -s "$file"
             config="$(mktemp --suffix=.json)"
