@@ -220,27 +220,21 @@ def main() -> None:
         encoding="utf-8",
         newline="",
     )
-    outputs = {TXT_OUT: FINAL_TXT_OUT}
-
-    if domains:
-        with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
-            source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
-            source_file.write_text(
-                json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
-                encoding="utf-8",
-            )
-            subprocess.run(
-                ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
-                check=True, cwd=ROOT,
-            )
-        if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
-            raise RuntimeError("Mobile Adblock SRS output is missing or empty")
-        outputs[SRS_OUT] = FINAL_SRS_OUT
-    else:
-        print(
-            "WARNING: no DNS-convertible Mobile Adblock rules remain; "
-            "publishing the complete TXT while preserving the previous SRS."
+    # A new TXT generation must never be published beside a stale SRS.
+    # The non-empty-domain guard above makes the SRS build mandatory.
+    with tempfile.TemporaryDirectory(prefix="mobile-adblock-") as temp_dir:
+        source_file = pathlib.Path(temp_dir) / "mobile-adblock.json"
+        source_file.write_text(
+            json.dumps({"version": 1, "rules": [{"domain_suffix": domains}]}, separators=(",", ":")),
+            encoding="utf-8",
         )
+        subprocess.run(
+            ["sing-box", "rule-set", "compile", "--output", str(SRS_OUT), str(source_file)],
+            check=True, cwd=ROOT,
+        )
+    if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
+        raise RuntimeError("Mobile Adblock SRS output is missing or empty")
+    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}
 
     if TXT_OUT.stat().st_size == 0:
         raise RuntimeError("Mobile Adblock TXT output is empty")
