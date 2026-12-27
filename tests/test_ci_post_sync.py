@@ -67,6 +67,7 @@ class PostSyncCITests(unittest.TestCase):
         workflow = load_workflow("audit-upstream-sources.yml")
         push = workflow["on"]["push"]
         self.assertEqual(push.get("branches"), ["main"])
+        self.assertIn("config/sources/*.yaml", push.get("paths", []))
 
     def test_upstream_audit_waits_for_all_noncompleted_mirror_runs(self):
         workflow = load_workflow("audit-upstream-sources.yml")
