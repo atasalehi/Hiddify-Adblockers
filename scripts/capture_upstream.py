@@ -23,26 +23,15 @@ class BufferedResponse(io.BytesIO):
     def info(self): return self.headers
     def __enter__(self): return self
     def __exit__(self, exc_type, exc, traceback): self.close(); return False
-def make_capture_urlopen(original_urlopen, snapshot_dir: pathlib.Path, records: list[dict],
-                         local_overrides: dict[str, bytes] | None = None):
+def make_capture_urlopen(original_urlopen, snapshot_dir: pathlib.Path, records: list[dict]):
     snapshot_dir.mkdir(parents=True, exist_ok=True)
-    local_overrides = local_overrides or {}
     def capture(request, *args, **kwargs):
         request_url=getattr(request,"full_url",str(request))
-        canonical_url=request_url.split("?", 1)[0]
-        if canonical_url in local_overrides:
-            # Serve shared, already-captured source bytes locally. This avoids
-            # CDN cache lag when a dependent builder consumes the same snapshot.
-            body=local_overrides[canonical_url]
-            final_url=canonical_url
-            status=200
-            headers=None
-        else:
-            response=original_urlopen(request,*args,**kwargs)
-            final_url=response.geturl() if hasattr(response,"geturl") else request_url
-            status=response.getcode() if hasattr(response,"getcode") else getattr(response,"status",200)
-            headers=getattr(response,"headers",None); body=response.read()
-            if hasattr(response,"close"): response.close()
+        response=original_urlopen(request,*args,**kwargs)
+        final_url=response.geturl() if hasattr(response,"geturl") else request_url
+        status=response.getcode() if hasattr(response,"getcode") else getattr(response,"status",200)
+        headers=getattr(response,"headers",None); body=response.read()
+        if hasattr(response,"close"): response.close()
         if status==200:
             digest=hashlib.sha256(body).hexdigest()
             filename=f"{len(records)+1:03d}-{digest[:16]}.bin"
@@ -69,77 +58,6 @@ def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], exp
         data = path.read_bytes()
         if len(data) != record.get("bytes") or hashlib.sha256(data).hexdigest() != record.get("sha256"):
             raise RuntimeError(f"Upstream snapshot integrity check failed: {filename}")
-
-
-SHARED_UPSTREAM_URLS = frozenset({
-    "https://easylist.to/easylist/easylist.txt",
-})
-
-
-def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, bytes]:
-    """Load the verified EasyList snapshot shared with Mobile Adblock."""
-    snapshot_root = pathlib.Path(snapshot_root)
-    if not snapshot_root.is_dir():
-        return {}
-
-    overrides: dict[str, bytes] = {}
-    for manifest_path in sorted(snapshot_root.rglob("manifest.json")):
-        try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise RuntimeError(f"Cannot read shared snapshot manifest: {manifest_path}") from exc
-
-        if manifest.get("build_and_validation_passed") is not True:
-            raise RuntimeError(f"Shared source snapshot was not validated: {manifest_path}")
-        responses = manifest.get("responses")
-        if not isinstance(responses, list) or manifest.get("response_count") != len(responses):
-            raise RuntimeError(f"Shared snapshot response count is invalid: {manifest_path}")
-
-        for record in responses:
-            if not isinstance(record, dict) or record.get("http_status") != 200:
-                raise RuntimeError(f"Invalid response in shared snapshot manifest: {manifest_path}")
-            request_url = record.get("request_url")
-            filename = record.get("file")
-            if not isinstance(request_url, str) or not request_url.startswith(("https://", "http://")):
-                raise RuntimeError(f"Invalid source URL in shared snapshot manifest: {manifest_path}")
-            if not isinstance(filename, str) or pathlib.Path(filename).name != filename:
-                raise RuntimeError(f"Unsafe shared snapshot filename in: {manifest_path}")
-
-            source_path = manifest_path.parent / filename
-            if not source_path.is_file():
-                raise RuntimeError(f"Shared source snapshot file is missing: {source_path}")
-            data = source_path.read_bytes()
-            digest = hashlib.sha256(data).hexdigest()
-            if len(data) != record.get("bytes") or digest != record.get("sha256"):
-                raise RuntimeError(f"Shared source snapshot integrity check failed: {source_path}")
-
-            canonical_url = request_url.split("?", 1)[0]
-            if canonical_url not in SHARED_UPSTREAM_URLS:
-                continue
-            existing = overrides.get(canonical_url)
-            if existing is not None and existing != data:
-                raise RuntimeError(
-                    f"Conflicting shared snapshots were supplied for {canonical_url}"
-                )
-            overrides[canonical_url] = data
-
-    return overrides
-
-
-def require_shared_snapshot_sources(
-    builder_name: str, overrides: dict[str, bytes]
-) -> None:
-    """Fail closed when a dependent workflow lacks its required parent snapshots."""
-    easylist_url = "https://easylist.to/easylist/easylist.txt"
-    required_urls = {
-        "build_mobile_adblock.py": {easylist_url},
-    }.get(builder_name, set())
-    missing_urls = sorted(required_urls - overrides.keys())
-    if missing_urls:
-        raise RuntimeError(
-            f"{builder_name}: required shared upstream snapshots are missing: "
-            + ", ".join(missing_urls)
-        )
 
 
 def verify_ublock_snapshot(snapshot_dir: pathlib.Path) -> int:
@@ -194,7 +112,6 @@ def audit_txt_parity(
     root = pathlib.Path(root) if root is not None else pathlib.Path(__file__).resolve().parents[1]
     txt_paths = {
         "build_adguard.py": "rules/adguard.txt",
-        "build_easylist.py": "rules/easylist.txt",
         "build_hagezi.py": "rules/hagezi.txt",
         "build_mobile_adblock.py": "rules/mobile-adblock.txt",
         "build_shadowwhisperer.py": "rules/shadowwhisperer.txt",
@@ -225,11 +142,6 @@ def audit_txt_parity(
             "source_count": len(contents),
             "source_rule_lines": source_rule_lines,
         }
-
-    if builder_name == "build_easylist.py":
-        expected, removed = module.preserve_source_for_txt(contents[0])
-        _require_exact_text(actual, expected, "EasyList")
-        return {"status": "exact", "source_count": 1, "excluded_push_lines": removed}
 
     if builder_name == "build_hagezi.py":
         pairs = module.read_sources()
@@ -440,7 +352,6 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
 
     srs_paths = {
         "build_goodbyeads.py": "rules/goodbyeads.srs",
-        "build_easylist.py": "rules/easylist.srs",
         "build_mobile_adblock.py": "rules/mobile-adblock.srs",
         "build_shadowwhisperer.py": "rules/shadowwhisperer.srs",
         "build_ublockorigin.py": "rules/ublockorigin.srs",
@@ -457,15 +368,6 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
 
     if builder_name == "build_goodbyeads.py":
         expected = set(module.parse_domains(contents[0])[0])
-    elif builder_name == "build_easylist.py":
-        domains, _ignored = module.parse_domains(contents[0])
-        # Match the builder's intentional mobile-push exclusions in both TXT
-        # and SRS parity checks; otherwise a future upstream push rule would
-        # make a correct SRS fail validation.
-        expected = {
-            domain for domain in domains
-            if not module.blocks_push_service_domain(domain)
-        }
     elif builder_name == "build_mobile_adblock.py":
         for content in contents:
             domains, _ignored = module.parse(content)
@@ -511,7 +413,6 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
     from source_config import read_list, read_sources
     source_configs = {
         "build_adguard.py": "adguard.yaml",
-        "build_easylist.py": "easylist.yaml",
         "build_goodbyeads.py": "goodbyeads.yaml",
         "build_hagezi.py": "hagezi.yaml",
         "build_mobile_adblock.py": "mobile-adblock.yaml",
@@ -537,7 +438,6 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
 
     outputs = {
         "build_adguard.py": ["rules/adguard.txt", "rules/adguard.srs"],
-        "build_easylist.py": ["rules/easylist.txt", "rules/easylist.srs"],
         "build_goodbyeads.py": ["rules/goodbyeads.srs"],
         "build_hagezi.py": ["rules/hagezi.txt", "rules/hagezi.srs"],
         "build_mobile_adblock.py": ["rules/mobile-adblock.txt", "rules/mobile-adblock.srs"],
@@ -644,10 +544,6 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
             domains, _ignored = module.parse_category(category, content)
             domains = {d for d in domains if not module.blocks_push_service_domain(d)}
             domain_sets.append((category, set(domains)))
-    elif builder_name == "build_easylist.py":
-        domains, _ignored = module.parse_domains(contents[0][1])
-        domains = {d for d in domains if not module.blocks_push_service_domain(d)}
-        domain_sets = [("easylist", set(domains))]
     elif builder_name == "build_goodbyeads.py":
         domains, _ignored = module.parse_domains(contents[0][1])
         domain_sets = [("goodbyeads", set(domains))]
@@ -746,18 +642,7 @@ def main():
     run_id=os.environ.get("GITHUB_RUN_ID","local")
     snapshot_dir=snapshot_directory(workflow, builder.name, run_id)
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
-    shared_overrides = load_shared_snapshot_overrides(pathlib.Path(".upstream-snapshots"))
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run":
-        require_shared_snapshot_sources(builder.name, shared_overrides)
-    if shared_overrides:
-        print(
-            "Reusing verified upstream snapshots for: "
-            + ", ".join(sorted(shared_overrides)),
-            flush=True,
-        )
-    urllib.request.urlopen=make_capture_urlopen(
-        original, snapshot_dir, records, local_overrides=shared_overrides
-    )
+    urllib.request.urlopen=make_capture_urlopen(original, snapshot_dir, records)
     validated = False
     try:
         sys.argv=[str(builder),*sys.argv[2:]]
