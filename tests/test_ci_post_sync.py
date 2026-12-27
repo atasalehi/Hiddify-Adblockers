@@ -63,6 +63,18 @@ class PostSyncCITests(unittest.TestCase):
         paths = load_workflow("test-output-publish.yml")["on"]["push"]["paths"]
         self.assertIn("tests/test_ci_post_sync.py", paths)
 
+    def test_upstream_audit_waits_for_all_noncompleted_mirror_runs(self):
+        workflow = load_workflow("audit-upstream-sources.yml")
+        wait_step = next(
+            step for step in workflow["jobs"]["audit"]["steps"]
+            if step.get("name") == "Wait for mirrors and generated-output publication to settle"
+        )
+        command = wait_step.get("run", "")
+        self.assertIn('select(.status != "completed")', command)
+        self.assertIn('startswith(".github/workflows/sync-")', command)
+        self.assertIn('. == ".github/workflows/test-output-publish.yml"', command)
+        self.assertIn("Timed out waiting", command)
+
     def test_source_sync_workflows_are_restricted_to_main(self):
         sync_paths = sorted(WORKFLOW_DIR.glob("sync-*.yml"))
         self.assertEqual(len(sync_paths), len(SYNC_WORKFLOWS))
