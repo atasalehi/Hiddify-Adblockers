@@ -399,6 +399,13 @@ class CaptureUpstreamTests(unittest.TestCase):
             [("pro-plus", "https://example.org/pro-plus.txt")],
         )
 
+    def test_snapshot_directories_are_unique_per_builder_in_one_batch(self):
+        easylist = capture_upstream.snapshot_directory("Sync All Sources", "build_easylist.py", "123")
+        mobile = capture_upstream.snapshot_directory("Sync All Sources", "build_mobile_adblock.py", "123")
+        self.assertNotEqual(easylist, mobile)
+        self.assertIn("build_easylist", easylist.as_posix())
+        self.assertIn("build_mobile_adblock", mobile.as_posix())
+
     def test_manifest_filenames_are_stable_and_kebab_case(self):
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_adblock.py"), "mobile-adblock.json")
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_abp_auxiliary.py"), "mobile-abp-auxiliary.json")
