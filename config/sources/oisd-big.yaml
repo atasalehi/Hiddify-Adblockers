@@ -1,3 +1,4 @@
+# Published as SRS only from the exact upstream AdGuard text snapshot.
 name: OISD Big
 output:
   srs: rules/oisd-big.srs
