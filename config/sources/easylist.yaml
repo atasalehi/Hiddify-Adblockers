@@ -1,9 +1,0 @@
-# The exact captured EasyList bytes are reused by the dependent Mobile ABP and Mobile Adblock builds.
-name: EasyList
-output:
-  srs: rules/easylist.srs
-  txt: rules/easylist.txt
-format: adblock-plus
-sources:
-  - id: easylist
-    url: https://easylist.to/easylist/easylist.txt
