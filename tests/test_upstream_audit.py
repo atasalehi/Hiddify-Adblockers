@@ -16,15 +16,15 @@ class UBlockInventoryAuditTests(unittest.TestCase):
     def test_repository_artifact_snapshot_is_compared_locally(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
-            artifact = root / "rules" / "easylist.txt"
+            artifact = root / "rules" / "mobile-adblock.txt"
             artifact.parent.mkdir()
             data = b"source snapshot\\n"
             artifact.write_bytes(data)
             item = {
-                "manifest": "easylist.json",
-                "source_id": "easylist",
+                "manifest": "mobile-adblock.json",
+                "source_id": "mobile-adblock",
                 "kind": "repository_artifact",
-                "path": "rules/easylist.txt",
+                "path": "rules/mobile-adblock.txt",
                 "expected_sha256": hashlib.sha256(data).hexdigest(),
             }
             with mock.patch("audit_upstream_sources.ROOT", root):
@@ -35,14 +35,14 @@ class UBlockInventoryAuditTests(unittest.TestCase):
     def test_repository_artifact_hash_mismatch_is_detected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
-            artifact = root / "rules" / "easylist.txt"
+            artifact = root / "rules" / "mobile-adblock.txt"
             artifact.parent.mkdir()
             artifact.write_bytes(b"newer source\\n")
             item = {
-                "manifest": "easylist.json",
-                "source_id": "easylist",
+                "manifest": "mobile-adblock.json",
+                "source_id": "mobile-adblock",
                 "kind": "repository_artifact",
-                "path": "rules/easylist.txt",
+                "path": "rules/mobile-adblock.txt",
                 "expected_sha256": hashlib.sha256(b"old source\\n").hexdigest(),
             }
             with mock.patch("audit_upstream_sources.ROOT", root):
