@@ -2,28 +2,14 @@ name: Sync Mobile Adblock
 # Refresh upstream snapshot and regenerate Mobile Adblock TXT/SRS plus its pinned manifest.
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows:
       - Sync Mobile ABP Auxiliary
     types: [completed]
     branches: [main]
-  push:
-    branches: [main]
-    paths:
-      - "config/sources/mobile-adblock.yaml"
-      - "scripts/build_mobile_adblock.py"
-      - "scripts/capture_upstream.py"
-      - "scripts/source_config.py"
-      - "scripts/domain_utils.py"
-      - "requirements.txt"
-      - "scripts/output_publish.py"
-      - "tests/test_mobile_adblock.py"
-      - ".github/workflows/sync-mobile-adblock.yml"
-  schedule:
-    - cron: "35 */2 * * *"
 
 permissions:
+  actions: read
   contents: write
 
 env:
@@ -35,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')) }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format
@@ -47,6 +33,21 @@ jobs:
           ref: main
           fetch-depth: 1
 
+
+      - name: Download exact EasyList and ABP source snapshots
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: upstream-snapshot-mobile-abp-auxiliary-${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ${{ runner.temp }}/mobile-abp-upstream
+      - name: Restore verified shared source snapshots
+        run: |
+          source_dir="${RUNNER_TEMP}/mobile-abp-upstream/.upstream-snapshots"
+          test -d "$source_dir"
+          mkdir -p .upstream-snapshots
+          cp -a "$source_dir/." .upstream-snapshots/
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
