@@ -63,9 +63,6 @@ def fetch(name: str, url: str) -> str:
     return content
 
 
-ABP_COSMETIC_SEPARATORS = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@%#")
-
-
 def validate_abp_filter_subscription(content: str) -> int:
     """Fail closed if the configured ABP source stops being a filter subscription."""
     active = []
