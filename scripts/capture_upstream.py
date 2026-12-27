@@ -73,7 +73,6 @@ def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], exp
 
 SHARED_UPSTREAM_URLS = frozenset({
     "https://easylist.to/easylist/easylist.txt",
-    "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
 })
 
 
