@@ -131,19 +131,19 @@
       {
         "id": "easylist",
         "url": "https://easylist.to/easylist/easylist.txt",
-        "bytes": 2244584,
-        "sha256": "cd0db335934169774027e4acc89f5ce6ee507e010151fa95c9156be3f4635706",
-        "line_count": 86034,
-        "nonempty_lines": 86034,
-        "unique_nonempty_lines": 86007,
+        "bytes": 2244719,
+        "sha256": "e417e9d01a4ec9e8daa91a734cc5708ee6ead80b0fff4f75ce75fe148522e3ac",
+        "line_count": 86040,
+        "nonempty_lines": 86040,
+        "unique_nonempty_lines": 86013,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 51722
+        "dns_domain_count": 51728
       },
       {
         "id": "abp-exceptionrules",
         "url": "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         "bytes": 18330376,
-        "sha256": "882dba1940b0bc2a00e91cd3aaad8582011308dac8d1ceffbb4c84922702bd06",
+        "sha256": "6000ebfca70c6966b86503b5f2c01beec1b7edad33b4b7263c83bb4ac6fc63ef",
         "line_count": 16734,
         "nonempty_lines": 16734,
         "unique_nonempty_lines": 16573,
@@ -307,11 +307,11 @@
     ],
     "quality_metrics": {
       "source_count": 27,
-      "total_nonempty_source_lines": 932269,
+      "total_nonempty_source_lines": 932275,
       "total_duplicate_source_lines": 1636,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 436337,
-        "aggregate_unique_domains": 233237,
+        "sum_of_source_domain_counts": 436343,
+        "aggregate_unique_domains": 233243,
         "overlap_occurrences": 203100,
         "unique_domains_by_source": {
           "adaway": 6503,
@@ -325,7 +325,7 @@
           "spotify-opus-x": 622,
           "android-tracking": 77,
           "spotify-x0uid": 3778,
-          "easylist": 51722,
+          "easylist": 51728,
           "abp-exceptionrules": 1,
           "abp-anti-circumvention": 1440,
           "ultimate-ad-filter": 65491,
@@ -354,7 +354,7 @@
           "spotify-opus-x": 5,
           "android-tracking": 15,
           "spotify-x0uid": 3085,
-          "easylist": 49,
+          "easylist": 55,
           "abp-exceptionrules": 1,
           "abp-anti-circumvention": 486,
           "ultimate-ad-filter": 12979,
@@ -457,11 +457,11 @@
   },
   "quality_metrics": {
     "source_count": 27,
-    "total_nonempty_source_lines": 932269,
+    "total_nonempty_source_lines": 932275,
     "total_duplicate_source_lines": 1636,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 436337,
-      "aggregate_unique_domains": 233237,
+      "sum_of_source_domain_counts": 436343,
+      "aggregate_unique_domains": 233243,
       "overlap_occurrences": 203100,
       "unique_domains_by_source": {
         "adaway": 6503,
@@ -475,7 +475,7 @@
         "spotify-opus-x": 622,
         "android-tracking": 77,
         "spotify-x0uid": 3778,
-        "easylist": 51722,
+        "easylist": 51728,
         "abp-exceptionrules": 1,
         "abp-anti-circumvention": 1440,
         "ultimate-ad-filter": 65491,
@@ -504,7 +504,7 @@
         "spotify-opus-x": 5,
         "android-tracking": 15,
         "spotify-x0uid": 3085,
-        "easylist": 49,
+        "easylist": 55,
         "abp-exceptionrules": 1,
         "abp-anti-circumvention": 486,
         "ultimate-ad-filter": 12979,
@@ -608,19 +608,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 233237,
-      "actual_domains": 233237
+      "expected_domains": 233243,
+      "actual_domains": 233243
     },
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 49434103,
-        "sha256": "98e02bb29a64eba5cc2126b02fdd816ac74dc5a2d2fd8fab523051bc0f7532bc"
+        "bytes": 49434238,
+        "sha256": "3956cd7bf0bbf47367593077ae998a5e6b8be69269e3927bff1517908fbbc3c7"
       },
       {
         "path": "rules/mobile-adblock.srs",
-        "bytes": 2059415,
-        "sha256": "44449cf62bf8dde9d33febce26b0c2c742b2757199bdc0df224d06bab8c0ace1"
+        "bytes": 2059447,
+        "sha256": "8b5cde43176601f228afbb83cd6c2c5acd3b7e5e19b4384c68c0225776b9feb4"
       }
     ]
   }

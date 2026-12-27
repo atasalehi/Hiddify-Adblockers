@@ -69591,11 +69591,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist.to/easylist/easylist.txt
 [Adblock Plus 2.0]
-! Version: 202612270055
+! Version: 202612270112
 ! Title: EasyList
-! Last modified: 27 Dec 2026 00:55 UTC
+! Last modified: 27 Dec 2026 01:12 UTC
 ! Expires: 4 days (update frequency)
-! Commit: 77f9df7ac11c8b9685eeae32643c76afd77eb976
+! Commit: b1a9fbfad3a69a64af6fd64443d88d6f980ffd53
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -102066,6 +102066,7 @@ browsershots.org#@#.advert_area
 ||grindaldenim.com^
 ||grindharassment.com^
 ||grindsteeplesprung.com^
+||grinterrumblessoyled.cyou^
 ||grinzpaqifenz.online^
 ||griony.xyz^
 ||gripiqcecjxts.space^
@@ -102240,6 +102241,7 @@ browsershots.org#@#.advert_area
 ||guayabiprowler.rest^
 ||guayabomarshes.cfd^
 ||guayabotampoon.rest^
+||guazzokubachi.com^
 ||gubadwptyomk.in^
 ||gubluhlqzeod.com^
 ||gubmethxscdh.com^
@@ -105342,6 +105344,7 @@ browsershots.org#@#.advert_area
 ||ipifsepvcxtri.site^
 ||ipihykkqqpupv.space^
 ||ipimsnjzdlevp.online^
+||ipjphyxsqhkaq.site^
 ||iplabkliosubm.space^
 ||iplabmilvfbeu.space^
 ||iplrzphyynhbe.website^
@@ -108535,6 +108538,7 @@ browsershots.org#@#.advert_area
 ||lancbcdncmphy.online^
 ||land.izuchai.dance^
 ||land.pixelsee.app^
+||landedbecurl.com^
 ||landedtertiusburses.cfd^
 ||landerhq.com^
 ||landingneglected.com^
@@ -111514,6 +111518,7 @@ browsershots.org#@#.advert_area
 ||monoazotupelos.com^
 ||monodunger.com^
 ||monohideout.com^
+||monoidprebind.com^
 ||monomerenjail.qpon^
 ||monorailnailtributary.com^
 ||monozoaoarlop.com^
@@ -126794,6 +126799,7 @@ browsershots.org#@#.advert_area
 ||uiizrrfcncovu.site^
 ||uikosfascqisl.space^
 ||uilts.com^
+||uilwybckdxvss.site^
 ||uimcxlqcypqbt.online^
 ||uimrynxkuybmb.website^
 ||uimserv.net^
@@ -155625,7 +155631,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612270052
+! Version: 202612270102
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
