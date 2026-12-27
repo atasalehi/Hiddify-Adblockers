@@ -59,11 +59,11 @@ class MobileAdblockTests(unittest.TestCase):
 
     def test_mobile_push_services_are_excluded_but_abp_exceptions_are_kept(self):
         source = (
-            "0.0.0.0 ads.example.com fcm.googleapis.com\\n"
-            "||googleapis.com^\\n"
-            "||push.apple.com^\\n"
-            "@@||fcm.googleapis.com^\\n"
-            "other.example.com\\n"
+            "0.0.0.0 ads.example.com fcm.googleapis.com\n"
+            "||googleapis.com^\n"
+            "||push.apple.com^\n"
+            "@@||fcm.googleapis.com^\n"
+            "other.example.com\n"
         )
         domains, _ = mobile.parse(source)
         self.assertEqual(domains, {"ads.example.com", "other.example.com"})
