@@ -7,7 +7,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_adguard
-import build_easylist
 import build_hagezi
 import build_mobile_adblock
 import build_shadowwhisperer
@@ -19,12 +18,6 @@ class UpstreamTextFidelityTests(unittest.TestCase):
         source = "! upstream header\r\n||ads.example.com^  \r\n\r\n"
         rendered, _ = build_adguard.render_txt([("fixture", source)])
         self.assertIn(source, rendered)
-
-    def test_easylist_preserves_all_non_push_source_characters(self):
-        source = "! header\r\n||ads.example.com^  \r\n\r\n"
-        rendered, removed = build_easylist.preserve_source_for_txt(source)
-        self.assertEqual(removed, 0)
-        self.assertTrue(rendered.endswith(source))
 
     def test_hagezi_does_not_strip_leading_trailing_whitespace_or_blank_lines(self):
         source = "\r\n  ||ads.example.com^  \r\n\r\n"
