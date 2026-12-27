@@ -31,7 +31,7 @@ class ReleaseInputValidationTests(unittest.TestCase):
         artifacts = []
         outputs_by_manifest = [[] for _ in range(7)]
 
-        for index in range(5):
+        for index in range(7):
             relative = f"rules/list-{index}.txt"
             content = f"txt fixture {index}\n".encode()
             (self.root / relative).write_bytes(content)
@@ -105,11 +105,11 @@ class ReleaseInputValidationTests(unittest.TestCase):
 
     def test_valid_artifact_index_and_manifests_pass(self):
         summary = validate_artifacts_and_manifests(self.root)
-        self.assertEqual(summary["indexed_artifacts"], 12)
-        self.assertEqual(summary["txt_artifacts"], 5)
+        self.assertEqual(summary["indexed_artifacts"], 14)
+        self.assertEqual(summary["txt_artifacts"], 7)
         self.assertEqual(summary["srs_artifacts"], 7)
         self.assertEqual(summary["manifests"], 7)
-        self.assertEqual(summary["checked_hashes"], 12)
+        self.assertEqual(summary["checked_hashes"], 14)
 
 
     def test_unindexed_retired_outputs_are_rejected(self):
