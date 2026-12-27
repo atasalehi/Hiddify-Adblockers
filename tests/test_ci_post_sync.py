@@ -66,22 +66,30 @@ class PostSyncCITests(unittest.TestCase):
     def test_source_sync_workflows_are_restricted_to_main(self):
         sync_paths = sorted(WORKFLOW_DIR.glob("sync-*.yml"))
         self.assertEqual(len(sync_paths), len(SYNC_WORKFLOWS))
+        dependent_mobile_workflows = {
+            "sync-mobile-abp-auxiliary.yml",
+            "sync-mobile-adblock.yml",
+        }
 
         for path in sync_paths:
             with self.subTest(workflow=path.name):
                 workflow = load_workflow(path.name)
                 events = workflow.get("on", {})
-                self.assertEqual(events.get("push", {}).get("branches"), ["main"])
                 build_job = workflow["jobs"]["build"]
                 self.assertIn("github.ref == 'refs/heads/main'", build_job.get("if", ""))
 
-                if path.name == "sync-mobile-adblock.yml":
+                if path.name in dependent_mobile_workflows:
+                    self.assertNotIn("push", events)
+                    self.assertNotIn("schedule", events)
+                    self.assertNotIn("workflow_dispatch", events)
                     workflow_run = events.get("workflow_run", {})
                     self.assertEqual(workflow_run.get("branches"), ["main"])
                     self.assertIn(
                         "github.event.workflow_run.head_branch == 'main'",
                         build_job.get("if", ""),
                     )
+                else:
+                    self.assertEqual(events.get("push", {}).get("branches"), ["main"])
 
 
     def test_mobile_sources_refresh_in_dependency_order(self):
@@ -102,6 +110,45 @@ class PostSyncCITests(unittest.TestCase):
         mobile_guard = mobile["jobs"]["build"].get("if", "")
         self.assertIn("github.event.workflow_run.conclusion == 'success'", mobile_guard)
         self.assertIn("github.event.workflow_run.head_branch == 'main'", mobile_guard)
+
+    def test_mobile_refreshes_reuse_parent_workflow_snapshots(self):
+        easylist = load_workflow("sync-easylist.yml")
+        easylist_paths = easylist["on"]["push"]["paths"]
+        for path in (
+            "config/sources/mobile-adblock.yaml",
+            "config/sources/mobile-abp-auxiliary.yaml",
+            "scripts/build_mobile_adblock.py",
+            "scripts/build_mobile_abp_auxiliary.py",
+            ".github/workflows/sync-mobile-adblock.yml",
+            ".github/workflows/sync-mobile-abp-auxiliary.yml",
+        ):
+            self.assertIn(path, easylist_paths)
+
+        auxiliary = load_workflow("sync-mobile-abp-auxiliary.yml")
+        mobile = load_workflow("sync-mobile-adblock.yml")
+        for workflow, source_name, step_name in (
+            (auxiliary, "Sync EasyList", "Download exact EasyList source snapshot"),
+            (mobile, "Sync Mobile ABP Auxiliary", "Download exact EasyList and ABP source snapshots"),
+        ):
+            with self.subTest(workflow=workflow["name"]):
+                self.assertEqual(workflow["on"]["workflow_run"]["workflows"], [source_name])
+                self.assertEqual(workflow["permissions"]["actions"], "read")
+                self.assertEqual(workflow["permissions"]["contents"], "write")
+                download = next(
+                    step for step in workflow["jobs"]["build"]["steps"]
+                    if step.get("name") == step_name
+                )
+                self.assertEqual(
+                    download.get("uses"),
+                    "actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+                )
+                self.assertEqual(download["with"]["run-id"], "${{ github.event.workflow_run.id }}")
+                self.assertEqual(download["with"]["github-token"], "${{ github.token }}")
+                restore = next(
+                    step for step in workflow["jobs"]["build"]["steps"]
+                    if step.get("name", "").startswith("Restore verified")
+                )
+                self.assertIn(".upstream-snapshots", restore["run"])
 
     def test_srs_compatibility_runs_after_every_srs_producing_sync(self):
         self.assert_post_sync_validation(
