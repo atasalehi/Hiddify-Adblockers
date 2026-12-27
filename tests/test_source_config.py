@@ -37,7 +37,7 @@ class SourceConfigTests(unittest.TestCase):
         ]
         self.assertEqual(
             {item["path"] for item in mobile_outputs},
-            {"rules/mobile-adblock.txt", "rules/mobile-adblock.srs"},
+            {"rules/mobile-adblock.txt", "rules/mobile-adblock.srs", "rules/mobile-geaux-1.txt", "rules/mobile-geaux-2.txt"},
         )
         self.assertTrue(all(item.get("source_count") == len(sources) for item in mobile_outputs))
 
