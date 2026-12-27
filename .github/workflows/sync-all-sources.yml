@@ -64,9 +64,6 @@ jobs:
       - name: Build AdGuard
         run: python3 scripts/capture_upstream.py scripts/build_adguard.py
 
-      - name: Build EasyList shared snapshot
-        run: python3 scripts/capture_upstream.py scripts/build_easylist.py
-
       - name: Build GoodbyeAds
         run: python3 scripts/capture_upstream.py scripts/build_goodbyeads.py
 

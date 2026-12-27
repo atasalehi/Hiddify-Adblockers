@@ -41,6 +41,14 @@ class SourceConfigTests(unittest.TestCase):
         )
         self.assertTrue(all(item.get("source_count") == len(sources) for item in mobile_outputs))
 
+    def test_abp_sources_exist_only_in_mobile_collection(self):
+        config_dir = ROOT / "config/sources"
+        self.assertFalse((config_dir / "easylist.yaml").exists())
+        sources = dict(read_sources(config_dir / "mobile-adblock.yaml"))
+        self.assertIn("easylist", sources)
+        self.assertIn("abp-exceptionrules", sources)
+        self.assertIn("abp-anti-circumvention", sources)
+
     def test_reads_nested_scalars_and_lists(self):
         path = ROOT / "config/sources/shadowwhisperer.yaml"
         self.assertEqual(read_scalar(path, "repository", "upstream"), "https://github.com/ShadowWhisperer/BlockLists")

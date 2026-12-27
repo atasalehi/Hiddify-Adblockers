@@ -5,7 +5,6 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_mobile_adblock as mobile
-import build_easylist as easylist
 import build_goodbyeads as goodbye
 from domain_utils import normalize_domain
 
@@ -113,8 +112,6 @@ class MobileAdblockTests(unittest.TestCase):
         self.assertEqual(normalize_domain("bücher.de"), expected)
         self.assertEqual(normalize_domain("BÜCHER.DE."), expected)
         self.assertEqual(mobile.valid_domain("bücher.de"), expected)
-        domains, ignored = easylist.parse_domains("||bücher.de^\n")
-        self.assertEqual(domains, [expected])
         domains, ignored = goodbye.parse_domains("0.0.0.0 bücher.de\n")
         self.assertEqual(domains, [expected])
         self.assertEqual(ignored, 0)

@@ -84,25 +84,21 @@ class PostSyncCITests(unittest.TestCase):
         self.assertIn('git push origin HEAD:main', publish["run"])
         self.assertIn("BASE_SHA", publish["run"])
 
-    def test_mobile_sources_refresh_in_dependency_order(self):
-        workflow = load_workflow("sync-all-sources.yml")
-        steps = workflow["jobs"]["build-and-publish"]["steps"]
-        names = [step.get("name") for step in steps]
-        easylist = names.index("Build EasyList shared snapshot")
-        mobile = names.index("Build complete Mobile Adblock collection (including native ABP rules)")
-        self.assertLess(easylist, mobile)
-        self.assertNotIn("Mobile ABP Auxiliary", names)
-
-    def test_mobile_refreshes_reuse_parent_workflow_snapshots(self):
+    def test_abp_sources_are_built_only_inside_mobile_adblock(self):
         workflow = load_workflow("sync-all-sources.yml")
         steps = workflow["jobs"]["build-and-publish"]["steps"]
         commands = [step.get("run", "") for step in steps]
-        self.assertTrue(any("scripts/build_easylist.py" in command for command in commands))
+        self.assertFalse(any("build_easylist.py" in command for command in commands))
         self.assertTrue(any("scripts/build_mobile_adblock.py" in command for command in commands))
+        self.assertNotIn("Build EasyList shared snapshot", [step.get("name") for step in steps])
+        config = (ROOT / "config/sources/mobile-adblock.yaml").read_text(encoding="utf-8")
+        self.assertIn("id: easylist", config)
+        self.assertIn("id: abp-exceptionrules", config)
+        self.assertIn("id: abp-anti-circumvention", config)
+        self.assertFalse((ROOT / "config/sources/easylist.yaml").exists())
+        self.assertFalse((ROOT / "scripts/build_easylist.py").exists())
         capture = (ROOT / "scripts/capture_upstream.py").read_text(encoding="utf-8")
-        self.assertIn("load_shared_snapshot_overrides", capture)
-        self.assertIn("snapshot_directory(workflow, builder.name, run_id)", capture)
-        self.assertIn("safe_builder", capture)
+        self.assertNotIn("load_shared_snapshot_overrides", capture)
 
     def test_srs_compatibility_runs_after_every_srs_producing_sync(self):
         self.assert_post_sync_validation(
