@@ -94,7 +94,7 @@ jobs:
         with:
           path: project
           # workflow_run uses the latest published main snapshot; other events keep their event SHA.
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
           persist-credentials: false
 
       # The checked-out project uses SHA-256 objects. Reset the global default
