@@ -1,19 +1,4 @@
 name: EasyList
-# Refresh canonical EasyList snapshot and rebuild standalone outputs (2026-12-27).
-# Refresh after final live-source drift audit (2026-12-27 02:10).
-# Refresh canonical EasyList source after live upstream drift (2026-12-27).
-# Refresh final live source snapshots after latest audit (2026-12-27 01:00).
-# Refresh latest live upstream after final audit drift (2026-12-27 00:40).
-# Refresh changed live subscription snapshot after main-branch audit (2026-12-27 00:20).
-# Refresh upstream snapshot after live audit drift (2026-12-27).
-# Final live upstream refresh after audit (2026-12-26 18:15 UTC).
-# Final live-upstream refresh after parity audit (2026-12-26 18:03 UTC).
-# Refresh standalone EasyList after latest live drift audit (2026-12-26 18:03 UTC).
-# Final synchronized EasyList snapshot refresh (2026-12-26).
-# Sequential parity refresh wave 2026-12-26T17:40Z.
-# Trigger a fresh standalone EasyList snapshot after the live drift audit (2026-12-26).
-# Recheck upstream drift detected by live audit (2026-12-26 15:43 UTC).
-# Trigger live upstream refresh after detected source drift (2026-12-26).
 output:
   srs: rules/easylist.srs
   txt: rules/easylist.txt
