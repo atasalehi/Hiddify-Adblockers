@@ -8,6 +8,7 @@ on:
       - "scripts/audit_upstream_sources.py"
       - "tests/test_upstream_audit.py"
       - "rules/manifests/*.json"
+      - "config/sources/*.yaml"
   # Source mirrors start in even UTC hours; audit at :10 in odd UTC hours.
   # The job waits for all non-completed mirror and generated-output workflows, including pending runs.
   schedule:
