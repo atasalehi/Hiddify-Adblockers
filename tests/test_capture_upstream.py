@@ -116,6 +116,125 @@ class CaptureUpstreamTests(unittest.TestCase):
             archived=pathlib.Path(temp)/records[0]["file"]
             self.assertEqual(archived.read_bytes(),b"||ads.example.com^\n")
             self.assertEqual(records[0]["sha256"],__import__("hashlib").sha256(archived.read_bytes()).hexdigest())
+    def test_loads_and_verifies_shared_snapshot_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "Sync-EasyList-123"
+            snapshot.mkdir()
+            source_url = "https://easylist.to/easylist/easylist.txt"
+            data = b"||ads.example.com^\n"
+            digest = __import__("hashlib").sha256(data).hexdigest()
+            filename = f"001-{digest[:16]}.bin"
+            (snapshot / filename).write_bytes(data)
+            manifest = {
+                "build_and_validation_passed": True,
+                "response_count": 1,
+                "responses": [{
+                    "request_url": source_url + "?_sync=123",
+                    "http_status": 200,
+                    "file": filename,
+                    "bytes": len(data),
+                    "sha256": digest,
+                }],
+            }
+            (snapshot / "manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+
+            overrides = capture_upstream.load_shared_snapshot_overrides(root)
+            self.assertEqual(overrides, {source_url: data})
+
+    def test_shared_snapshot_loader_rejects_tampered_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            snapshot = root / "Sync-EasyList-123"
+            snapshot.mkdir()
+            data = b"changed"
+            (snapshot / "001.bin").write_bytes(data)
+            manifest = {
+                "build_and_validation_passed": True,
+                "response_count": 1,
+                "responses": [{
+                    "request_url": "https://easylist.to/easylist/easylist.txt",
+                    "http_status": 200,
+                    "file": "001.bin",
+                    "bytes": len(data),
+                    "sha256": "0" * 64,
+                }],
+            }
+            (snapshot / "manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(RuntimeError, "integrity check failed"):
+                capture_upstream.load_shared_snapshot_overrides(root)
+
+    def test_shared_snapshot_loader_rejects_conflicting_versions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            source_url = "https://easylist.to/easylist/easylist.txt"
+            for index, data in enumerate((b"version one", b"version two"), start=1):
+                snapshot = root / f"Sync-EasyList-{index}"
+                snapshot.mkdir()
+                digest = __import__("hashlib").sha256(data).hexdigest()
+                (snapshot / f"{index:03d}.bin").write_bytes(data)
+                manifest = {
+                    "build_and_validation_passed": True,
+                    "response_count": 1,
+                    "responses": [{
+                        "request_url": source_url,
+                        "http_status": 200,
+                        "file": f"{index:03d}.bin",
+                        "bytes": len(data),
+                        "sha256": digest,
+                    }],
+                }
+                (snapshot / "manifest.json").write_text(
+                    __import__("json").dumps(manifest), encoding="utf-8"
+                )
+            with self.assertRaisesRegex(RuntimeError, "Conflicting shared snapshots"):
+                capture_upstream.load_shared_snapshot_overrides(root)
+
+    def test_local_snapshot_override_never_calls_network(self):
+        with tempfile.TemporaryDirectory() as temp:
+            records = []
+            source_url = "https://easylist.to/easylist/easylist.txt"
+            data = b"||same.example.com^\n"
+
+            def unexpected_network(*args, **kwargs):
+                raise AssertionError("network must not be used for a shared source snapshot")
+
+            wrapped = capture_upstream.make_capture_urlopen(
+                unexpected_network,
+                pathlib.Path(temp),
+                records,
+                local_overrides={source_url: data},
+            )
+            response = wrapped(source_url + "?_sync=999")
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), data)
+            self.assertEqual(len(records), 1)
+            archived = pathlib.Path(temp) / records[0]["file"]
+            self.assertEqual(archived.read_bytes(), data)
+            self.assertEqual(records[0]["sha256"], __import__("hashlib").sha256(data).hexdigest())
+
+    def test_dependent_mobile_builds_require_the_expected_shared_snapshots(self):
+        easylist_url = "https://easylist.to/easylist/easylist.txt"
+        abp_url = "https://easylist-downloads.adblockplus.org/exceptionrules.txt"
+        module = SimpleNamespace(SOURCES=[
+            ("easylist", easylist_url),
+            ("abp-exceptionrules", abp_url),
+        ])
+        with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
+            with self.assertRaisesRegex(RuntimeError, "required shared upstream snapshots are missing"):
+                capture_upstream.require_shared_snapshot_sources(
+                    "build_mobile_adblock.py",
+                    {easylist_url: b"easylist"},
+                )
+            capture_upstream.require_shared_snapshot_sources(
+                "build_mobile_adblock.py",
+                {easylist_url: b"easylist", abp_url: b"abp"},
+            )
+
     def test_non_200_is_not_archived(self):
         class FakeResponse:
             status=404; headers={}
