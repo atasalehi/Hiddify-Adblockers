@@ -71,6 +71,87 @@ def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], exp
             raise RuntimeError(f"Upstream snapshot integrity check failed: {filename}")
 
 
+def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, bytes]:
+    """Load verified raw source bytes carried forward by a successful upstream run."""
+    snapshot_root = pathlib.Path(snapshot_root)
+    if not snapshot_root.is_dir():
+        return {}
+
+    overrides: dict[str, bytes] = {}
+    for manifest_path in sorted(snapshot_root.rglob("manifest.json")):
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Cannot read shared snapshot manifest: {manifest_path}") from exc
+
+        if manifest.get("build_and_validation_passed") is not True:
+            raise RuntimeError(f"Shared source snapshot was not validated: {manifest_path}")
+        responses = manifest.get("responses")
+        if not isinstance(responses, list) or manifest.get("response_count") != len(responses):
+            raise RuntimeError(f"Shared snapshot response count is invalid: {manifest_path}")
+
+        for record in responses:
+            if not isinstance(record, dict) or record.get("http_status") != 200:
+                raise RuntimeError(f"Invalid response in shared snapshot manifest: {manifest_path}")
+            request_url = record.get("request_url")
+            filename = record.get("file")
+            if not isinstance(request_url, str) or not request_url.startswith(("https://", "http://")):
+                raise RuntimeError(f"Invalid source URL in shared snapshot manifest: {manifest_path}")
+            if not isinstance(filename, str) or pathlib.Path(filename).name != filename:
+                raise RuntimeError(f"Unsafe shared snapshot filename in: {manifest_path}")
+
+            source_path = manifest_path.parent / filename
+            if not source_path.is_file():
+                raise RuntimeError(f"Shared source snapshot file is missing: {source_path}")
+            data = source_path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            if len(data) != record.get("bytes") or digest != record.get("sha256"):
+                raise RuntimeError(f"Shared source snapshot integrity check failed: {source_path}")
+
+            canonical_url = request_url.split("?", 1)[0]
+            existing = overrides.get(canonical_url)
+            if existing is not None and existing != data:
+                raise RuntimeError(
+                    f"Conflicting shared snapshots were supplied for {canonical_url}"
+                )
+            overrides[canonical_url] = data
+
+    return overrides
+
+
+def require_shared_snapshot_sources(
+    builder_name: str, overrides: dict[str, bytes]
+) -> None:
+    """Fail closed when a dependent workflow lacks its required parent snapshots."""
+    required_ids = {
+        "build_mobile_abp_auxiliary.py": {"easylist"},
+        "build_mobile_adblock.py": {"easylist", "abp-exceptionrules"},
+    }.get(builder_name, set())
+    if not required_ids:
+        return
+
+    module = _load_builder_module(builder_name)
+    source_pairs = source_pairs_for_builder(builder_name, module)
+    configured = {source_id: url for source_id, url in source_pairs}
+    missing_ids = required_ids - configured.keys()
+    if missing_ids:
+        raise RuntimeError(
+            f"{builder_name}: required shared source IDs are not configured: "
+            + ", ".join(sorted(missing_ids))
+        )
+
+    missing_urls = sorted(
+        configured[source_id].split("?", 1)[0]
+        for source_id in required_ids
+        if configured[source_id].split("?", 1)[0] not in overrides
+    )
+    if missing_urls:
+        raise RuntimeError(
+            f"{builder_name}: required shared upstream snapshots are missing: "
+            + ", ".join(missing_urls)
+        )
+
+
 def verify_ublock_snapshot(snapshot_dir: pathlib.Path) -> int:
     manifest_path = snapshot_dir / "git-source-manifest.json"
     if not manifest_path.is_file():
@@ -683,7 +764,18 @@ def main():
     run_id=os.environ.get("GITHUB_RUN_ID","local")
     snapshot_dir=pathlib.Path(".upstream-snapshots")/f"{safe}-{run_id}"
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
-    urllib.request.urlopen=make_capture_urlopen(original,snapshot_dir,records)
+    shared_overrides = load_shared_snapshot_overrides(pathlib.Path(".upstream-snapshots"))
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run":
+        require_shared_snapshot_sources(builder.name, shared_overrides)
+    if shared_overrides:
+        print(
+            "Reusing verified upstream snapshots for: "
+            + ", ".join(sorted(shared_overrides)),
+            flush=True,
+        )
+    urllib.request.urlopen=make_capture_urlopen(
+        original, snapshot_dir, records, local_overrides=shared_overrides
+    )
     validated = False
     try:
         sys.argv=[str(builder),*sys.argv[2:]]
