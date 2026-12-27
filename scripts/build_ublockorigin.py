@@ -28,6 +28,14 @@ DOMAIN_RULE = re.compile(r"^\|\|([^\s^$*]+)\^(?:\$all)?$", re.IGNORECASE)
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 
+def git_snapshot_directory(workflow: str, run_id: str) -> pathlib.Path:
+    """Return the builder-specific archive directory used by capture_upstream."""
+    safe_workflow = re.sub(r"[^A-Za-z0-9_.-]+", "-", workflow).strip("-") or "manual"
+    safe_builder = re.sub(r"[^A-Za-z0-9_.-]+", "-", pathlib.Path(__file__).stem).strip("-")
+    safe_run_id = re.sub(r"[^A-Za-z0-9_.-]+", "-", run_id).strip("-") or "local"
+    return ROOT / ".upstream-snapshots" / f"{safe_workflow}-{safe_builder}-{safe_run_id}"
+
+
 def discover_source_files(upstream_dir: pathlib.Path) -> list[str]:
     filters_dir = upstream_dir / UPSTREAM_DIRECTORY
     if not filters_dir.is_dir():
@@ -141,14 +149,11 @@ def main() -> None:
         # Git transports bypass urllib, so archive the exact checked-out filter
         # files and immutable upstream commit alongside the normal HTTP snapshots.
         workflow = os.environ.get("GITHUB_WORKFLOW", "manual")
-        safe_workflow = re.sub(r"[^A-Za-z0-9_.-]+", "-", workflow).strip("-") or "manual"
-        safe_builder = re.sub(r"[^A-Za-z0-9_.-]+", "-", pathlib.Path(__file__).stem).strip("-")
         run_id = os.environ.get("GITHUB_RUN_ID", "local")
-        safe_run_id = re.sub(r"[^A-Za-z0-9_.-]+", "-", run_id).strip("-") or "local"
         # Keep Git snapshots in the exact builder-specific directory used by
         # capture_upstream.snapshot_directory(), so validation and TXT parity
         # checks inspect the same immutable archive.
-        snapshot_root = ROOT / ".upstream-snapshots" / f"{safe_workflow}-{safe_builder}-{safe_run_id}"
+        snapshot_root = git_snapshot_directory(workflow, run_id)
         git_snapshot_dir = snapshot_root / "uassets-filters"
         git_snapshot_dir.mkdir(parents=True, exist_ok=True)
         upstream_commit = subprocess.run(
