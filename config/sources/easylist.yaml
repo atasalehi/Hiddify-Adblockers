@@ -1,3 +1,4 @@
+# The exact captured EasyList bytes are reused by the dependent Mobile ABP and Mobile Adblock builds.
 name: EasyList
 output:
   srs: rules/easylist.srs
