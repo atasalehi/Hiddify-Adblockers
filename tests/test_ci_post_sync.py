@@ -22,7 +22,7 @@ SRS_WORKFLOWS = [
     name for name in SYNC_WORKFLOWS
     if name != "Sync Mobile ABP Auxiliary"
 ]
-LATEST_MAIN_REF = "${{ github.event_name == 'workflow_run' && 'main' || github.ref }}"
+LATEST_MAIN_REF = "${{ github.event_name == 'workflow_run' && 'main' || github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}"
 
 
 def load_workflow(filename):
