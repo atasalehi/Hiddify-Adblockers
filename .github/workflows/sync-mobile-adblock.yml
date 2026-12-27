@@ -1,5 +1,4 @@
 name: Sync Mobile Adblock
-# Refresh upstream snapshot and regenerate Mobile Adblock TXT/SRS plus its pinned manifest.
 
 on:
   workflow_run:

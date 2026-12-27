@@ -1,5 +1,4 @@
 name: AdGuard
-# Final live upstream refresh after audit (2026-12-26 18:15 UTC).
 output:
   txt: rules/adguard.txt
   srs: rules/adguard.srs
