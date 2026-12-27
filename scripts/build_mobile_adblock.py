@@ -29,6 +29,7 @@ from domain_utils import normalize_domain
 from push_services import blocks_push_service_domain
 
 ABP_RE = re.compile(r"^\|\|([^\s^$*]+)\^((?:\$important)?)$", re.IGNORECASE)
+ABP_COSMETIC_SEPARATORS = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@%#")
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 def fetch(name: str, url: str) -> str:
