@@ -78,7 +78,7 @@ SHARED_UPSTREAM_URLS = frozenset({
 
 
 def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, bytes]:
-    """Load only verified EasyList/ABP bytes shared by the dependent mobile builders."""
+    """Load the verified EasyList snapshot shared with Mobile Adblock."""
     snapshot_root = pathlib.Path(snapshot_root)
     if not snapshot_root.is_dir():
         return {}
@@ -132,9 +132,8 @@ def require_shared_snapshot_sources(
 ) -> None:
     """Fail closed when a dependent workflow lacks its required parent snapshots."""
     easylist_url = "https://easylist.to/easylist/easylist.txt"
-    abp_exceptionrules_url = "https://easylist-downloads.adblockplus.org/exceptionrules.txt"
     required_urls = {
-        "build_mobile_adblock.py": {easylist_url, abp_exceptionrules_url},
+        "build_mobile_adblock.py": {easylist_url},
     }.get(builder_name, set())
     missing_urls = sorted(required_urls - overrides.keys())
     if missing_urls:
