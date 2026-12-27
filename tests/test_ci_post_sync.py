@@ -89,19 +89,15 @@ class PostSyncCITests(unittest.TestCase):
         steps = workflow["jobs"]["build-and-publish"]["steps"]
         names = [step.get("name") for step in steps]
         easylist = names.index("Build EasyList shared snapshot")
-        auxiliary = names.index("Build Mobile ABP Auxiliary from shared EasyList generation")
-        mobile = names.index("Build Mobile Adblock from shared EasyList and ABP generations")
-        self.assertLess(easylist, auxiliary)
-        self.assertLess(auxiliary, mobile)
-        self.assertIn("GITHUB_EVENT_NAME=workflow_run", steps[auxiliary]["run"])
-        self.assertIn("GITHUB_EVENT_NAME=workflow_run", steps[mobile]["run"])
+        mobile = names.index("Build complete Mobile Adblock collection (including native ABP rules)")
+        self.assertLess(easylist, mobile)
+        self.assertNotIn("Mobile ABP Auxiliary", names)
 
     def test_mobile_refreshes_reuse_parent_workflow_snapshots(self):
         workflow = load_workflow("sync-all-sources.yml")
         steps = workflow["jobs"]["build-and-publish"]["steps"]
         commands = [step.get("run", "") for step in steps]
         self.assertTrue(any("scripts/build_easylist.py" in command for command in commands))
-        self.assertTrue(any("scripts/build_mobile_abp_auxiliary.py" in command for command in commands))
         self.assertTrue(any("scripts/build_mobile_adblock.py" in command for command in commands))
         capture = (ROOT / "scripts/capture_upstream.py").read_text(encoding="utf-8")
         self.assertIn("load_shared_snapshot_overrides", capture)

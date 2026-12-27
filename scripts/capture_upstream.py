@@ -73,12 +73,11 @@ def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], exp
 
 SHARED_UPSTREAM_URLS = frozenset({
     "https://easylist.to/easylist/easylist.txt",
-    "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
 })
 
 
 def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, bytes]:
-    """Load only verified EasyList/ABP bytes shared by the dependent mobile builders."""
+    """Load the verified EasyList snapshot shared with Mobile Adblock."""
     snapshot_root = pathlib.Path(snapshot_root)
     if not snapshot_root.is_dir():
         return {}
@@ -132,10 +131,8 @@ def require_shared_snapshot_sources(
 ) -> None:
     """Fail closed when a dependent workflow lacks its required parent snapshots."""
     easylist_url = "https://easylist.to/easylist/easylist.txt"
-    abp_exceptionrules_url = "https://easylist-downloads.adblockplus.org/exceptionrules.txt"
     required_urls = {
-        "build_mobile_abp_auxiliary.py": {easylist_url},
-        "build_mobile_adblock.py": {easylist_url, abp_exceptionrules_url},
+        "build_mobile_adblock.py": {easylist_url},
     }.get(builder_name, set())
     missing_urls = sorted(required_urls - overrides.keys())
     if missing_urls:
@@ -200,7 +197,6 @@ def audit_txt_parity(
         "build_easylist.py": "rules/easylist.txt",
         "build_hagezi.py": "rules/hagezi.txt",
         "build_mobile_adblock.py": "rules/mobile-adblock.txt",
-        "build_mobile_abp_auxiliary.py": "rules/mobile-abp-auxiliary.txt",
         "build_shadowwhisperer.py": "rules/shadowwhisperer.txt",
         "build_ublockorigin.py": "rules/ublockorigin.txt",
     }
@@ -234,13 +230,6 @@ def audit_txt_parity(
         expected, removed = module.preserve_source_for_txt(contents[0])
         _require_exact_text(actual, expected, "EasyList")
         return {"status": "exact", "source_count": 1, "excluded_push_lines": removed}
-
-    if builder_name == "build_mobile_abp_auxiliary.py":
-        if len(contents) != 1 or len(module.SOURCES) != 1:
-            raise RuntimeError("Mobile ABP Auxiliary snapshot count differs from configured source count")
-        count = module.validate_filter_subscription(contents[0])
-        _require_exact_text(actual, module.render_txt(contents[0], module.SOURCES[0][1]), "Mobile ABP Auxiliary")
-        return {"status": "exact", "source_count": 1, "active_filter_line_count": count}
 
     if builder_name == "build_hagezi.py":
         pairs = module.read_sources()
@@ -456,8 +445,6 @@ def audit_srs_domain_parity(builder_name: str, snapshot_dir: pathlib.Path,
         "build_shadowwhisperer.py": "rules/shadowwhisperer.srs",
         "build_ublockorigin.py": "rules/ublockorigin.srs",
     }
-    if builder_name == "build_mobile_abp_auxiliary.py":
-        return {"status": "not_applicable", "reason": "allowlist is intentionally TXT-only; no SRS is generated"}
     if builder_name not in srs_paths:
         return {"status": "not_decompilable", "reason": "AdGuard-converted SRS format"}
 
@@ -528,7 +515,6 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         "build_goodbyeads.py": "goodbyeads.yaml",
         "build_hagezi.py": "hagezi.yaml",
         "build_mobile_adblock.py": "mobile-adblock.yaml",
-        "build_mobile_abp_auxiliary.py": "mobile-abp-auxiliary.yaml",
         "build_oisd_big.py": "oisd-big.yaml",
     }
     if builder_name == "build_ublockorigin.py":
@@ -555,7 +541,6 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         "build_goodbyeads.py": ["rules/goodbyeads.srs"],
         "build_hagezi.py": ["rules/hagezi.txt", "rules/hagezi.srs"],
         "build_mobile_adblock.py": ["rules/mobile-adblock.txt", "rules/mobile-adblock.srs"],
-        "build_mobile_abp_auxiliary.py": ["rules/mobile-abp-auxiliary.txt"],
         "build_oisd_big.py": ["rules/oisd-big.srs"],
         "build_shadowwhisperer.py": ["rules/shadowwhisperer.txt", "rules/shadowwhisperer.srs"],
         "build_ublockorigin.py": ["rules/ublockorigin.txt", "rules/ublockorigin.srs"],
@@ -595,7 +580,6 @@ def manifest_filename(builder_name: str) -> str:
     """Use stable, public kebab-case names for durable source manifests."""
     names = {
         "build_mobile_adblock.py": "mobile-adblock.json",
-        "build_mobile_abp_auxiliary.py": "mobile-abp-auxiliary.json",
         "build_oisd_big.py": "oisd-big.json",
     }
     return names.get(
@@ -675,9 +659,7 @@ def source_quality_metrics(builder_name: str, snapshot_dir: pathlib.Path,
     overlap = {
         "status": "not_applicable",
         "reason": (
-            "ABP auxiliary rules stay in native ABP syntax and are not converted to DNS rules."
-            if builder_name == "build_mobile_abp_auxiliary.py"
-            else "The AdGuard converter output does not expose source-level domain decomposition."
+            "The AdGuard converter output does not expose source-level domain decomposition."
             if builder_name in {"build_hagezi.py", "build_oisd_big.py"}
             else "No source-level DNS parser is configured for this builder."
         ),

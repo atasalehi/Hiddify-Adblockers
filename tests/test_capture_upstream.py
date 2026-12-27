@@ -243,24 +243,14 @@ class CaptureUpstreamTests(unittest.TestCase):
 
     def test_dependent_mobile_builds_require_the_expected_shared_snapshots(self):
         easylist_url = "https://easylist.to/easylist/easylist.txt"
-        abp_url = "https://easylist-downloads.adblockplus.org/exceptionrules.txt"
-        with self.assertRaisesRegex(RuntimeError, "required shared upstream snapshots are missing"):
-            capture_upstream.require_shared_snapshot_sources(
-                "build_mobile_abp_auxiliary.py",
-                {},
-            )
-        capture_upstream.require_shared_snapshot_sources(
-            "build_mobile_abp_auxiliary.py",
-            {easylist_url: b"easylist"},
-        )
         with self.assertRaisesRegex(RuntimeError, "required shared upstream snapshots are missing"):
             capture_upstream.require_shared_snapshot_sources(
                 "build_mobile_adblock.py",
-                {easylist_url: b"easylist"},
+                {},
             )
         capture_upstream.require_shared_snapshot_sources(
             "build_mobile_adblock.py",
-            {easylist_url: b"easylist", abp_url: b"abp"},
+            {easylist_url: b"easylist"},
         )
 
     def test_non_200_is_not_archived(self):
@@ -432,7 +422,6 @@ class CaptureUpstreamTests(unittest.TestCase):
 
     def test_manifest_filenames_are_stable_and_kebab_case(self):
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_adblock.py"), "mobile-adblock.json")
-        self.assertEqual(capture_upstream.manifest_filename("build_mobile_abp_auxiliary.py"), "mobile-abp-auxiliary.json")
         self.assertEqual(capture_upstream.manifest_filename("build_mobile_allowlist.py"), "mobile-allowlist.json")
         self.assertEqual(capture_upstream.manifest_filename("build_oisd_big.py"), "oisd-big.json")
 
