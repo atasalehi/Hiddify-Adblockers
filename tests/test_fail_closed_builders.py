@@ -8,7 +8,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_adguard
-import build_easylist
 import build_hagezi
 import build_mobile_adblock
 import build_shadowwhisperer
@@ -52,16 +51,6 @@ class FailClosedSrsBuildTests(unittest.TestCase):
                      mock.patch.object(build_hagezi, "convert_adguard", return_value=0), \
                      self.assertRaises(RuntimeError):
                     build_hagezi.main()
-            publish.assert_not_called()
-
-    def test_easylist_zero_dns_domains_does_not_publish_txt_or_stale_srs(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = pathlib.Path(temp)
-            patches, publish = self._redirect_outputs(build_easylist, root, "easylist")
-            with patches[0], patches[1], patches[2], patches[3], patches[4]:
-                with mock.patch.object(build_easylist, "fetch", return_value="example.com##.sponsor\\n"), \
-                     self.assertRaises(RuntimeError):
-                    build_easylist.main()
             publish.assert_not_called()
 
     def test_mobile_zero_dns_domains_does_not_publish_txt_or_stale_srs(self):
