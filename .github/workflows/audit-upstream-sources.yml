@@ -8,7 +8,7 @@ on:
       - "tests/test_upstream_audit.py"
       - "rules/manifests/*.json"
   # Source mirrors start in even UTC hours; audit at :10 in odd UTC hours.
-  # The job waits for queued/running mirrors and generated-output publication.
+  # The job waits for all non-completed mirror and generated-output workflows, including pending runs.
   schedule:
     - cron: "10 1-23/2 * * *"
 
@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 70); do
-            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
+            active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status != "completed") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
             if [[ "$active" == "[]" ]]; then
               echo "All mirror and output-publication workflows are idle."
               exit 0
