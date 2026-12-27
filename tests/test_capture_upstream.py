@@ -39,9 +39,13 @@ class CaptureUpstreamTests(unittest.TestCase):
                 + preserved
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
+            (root / "rules/mobile-geaux-1.txt").write_text("ads.example.com\\n", encoding="utf-8")
+            (root / "rules/mobile-geaux-2.txt").write_text("tracker.example.com\\n", encoding="utf-8")
             module = SimpleNamespace(
                 SOURCES=[("fixture", "https://example.test/list")],
                 preserve_source_for_txt=lambda value: (preserved, 1),
+                parse=lambda value: ({"ads.example.com", "tracker.example.com"}, 0),
+                split_domains_for_geaux=lambda domains: (["ads.example.com"], ["tracker.example.com"]),
             )
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
