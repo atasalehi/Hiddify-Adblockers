@@ -15,14 +15,14 @@ class CaptureUpstreamTests(unittest.TestCase):
             snapshot = root / "snapshot"
             snapshot.mkdir()
             (root / "rules").mkdir()
-            content = "fcm.googleapis.com\\nads.example.com  \\n"
+            content = "fcm.googleapis.com\nads.example.com  \n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
-            preserved = "ads.example.com  \\n"
+            preserved = "ads.example.com  \n"
             expected = (
-                "! Hiddify-Adblockers: Mobile Adblock source collection\\n"
-                "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\\n"
-                "! ===== Mobile Adblock upstream: fixture =====\\n"
-                "! Source: https://example.test/list\\n"
+                "! Hiddify-Adblockers: Mobile Adblock source collection\n"
+                "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\n"
+                "! ===== Mobile Adblock upstream: fixture =====\n"
+                "! Source: https://example.test/list\n"
                 + preserved
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
@@ -49,13 +49,16 @@ class CaptureUpstreamTests(unittest.TestCase):
             source_url = "https://easylist.to/easylist/easylist.txt"
             expected = (
                 "! Hiddify-Adblockers: Mobile Adblock source collection\n"
-                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+                "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\n"
                 "! ===== Mobile Adblock upstream: easylist =====\n"
                 f"! Source: {source_url}\n"
                 + content
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
-            module = SimpleNamespace(\n                SOURCES=[("easylist", source_url)],\n                preserve_source_for_txt=lambda value: (value, 0),\n            )
+            module = SimpleNamespace(
+                SOURCES=[("easylist", source_url)],
+                preserve_source_for_txt=lambda value: (value, 0),
+            )
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
