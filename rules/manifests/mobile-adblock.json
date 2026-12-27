@@ -131,13 +131,13 @@
       {
         "id": "easylist",
         "url": "https://easylist.to/easylist/easylist.txt",
-        "bytes": 2244560,
-        "sha256": "45e086cd22fa33cc56085ab741a56670c46bf995415f83f0a1079cbdd6be1f76",
-        "line_count": 86033,
-        "nonempty_lines": 86033,
-        "unique_nonempty_lines": 86006,
+        "bytes": 2244584,
+        "sha256": "cd0db335934169774027e4acc89f5ce6ee507e010151fa95c9156be3f4635706",
+        "line_count": 86034,
+        "nonempty_lines": 86034,
+        "unique_nonempty_lines": 86007,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 51837
+        "dns_domain_count": 51838
       },
       {
         "id": "abp-exceptionrules",
@@ -165,7 +165,7 @@
         "id": "ultimate-ad-filter",
         "url": "https://filters.adavoid.org/ultimate-ad-filter.txt",
         "bytes": 6318833,
-        "sha256": "62503465d6a7ffe1cae4cb764ed0144775231bca063490b5b3b13ed3df433858",
+        "sha256": "eaf99b1eb6230fbf1278557c3d4e479e75077b1d3ae799b52dc0b3bc0c9797f4",
         "line_count": 145889,
         "nonempty_lines": 145888,
         "unique_nonempty_lines": 144996,
@@ -307,11 +307,11 @@
     ],
     "quality_metrics": {
       "source_count": 27,
-      "total_nonempty_source_lines": 932268,
+      "total_nonempty_source_lines": 932269,
       "total_duplicate_source_lines": 1636,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 437135,
-        "aggregate_unique_domains": 233918,
+        "sum_of_source_domain_counts": 437136,
+        "aggregate_unique_domains": 233919,
         "overlap_occurrences": 203217,
         "unique_domains_by_source": {
           "adaway": 6503,
@@ -325,7 +325,7 @@
           "spotify-opus-x": 622,
           "android-tracking": 77,
           "spotify-x0uid": 3778,
-          "easylist": 51837,
+          "easylist": 51838,
           "abp-exceptionrules": 1,
           "abp-anti-circumvention": 1444,
           "ultimate-ad-filter": 66153,
@@ -354,7 +354,7 @@
           "spotify-opus-x": 5,
           "android-tracking": 15,
           "spotify-x0uid": 3085,
-          "easylist": 49,
+          "easylist": 50,
           "abp-exceptionrules": 1,
           "abp-anti-circumvention": 489,
           "ultimate-ad-filter": 13525,
@@ -457,11 +457,11 @@
   },
   "quality_metrics": {
     "source_count": 27,
-    "total_nonempty_source_lines": 932268,
+    "total_nonempty_source_lines": 932269,
     "total_duplicate_source_lines": 1636,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 437135,
-      "aggregate_unique_domains": 233918,
+      "sum_of_source_domain_counts": 437136,
+      "aggregate_unique_domains": 233919,
       "overlap_occurrences": 203217,
       "unique_domains_by_source": {
         "adaway": 6503,
@@ -475,7 +475,7 @@
         "spotify-opus-x": 622,
         "android-tracking": 77,
         "spotify-x0uid": 3778,
-        "easylist": 51837,
+        "easylist": 51838,
         "abp-exceptionrules": 1,
         "abp-anti-circumvention": 1444,
         "ultimate-ad-filter": 66153,
@@ -504,7 +504,7 @@
         "spotify-opus-x": 5,
         "android-tracking": 15,
         "spotify-x0uid": 3085,
-        "easylist": 49,
+        "easylist": 50,
         "abp-exceptionrules": 1,
         "abp-anti-circumvention": 489,
         "ultimate-ad-filter": 13525,
@@ -608,19 +608,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 233918,
-      "actual_domains": 233918
+      "expected_domains": 233919,
+      "actual_domains": 233919
     },
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 49434079,
-        "sha256": "97385d4ac411094048c323cd6195074a58f948c87c105cdb0c7b246354d2b83c"
+        "bytes": 49434103,
+        "sha256": "84464f7266cb898f460b825eda035b390db2397cfca063317d45b9f193c31931"
       },
       {
         "path": "rules/mobile-adblock.srs",
-        "bytes": 2063927,
-        "sha256": "8f11704cd0c1093bcf0e98d896e0863f20aa090b4c8713982098fdeaad7af0fe"
+        "bytes": 2064015,
+        "sha256": "6dcf64be947684609b74b3881995a1bae7eb03cfe72b0a2f6ab84c91221063eb"
       }
     ]
   }
