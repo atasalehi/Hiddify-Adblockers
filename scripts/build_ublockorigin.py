@@ -142,8 +142,13 @@ def main() -> None:
         # files and immutable upstream commit alongside the normal HTTP snapshots.
         workflow = os.environ.get("GITHUB_WORKFLOW", "manual")
         safe_workflow = re.sub(r"[^A-Za-z0-9_.-]+", "-", workflow).strip("-") or "manual"
+        safe_builder = re.sub(r"[^A-Za-z0-9_.-]+", "-", pathlib.Path(__file__).stem).strip("-")
         run_id = os.environ.get("GITHUB_RUN_ID", "local")
-        snapshot_root = ROOT / ".upstream-snapshots" / f"{safe_workflow}-{run_id}"
+        safe_run_id = re.sub(r"[^A-Za-z0-9_.-]+", "-", run_id).strip("-") or "local"
+        # Keep Git snapshots in the exact builder-specific directory used by
+        # capture_upstream.snapshot_directory(), so validation and TXT parity
+        # checks inspect the same immutable archive.
+        snapshot_root = ROOT / ".upstream-snapshots" / f"{safe_workflow}-{safe_builder}-{safe_run_id}"
         git_snapshot_dir = snapshot_root / "uassets-filters"
         git_snapshot_dir.mkdir(parents=True, exist_ok=True)
         upstream_commit = subprocess.run(
