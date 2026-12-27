@@ -4,20 +4,20 @@
   "generated_by": "maintained source inventory",
   "artifacts": [
     {
-      "path": "rules/adguard.txt",
-      "format": "txt",
-      "description": "AdGuard filter rules",
-      "source_count": 4,
-      "source_config": "config/sources/adguard.yaml",
-      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/adguard.txt"
-    },
-    {
       "path": "rules/adguard.srs",
       "format": "srs",
       "description": "sing-box AdGuardDomain binary rule-set",
       "source_count": 4,
       "source_config": "config/sources/adguard.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/adguard.srs"
+    },
+    {
+      "path": "rules/adguard.txt",
+      "format": "txt",
+      "description": "AdGuard filter rules",
+      "source_count": 4,
+      "source_config": "config/sources/adguard.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/adguard.txt"
     },
     {
       "path": "rules/goodbyeads.srs",
@@ -28,14 +28,6 @@
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/goodbyeads.srs"
     },
     {
-      "path": "rules/hagezi.txt",
-      "format": "txt",
-      "description": "Merged AdGuard-compatible source rules",
-      "source_count": 6,
-      "source_config": "config/sources/hagezi.yaml",
-      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/hagezi.txt"
-    },
-    {
       "path": "rules/hagezi.srs",
       "format": "srs",
       "description": "sing-box AdGuardDomain binary rule-set",
@@ -44,12 +36,12 @@
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/hagezi.srs"
     },
     {
-      "path": "rules/mobile-adblock.txt",
+      "path": "rules/hagezi.txt",
       "format": "txt",
-      "description": "Source-attributed mobile blocklist rules",
-      "source_count": 27,
-      "source_config": "config/sources/mobile-adblock.yaml",
-      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.txt"
+      "description": "Merged AdGuard-compatible source rules",
+      "source_count": 6,
+      "source_config": "config/sources/hagezi.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/hagezi.txt"
     },
     {
       "path": "rules/mobile-adblock.srs",
@@ -60,20 +52,36 @@
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.srs"
     },
     {
+      "path": "rules/mobile-adblock.txt",
+      "format": "txt",
+      "description": "Source-attributed mobile blocklist rules",
+      "source_count": 27,
+      "source_config": "config/sources/mobile-adblock.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-adblock.txt"
+    },
+    {
+      "path": "rules/mobile-geaux-1.txt",
+      "format": "txt",
+      "description": "First half of the DNS-compatible Mobile Adblock domain set for Geaux",
+      "source_count": 27,
+      "source_config": "config/sources/mobile-adblock.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-geaux-1.txt"
+    },
+    {
+      "path": "rules/mobile-geaux-2.txt",
+      "format": "txt",
+      "description": "Second half of the DNS-compatible Mobile Adblock domain set for Geaux",
+      "source_count": 27,
+      "source_config": "config/sources/mobile-adblock.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/mobile-geaux-2.txt"
+    },
+    {
       "path": "rules/oisd-big.srs",
       "format": "srs",
       "description": "sing-box AdGuardDomain binary rule-set",
       "source_count": 1,
       "source_config": "config/sources/oisd-big.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/oisd-big.srs"
-    },
-    {
-      "path": "rules/shadowwhisperer.txt",
-      "format": "txt",
-      "description": "Source-attributed Ads and Tracking categories",
-      "source_count": 2,
-      "source_config": "config/sources/shadowwhisperer.yaml",
-      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/shadowwhisperer.txt"
     },
     {
       "path": "rules/shadowwhisperer.srs",
@@ -84,13 +92,12 @@
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/shadowwhisperer.srs"
     },
     {
-      "path": "rules/ublockorigin.txt",
+      "path": "rules/shadowwhisperer.txt",
       "format": "txt",
-      "description": "All recursive upstream filters/*.txt files",
-      "source_count": null,
-      "source_count_policy": "All recursively discovered upstream TXT files under filters/",
-      "source_config": "config/sources/ublockorigin.yaml",
-      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.txt"
+      "description": "Source-attributed Ads and Tracking categories",
+      "source_count": 2,
+      "source_config": "config/sources/shadowwhisperer.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/shadowwhisperer.txt"
     },
     {
       "path": "rules/ublockorigin.srs",
@@ -100,6 +107,15 @@
       "source_count_policy": "All recursively discovered upstream TXT files under filters/",
       "source_config": "config/sources/ublockorigin.yaml",
       "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.srs"
+    },
+    {
+      "path": "rules/ublockorigin.txt",
+      "format": "txt",
+      "description": "All recursive upstream filters/*.txt files",
+      "source_count": null,
+      "source_count_policy": "All recursively discovered upstream TXT files under filters/",
+      "source_config": "config/sources/ublockorigin.yaml",
+      "raw_url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblockers/main/rules/ublockorigin.txt"
     }
   ]
 }

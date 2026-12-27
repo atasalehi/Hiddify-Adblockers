@@ -17,6 +17,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FINAL_SRS_OUT = ROOT / "rules/mobile-adblock.srs"
 FINAL_TXT_OUT = ROOT / "rules/mobile-adblock.txt"
+GEAUX_TXT_OUTS = (ROOT / "rules/mobile-geaux-1.txt", ROOT / "rules/mobile-geaux-2.txt")
 STAGE_CONTEXT = tempfile.TemporaryDirectory(prefix=".mobile-adblock-stage-", dir=ROOT / "rules")
 STAGE_DIR = pathlib.Path(STAGE_CONTEXT.name)
 SRS_OUT = STAGE_DIR / "mobile-adblock.srs"
@@ -210,6 +211,13 @@ def parse(content: str) -> tuple[set[str], int]:
     return domains, ignored
 
 
+def split_domains_for_geaux(domains: set[str] | list[str]) -> tuple[list[str], list[str]]:
+    """Return two deterministic, disjoint, near-equal domain-only lists for Geaux."""
+    ordered = sorted(set(domains))
+    midpoint = (len(ordered) + 1) // 2
+    return ordered[:midpoint], ordered[midpoint:]
+
+
 def main() -> None:
     all_domains: set[str] = set()
     ignored_total = 0
@@ -265,10 +273,21 @@ def main() -> None:
         )
     if not SRS_OUT.is_file() or SRS_OUT.stat().st_size == 0:
         raise RuntimeError("Mobile Adblock SRS output is missing or empty")
-    outputs = {TXT_OUT: FINAL_TXT_OUT, SRS_OUT: FINAL_SRS_OUT}
+    geaux_parts = split_domains_for_geaux(domains)
+    geaux_staged = (STAGE_DIR / "mobile-geaux-1.txt", STAGE_DIR / "mobile-geaux-2.txt")
+    for staged_path, part in zip(geaux_staged, geaux_parts):
+        staged_path.write_text("".join(domain + "\\n" for domain in part), encoding="utf-8", newline="")
+    outputs = {
+        TXT_OUT: FINAL_TXT_OUT,
+        SRS_OUT: FINAL_SRS_OUT,
+        geaux_staged[0]: GEAUX_TXT_OUTS[0],
+        geaux_staged[1]: GEAUX_TXT_OUTS[1],
+    }
 
     if TXT_OUT.stat().st_size == 0:
         raise RuntimeError("Mobile Adblock TXT output is empty")
+    if any(not path.is_file() or path.stat().st_size == 0 for path in geaux_staged):
+        raise RuntimeError("One or both Geaux TXT outputs are missing or empty")
     publish_outputs(outputs, minimum_size=1)
 
     print(
@@ -282,6 +301,12 @@ def main() -> None:
             f"Built {FINAL_SRS_OUT.relative_to(ROOT)} ({FINAL_SRS_OUT.stat().st_size} bytes) "
             f"from {len(domains)} unique DNS domains."
         )
+    print(
+        f"Built Geaux TXT halves: {GEAUX_TXT_OUTS[0].relative_to(ROOT)} "
+        f"({GEAUX_TXT_OUTS[0].stat().st_size} bytes, {len(geaux_parts[0])} domains), "
+        f"{GEAUX_TXT_OUTS[1].relative_to(ROOT)} "
+        f"({GEAUX_TXT_OUTS[1].stat().st_size} bytes, {len(geaux_parts[1])} domains)."
+    )
     for name, count in per_source.items():
         print(f"  {name}: {count}")
 

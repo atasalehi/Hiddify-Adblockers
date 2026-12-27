@@ -95,6 +95,20 @@ class MobileAdblockTests(unittest.TestCase):
         ids = {source_id for source_id, _url in mobile.SOURCES}
         self.assertNotIn("abp-acceptable-ads", ids)
 
+    def test_geaux_split_is_sorted_disjoint_and_balanced(self):
+        domains = {"z.example", "a.example", "m.example", "b.example", "c.example"}
+        first, second = mobile.split_domains_for_geaux(domains)
+        self.assertEqual(first, ["a.example", "b.example", "c.example"])
+        self.assertEqual(second, ["m.example", "z.example"])
+        self.assertFalse(set(first) & set(second))
+        self.assertEqual(set(first) | set(second), domains)
+        self.assertLessEqual(abs(len(first) - len(second)), 1)
+
+    def test_geaux_split_deduplicates_and_handles_even_counts(self):
+        first, second = mobile.split_domains_for_geaux(["b.example", "a.example", "a.example", "c.example"])
+        self.assertEqual(first, ["a.example", "b.example"])
+        self.assertEqual(second, ["c.example"])
+
     def test_small_valid_source_is_not_rejected_by_size(self):
         source = "127.0.0.1 one.example.org\n"
         domains, _ = mobile.parse(source)

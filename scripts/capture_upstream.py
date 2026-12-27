@@ -194,10 +194,34 @@ def audit_txt_parity(
             + "\n".join(sections)
         )
         _require_exact_text(actual, expected, "Mobile Adblock")
+        expected_domains = set()
+        for content in contents:
+            parsed, _ignored = module.parse(content)
+            expected_domains.update(parsed)
+        expected_parts = module.split_domains_for_geaux(expected_domains)
+        geaux_paths = ("rules/mobile-geaux-1.txt", "rules/mobile-geaux-2.txt")
+        actual_parts = []
+        for relative in geaux_paths:
+            path = root / relative
+            if not path.is_file() or path.stat().st_size == 0:
+                raise RuntimeError(f"Mobile Geaux output is missing or empty: {relative}")
+            values = path.read_text(encoding="utf-8").splitlines()
+            if any(not value or value.strip() != value for value in values):
+                raise RuntimeError(f"Mobile Geaux output contains blank or non-domain formatting: {relative}")
+            if values != sorted(set(values)):
+                raise RuntimeError(f"Mobile Geaux output is not sorted and deduplicated: {relative}")
+            actual_parts.append(values)
+        if actual_parts != [list(part) for part in expected_parts]:
+            raise RuntimeError("Mobile Geaux TXT halves do not exactly partition the DNS-compatible Mobile Adblock domain set")
+        if set(actual_parts[0]) & set(actual_parts[1]) or set(actual_parts[0]) | set(actual_parts[1]) != expected_domains:
+            raise RuntimeError("Mobile Geaux TXT halves overlap or omit Mobile Adblock DNS domains")
         return {
             "status": "exact_except_push_service_exclusions",
             "source_count": len(contents),
             "excluded_push_lines": removed_push_lines,
+            "geaux_txt_parity": "exact_disjoint_sorted_partition",
+            "geaux_domain_count": len(expected_domains),
+            "geaux_part_counts": [len(part) for part in actual_parts],
         }
 
     if builder_name == "build_shadowwhisperer.py":
@@ -440,7 +464,7 @@ def validate_build(builder_name: str, snapshot_dir: pathlib.Path, records: list[
         "build_adguard.py": ["rules/adguard.txt", "rules/adguard.srs"],
         "build_goodbyeads.py": ["rules/goodbyeads.srs"],
         "build_hagezi.py": ["rules/hagezi.txt", "rules/hagezi.srs"],
-        "build_mobile_adblock.py": ["rules/mobile-adblock.txt", "rules/mobile-adblock.srs"],
+        "build_mobile_adblock.py": ["rules/mobile-adblock.txt", "rules/mobile-adblock.srs", "rules/mobile-geaux-1.txt", "rules/mobile-geaux-2.txt"],
         "build_oisd_big.py": ["rules/oisd-big.srs"],
         "build_shadowwhisperer.py": ["rules/shadowwhisperer.txt", "rules/shadowwhisperer.srs"],
         "build_ublockorigin.py": ["rules/ublockorigin.txt", "rules/ublockorigin.srs"],
