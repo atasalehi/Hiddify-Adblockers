@@ -740,14 +740,21 @@ def write_durable_manifest(builder_name: str, snapshot_dir: pathlib.Path,
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
+def snapshot_directory(workflow: str, builder_name: str, run_id: str) -> pathlib.Path:
+    """Keep each builder's verified source archive separate within a batch run."""
+    safe_workflow = re.sub(r"[^A-Za-z0-9_.-]+", "-", workflow).strip("-") or "manual"
+    safe_builder = re.sub(r"[^A-Za-z0-9_.-]+", "-", pathlib.Path(builder_name).stem).strip("-")
+    safe_run_id = re.sub(r"[^A-Za-z0-9_.-]+", "-", run_id).strip("-") or "local"
+    return pathlib.Path(".upstream-snapshots") / f"{safe_workflow}-{safe_builder}-{safe_run_id}"
+
+
 def main():
     if len(sys.argv)<2: raise SystemExit("Usage: capture_upstream.py <builder.py> [arguments]")
     builder=pathlib.Path(sys.argv[1]).resolve()
     if not builder.is_file(): raise SystemExit(f"Builder does not exist: {builder}")
     workflow=os.environ.get("GITHUB_WORKFLOW","manual")
-    safe=re.sub(r"[^A-Za-z0-9_.-]+","-",workflow).strip("-") or "manual"
     run_id=os.environ.get("GITHUB_RUN_ID","local")
-    snapshot_dir=pathlib.Path(".upstream-snapshots")/f"{safe}-{run_id}"
+    snapshot_dir=snapshot_directory(workflow, builder.name, run_id)
     records=[]; original=urllib.request.urlopen; original_argv=sys.argv[:]
     shared_overrides = load_shared_snapshot_overrides(pathlib.Path(".upstream-snapshots"))
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run":
