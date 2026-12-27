@@ -79,7 +79,7 @@ class MobileAdblockTests(unittest.TestCase):
 
     def test_abp_cosmetic_rules_are_not_converted_to_dns_domain_blocks(self):
         separators = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@%#")
-        source = "".join(f"example.com{separator}.sponsor\\n" for separator in separators)
+        source = "".join(f"example.com{separator}.sponsor\n" for separator in separators)
         domains, ignored = mobile.parse(source)
         self.assertEqual(domains, set())
         self.assertEqual(ignored, len(separators))
