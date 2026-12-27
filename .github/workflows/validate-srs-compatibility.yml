@@ -7,19 +7,10 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Sync AdGuard
-      - Sync EasyList
-      - Sync GoodbyeAds
-      - Sync HaGeZi
-      - Sync Mobile Adblock
-      - Sync OISD Big
-      - Sync ShadowWhisperer
-      - Sync uBlock Origin uAssets
+      - Sync All Sources
     types: [completed]
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "20 1-23/2 * * *"
   push:
     paths:
       - "rules/*.srs"

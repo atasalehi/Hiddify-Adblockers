@@ -7,15 +7,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Sync AdGuard
-      - Sync EasyList
-      - Sync GoodbyeAds
-      - Sync HaGeZi
-      - Sync Mobile ABP Auxiliary
-      - Sync Mobile Adblock
-      - Sync OISD Big
-      - Sync ShadowWhisperer
-      - Sync uBlock Origin uAssets
+      - Sync All Sources
     types: [completed]
     branches: [main]
   pull_request:

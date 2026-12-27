@@ -25,7 +25,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       # This repository uses Git's SHA-256 object format. Configure it before checkout.
       - name: Configure Git SHA-256 object format
@@ -35,15 +35,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for attempt in $(seq 1 70); do
+          for attempt in $(seq 1 280); do
             active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.status != "completed") | select((.path // "") | (startswith(".github/workflows/sync-") or . == ".github/workflows/test-output-publish.yml")) | {name, status, html_url}]')"
             if [[ "$active" == "[]" ]]; then
               echo "All mirror and output-publication workflows are idle."
               exit 0
             fi
-            echo "Attempt $attempt/70: waiting for active mirror/publication workflows:"
+            echo "Attempt $attempt/280: waiting for active mirror/publication workflows:"
             echo "$active"
-            if [[ "$attempt" -lt 70 ]]; then sleep 30; fi
+            if [[ "$attempt" -lt 280 ]]; then sleep 30; fi
           done
           echo "Timed out waiting for mirror/publication workflows; refusing a potentially inconsistent audit."
           exit 1
