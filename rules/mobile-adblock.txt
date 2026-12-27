@@ -69591,11 +69591,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist.to/easylist/easylist.txt
 [Adblock Plus 2.0]
-! Version: 202612272029
+! Version: 202612272052
 ! Title: EasyList
-! Last modified: 27 Dec 2026 20:29 UTC
+! Last modified: 27 Dec 2026 20:52 UTC
 ! Expires: 4 days (update frequency)
-! Commit: f187b4b0a3d2aa74926f70b075db7abd01523f98
+! Commit: 47db3c04a270a9f94c882e40d75c13ce9561bd34
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -103522,6 +103522,7 @@ browsershots.org#@#.advert_area
 ||hldziakitxudy.site^
 ||hlfdmicon.com^
 ||hlfnfuayvjalj.website^
+||hlfvjmzandgyo.online^
 ||hlfzxeuezujhf.space^
 ||hlgdxdfwnqqug.online^
 ||hlggpgruglizv.website^
@@ -115711,6 +115712,7 @@ browsershots.org#@#.advert_area
 ||paluinho.cloud^
 ||palustidyism.com^
 ||pamhyloafclame.cfd^
+||pamkzcgyqvitl.space^
 ||pamswrings.cfd^
 ||panaservers.com^
 ||panbkgd.click^
@@ -155941,7 +155943,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612272032
+! Version: 202612272042
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
