@@ -19,6 +19,14 @@ class SourceConfigTests(unittest.TestCase):
             "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         )
         self.assertNotIn("abp-acceptable-ads", source_map)
+        self.assertEqual(
+            source_map.get("ultimate-security-filter"),
+            "https://filters.adavoid.org/ultimate-security-filter.txt",
+        )
+        self.assertEqual(
+            len({source_map[name] for name in ("ultimate-ad-filter", "ultimate-privacy-filter", "ultimate-security-filter")}),
+            3,
+        )
 
     def test_mobile_index_source_counts_match_yaml_config(self):
         sources = read_sources(ROOT / "config/sources/mobile-adblock.yaml")
