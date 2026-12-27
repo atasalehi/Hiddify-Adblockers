@@ -9,7 +9,7 @@ SPEC=importlib.util.spec_from_file_location("capture_upstream",ROOT/"scripts"/"c
 capture_upstream=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(capture_upstream)
 class CaptureUpstreamTests(unittest.TestCase):
 
-    def test_mobile_txt_parity_preserves_all_upstream_source_text(self):
+    def test_mobile_txt_parity_reconstructs_push_exclusions(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
             snapshot = root / "snapshot"
@@ -17,22 +17,26 @@ class CaptureUpstreamTests(unittest.TestCase):
             (root / "rules").mkdir()
             content = "fcm.googleapis.com\nads.example.com  \n"
             (snapshot / "001.txt").write_text(content, encoding="utf-8", newline="")
+            preserved = "ads.example.com  \n"
             expected = (
                 "! Hiddify-Adblockers: Mobile Adblock source collection\n"
-                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+                "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\n"
                 "! ===== Mobile Adblock upstream: fixture =====\n"
                 "! Source: https://example.test/list\n"
-                + content
+                + preserved
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
-            module = SimpleNamespace(SOURCES=[("fixture", "https://example.test/list")])
+            module = SimpleNamespace(
+                SOURCES=[("fixture", "https://example.test/list")],
+                preserve_source_for_txt=lambda value: (preserved, 1),
+            )
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
                 )
-            self.assertEqual(result["status"], "exact")
+            self.assertEqual(result["status"], "exact_except_push_service_exclusions")
             self.assertEqual(result["source_count"], 1)
-            self.assertNotIn("excluded_push_entries", result)
+            self.assertEqual(result["excluded_push_lines"], 1)
 
     def test_mobile_embedded_easylist_uses_official_upstream_without_local_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -45,19 +49,23 @@ class CaptureUpstreamTests(unittest.TestCase):
             source_url = "https://easylist.to/easylist/easylist.txt"
             expected = (
                 "! Hiddify-Adblockers: Mobile Adblock source collection\n"
-                "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+                "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\n"
                 "! ===== Mobile Adblock upstream: easylist =====\n"
                 f"! Source: {source_url}\n"
                 + content
             )
             (root / "rules/mobile-adblock.txt").write_text(expected, encoding="utf-8", newline="")
-            module = SimpleNamespace(SOURCES=[("easylist", source_url)])
+            module = SimpleNamespace(
+                SOURCES=[("easylist", source_url)],
+                preserve_source_for_txt=lambda value: (value, 0),
+            )
             with mock.patch.object(capture_upstream, "_load_builder_module", return_value=module):
                 result = capture_upstream.audit_txt_parity(
                     "build_mobile_adblock.py", snapshot, [{"file": "001.txt"}], root=root
                 )
-            self.assertEqual(result["status"], "exact")
+            self.assertEqual(result["status"], "exact_except_push_service_exclusions")
             self.assertEqual(result["source_count"], 1)
+            self.assertEqual(result["excluded_push_lines"], 0)
             self.assertFalse((root / "rules/easylist-upstream.txt").exists())
 
     def test_easylist_audit_reconstructs_txt_without_shared_raw_snapshot_file(self):

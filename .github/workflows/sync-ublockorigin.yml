@@ -3,6 +3,7 @@ name: Sync uBlock Origin uAssets
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "config/sources/ublockorigin.yaml"
       - "scripts/build_ublockorigin.py"
@@ -27,6 +28,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format

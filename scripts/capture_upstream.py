@@ -205,19 +205,25 @@ def audit_txt_parity(
         if len(pairs) != len(contents):
             raise RuntimeError("Mobile Adblock snapshot count differs from configured source count")
         sections = []
+        removed_push_lines = 0
         for (source_id, url), content in zip(pairs, contents):
-            # Mobile Adblock now preserves each upstream source verbatim in TXT.
+            preserved, removed = module.preserve_source_for_txt(content)
+            removed_push_lines += removed
             sections.append(
                 f"! ===== Mobile Adblock upstream: {source_id} =====\n"
-                f"! Source: {url}\n{content}"
+                f"! Source: {url}\n{preserved}"
             )
         expected = (
             "! Hiddify-Adblockers: Mobile Adblock source collection\n"
-            "! Native source rules are retained in TXT; SRS contains only DNS-convertible domains.\n"
+            "! Native source rules are retained except explicit mobile push-service blocks; SRS contains only DNS-convertible non-push domains.\n"
             + "\n".join(sections)
         )
         _require_exact_text(actual, expected, "Mobile Adblock")
-        return {"status": "exact", "source_count": len(contents)}
+        return {
+            "status": "exact_except_push_service_exclusions",
+            "source_count": len(contents),
+            "excluded_push_lines": removed_push_lines,
+        }
 
     if builder_name == "build_shadowwhisperer.py":
         categories = module.CATEGORIES

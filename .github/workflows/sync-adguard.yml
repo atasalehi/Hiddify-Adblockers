@@ -3,6 +3,7 @@ name: Sync AdGuard
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "config/sources/adguard.yaml"
       - "scripts/build_adguard.py"
@@ -28,6 +29,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Configure Git SHA-256 object format

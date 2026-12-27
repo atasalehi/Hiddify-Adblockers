@@ -114,6 +114,16 @@ class ReleaseInputValidationTests(unittest.TestCase):
         self.assertEqual(summary["checked_hashes"], 15)
 
 
+    def test_unindexed_retired_outputs_are_rejected(self):
+        rules = self.root / "rules"
+        for filename in ("all.txt", "all.srs", "easylist-upstream.txt"):
+            with self.subTest(filename=filename):
+                extra = rules / filename
+                extra.write_text("retired output must not return", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "Generated TXT/SRS files differ"):
+                    validate_artifacts_and_manifests(self.root)
+                extra.unlink()
+
     def test_artifact_extension_must_match_declared_format(self):
         index_path = self.root / "rules/index.json"
         data = json.loads(index_path.read_text(encoding="utf-8"))

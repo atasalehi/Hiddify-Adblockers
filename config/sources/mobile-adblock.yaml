@@ -35,6 +35,8 @@ sources:
     url: https://raw.githubusercontent.com/x0uid/SpotifyAdBlock/master/SpotifyBlocklist.txt
   - id: easylist
     url: https://easylist.to/easylist/easylist.txt
+  - id: abp-exceptionrules
+    url: https://easylist-downloads.adblockplus.org/exceptionrules.txt
   - id: abp-anti-circumvention
     url: https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt
   - id: ultimate-ad-filter
