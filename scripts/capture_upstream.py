@@ -71,8 +71,14 @@ def verify_snapshot_records(snapshot_dir: pathlib.Path, records: list[dict], exp
             raise RuntimeError(f"Upstream snapshot integrity check failed: {filename}")
 
 
+SHARED_UPSTREAM_URLS = frozenset({
+    "https://easylist.to/easylist/easylist.txt",
+    "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
+})
+
+
 def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, bytes]:
-    """Load verified raw source bytes carried forward by a successful upstream run."""
+    """Load only verified EasyList/ABP bytes shared by the dependent mobile builders."""
     snapshot_root = pathlib.Path(snapshot_root)
     if not snapshot_root.is_dir():
         return {}
@@ -109,6 +115,8 @@ def load_shared_snapshot_overrides(snapshot_root: pathlib.Path) -> dict[str, byt
                 raise RuntimeError(f"Shared source snapshot integrity check failed: {source_path}")
 
             canonical_url = request_url.split("?", 1)[0]
+            if canonical_url not in SHARED_UPSTREAM_URLS:
+                continue
             existing = overrides.get(canonical_url)
             if existing is not None and existing != data:
                 raise RuntimeError(
