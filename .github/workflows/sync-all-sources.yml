@@ -73,11 +73,8 @@ jobs:
       - name: Build HaGeZi
         run: python3 scripts/capture_upstream.py scripts/build_hagezi.py
 
-      - name: Build Mobile ABP Auxiliary from shared EasyList generation
-        run: GITHUB_EVENT_NAME=workflow_run python3 scripts/capture_upstream.py scripts/build_mobile_abp_auxiliary.py
-
-      - name: Build Mobile Adblock from shared EasyList and ABP generations
-        run: GITHUB_EVENT_NAME=workflow_run python3 scripts/capture_upstream.py scripts/build_mobile_adblock.py
+      - name: Build complete Mobile Adblock collection (including native ABP rules)
+        run: python3 scripts/capture_upstream.py scripts/build_mobile_adblock.py
 
       - name: Build OISD Big
         run: python3 scripts/capture_upstream.py scripts/build_oisd_big.py
