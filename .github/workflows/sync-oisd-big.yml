@@ -12,6 +12,7 @@ on:
       - "requirements.txt"
       - "scripts/output_publish.py"
       - "scripts/adguard_convert.py"
+      - "tests/test_capture_upstream.py"
       - ".github/workflows/sync-oisd-big.yml"
   schedule:
     - cron: "45 */2 * * *"
