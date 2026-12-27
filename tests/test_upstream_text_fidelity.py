@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_adguard
 import build_easylist
 import build_hagezi
-import build_mobile_abp_auxiliary
+import build_mobile_adblock
 import build_shadowwhisperer
 import build_ublockorigin
 
@@ -30,11 +30,10 @@ class UpstreamTextFidelityTests(unittest.TestCase):
         source = "\r\n  ||ads.example.com^  \r\n\r\n"
         self.assertEqual(build_hagezi.normalize_source_text(source), source)
 
-    def test_mobile_abp_auxiliary_keeps_original_source_text(self):
-        source = "\r\n||ads.example.com^  \r\n\r\n"
-        rendered = build_mobile_abp_auxiliary.render_txt(
-            source, "https://example.test/exceptionrules.txt"
-        )
+    def test_mobile_collection_preserves_native_abp_source_text(self):
+        source = "\r\n@@||allowed.example.com^  \r\nexample.com##.sponsor\r\n"
+        rendered, removed = build_mobile_adblock.preserve_source_for_txt(source)
+        self.assertEqual(removed, 0)
         self.assertTrue(rendered.endswith(source))
 
     def test_shadow_preserves_non_push_lines_verbatim(self):
