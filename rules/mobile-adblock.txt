@@ -69591,11 +69591,11 @@ z.moatads.com
 ! ===== Mobile Adblock upstream: easylist =====
 ! Source: https://easylist.to/easylist/easylist.txt
 [Adblock Plus 2.0]
-! Version: 202612272218
+! Version: 202612272323
 ! Title: EasyList
-! Last modified: 27 Dec 2026 22:18 UTC
+! Last modified: 27 Dec 2026 23:23 UTC
 ! Expires: 4 days (update frequency)
-! Commit: e77482c41bb7f1b994ab2a52a87f801d766a5262
+! Commit: a56040d7d7cdab9edf30a5f48999d7a63d590fa4
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -103765,6 +103765,7 @@ browsershots.org#@#.advert_area
 ||hootgluers.com^
 ||hootpreceding.com^
 ||hooyeacrider.com^
+||hopbinddevaabutted.cyou^
 ||hopbinecauline.qpon^
 ||hopcleftirradiate.com^
 ||hopdream.com^
@@ -109488,6 +109489,7 @@ browsershots.org#@#.advert_area
 ||ljpdwxykkqyxk.online^
 ||ljpjyaigzzecr.site^
 ||ljpnovfknjqyl.space^
+||ljsnqbwvaqcth.online^
 ||ljueytdnmpfsn.online^
 ||ljuknwtnaqlgq.site^
 ||ljuxpmrcjkmsg.space^
@@ -111831,6 +111833,7 @@ browsershots.org#@#.advert_area
 ||mozoo.com^
 ||mp3pro.xyz^
 ||mpanythathaveresultet.info^
+||mpasctshrwewl.online^
 ||mpcmierkjgpis.online^
 ||mpcsbtbipqzfa.space^
 ||mpdkfhyvpvttt.site^
@@ -112365,6 +112368,7 @@ browsershots.org#@#.advert_area
 ||mzjemtcbuuken.space^
 ||mzjojzwbrqdqv.site^
 ||mzlaaqztldbif.site^
+||mzlpulqpmqcao.site^
 ||mzngincolmscd.site^
 ||mznkhtumfgify.site^
 ||mzobzzwvgawbn.space^
@@ -118348,6 +118352,7 @@ browsershots.org#@#.advert_area
 ||qcpdhcjt.com^
 ||qcplcswcfawqm.online^
 ||qcqntwlipjjjy.site^
+||qcrcjpcsaridc.site^
 ||qcsjqchatmwpj.space^
 ||qcsvxobneexyu.site^
 ||qctcqajzfygc.com^
@@ -120222,6 +120227,7 @@ browsershots.org#@#.advert_area
 ||rgbbrdsrwxxoa.space^
 ||rgcdcchqcmrka.space^
 ||rgcrujxhczoce.site^
+||rgctrvhefagjg.site^
 ||rgefifgiyepcz.online^
 ||rgemgnxejsmrt.online^
 ||rgfawwiupzdho.site^
@@ -120870,6 +120876,7 @@ browsershots.org#@#.advert_area
 ||rqlezwobrltdu.online^
 ||rqlvvvpmmbexb.online^
 ||rqmgessslopfy.online^
+||rqoisfievgpqs.space^
 ||rqqimwqpigpqa.site^
 ||rqrrujuxzpety.site^
 ||rqrscydbsjldb.website^
@@ -136645,6 +136652,7 @@ browsershots.org#@#.advert_area
 ||lakeacorn.mobi^
 ||lakeacorn.pro^
 ||lakemoss.info^
+||lakewaterfall.pro^
 ||larklilac.com^
 ||larkocean.com^
 ||larkthunder.me^
@@ -137056,6 +137064,7 @@ browsershots.org#@#.advert_area
 ||youngbonnet.com^
 ||youngcrayon.me^
 ||youngdawn.com^
+||youngpencil.pro^
 ||zebracave.com^
 ||zebrastorm.com^
 ||zenithspice.com^
@@ -155978,7 +155987,7 @@ gamcore.com##li.d-md-block > a[rel]
 ! Source: https://easylist-downloads.adblockplus.org/exceptionrules.txt
 [Adblock Plus 2.0]
 ! Checksum: rmXERak3Oljr8dFyjRwFKg
-! Version: 202612272212
+! Version: 202612272312
 ! Title: Allow nonintrusive advertising
 ! Expires: 1 hours
 ! Homepage: https://acceptableads.com/
@@ -173499,6 +173508,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||lakeacorn.mobi^
 ||lakeacorn.pro^
 ||lakemoss.info^
+||lakewaterfall.pro^
 ||larklilac.com^
 ||larkocean.com^
 ||larkthunder.me^
@@ -174175,6 +174185,7 @@ marketwatch.com#$#hide-if-contains-visible-text /Advertisement/ 'div[class^="con
 ||youngbonnet.com^
 ||youngcrayon.me^
 ||youngdawn.com^
+||youngpencil.pro^
 ||yowzabrr.com^
 ||yowzagently.com^
 ||yumhusk.com^
@@ -176763,9 +176774,9 @@ filmoviplex.com#$#hide-if-matches-xpath './/div[@id]/a[contains(@href,"vivadice"
 ! ===== Mobile Adblock upstream: ultimate-ad-filter =====
 ! Source: https://filters.adavoid.org/ultimate-ad-filter.txt
 ! Title: Ultimate Ad Filter
-! Version: 202612272204
+! Version: 202612272307
 ! Descripton: AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.
-! Last modified: 27 Dec 2026 22:04 UTC
+! Last modified: 27 Dec 2026 23:07 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://adblockultimate.net/
 ! About: https://adblockultimate.net/filters
@@ -249288,6 +249299,7 @@ browsershots.org#@#.advert_area
 ||afreshpixiesepirote.cyou^
 ||afrfusutkldst.website^
 ||africawin.com^
+||afsesaqrtowwx.website^
 ||aftbvaxdfccta.website^
 ||afterdownload.com^
 ||afterdownloads.com^
@@ -251765,6 +251777,7 @@ browsershots.org#@#.advert_area
 ||bebont.xyz^
 ||bebraveknob.com^
 ||becardkon.rest^
+||bechalkuntiletwiglet.cyou^
 ||becketcoffee.com^
 ||beckslouping.cfd^
 ||beclartatangle.rest^
@@ -262394,6 +262407,7 @@ browsershots.org#@#.advert_area
 ||fsuwiwvhtcfzm.space^
 ||fsvpcxcjumaoe.website^
 ||fswvjpuppunku.space^
+||fsyawzdoyqsdn.site^
 ||fsyylmqvvwchi.website^
 ||fszelmalzhjn.com^
 ||ftblltrck.com^
@@ -265435,6 +265449,7 @@ browsershots.org#@#.advert_area
 ||hldziakitxudy.site^
 ||hlfdmicon.com^
 ||hlfnfuayvjalj.website^
+||hlfvjmzandgyo.online^
 ||hlfzxeuezujhf.space^
 ||hlgdxdfwnqqug.online^
 ||hlggpgruglizv.website^
@@ -272050,6 +272065,7 @@ browsershots.org#@#.advert_area
 ||lvksiviwpenew.website^
 ||lvpgfccgvsshv.online^
 ||lvpktwenaifrf.site^
+||lvqfjnqwqgddh.website^
 ||lvsqckalshorv.space^
 ||lvtezhupqcvtq.site^
 ||lvvjsnuqhalcx.space^
@@ -289161,6 +289177,7 @@ browsershots.org#@#.advert_area
 ||unbrownunflat.com^
 ||unbulkydewer.qpon^
 ||unbungpalter.click^
+||unburntbourses.com^
 ||unbushvarefrizzy.cfd^
 ||unbuskmorfrey.cfd^
 ||unbuxomeyrant.qpon^
@@ -290895,6 +290912,7 @@ browsershots.org#@#.advert_area
 ||vmstifxxthege.online^
 ||vmswdmiswhtbz.site^
 ||vmtrypsvjakyl.space^
+||vmttolhwoggin.online^
 ||vmtyezmantizn.website^
 ||vmuid.com^
 ||vmupepgcvaojo.space^
@@ -292619,6 +292637,7 @@ browsershots.org#@#.advert_area
 ||worstoffice.com^
 ||worstpacifyflames.com^
 ||worstspeed.pro^
+||worthless-witness.com^
 ||worthsloner.com^
 ||worthwhilegooseberrycrunch.com^
 ||worthwhilerenown.com^
@@ -293727,6 +293746,7 @@ browsershots.org#@#.advert_area
 ||xpxantthjowrd.online^
 ||xpxomaqrzzgoj.online^
 ||xpyabrwzoh.com^
+||xpyliruqmjvlf.online^
 ||xpzhnvaxh.com^
 ||xpzhpyiokyhdw.site^
 ||xq5yvjuhqj1x22qv.cfd^
