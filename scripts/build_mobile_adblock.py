@@ -193,7 +193,7 @@ def main() -> None:
         preserved, removed_push_rules = preserve_source_for_txt(content)
         removed_push_rules_total += removed_push_rules
         # Do not reject or discard a source because its DNS parser recognizes
-        # no domains. Preserve its complete native source content in TXT.
+        # no domains. Preserve native syntax in TXT, except explicit push blocks.
         if not parsed:
             print(f"WARNING: {name}: no DNS-convertible domains found; retaining native source rules in TXT.")
         all_domains.update(parsed)
