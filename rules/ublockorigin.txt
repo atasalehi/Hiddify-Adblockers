@@ -21001,6 +21001,9 @@ msm-wroclaw.pl##+js(noeval-if, _0x)
 ! https://github.com/uBlockOrigin/uAssets/issues/36088
 ||cdburnerxp.com^$doc
 
+! https://github.com/uBlockOrigin/uAssets/issues/36083
+! https://www.virustotal.com/gui/url/ec82d93d4566eb33eb86c96c98b46cd527fa34465334e71f6c5c0204bd82891c
+||vid.comvid.website^$all
 
 ! ===== uAssets/filters/experimental.txt =====
 
@@ -28243,7 +28246,8 @@ rat.xxx##+js(acs, document.write, iframe)
 ! https://github.com/uBlockOrigin/uAssets/issues/11373
 ! https://github.com/uBlockOrigin/uAssets/issues/14461
 sourceforge.net##+js(set, SF.adblock, true)
-sourceforge.net##+js(nano-stb)
+! https://github.com/uBlockOrigin/uAssets/issues/36059
+! sourceforge.net##+js(nano-stb)
 sourceforge.net##.can-truncate
 sourceforge.net###mirror
 sourceforge.net###nels
@@ -49884,6 +49888,8 @@ hk01.com##+js(trusted-json-edit, .runtimeConfig.enableShieldScript=false)
 ||flightview.com/shield.js
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245660
 ||wielerflits.*/api/site-loader/
+! https://github.com/AdguardTeam/AdguardFilters/issues/250615
+||tetra-cube.com/app-*.js?a=
 !
 ! NOTE: Adthrive sites
 1000logos.net,100daysofrealfood.com,100directions.com,100layercake.com,101cookbooks.com,101cookingfortwo.com,101dogbreeds.com,101planners.com,104homestead.com,10beasts.com,10fragrances.com,10scopes.com,11magnolialane.com,123atc.com,123homeschool4me.com,12minuteathlete.com,1500days.com,15minutebeauty.com,15worksheets.com,16powers.com,17apart.com,180sx.club,1dogwoof.com,1lumen.com,1plus1plus1equals1.net,21dayhero.com,23jumpmanstreet.com,247tempo.com,247wallst.com,24bite.com,2foodtrippers.com,2sistersmixitup.com,2sistersrecipes.com,2xkofire.com,30seconds.com,31daily.com,320sycamoreblog.com,365cincinnati.com,365daysofbakingandmore.com,365daysofcrockpot.com,368chickens.com,3boysandadog.com,3dinosaurs.com,3dprinterly.com,3dsourced.com,40plusstyle.com,411mania.com,42droids.co.uk,48daysworkout.com,4filming.com,4lessbyjess.com,4pics1-word.com,4wdlife.com,50isnotold.com,52kitchenadventures.com,5boysbaker.com,5itemsorless.com,5letterwords.org,5thwheelforums.com,604now.com,6theory.com,6thgenaccord.com,7-min.com,7173mustangs.com,730sagestreet.com,7daysofplay.com,7gents.com,7yearolds.com,8020automotive.com,919thebend.ca,976-tuna.com,99boulders.com,99sounds.org##+js(rmnt, script, /__adblocker|html-load/)
@@ -70720,6 +70726,7 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 @@.html|$frame,xhr,domain=intercelestial.com|pahe.plus
 @@||admediacore.com/r/$frame,domain=intercelestial.com|pahe.plus
 @@.js|$frame,domain=intercelestial.com|pahe.plus
+@@/^https:\/\/[^\/]+\/(?:[a-z0-9]{5,12}\/|watch\.\d+\.js\?key=[0-9a-f]{32})$/$frame,xhr,3p,domain=intercelestial.com|pahe.plus
 @@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
 @@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@||h8ww9.clksz.com^
@@ -70766,6 +70773,10 @@ pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfrac
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
 pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/("cookie_button":"Got it!"\};)[\s\S]{3000\,}?(\/\* \]\]> \*\/)/\$1\$2/
+pahe.plus##^script:has-text(button.btn-captcha)
+pahe.plus##+js(rmnt, script, button.btn-captcha)
+intercelestial.com##+js(set, HTMLButtonElement.prototype.__o1, 1)
+intercelestial.com##+js(set, HTMLDivElement.prototype.isContentEditable, true)
 intercelestial.com,pahe.plus##^script:has-text(/^[\s\S]{60000}/)
 intercelestial.com,pahe.plus##+js(rmnt, script, /^[\s\S]{60000}/)
 intercelestial.com##+js(ra, style, body, stay)
