@@ -35,9 +35,14 @@ LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", "
 
 def fetch(name: str, url: str) -> str:
     separator = "&" if "?" in url else "?"
-    request_url = f"{url}{separator}_sync={int(dt.datetime.now(dt.timezone.utc).timestamp())}"
+    request_url = f"{url}{separator}_sync={time.time_ns()}"
     request = urllib.request.Request(
-        request_url, headers={"User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.2"}
+        request_url,
+        headers={
+            "User-Agent": "Hiddify-Adblockers-Upstream-Sync/1.2",
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+        },
     )
     for attempt in range(1, 5):
         try:

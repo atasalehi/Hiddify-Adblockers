@@ -31,9 +31,15 @@ def download(url: str) -> tuple[str, int, str]:
     # Match the builders' cache-busting behavior so a stale CDN edge response
     # is not mistaken for the current upstream revision.
     separator = "&" if "?" in url else "?"
-    request_url = f"{url}{separator}_sync={int(time.time())}"
+    request_url = f"{url}{separator}_sync={time.time_ns()}"
     request = urllib.request.Request(
-        request_url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
+        request_url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "*/*",
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+        },
     )
     last_error = None
     for attempt in range(1, 5):
