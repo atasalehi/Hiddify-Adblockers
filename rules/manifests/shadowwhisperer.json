@@ -10,41 +10,41 @@
       {
         "id": "Ads",
         "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Ads",
-        "bytes": 550845,
-        "sha256": "b6caa7e45bb70947d4d68dc472565d62165731039118b20c48def14a8e76b6f3",
-        "line_count": 31892,
-        "nonempty_lines": 31892,
-        "unique_nonempty_lines": 31892,
+        "bytes": 550860,
+        "sha256": "1ce68410ff3f9e74c32c20b066462392cbe32212639ac7d33a1cdbc94b492b72",
+        "line_count": 31893,
+        "nonempty_lines": 31893,
+        "unique_nonempty_lines": 31893,
         "duplicate_nonempty_lines": 0,
-        "dns_domain_count": 31879
+        "dns_domain_count": 31880
       },
       {
         "id": "Tracking",
         "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Tracking",
-        "bytes": 2901992,
-        "sha256": "3b4f8e7036b3ba5dd2c152b23983e69e70159b144cf0f8b7fd77caf0ea654263",
-        "line_count": 134850,
-        "nonempty_lines": 134850,
-        "unique_nonempty_lines": 134850,
+        "bytes": 2901011,
+        "sha256": "1691330a35774d95f32c5cff0ac6241577c9a4c23a870026d61feb0a12d3e412",
+        "line_count": 134821,
+        "nonempty_lines": 134821,
+        "unique_nonempty_lines": 134821,
         "duplicate_nonempty_lines": 0,
-        "dns_domain_count": 134839
+        "dns_domain_count": 134810
       }
     ],
     "quality_metrics": {
       "source_count": 2,
-      "total_nonempty_source_lines": 166742,
+      "total_nonempty_source_lines": 166714,
       "total_duplicate_source_lines": 0,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 166718,
-        "aggregate_unique_domains": 166718,
+        "sum_of_source_domain_counts": 166690,
+        "aggregate_unique_domains": 166690,
         "overlap_occurrences": 0,
         "unique_domains_by_source": {
-          "Ads": 31879,
-          "Tracking": 134839
+          "Ads": 31880,
+          "Tracking": 134810
         },
         "domains_unique_to_one_source": {
-          "Ads": 31879,
-          "Tracking": 134839
+          "Ads": 31880,
+          "Tracking": 134810
         },
         "top_overlapping_source_pairs": []
       }
@@ -56,19 +56,19 @@
   },
   "quality_metrics": {
     "source_count": 2,
-    "total_nonempty_source_lines": 166742,
+    "total_nonempty_source_lines": 166714,
     "total_duplicate_source_lines": 0,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 166718,
-      "aggregate_unique_domains": 166718,
+      "sum_of_source_domain_counts": 166690,
+      "aggregate_unique_domains": 166690,
       "overlap_occurrences": 0,
       "unique_domains_by_source": {
-        "Ads": 31879,
-        "Tracking": 134839
+        "Ads": 31880,
+        "Tracking": 134810
       },
       "domains_unique_to_one_source": {
-        "Ads": 31879,
-        "Tracking": 134839
+        "Ads": 31880,
+        "Tracking": 134810
       },
       "top_overlapping_source_pairs": []
     }
@@ -81,19 +81,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 166718,
-      "actual_domains": 166718
+      "expected_domains": 166690,
+      "actual_domains": 166690
     },
     "outputs": [
       {
         "path": "rules/shadowwhisperer.txt",
-        "bytes": 3453035,
-        "sha256": "a536465097d80a059e425071d6a6c2c97e98016f87d4461f02c9491b5a920c4c"
+        "bytes": 3452069,
+        "sha256": "9a422c7eae5dc153e7f8b44edeba3db25e5a4e9ffd938df32cdaa740bac9be99"
       },
       {
         "path": "rules/shadowwhisperer.srs",
-        "bytes": 1565039,
-        "sha256": "6c2d5c631c92c0015fe6c0e924d66e59e223c5024a35c8c9e691cd5b2b5a7a86"
+        "bytes": 1564309,
+        "sha256": "d6de61ff6bd6fee0b200112d9e2050263569711b3ba833f92b4d4e1044ebb21c"
       }
     ]
   }
