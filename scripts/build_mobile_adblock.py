@@ -34,6 +34,7 @@ ABP_COSMETIC_SEPARATORS = ("##", "#@#", "#?#", "#@?#", "#$#", "#@$#", "#%#", "#@
 LOCAL_SUFFIXES = (".localhost", ".local", ".localdomain", ".test", ".invalid", ".example")
 
 def fetch(name: str, url: str) -> str:
+    # Re-capture mutable upstream feeds on every atomic generation; never reuse CDN cache entries.
     separator = "&" if "?" in url else "?"
     request_url = f"{url}{separator}_sync={time.time_ns()}"
     request = urllib.request.Request(
