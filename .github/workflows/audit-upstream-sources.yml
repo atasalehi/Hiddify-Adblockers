@@ -9,8 +9,13 @@ on:
       - "tests/test_upstream_audit.py"
       - "rules/manifests/*.json"
       - "config/sources/*.yaml"
-  # Source mirrors start in even UTC hours; audit at :10 in odd UTC hours.
-  # The job waits for all non-completed mirror and generated-output workflows, including pending runs.
+  # Run after the central atomic refresh completes; the job below accepts successful runs only.
+  workflow_run:
+    workflows:
+      - Sync All Sources
+    types: [completed]
+    branches: [main]
+  # Keep a periodic freshness audit as a fallback between refreshes.
   schedule:
     - cron: "10 1-23/2 * * *"
 
@@ -24,6 +29,7 @@ concurrency:
 
 jobs:
   audit:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
