@@ -10,41 +10,41 @@
       {
         "id": "pro-plus",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt",
-        "bytes": 6452441,
-        "sha256": "f6069e24e9ff8cd025ba553be73544857d8c3e4ae2e14df4cb7e8afde181bdfe",
-        "line_count": 281913,
-        "nonempty_lines": 281913,
-        "unique_nonempty_lines": 281913,
+        "bytes": 6464699,
+        "sha256": "244ebcaaac1a0a8110f973aeb0ecc0c61fdf12c4855141cf79727da6c9638df0",
+        "line_count": 282407,
+        "nonempty_lines": 282407,
+        "unique_nonempty_lines": 282407,
         "duplicate_nonempty_lines": 0
       },
       {
         "id": "popupads",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt",
-        "bytes": 1578006,
-        "sha256": "18a64f42813fa145eaf7c2d28b422210ccb79b8624ead5d667363d70aa2cb9fe",
-        "line_count": 73889,
-        "nonempty_lines": 73889,
-        "unique_nonempty_lines": 73889,
+        "bytes": 1580255,
+        "sha256": "f1250ac880126a79e63343daa5520d53ee5dd6c7dc3f1b90a780808d33ebaa5a",
+        "line_count": 73996,
+        "nonempty_lines": 73996,
+        "unique_nonempty_lines": 73996,
         "duplicate_nonempty_lines": 0
       },
       {
         "id": "fake",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt",
-        "bytes": 199895,
-        "sha256": "fe817a02498a1a5ded44b22f847ae8a7bb95cf14e59b30027de4f162bbb882b4",
-        "line_count": 9686,
-        "nonempty_lines": 9686,
-        "unique_nonempty_lines": 9686,
+        "bytes": 199874,
+        "sha256": "379d443e10a673df183bd63a82e65368c6645bd9c8049d27cb4b65f0cdb16811",
+        "line_count": 9685,
+        "nonempty_lines": 9685,
+        "unique_nonempty_lines": 9685,
         "duplicate_nonempty_lines": 0
       },
       {
         "id": "tif-medium",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt",
-        "bytes": 5371374,
-        "sha256": "8921348d2964848f604e705ac451de36d7e2352a499f352a3bed379f62107f22",
-        "line_count": 257765,
-        "nonempty_lines": 257765,
-        "unique_nonempty_lines": 257765,
+        "bytes": 5339864,
+        "sha256": "4b375d524acd9b61c2b2dd670170ffe77cb13c5db2369e9326bcca0e21fc92c9",
+        "line_count": 256396,
+        "nonempty_lines": 256396,
+        "unique_nonempty_lines": 256396,
         "duplicate_nonempty_lines": 0
       },
       {
@@ -70,7 +70,7 @@
     ],
     "quality_metrics": {
       "source_count": 6,
-      "total_nonempty_source_lines": 623541,
+      "total_nonempty_source_lines": 622772,
       "total_duplicate_source_lines": 16,
       "dns_overlap": {
         "status": "not_applicable",
@@ -84,7 +84,7 @@
   },
   "quality_metrics": {
     "source_count": 6,
-    "total_nonempty_source_lines": 623541,
+    "total_nonempty_source_lines": 622772,
     "total_duplicate_source_lines": 16,
     "dns_overlap": {
       "status": "not_applicable",
@@ -95,25 +95,25 @@
     "txt_parity": {
       "status": "exact_except_validated_generation_timestamp",
       "source_count": 6,
-      "non_comment_source_entries": 623388,
+      "non_comment_source_entries": 622619,
       "excluded_push_lines": 0
     },
     "srs_domain_parity": {
       "status": "exact_reproducible_binary",
-      "parsed_rule_count": 623375,
-      "bytes": 3691663,
-      "sha256": "75fb45c60ec24caca2ad0d086438ca7c7ba7402179b7a18e1233ee2946e27f6f"
+      "parsed_rule_count": 622606,
+      "bytes": 3685326,
+      "sha256": "f74b3d89f8eae5a39b5284f2f8737e70c315c56a4fef2824db615ed95ac86e41"
     },
     "outputs": [
       {
         "path": "rules/hagezi.txt",
-        "bytes": 13610748,
-        "sha256": "0f78f0962237e311e1458bde94c15685ebed409e248fafe590e89efaab8c54b4"
+        "bytes": 13593724,
+        "sha256": "5651395c90a7b67ab8d36747bd02c65652da3c2784531a8167093fb5a9590a4b"
       },
       {
         "path": "rules/hagezi.srs",
-        "bytes": 3691663,
-        "sha256": "75fb45c60ec24caca2ad0d086438ca7c7ba7402179b7a18e1233ee2946e27f6f"
+        "bytes": 3685326,
+        "sha256": "f74b3d89f8eae5a39b5284f2f8737e70c315c56a4fef2824db615ed95ac86e41"
       }
     ]
   }
