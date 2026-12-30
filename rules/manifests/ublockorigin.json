@@ -9,7 +9,7 @@
     "sources": [
       {
         "id": "annoyances-cookies.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 379901,
         "sha256": "386619b54a33af8933e8b5d87f47fe0ccbc49e05113cdfd8629a7c305f340347",
         "line_count": 5830,
@@ -18,7 +18,7 @@
       },
       {
         "id": "annoyances-others.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 408426,
         "sha256": "f5e4989adff55e1456a2bd57ac8c0e27d3ce0c69db732805cc8c2eaaa11266c1",
         "line_count": 8093,
@@ -27,7 +27,7 @@
       },
       {
         "id": "annoyances.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 417,
         "sha256": "9bfdede1f588b2f31fb137a837b0cc6e813060cb0368362535a54daf6a3d23df",
         "line_count": 9,
@@ -36,7 +36,7 @@
       },
       {
         "id": "badlists.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 8287,
         "sha256": "8cfbf74055627aa34dda41640d5ada1b9d5fc841a13e580633245c5fee0c6add",
         "line_count": 140,
@@ -45,16 +45,16 @@
       },
       {
         "id": "badware.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
-        "bytes": 270772,
-        "sha256": "2df06726be408c5f89d8b53a615e33ba26d19d7db92c35367312afa3dbc919fe",
-        "line_count": 6976,
-        "nonempty_lines": 6429,
-        "dns_domain_count": 1059
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
+        "bytes": 270849,
+        "sha256": "92d4efb09310b1d13346f0a2f662ad70ec55cb4be66dbe6e657b07abd022053e",
+        "line_count": 6978,
+        "nonempty_lines": 6431,
+        "dns_domain_count": 1060
       },
       {
         "id": "experimental.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 15209,
         "sha256": "a25314f2192ef9367493e8a83e2b78bccffa4012afd4122bb888a9f59f0427bb",
         "line_count": 47,
@@ -63,7 +63,7 @@
       },
       {
         "id": "filters-2020.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 130313,
         "sha256": "c641b8db2e013b4756aaf864e3e082ab89086bc7e09b4f44dc8004c0f1e7f9da",
         "line_count": 3154,
@@ -72,7 +72,7 @@
       },
       {
         "id": "filters-2021.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 159691,
         "sha256": "606663269f2f09cad2b4f065284384666b1da200d545460130b868184c9d4da1",
         "line_count": 3849,
@@ -81,7 +81,7 @@
       },
       {
         "id": "filters-2022.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 151804,
         "sha256": "8844320322df8aca0789e39e73e6c6c6fa509217208e3e48e0a3d7d0aceffdef",
         "line_count": 3662,
@@ -90,7 +90,7 @@
       },
       {
         "id": "filters-2023.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 215213,
         "sha256": "a31b18e8db4afe0d2dd69d5a7499c13fb99a13a91fccd51ca11a3a02e4639a7e",
         "line_count": 4623,
@@ -99,7 +99,7 @@
       },
       {
         "id": "filters-2024.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 230296,
         "sha256": "428b109c3f4b6271de1aa533d81e1d26305534535520bae9fa753a44d853a394",
         "line_count": 4204,
@@ -108,7 +108,7 @@
       },
       {
         "id": "filters-2025.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 170918,
         "sha256": "5d02d4f006142ef44bf051de457499eb807a63e51b1789cd9df3aed8dd2dee2e",
         "line_count": 3661,
@@ -117,16 +117,16 @@
       },
       {
         "id": "filters-2026.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
-        "bytes": 129374,
-        "sha256": "ad3921668fb9102016944ca33a23be192048b3f94f62fa3daa9c1ceefa52ede7",
-        "line_count": 2835,
-        "nonempty_lines": 2283,
-        "dns_domain_count": 71
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
+        "bytes": 131067,
+        "sha256": "5955039a97998ef9336d50d9f85440987658a0725bf02a5cee272175eacbae5f",
+        "line_count": 2877,
+        "nonempty_lines": 2319,
+        "dns_domain_count": 80
       },
       {
         "id": "filters-2027.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 292,
         "sha256": "cf175592f65321bf618d07d75fd4f37508ae4ab06c71526cc3532a03da640094",
         "line_count": 6,
@@ -135,16 +135,16 @@
       },
       {
         "id": "filters-general.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
-        "bytes": 714184,
-        "sha256": "dba8fd4a3572f6ca0f980818d783cc1dc4f525bda41ea8d085e8b148af941fc3",
-        "line_count": 4474,
-        "nonempty_lines": 4109,
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
+        "bytes": 714392,
+        "sha256": "0a3c06655085a33fd32b48f4823fb70b01238658126624ece9cd0006050135c3",
+        "line_count": 4472,
+        "nonempty_lines": 4108,
         "dns_domain_count": 113
       },
       {
         "id": "filters-mobile.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 20903,
         "sha256": "d47b240a3305d4ff5d401dbe13297cac4500cb60c4758b46e33cc118e6cbe81e",
         "line_count": 231,
@@ -153,7 +153,7 @@
       },
       {
         "id": "filters.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 454904,
         "sha256": "1b978b4e4e5ab64042957560aef6b250d6582aa3016ca2c4add553f24a78dd38",
         "line_count": 10490,
@@ -162,7 +162,7 @@
       },
       {
         "id": "lan-block.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 10838,
         "sha256": "4ceb953201fa09b87584a44adc831771b9c1df93b368b490eb2597101e03a539",
         "line_count": 194,
@@ -171,7 +171,7 @@
       },
       {
         "id": "legacy.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 25299,
         "sha256": "eca8305a8c7b60323dd4fb0e404998edb8effd6be338f3563f3064a6a33e20e4",
         "line_count": 170,
@@ -180,7 +180,7 @@
       },
       {
         "id": "privacy-removeparam.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 182577,
         "sha256": "2d5c542739b7166c6de888dfa361640aa17b377fff4217fbf37655ab4f2e0130",
         "line_count": 4072,
@@ -189,7 +189,7 @@
       },
       {
         "id": "privacy.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 186736,
         "sha256": "2122ca8973ea8fc53008ff0a2055a7fe01d477dedd328ea3fa7e73d15d03066c",
         "line_count": 3463,
@@ -198,16 +198,16 @@
       },
       {
         "id": "quick-fixes.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
-        "bytes": 91644,
-        "sha256": "27009a002c5f7c3cba82a0bafe5512bc5ccb74625b4ba56bab4c6507cd7537c4",
-        "line_count": 713,
-        "nonempty_lines": 663,
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
+        "bytes": 95835,
+        "sha256": "b13fa24cb0259baa98b951953ff2db3f25f019015f27e1c57751e4b7948bc126",
+        "line_count": 756,
+        "nonempty_lines": 705,
         "dns_domain_count": 3
       },
       {
         "id": "resource-abuse.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 9256,
         "sha256": "1eb1cad657f4dea835f2ccbfaefeaf780b3b3bd218c271e12435fed3fe1a7d64",
         "line_count": 228,
@@ -216,16 +216,16 @@
       },
       {
         "id": "ubo-link-shorteners.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
-        "bytes": 128323,
-        "sha256": "6861af8d9f6788f220439d1d72e899708c0acc98a24c23e88276c8450ed3b07b",
-        "line_count": 1988,
-        "nonempty_lines": 1785,
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
+        "bytes": 128421,
+        "sha256": "5ae9be4da159646dff31b9a08480435ea0b482d0d81012b6456bd41785d8618a",
+        "line_count": 1992,
+        "nonempty_lines": 1789,
         "dns_domain_count": 94
       },
       {
         "id": "ubol-filters.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 35304,
         "sha256": "7e328b4d49febccf399c034b9f7898c9f43bca0b7beb6d7be8100c3ea3236050",
         "line_count": 355,
@@ -234,7 +234,7 @@
       },
       {
         "id": "unbreak.txt",
-        "upstream_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+        "upstream_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
         "bytes": 282737,
         "sha256": "93e9c8b3d76f4b4ced68c62159464e00a9088ba1689f8932c0b09f9da5f76e75",
         "line_count": 6112,
@@ -244,18 +244,18 @@
     ],
     "quality_metrics": {
       "source_count": 26,
-      "total_nonempty_source_lines": 65480,
+      "total_nonempty_source_lines": 65563,
       "total_duplicate_source_lines": 0,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 1605,
-        "aggregate_unique_domains": 1599,
+        "sum_of_source_domain_counts": 1615,
+        "aggregate_unique_domains": 1609,
         "overlap_occurrences": 6,
         "unique_domains_by_source": {
           "annoyances-cookies.txt": 1,
           "annoyances-others.txt": 1,
           "annoyances.txt": 0,
           "badlists.txt": 0,
-          "badware.txt": 1059,
+          "badware.txt": 1060,
           "experimental.txt": 0,
           "filters-2020.txt": 9,
           "filters-2021.txt": 10,
@@ -263,7 +263,7 @@
           "filters-2023.txt": 13,
           "filters-2024.txt": 21,
           "filters-2025.txt": 42,
-          "filters-2026.txt": 71,
+          "filters-2026.txt": 80,
           "filters-2027.txt": 0,
           "filters-general.txt": 113,
           "filters-mobile.txt": 0,
@@ -283,7 +283,7 @@
           "annoyances-others.txt": 1,
           "annoyances.txt": 0,
           "badlists.txt": 0,
-          "badware.txt": 1054,
+          "badware.txt": 1055,
           "experimental.txt": 0,
           "filters-2020.txt": 9,
           "filters-2021.txt": 10,
@@ -291,7 +291,7 @@
           "filters-2023.txt": 13,
           "filters-2024.txt": 21,
           "filters-2025.txt": 41,
-          "filters-2026.txt": 71,
+          "filters-2026.txt": 80,
           "filters-2027.txt": 0,
           "filters-general.txt": 112,
           "filters-mobile.txt": 0,
@@ -327,23 +327,23 @@
     },
     "git_repository": "uBlockOrigin/uAssets",
     "git_ref": "master",
-    "git_commit": "51dcc818e0ff5c3b26f07b2eacf0ef3a64cf2ea7",
+    "git_commit": "a5b18db6639e53de40f631f4bd778d5e4982ce87",
     "git_file_count": 26
   },
   "quality_metrics": {
     "source_count": 26,
-    "total_nonempty_source_lines": 65480,
+    "total_nonempty_source_lines": 65563,
     "total_duplicate_source_lines": 0,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 1605,
-      "aggregate_unique_domains": 1599,
+      "sum_of_source_domain_counts": 1615,
+      "aggregate_unique_domains": 1609,
       "overlap_occurrences": 6,
       "unique_domains_by_source": {
         "annoyances-cookies.txt": 1,
         "annoyances-others.txt": 1,
         "annoyances.txt": 0,
         "badlists.txt": 0,
-        "badware.txt": 1059,
+        "badware.txt": 1060,
         "experimental.txt": 0,
         "filters-2020.txt": 9,
         "filters-2021.txt": 10,
@@ -351,7 +351,7 @@
         "filters-2023.txt": 13,
         "filters-2024.txt": 21,
         "filters-2025.txt": 42,
-        "filters-2026.txt": 71,
+        "filters-2026.txt": 80,
         "filters-2027.txt": 0,
         "filters-general.txt": 113,
         "filters-mobile.txt": 0,
@@ -371,7 +371,7 @@
         "annoyances-others.txt": 1,
         "annoyances.txt": 0,
         "badlists.txt": 0,
-        "badware.txt": 1054,
+        "badware.txt": 1055,
         "experimental.txt": 0,
         "filters-2020.txt": 9,
         "filters-2021.txt": 10,
@@ -379,7 +379,7 @@
         "filters-2023.txt": 13,
         "filters-2024.txt": 21,
         "filters-2025.txt": 41,
-        "filters-2026.txt": 71,
+        "filters-2026.txt": 80,
         "filters-2027.txt": 0,
         "filters-general.txt": 112,
         "filters-mobile.txt": 0,
@@ -420,19 +420,19 @@
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 1599,
-      "actual_domains": 1599
+      "expected_domains": 1609,
+      "actual_domains": 1609
     },
     "outputs": [
       {
         "path": "rules/ublockorigin.txt",
-        "bytes": 4415153,
-        "sha256": "e7ff4d44a70c87d92e75ca885a9d0deda78ce802ca3eb05b68129e1cf890da81"
+        "bytes": 4421420,
+        "sha256": "77d6c187c5afc6a4a54423fb2edd7d0a4080b5f5b3bb13a96f369f7c8850860f"
       },
       {
         "path": "rules/ublockorigin.srs",
-        "bytes": 18774,
-        "sha256": "9022a126e4864e79ec477c597ae3971d718f11bf33dc54b061e1fd6a33548ea9"
+        "bytes": 18875,
+        "sha256": "dafcee1b230705346d175ce471628227b86362bda5fad9d86129d2654825f206"
       }
     ]
   }
