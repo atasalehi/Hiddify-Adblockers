@@ -47185,6 +47185,9 @@ abcfiles.cam##+js(nowoif, _blank)
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! New filters from January 2027 to ->
 
+! https://github.com/uBlockOrigin/uAssets/issues/36166
+livenewsnow.com,newslive.com##+js(set, adblockDetector, noopFunc)
+
 ! ===== uAssets/filters/filters-general.txt =====
 
 ! SECTION: Popular revolving adservers
@@ -70294,6 +70297,9 @@ fcportables.com,filecatchers.com##+js(rmnt, script, /\\x|0X|0x|void function/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/36045
 ||exopanda.com/js/telemetry.js
+
+! https://github.com/uBlockOrigin/uAssets/issues/36166
+||vli-platform.github.io/adb-analytics/
 
 ! Merge in resource-abuse.txt
 !#include resource-abuse.txt
