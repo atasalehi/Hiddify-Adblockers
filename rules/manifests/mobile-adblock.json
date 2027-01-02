@@ -131,19 +131,19 @@
       {
         "id": "easylist",
         "url": "https://easylist.to/easylist/easylist.txt",
-        "bytes": 2296965,
-        "sha256": "77d296bb4c62f4346c714aca55b0ea0f58108455b231d69082417d9d9a192d9b",
-        "line_count": 88310,
-        "nonempty_lines": 88310,
-        "unique_nonempty_lines": 88283,
+        "bytes": 2298695,
+        "sha256": "1afacac77fe4a262e240966be21aa78193ab519c2a6b9da092414dbcfac3e43a",
+        "line_count": 88386,
+        "nonempty_lines": 88386,
+        "unique_nonempty_lines": 88359,
         "duplicate_nonempty_lines": 27,
-        "dns_domain_count": 53938
+        "dns_domain_count": 54009
       },
       {
         "id": "abp-exceptionrules",
         "url": "https://easylist-downloads.adblockplus.org/exceptionrules.txt",
         "bytes": 18354737,
-        "sha256": "6128b26fa15138a2572330e899807f58be3d3e7678da5ee987d9b7a9d2bc3480",
+        "sha256": "e8e2adf89220c3d1693152256067f43986876d1ece7e75e001f1cfe8428f813e",
         "line_count": 16735,
         "nonempty_lines": 16735,
         "unique_nonempty_lines": 16574,
@@ -153,46 +153,46 @@
       {
         "id": "abp-anti-circumvention",
         "url": "https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/english.txt",
-        "bytes": 442303,
-        "sha256": "a5b58e1f652b98a4ac8dc1a09418359c9022beeb800acdc883c719a8147a4e83",
-        "line_count": 4207,
-        "nonempty_lines": 3932,
-        "unique_nonempty_lines": 3932,
+        "bytes": 442380,
+        "sha256": "70eb2819c82688ce83c4a50268451ee9f4dcb9e3adbb14b852c9b95e0e6c0155",
+        "line_count": 4211,
+        "nonempty_lines": 3936,
+        "unique_nonempty_lines": 3936,
         "duplicate_nonempty_lines": 0,
-        "dns_domain_count": 1601
+        "dns_domain_count": 1605
       },
       {
         "id": "ultimate-ad-filter",
         "url": "https://filters.adavoid.org/ultimate-ad-filter.txt",
-        "bytes": 6362596,
-        "sha256": "2ab92ccd7b1c69507013d38d2c499825c8c57b13b49d429250c9f9b03f2a4504",
-        "line_count": 148863,
-        "nonempty_lines": 148862,
-        "unique_nonempty_lines": 147958,
+        "bytes": 6364273,
+        "sha256": "3a389c10cd619e2135359efaef60200b7d13472bf1fac2249add4ec2df0405a8",
+        "line_count": 148936,
+        "nonempty_lines": 148935,
+        "unique_nonempty_lines": 148031,
         "duplicate_nonempty_lines": 904,
-        "dns_domain_count": 68325
+        "dns_domain_count": 68397
       },
       {
         "id": "ultimate-privacy-filter",
         "url": "https://filters.adavoid.org/ultimate-privacy-filter.txt",
-        "bytes": 5609644,
-        "sha256": "99b4952da4a1d5346bcbc24eb8fd011eaaa15b2e039204af7c7ebfb6e0a0d44c",
-        "line_count": 185150,
-        "nonempty_lines": 185149,
-        "unique_nonempty_lines": 184979,
+        "bytes": 5609722,
+        "sha256": "6e253916f923a79f54a3c3edb792d7b11a27bdfe92b12ffde49411713b116680",
+        "line_count": 185154,
+        "nonempty_lines": 185153,
+        "unique_nonempty_lines": 184983,
         "duplicate_nonempty_lines": 170,
-        "dns_domain_count": 129843
+        "dns_domain_count": 129847
       },
       {
         "id": "ultimate-security-filter",
         "url": "https://filters.adavoid.org/ultimate-security-filter.txt",
-        "bytes": 174185,
-        "sha256": "d8c020aef6df0c36f1ab0dc4c0c8d7c99b65c5d7b4b539ab04bc007d9ac0f943",
-        "line_count": 4823,
-        "nonempty_lines": 4822,
-        "unique_nonempty_lines": 4814,
+        "bytes": 174206,
+        "sha256": "1aaa7a10831f711dcde2675684280e6a2e947291cb52a8fd6bd81ad987205a6d",
+        "line_count": 4824,
+        "nonempty_lines": 4823,
+        "unique_nonempty_lines": 4815,
         "duplicate_nonempty_lines": 8,
-        "dns_domain_count": 55
+        "dns_domain_count": 56
       },
       {
         "id": "runaque-google-ads-mobile",
@@ -307,12 +307,12 @@
     ],
     "quality_metrics": {
       "source_count": 27,
-      "total_nonempty_source_lines": 657757,
+      "total_nonempty_source_lines": 657915,
       "total_duplicate_source_lines": 1643,
       "dns_overlap": {
-        "sum_of_source_domain_counts": 452598,
-        "aggregate_unique_domains": 235129,
-        "overlap_occurrences": 217469,
+        "sum_of_source_domain_counts": 452750,
+        "aggregate_unique_domains": 235205,
+        "overlap_occurrences": 217545,
         "unique_domains_by_source": {
           "adaway": 6503,
           "sandergit": 37,
@@ -325,12 +325,12 @@
           "spotify-opus-x": 622,
           "android-tracking": 77,
           "spotify-x0uid": 3778,
-          "easylist": 53938,
+          "easylist": 54009,
           "abp-exceptionrules": 1,
-          "abp-anti-circumvention": 1601,
-          "ultimate-ad-filter": 68325,
-          "ultimate-privacy-filter": 129843,
-          "ultimate-security-filter": 55,
+          "abp-anti-circumvention": 1605,
+          "ultimate-ad-filter": 68397,
+          "ultimate-privacy-filter": 129847,
+          "ultimate-security-filter": 56,
           "runaque-google-ads-mobile": 32,
           "runaque-ios-ads-tracking": 23,
           "runaque-android-game-ads": 14,
@@ -358,8 +358,8 @@
           "abp-exceptionrules": 1,
           "abp-anti-circumvention": 488,
           "ultimate-ad-filter": 13596,
-          "ultimate-privacy-filter": 10,
-          "ultimate-security-filter": 54,
+          "ultimate-privacy-filter": 14,
+          "ultimate-security-filter": 55,
           "runaque-google-ads-mobile": 9,
           "runaque-ios-ads-tracking": 5,
           "runaque-android-game-ads": 0,
@@ -380,7 +380,7 @@
           {
             "left": "easylist",
             "right": "ultimate-ad-filter",
-            "shared_domains": 53894
+            "shared_domains": 53966
           },
           {
             "left": "ios-regular-hosts",
@@ -425,12 +425,12 @@
           {
             "left": "abp-anti-circumvention",
             "right": "ultimate-ad-filter",
-            "shared_domains": 1108
+            "shared_domains": 1113
           },
           {
             "left": "easylist",
             "right": "abp-anti-circumvention",
-            "shared_domains": 1097
+            "shared_domains": 1101
           },
           {
             "left": "ray-adguard-mobile-ads",
@@ -457,12 +457,12 @@
   },
   "quality_metrics": {
     "source_count": 27,
-    "total_nonempty_source_lines": 657757,
+    "total_nonempty_source_lines": 657915,
     "total_duplicate_source_lines": 1643,
     "dns_overlap": {
-      "sum_of_source_domain_counts": 452598,
-      "aggregate_unique_domains": 235129,
-      "overlap_occurrences": 217469,
+      "sum_of_source_domain_counts": 452750,
+      "aggregate_unique_domains": 235205,
+      "overlap_occurrences": 217545,
       "unique_domains_by_source": {
         "adaway": 6503,
         "sandergit": 37,
@@ -475,12 +475,12 @@
         "spotify-opus-x": 622,
         "android-tracking": 77,
         "spotify-x0uid": 3778,
-        "easylist": 53938,
+        "easylist": 54009,
         "abp-exceptionrules": 1,
-        "abp-anti-circumvention": 1601,
-        "ultimate-ad-filter": 68325,
-        "ultimate-privacy-filter": 129843,
-        "ultimate-security-filter": 55,
+        "abp-anti-circumvention": 1605,
+        "ultimate-ad-filter": 68397,
+        "ultimate-privacy-filter": 129847,
+        "ultimate-security-filter": 56,
         "runaque-google-ads-mobile": 32,
         "runaque-ios-ads-tracking": 23,
         "runaque-android-game-ads": 14,
@@ -508,8 +508,8 @@
         "abp-exceptionrules": 1,
         "abp-anti-circumvention": 488,
         "ultimate-ad-filter": 13596,
-        "ultimate-privacy-filter": 10,
-        "ultimate-security-filter": 54,
+        "ultimate-privacy-filter": 14,
+        "ultimate-security-filter": 55,
         "runaque-google-ads-mobile": 9,
         "runaque-ios-ads-tracking": 5,
         "runaque-android-game-ads": 0,
@@ -530,7 +530,7 @@
         {
           "left": "easylist",
           "right": "ultimate-ad-filter",
-          "shared_domains": 53894
+          "shared_domains": 53966
         },
         {
           "left": "ios-regular-hosts",
@@ -575,12 +575,12 @@
         {
           "left": "abp-anti-circumvention",
           "right": "ultimate-ad-filter",
-          "shared_domains": 1108
+          "shared_domains": 1113
         },
         {
           "left": "easylist",
           "right": "abp-anti-circumvention",
-          "shared_domains": 1097
+          "shared_domains": 1101
         },
         {
           "left": "ray-adguard-mobile-ads",
@@ -606,37 +606,37 @@
       "source_count": 27,
       "excluded_push_lines": 307,
       "geaux_txt_parity": "exact_disjoint_sorted_partition",
-      "geaux_domain_count": 235129,
+      "geaux_domain_count": 235205,
       "geaux_part_counts": [
-        117565,
-        117564
+        117603,
+        117602
       ]
     },
     "srs_domain_parity": {
       "status": "exact",
-      "expected_domains": 235129,
-      "actual_domains": 235129
+      "expected_domains": 235205,
+      "actual_domains": 235205
     },
     "outputs": [
       {
         "path": "rules/mobile-adblock.txt",
-        "bytes": 39703916,
-        "sha256": "9ec4bffa6e5f8a9404c9d330b4f0126e3e9f5c2d48995a74f0ab4c4ee8ebcc37"
+        "bytes": 39707499,
+        "sha256": "9e0fbff82f627376b5dc7a9b0d11e512f81c419ef51e3cb215bad4d38692a5b8"
       },
       {
         "path": "rules/mobile-adblock.srs",
-        "bytes": 2072706,
-        "sha256": "0cbc0d8a51dbc2ca372aa8f7041b7eb167e66910d750ca3e6e1591269bed3fe3"
+        "bytes": 2073615,
+        "sha256": "92660e11e60e08d639303141b0d52172328bc361cac1ec65ffe243e27ea6b81b"
       },
       {
         "path": "rules/mobile-geaux-1.txt",
-        "bytes": 2581339,
-        "sha256": "27a8650daa0e76ea62211356cb6e262f5c8fb3e2778a0e3a1471a789f38e21b8"
+        "bytes": 2582032,
+        "sha256": "177a91a79ab4ff6ccdfe0b8a83aadb685c9576f518399493aacd9500c32e225e"
       },
       {
         "path": "rules/mobile-geaux-2.txt",
-        "bytes": 2714464,
-        "sha256": "34b846f63e6eb672245a1f25300cc52c03e0c376aa2af30f92954b8e859ddd61"
+        "bytes": 2715222,
+        "sha256": "9bd9ffe2adce3e4d9e3d6cb0555ca3df2b293ebca459921a7ab8daa5db203fb8"
       }
     ]
   }
